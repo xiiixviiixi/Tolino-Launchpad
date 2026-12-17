@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@id/linearLayout1" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <EditText android:id="@id/filterText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="@string/managerFilterText" android:layout_weight="1.0" />
+        <CheckBox android:id="@id/showLocal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/managerFilterCheckbox" android:layout_weight="0.0" />
+    </LinearLayout>
+    <ListView android:id="@android:id/list" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="0.0dp" android:choiceMode="singleChoice" android:layout_weight="1.0" android:fastScrollEnabled="true" />
+    <TextView android:id="@id/DictionaryListHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/helpText" />
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/family_sharing_setup_activity_reseller_list_item_adapter" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/family_sharing_setup_activity_reseller_list_item_text" android:paddingLeft="@dimen/global_padding" android:layout_width="wrap_content" android:layout_height="46.0dp" style="@style/application_content_list_item_second_text_style" />
+        <ImageView android:id="@id/family_sharing_setup_activity_reseller_list_item_image" android:paddingLeft="@dimen/global_padding" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="46.0dp" />
+        <View android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <com.shamanland.fonticon.FontIconView android:textSize="30.0dp" android:id="@id/browser_bookmark_activity_list_item_navigate_icon" android:layout_width="34.0dp" android:layout_height="@dimen/family_sharing_setup_step_4_reseller_list_item_height" android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+    <View android:id="@id/family_sharing_settings_activity_user_list_item_divider" android:background="@color/application_dialog_area_background_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" android:layout_marginStart="@dimen/global_padding" android:layout_marginEnd="@dimen/global_padding" />
+</LinearLayout>

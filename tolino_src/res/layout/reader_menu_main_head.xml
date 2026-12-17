@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@id/reader_menu_head_main" android:padding="@dimen/reader_menu_layout_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="100.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/reader_menu_head_area_left" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="50.0">
+        <View android:id="@id/reader_menu_head_bar_close_button" android:background="@drawable/menu_back_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <View android:id="@id/beta_icon" android:background="@drawable/lites_beta_badge" android:layout_width="58.0dp" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <TextView android:ellipsize="end" android:id="@id/reader_menu_head_bar_book_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/reader_menu_button_margin" android:text="Book Title" android:maxLines="1" style="@style/heading_1" />
+    </LinearLayout>
+    <LinearLayout android:gravity="end" android:orientation="horizontal" android:id="@id/reader_menu_head_area_right" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="50.0">
+        <Button android:id="@id/reader_menu_head_bar_search_button" android:background="@drawable/menu_text_search" android:visibility="gone" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <Button android:id="@id/reader_menu_head_bar_rotation_dialog" android:background="@drawable/ic_gsensor_rotation_device_orientation" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <Button android:id="@id/reader_menu_head_bar_light_button" android:background="@drawable/menu_light_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <Button android:id="@id/reader_menu_head_bar_bookmarks_button" android:background="@drawable/menu_bookmarks_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <Button android:id="@id/reader_menu_head_bar_feedback_button" android:background="@drawable/menu_feedback_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+    </LinearLayout>
+</LinearLayout>

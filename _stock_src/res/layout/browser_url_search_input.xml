@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/application_input_field_background" android:layout_width="0.0dp" android:layout_height="@dimen/browser_navigation_arrow_width" android:layout_marginLeft="@dimen/application_search_menu_marginLeftRight" android:layout_marginRight="@dimen/application_search_menu_marginLeftRight" android:layout_weight="1.0">
+        <LinearLayout android:orientation="horizontal" android:id="@id/back" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <com.shamanland.fonticon.FontIconView android:layout_gravity="center_vertical" android:layout_width="@dimen/browser_navigation_arrow_width" android:layout_height="@dimen/browser_navigation_arrow_width" android:text="@string/ic_navigate_left" style="@style/iconfont" />
+            <View android:background="@color/application_outline" android:layout_width="1.0dp" android:layout_height="@dimen/browser_navigation_arrow_width" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/forward" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <com.shamanland.fonticon.FontIconView android:layout_gravity="center_vertical" android:layout_width="@dimen/browser_navigation_arrow_width" android:layout_height="@dimen/browser_navigation_arrow_width" android:text="@string/ic_navigate_right" style="@style/iconfont" />
+            <View android:background="@color/application_outline" android:layout_width="1.0dp" android:layout_height="@dimen/browser_navigation_arrow_width" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="2.0dp">
+            <de.telekom.epub.ui.views.TelekomEditText android:layout_gravity="center_vertical" android:id="@id/browser_url_search_titlebar_inputfield" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="@dimen/browser_url_search_input_TelekomEditText_marginRight" style="@style/browser_url_search_input_field_style" />
+            <FrameLayout android:layout_gravity="right|center" android:id="@id/browser_url_search_titlebar_action_button_delete" android:padding="@dimen/space_boarder_3xs" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginBottom="2.0dp">
+                <com.shamanland.fonticon.FontIconView android:textColor="@color/viewer_content_list_note_list_element_location_date_time_text_color" android:text="@string/ic_delete_inv" style="@style/iconfont_hide_disabled" />
+            </FrameLayout>
+            <FrameLayout android:layout_gravity="right|center" android:id="@id/browser_url_search_titlebar_action_button_reload" android:padding="@dimen/space_boarder_3xs" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginBottom="2.0dp">
+                <com.shamanland.fonticon.FontIconView android:textColor="@color/viewer_content_list_note_list_element_location_date_time_text_color" android:text="@string/ic_reload_inv" style="@style/iconfont_hide_disabled" />
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+</merge>

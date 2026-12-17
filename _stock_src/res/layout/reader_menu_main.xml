@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/reader_menu_main" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="top" android:orientation="vertical" android:id="@id/reader_menu_head" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/reader_menu_custom_statusbar" />
+        <include layout="@layout/reader_menu_main_head" />
+    </LinearLayout>
+    <RelativeLayout android:layout_gravity="bottom" android:id="@id/reader_menu_bottom" android:background="@drawable/application_bottom_menu_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/reader_menu_main_bottom" />
+        <include android:visibility="gone" layout="@layout/reader_menu_page_navigation_keyboard" />
+    </RelativeLayout>
+</FrameLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="right" android:orientation="vertical" android:id="@id/device_settings_activity_illumination_information" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:context="http://schemas.android.com/apk/res-auto">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/skoti_book_activity_content_view" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <de.telekom.epub.ui.views.ContextMenu android:orientation="vertical" android:id="@id/skoti_library_context_menu" android:background="@drawable/transparent_image" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="@dimen/context_menu_horizontal_margin_LeftRight" context:context_content="@id/skoti_library_context_menu_content" context:context_handle="@id/skoti_library_context_menu_handle" context:context_indicator_bottom_scr="@drawable/context_menu_position_indicator_bottom" context:context_indicator_top_scr="@drawable/context_menu_position_indicator_top">
+            <include android:id="@id/skoti_library_context_menu_handle" layout="@layout/skoti_library_context_menu_handle" />
+            <View android:id="@id/skoti_library_context_menu_content" android:layout_width="0.0dp" android:layout_height="0.0dp" />
+        </de.telekom.epub.ui.views.ContextMenu>
+    </RelativeLayout>
+</LinearLayout>

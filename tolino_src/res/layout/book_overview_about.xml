@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:id="@id/book_overview_about_layout" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="400.0dp" android:weightSum="100.0" android:layout_below="@id/coverArea">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="45.0">
+            <ImageView android:id="@id/book_overview_cover_image" android:layout_width="@dimen/product_detail_view_cover_width" android:layout_height="@dimen/product_detail_view_cover_height" android:layout_marginTop="30.0dp" android:src="@drawable/menu_cover_fallback" android:layout_marginStart="30.0dp" />
+            <ProgressBar android:id="@id/book_overview_progress_bar" android:layout_width="200.0dp" android:layout_height="5.0dp" android:layout_marginTop="10.0dp" android:max="100" android:progressDrawable="@drawable/application_progress_bar" android:layout_marginStart="30.0dp" style="?android:progressBarStyleHorizontal" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="55.0" android:layout_above="@id/product_detail_activity_detail">
+            <TextView android:id="@id/book_overview_book_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30.0dp" android:text="Book Title" style="@style/body_xl_bold" />
+            <TextView android:id="@id/book_overview_book_author" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="Author" style="@style/body_xl" />
+            <Button android:id="@id/book_overview_continue_reading_button" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dp" android:text="@string/product_detail_view_button_continue_reading" style="@style/application_button_style" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/book_overview_abstract_text_area" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_above="@id/divider_abstract_details" android:paddingStart="30.0dp" android:paddingEnd="30.0dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/pdp_abstract_of_book_title" style="@style/body_l_bold" />
+        <TextView android:ellipsize="end" android:id="@id/pdp_abstract" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="" android:maxLines="2" style="@style/body_l" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/show_more" style="@style/body_l_grey" />
+    </LinearLayout>
+    <View android:id="@id/divider_abstract_details" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_area_divider_width" android:layout_above="@id/product_detail_activity_detail" android:layout_marginStart="@dimen/global_padding" android:layout_marginEnd="@dimen/global_padding" style="@style/divider_secondary" />
+    <LinearLayout android:gravity="bottom" android:orientation="vertical" android:id="@id/product_detail_activity_detail" android:paddingLeft="30.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/product_detail_view_details" style="@style/body_l_bold" />
+        <TextView android:id="@id/book_overview_book_family_sharing_support" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/book_overview_family_sharing_support" style="@style/body_l" />
+        <TextView android:id="@id/book_overview_book_last_opened" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/product_detail_view_read_date_headline_text" style="@style/body_l" />
+        <TextView android:id="@id/book_overview_book_format" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/product_detail_view_format_headline_text" style="@style/body_l" />
+        <TextView android:id="@id/book_overview_book_size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/product_detail_view_size_headline_text" style="@style/body_l" />
+        <TextView android:id="@id/book_overview_book_save_location" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/product_detail_view_sources_key" style="@style/body_l" />
+    </LinearLayout>
+</RelativeLayout>

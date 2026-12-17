@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="dictionary_selection_dialog_maximumNumberOfElements">5</integer>
+    <integer name="list_items_toc">6</integer>
+    <integer name="list_items_window_size">6</integer>
+    <integer name="viewer_content_list_dogear_list_element_name_text_lines">3</integer>
+    <integer name="viewer_content_list_highlight_list_element_marker_text_lines">3</integer>
+    <integer name="viewer_content_list_note_list_element_note_text_lines">2</integer>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="abc_action_bar_default_height_material">48.0dp</dimen>
+    <dimen name="abc_text_size_subtitle_material_toolbar">12.0dp</dimen>
+    <dimen name="abc_text_size_title_material_toolbar">14.0dp</dimen>
+    <dimen name="font_size_change_button_s_font_size">17.0dp</dimen>
+    <dimen name="recommendation_in_readerview_headline_padding_top">48.0dp</dimen>
+    <dimen name="recommendation_in_readerview_recommendation_header">221.0dp</dimen>
+    <dimen name="recommendation_in_readerview_recommendation_image_height">97.0dp</dimen>
+    <dimen name="recommendation_in_readerview_recommendation_image_width">73.0dp</dimen>
+    <dimen name="viewer_content_list_element_paddingTop">17.0dp</dimen>
+    <dimen name="viewer_dictionary_menu_language_selection_dialog_height_max">530.0dp</dimen>
+    <dimen name="viewer_menu_context_font_fontsize_seekbar_width">608.0dp</dimen>
+    <dimen name="viewer_menu_context_font_more_label_height">127.0dp</dimen>
+    <dimen name="viewer_menu_context_font_viewswitcher_height">336.0dp</dimen>
+    <dimen name="viewer_menu_context_font_viewswitcher_height_collapsed">336.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_font_page_2_radio_buttons_area">261.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_font_page_2_radio_buttons_size">160.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_text_width_ng">700.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_text_width_ng_first_column">353.0dp</dimen>
+    <dimen name="viewer_menu_highlight_comment_input_height">110.0dp</dimen>
+    <dimen name="viewer_navigation_menu_chapter_bar_description_width">653.0dp</dimen>
+</resources>

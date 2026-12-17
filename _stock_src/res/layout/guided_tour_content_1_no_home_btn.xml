@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/guided_tour_image_1" android:layout_width="match_parent" android:layout_height="@dimen/guided_tour_activity_image_height" android:src="@drawable/guided_tour_image_1_no_home_button" style="@style/guided_tour_image_style" />
+    <LinearLayout android:layout_gravity="left|top" android:orientation="vertical" android:id="@id/layout_textblock_1_page_1_ftu" android:layout_width="170.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/guided_tour_marginLeft" android:layout_marginTop="@dimen/guided_tour_content1_text1_image1_marginTop">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_1_text1_title" style="@style/guided_tour_text_style_header" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_1_text_1" style="@style/guided_tour_text_style" />
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="left|top" android:orientation="vertical" android:layout_width="170.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/guided_tour_marginLeft" android:layout_marginTop="@dimen/guided_tour_content1_text2_marginTop">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_1_image_text_1" style="@style/guided_tour_text_style_header" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_1_text_2" style="@style/guided_tour_text_style" />
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="left|top" android:orientation="vertical" android:layout_width="260.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/guided_tour_marginLeft" android:layout_marginTop="@dimen/guided_tour_content1_text3_marginTop">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_1_image_text_2" style="@style/guided_tour_text_style_header" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_1_text_3" style="@style/guided_tour_text_style" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/pdf_viewer_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.PageView android:id="@id/pdf_viewer_activity_page_view" android:background="@color/pdf_viewer_activity_background" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <include layout="@layout/viewer_main_menu" />
+    <include layout="@layout/viewer_search_menu" />
+    <include layout="@layout/viewer_content_list" />
+</RelativeLayout>

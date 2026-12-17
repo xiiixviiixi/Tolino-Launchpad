@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/product_detail_view_element_paddingLeft" android:paddingEnd="@dimen/product_detail_view_element_paddingLeft"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:cover="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:id="@id/coverArea" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="0.0dp" android:paddingEnd="@dimen/space_boarder_m">
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <de.telekom.epub.ui.views.GridCoverImageView android:id="@id/product_detail_view_cover" android:layout_width="@dimen/product_detail_view_cover_width" android:layout_height="@dimen/product_detail_view_cover_height" android:layout_marginTop="@dimen/space_boarder_s" android:layout_marginBottom="@dimen/global_padding_small" cover:cover_scale_type="fit_x_top" style="@style/application_grid_cover_image_style_middle" />
+            <LinearLayout android:orientation="vertical" android:id="@id/product_detail_view_reading_progress_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <de.telekom.epub.ui.views.TelekomTextView android:paddingLeft="@dimen/space_boarder_m" android:paddingRight="@dimen/space_boarder_m" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_reading_progress_headline" style="@style/product_detail_view_reading_progress_headline_text_style" />
+                <ProgressBar android:id="@id/product_detail_view_reading_progress_bar" android:layout_width="@dimen/product_detail_view_cover_width" android:layout_height="@dimen/application_progress_bar_height" android:max="100" android:progress="0" android:indeterminate="false" android:progressDrawable="@drawable/application_progress_bar" style="?android:progressBarStyleHorizontal" />
+                <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@id/product_detail_view_reading_progress_text" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/product_detail_view_reading_progress_container_marginBottom" style="@style/product_detail_view_reading_progress_text_style" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/product_detail_view_text_marginLeft" android:layout_marginTop="@dimen/product_detail_view_text_marginTop">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+                <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_title_text" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_title_text_style" />
+                <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_author_text" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_author_text_style" />
+                <LinearLayout android:orientation="horizontal" android:paddingTop="@dimen/global_padding_small" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <de.telekom.epub.ui.views.TelekomButton android:id="@id/product_detail_view_normal_button" android:layout_width="wrap_content" style="@style/application_button_style" />
+                    <View android:id="@id/product_detail_view_button_gap" android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+                    <de.telekom.epub.ui.views.TelekomButton android:id="@id/product_detail_view_first_choice_button" android:layout_width="wrap_content" style="@style/application_button_first_choice_style" />
+                </LinearLayout>
+                <LinearLayout android:paddingTop="@dimen/global_padding_small" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <de.telekom.epub.ui.views.TelekomButton android:id="@id/product_detail_activity_save_preview" android:layout_width="match_parent" android:layout_height="@dimen/application_button_height" android:text="@string/content_overflow_menu_save_sample" android:paddingStart="@dimen/global_padding" android:paddingEnd="@dimen/global_padding" style="@style/application_button_style" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:paddingTop="@dimen/global_padding_small" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <de.telekom.epub.ui.views.TelekomButton android:id="@id/product_detail_view_reset_reading_pos_button" android:layout_width="wrap_content" android:text="@string/product_detail_view_button_reset_reading_position" style="@style/application_button_style" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <LinearLayout android:orientation="vertical" android:id="@id/product_detail_activity_sharing_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/coverArea">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:id="@id/product_detail_activity_sharing_with_text_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_activity_sharing_sharing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/product_detail_view_sharing_text" style="@style/product_detail_view_additional_text_style" />
+                <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_activity_sharing_with_text" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/product_detail_view_additional_multi_line_text_style" />
+            </LinearLayout>
+            <LinearLayout android:gravity="right|center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="match_parent">
+                    <de.telekom.epub.ui.views.TelekomButton android:id="@id/product_detail_activity_share_button" android:layout_width="match_parent" android:layout_height="@dimen/application_button_height" android:layout_marginBottom="@dimen/global_padding_small" android:text="@string/product_detail_view_sharing_button" android:paddingStart="@dimen/global_padding" android:paddingEnd="@dimen/global_padding" style="@style/application_button_style" />
+                    <de.telekom.epub.ui.views.TelekomButton android:id="@id/product_detail_activity_unshare_button" android:layout_width="match_parent" android:layout_height="@dimen/application_button_height" android:text="@string/content_context_menu_unshare" android:paddingStart="@dimen/global_padding" android:paddingEnd="@dimen/global_padding" style="@style/application_button_style" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:paddingTop="@dimen/global_padding_small" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:gravity="bottom" android:orientation="vertical" android:id="@id/product_detail_activity_abstract" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0.0dp" android:layout_marginBottom="0.0dp" android:layout_above="@id/product_detail_activity_detail" android:layout_centerHorizontal="true">
+        <View android:background="@color/application_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_activity_abstract_abstract" android:paddingTop="@dimen/global_padding_small" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_abstract" style="@style/product_detail_view_additional_text_style" />
+        <LinearLayout android:orientation="horizontal" android:paddingBottom="@dimen/global_padding_small" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_activity_abstract_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt..." android:layout_weight="1.0" style="@style/product_detail_view_abstract_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="bottom" android:id="@id/product_detail_activity_abstract_show_more" android:paddingLeft="@dimen/global_padding_small" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/show_more" style="@style/product_detail_view_abstract_text_style" />
+        </LinearLayout>
+        <View android:background="@color/application_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" />
+    </LinearLayout>
+    <TableLayout android:gravity="bottom" android:id="@id/product_detail_activity_detail" android:paddingBottom="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_activity_details_details" android:paddingTop="@dimen/global_padding_small" android:text="@string/product_detail_view_details" style="@style/product_detail_view_additional_text_style" />
+        <TableRow>
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_format_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_format_headline_text" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_format_value" android:paddingLeft="@dimen/product_detail_view_additional_text_value_paddingLeft" android:paddingRight="140.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_save_location_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_save_location_key" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_save_location_value" android:paddingLeft="@dimen/product_detail_view_additional_text_value_paddingLeft" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_multi_line_text_style" />
+        </TableRow>
+        <TableRow android:id="@id/product_detail_view_size_area">
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_size_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_size_headline_text" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_size_value" android:paddingLeft="@dimen/product_detail_view_additional_text_value_paddingLeft" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_asterix_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_asterix_name" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_asterix_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" style="@style/product_detail_view_additional_multi_line_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_encryption_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_encryption_info" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_encryption_value" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_multi_line_text_style" />
+        </TableRow>
+        <TableRow>
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_read_date_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_read_date_headline_text" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_read_date_value" android:paddingLeft="@dimen/product_detail_view_additional_text_value_paddingLeft" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_loan_expiration_date_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_expiration_date_key" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_loan_expiration_date_value" android:paddingLeft="@dimen/product_detail_view_additional_text_value_paddingLeft" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_multi_line_text_style" />
+        </TableRow>
+        <TableRow>
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_sources_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_sources_key" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_sources_value" android:paddingLeft="@dimen/product_detail_view_additional_text_value_paddingLeft" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_multi_line_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_loan_expires_in_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/product_detail_view_expires_in_key" style="@style/product_detail_view_additional_text_headline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/product_detail_view_loan_expires_in_value" android:paddingLeft="@dimen/product_detail_view_additional_text_value_paddingLeft" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/product_detail_view_additional_multi_line_text_style" />
+        </TableRow>
+    </TableLayout>
+</RelativeLayout>

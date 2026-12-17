@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/toggle_light_toast_container" android:background="@drawable/application_dialog_background" android:padding="25.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.shamanland.fonticon.FontIconView android:textSize="35.0sp" android:layout_gravity="center" android:id="@id/toggle_light_toast_light_enabled" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ic_brightness_thin" style="@style/iconfont_no_pressed_state" />
+    <com.shamanland.fonticon.FontIconView android:textSize="35.0sp" android:layout_gravity="center" android:id="@id/toggle_light_toast_light_disabled" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ic_brightness_off_thin" style="@style/iconfont_no_pressed_state" />
+</LinearLayout>

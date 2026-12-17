@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="viewer_menu_context_font_fontsize_seekbar_width">814.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_text_width_ng">896.0dp</dimen>
+</resources>

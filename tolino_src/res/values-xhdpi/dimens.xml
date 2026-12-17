@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="application_content_big_indicator_sleeve_bottom_right_font_offset_y">20.0dp</dimen>
+    <dimen name="application_content_big_indicator_sleeve_bottom_right_offset_x">3.5dp</dimen>
+    <dimen name="application_content_big_indicator_sleeve_bottom_right_offset_y">4.5dp</dimen>
+    <dimen name="application_content_big_indicator_sleeve_top_left_font_offset_y">-10.0dp</dimen>
+    <dimen name="application_content_middle_indicator_sleeve_top_left_font_offset_y">-2.0dp</dimen>
+    <dimen name="application_head_menu_search_outline_width">2.0px</dimen>
+    <dimen name="settings_list_item_height_menu">70.0dp</dimen>
+    <dimen name="settings_menu_activity_area_wifi_state_height">190.0dp</dimen>
+</resources>

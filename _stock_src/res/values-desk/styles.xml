@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="guided_tour_text_style">
+        <item name="android:textSize">@dimen/text_size_15</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:lineSpacingMultiplier">1.0</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="guided_tour_text_style_header">
+        <item name="android:textSize">@dimen/text_size_19</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:paddingBottom">6.0dp</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="settings_device_settings_activity_detail_text_style">
+        <item name="android:textSize">@dimen/text_size_14</item>
+        <item name="android:textColor">@color/application_text_subbase</item>
+        <item name="android:paddingTop">@dimen/space_boarder_xs</item>
+        <item name="android:paddingBottom">2.0dp</item>
+        <item name="android:lineSpacingMultiplier">0.9</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+</resources>

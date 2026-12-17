@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:background="#000000" android:layout_width="match_parent" android:layout_height="48.0dp">
+        <Button android:textColor="?android:textColorPrimaryInverse" android:id="@id/backToBookView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="bookname" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_title" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_full_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_full_title" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_subtitle" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_authors" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_authors" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_language" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_language" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_source" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_source" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_copyright_owner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_copyright_owner" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_modification_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_modification_date" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_package_id" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_package_id" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_isbn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_isbn" />
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/metadata_subjects" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/metadata_subjects" />
+    </LinearLayout>
+</LinearLayout>

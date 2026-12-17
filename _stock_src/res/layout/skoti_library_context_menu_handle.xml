@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/viewer_context_menu_button_minWidth"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:button="http://schemas.android.com/apk/res-auto">
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_book_info" button:label_text="@string/product_detail_headline" style="@style/viewer_context_menu_button_top_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_book_download" button:label_text="@string/content_context_menu_download" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_book_return" button:label_text="@string/dialog_return_loaned_book_title" style="@style/viewer_context_menu_button_bottom_style" />
+</LinearLayout>

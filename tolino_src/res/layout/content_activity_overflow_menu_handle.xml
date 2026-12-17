@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/viewer_context_menu_button_minWidth"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:button="http://schemas.android.com/apk/res-auto">
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_sync_button" button:label_text="@string/content_overflow_menu_sync" style="@style/viewer_context_menu_button_top_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_download_button" button:label_text="@string/content_overflow_menu_download" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_upload_button" button:label_text="@string/content_overflow_menu_upload" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_share_button" button:label_text="@string/family_sharing_setup_activity_button_share_a_book" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_add_to_collection_button" button:label_text="@string/content_context_menu_add_to_collection" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_remove_from_collection_button" button:label_text="@string/content_overflow_menu_remove_from_collection" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_add_to_collection_finished_reading_button" button:label_text="@string/content_overflow_menu_add_to_collection_finished_reading" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_remove_from_collection_finished_reading_button" button:label_text="@string/content_overflow_menu_remove_from_collection_finished_reading" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_overflow_menu_delete_button" button:label_text="@string/content_overflow_menu_delete_books" style="@style/viewer_context_menu_button_bottom_style" />
+</LinearLayout>

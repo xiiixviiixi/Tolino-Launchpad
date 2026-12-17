@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/guided_tour_image_3_paging_button" android:layout_width="match_parent" android:layout_height="@dimen/guided_tour_activity_image_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingLeft="25.0dp" android:paddingTop="@dimen/guided_tour_paging_button_header_paddingTop" android:paddingRight="25.0dp" android:layout_width="match_parent" android:layout_height="@dimen/guided_tour_paging_button_header_hight">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guided_tour_pagingButtons_header" style="@style/guided_tour_text_style_header" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_pagingButtons_header_text" style="@style/guided_tour_text_style" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="25.0dp" android:paddingRight="25.0dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/guided_tour_paging_button_text_empty_space_left" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/guided_tour_paging_button_text_empty_space_right_top" android:layout_width="match_parent" android:layout_height="match_parent">
+                <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guided_tour_pagingButtons_header_upperButton" style="@style/guided_tour_text_style_header" />
+                <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="@dimen/guided_tour_paging_button_text_height" android:text="@string/guided_tour_pagingButtons_text_upperButton" style="@style/guided_tour_text_style" />
+                <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guided_tour_pagingButtons_header_lowerButton" style="@style/guided_tour_text_style_header" />
+                <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guided_tour_pagingButtons_text_lowerButton" style="@style/guided_tour_text_style" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:paddingTop="@dimen/global_padding" android:paddingBottom="@dimen/global_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="@dimen/global_padding">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_autosync_upload_large" />
+        <androidx.legacy.widget.Space android:layout_width="15.0dp" android:layout_height="match_parent" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_autosync_download_large" />
+    </LinearLayout>
+    <TextView android:layout_gravity="center" android:paddingTop="@dimen/global_padding" android:paddingBottom="@dimen/global_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/auto_sync" android:paddingVertical="@dimen/global_padding" />
+</LinearLayout>

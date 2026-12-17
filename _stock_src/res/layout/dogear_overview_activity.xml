@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/dogear_overview_main_layout" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/dogear_overview_close_button" android:background="@drawable/menu_back_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <TextView android:layout_gravity="bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/reader_menu_button_margin" android:layout_marginRight="@dimen/reader_menu_button_margin" android:layout_marginBottom="2.5dp" android:text="@string/reader_activity_dogear" style="@style/heading_1" />
+    </LinearLayout>
+    <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="2.0dp" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/book_overview_dogear_list" android:layout_width="match_parent" android:layout_height="match_parent" />
+</LinearLayout>

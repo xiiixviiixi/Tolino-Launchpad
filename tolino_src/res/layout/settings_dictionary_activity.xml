@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/settings_dictionary_activity_rootview" android:paddingTop="@dimen/application_statusbar_height" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:id="@id/settings_dictionary_activity_main_menu" android:paddingLeft="@dimen/application_head_menu_button_bar_paddingLeft" android:paddingRight="@dimen/application_head_menu_button_bar_paddingRight" android:layout_width="match_parent" android:layout_height="@dimen/application_head_menu_height" android:layout_alignParentTop="true">
+        <com.shamanland.fonticon.FontIconView android:id="@id/settings_dictionary_activity_main_menu_button_back" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="match_parent" android:text="@string/ic_back" android:layout_alignParentLeft="true" android:layout_centerVertical="true" style="@style/iconfont" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/settings_dictionary_activity_main_menu_title" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="13.0dp" android:text="@string/settings_dictionary_title" android:layout_toRightOf="@id/settings_dictionary_activity_main_menu_button_back" style="@style/application_head_menu_headline_text_style" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/settings_dictionary_activity_main_menu_button_delete" android:visibility="gone" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="match_parent" android:text="@string/ic_delete" android:layout_alignParentRight="true" style="@style/iconfont" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/settings_dictionary_activity_tabbar" android:background="@drawable/search_activity_head_menu_background" android:layout_width="match_parent" android:layout_height="@dimen/tab_area_height" android:layout_below="@id/settings_dictionary_activity_main_menu">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_dictionary_activity_tab_wordbook" android:paddingBottom="@dimen/space_boarder_xxs" android:text="@string/settings_dictionary_activity_tab_wordbook_text" style="@style/tab" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_dictionary_activity_tab_dictionary" android:paddingBottom="@dimen/space_boarder_xxs" android:text="@string/settings_dictionary_activity_tab_dictionary_text" style="@style/tab" />
+    </LinearLayout>
+    <View android:id="@id/settings_dictionary_activity_divider" android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="1.0px" android:layout_below="@id/settings_dictionary_activity_tabbar" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/settings_dictionary_activity_divider">
+        <include android:id="@id/settings_dictionary_activity_paging_area_wordbook" layout="@layout/application_paging_view" />
+        <include android:id="@id/settings_dictionary_activity_paging_area_dictionary" android:visibility="gone" layout="@layout/application_paging_view" />
+    </FrameLayout>
+    <include layout="@layout/viewer_dictionary" />
+</RelativeLayout>

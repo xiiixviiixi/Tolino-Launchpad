@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/viewer_context_menu_button_minWidth"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:button="http://schemas.android.com/apk/res-auto">
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/viewer_context_menu_button_delete_highlight_note" android:visibility="gone" button:label_text="@string/viewer_context_menu_button_text_delete_highlight_note" style="@style/viewer_context_menu_button_top_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/viewer_context_menu_button_edit_highlight_note" android:visibility="gone" button:label_text="@string/viewer_context_menu_button_text_edit_highlight_note" style="@style/viewer_context_menu_button_bottom_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/viewer_context_menu_button_highlight" button:label_text="@string/viewer_context_menu_button_text_highlight" style="@style/viewer_context_menu_button_top_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/viewer_context_menu_button_add_note" android:visibility="gone" button:label_text="@string/viewer_context_menu_button_text_add_note" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/viewer_context_menu_button_wordbook" button:label_text="@string/viewer_context_menu_button_text_wordbook" style="@style/viewer_context_menu_button_middle_style" />
+    <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/viewer_context_menu_button_dictionary" button:label_text="@string/viewer_context_menu_button_text_dictionary" style="@style/viewer_context_menu_button_bottom_style" />
+</LinearLayout>

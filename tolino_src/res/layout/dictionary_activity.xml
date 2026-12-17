@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@id/SearchBarLinearLayout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/LangButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="50.0dp" android:text="" android:maxLines="1" />
+        <EditText android:id="@id/SearchText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:hint="@string/searchText" android:layout_weight="1.0" android:inputType="text" android:imeOptions="actionSearch|flagNoExtractUi|flagNoEnterAction" />
+        <Button android:id="@id/ClearSearchTextButton" android:padding="@dimen/default_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="delete" />
+        <Button android:id="@id/DownButton" android:layout_width="48.0dp" android:layout_height="48.0dp" android:text="down" />
+        <Button android:id="@id/UpButton" android:layout_width="48.0dp" android:layout_height="48.0dp" android:text="up" />
+    </LinearLayout>
+    <ListView android:id="@android:id/list" android:focusable="true" android:focusableInTouchMode="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:choiceMode="singleChoice" android:fastScrollEnabled="true" />
+    <TextView android:id="@android:id/empty" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/noSearchResults" />
+</LinearLayout>

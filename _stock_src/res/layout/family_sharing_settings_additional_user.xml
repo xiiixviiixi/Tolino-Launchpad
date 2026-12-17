@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingBottom="5.0dp" android:layout_width="match_parent" android:layout_height="@dimen/family_member_view_height">
+        <RelativeLayout android:gravity="center" android:paddingLeft="50.0dp" android:paddingRight="50.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/char_circle" android:background="@drawable/ic_family_sharing_settings_activity_add_member" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </RelativeLayout>
+        <de.telekom.epub.ui.views.TelekomTextView android:ellipsize="end" android:gravity="center" android:id="@id/family_sharing_settings_activity_user_count_left" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxWidth="100.0dp" android:text="@string/family_sharing_settings_activity_add_member" android:maxLines="1" style="@style/family_sharing_settings_style_base" />
+    </LinearLayout>
+</LinearLayout>

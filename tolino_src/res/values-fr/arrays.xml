@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_activity_activation_area_message_array">
+        <item>Emportez votre bibliothèque numérique partout sur votre ${PRODUCT_NAME}</item>
+        <item>Sauvegardez gratuitement tous vos éléments sur ${CLOUD_NAME}</item>
+        <item>Achetez des éléments sur votre ${PRODUCT_NAME}</item>
+    </string-array>
+    <string-array name="settings_account_change_user_activity_info_area_message_array">
+        <item>vos paramètres personnels</item>
+        <item>vos collections</item>
+        <item>les éléments non enregistrés sur ${CLOUD_NAME}</item>
+    </string-array>
+    <string-array name="wifi_ip_settings">
+        <item>DHCP</item>
+        <item>Statique</item>
+    </string-array>
+    <string-array name="wifi_network_setup">
+        <item>Arrêt</item>
+        <item>Bouton Push</item>
+        <item>"PIN du point d'accès"</item>
+        <item>PIN de ce périphérique</item>
+    </string-array>
+    <string-array name="wifi_proxy_settings">
+        <item>Aucun</item>
+        <item>Manuel</item>
+    </string-array>
+    <string-array name="wifi_security">
+        <item>aucun</item>
+        <item>WEP</item>
+        <item>WPA/WPA2 PSK</item>
+        <item>802.1x EAP</item>
+    </string-array>
+    <string-array name="wifi_signal">
+        <item>Mauvais</item>
+        <item>Moyen</item>
+        <item>Bon</item>
+        <item>Très bon</item>
+        <item>Excellent</item>
+    </string-array>
+</resources>

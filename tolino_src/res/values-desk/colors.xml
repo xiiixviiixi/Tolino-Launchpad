@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="application_input_field_text_hint">#ff000000</color>
+    <color name="application_text_subbase">#ff000000</color>
+    <color name="design_tertiary">#ff000000</color>
+    <color name="pdf_viewer_activity_background">#ffffffff</color>
+    <color name="viewer_content_list_dogear_list_element_location_text_color">#ff000000</color>
+    <color name="viewer_content_list_highlight_list_element_location_date_time_text_color">#ff000000</color>
+    <color name="viewer_content_list_note_list_element_location_date_time_text_color">#ff000000</color>
+</resources>

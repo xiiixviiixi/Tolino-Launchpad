@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/application_dialog_background" android:padding="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomTextView android:textColor="@color/full_black" android:padding="20.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Trigger app crash:" />
+        <View android:id="@id/debug_options_trigger_crash_button" android:background="@drawable/crash_button" android:layout_width="100.0dp" android:layout_height="100.0dp" />
+    </LinearLayout>
+    <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="2.0dp" android:layout_margin="10.0dp" />
+    <de.telekom.epub.ui.views.TelekomTextView android:textColor="@color/full_black" android:padding="20.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Install APK:" />
+    <de.telekom.epub.ui.views.TelekomTextView android:textColor="@color/full_black" android:id="@id/debug_option_selectApkPath" android:padding="20.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No apk file found on sdcard root!" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/debug_dialog_selectApkButton" android:layout_width="wrap_content" android:layout_margin="@dimen/space_boarder_m" android:text="Next" style="@style/application_button_style" />
+        <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/debug_option_installApkButton" android:layout_width="wrap_content" android:layout_margin="@dimen/space_boarder_m" android:text="Install" style="@style/application_button_style" />
+        <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/debug_option_uninstallApkButton" android:layout_width="wrap_content" android:layout_margin="@dimen/space_boarder_m" android:text="UnInstall" style="@style/application_button_style" />
+    </LinearLayout>
+    <de.telekom.epub.ui.views.TelekomTextView android:textColor="@color/full_black" android:id="@id/debug_option_installApkShellOutput" android:layout_width="wrap_content" android:layout_height="@dimen/text_size_26" android:text="" />
+</LinearLayout>

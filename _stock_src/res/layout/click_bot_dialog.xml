@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/application_dialog_background" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8.0dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Clicker Bot 1.0" android:layout_centerInParent="true" style="@style/body_xl_bold" />
+        <Button android:id="@id/click_bot_close_button" android:background="@drawable/menu_close_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/application_dialog_background" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <EditText android:id="@id/click_bot_click_x" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="-x-" />
+            <EditText android:id="@id/click_bot_click_y" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="-y-" android:layout_marginStart="5.0dp" />
+            <EditText android:id="@id/click_bot_click_delay" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="delay ms" android:layout_marginStart="5.0dp" />
+            <EditText android:id="@id/click_bot_click_amount" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="amount" android:layout_marginStart="5.0dp" />
+            <Button android:id="@id/click_bot_click_csv" android:padding="20.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="csv" android:layout_marginStart="5.0dp" />
+            <Button android:id="@id/click_bot_start_clicker" android:padding="20.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="start" android:layout_marginStart="5.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

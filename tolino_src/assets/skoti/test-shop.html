@@ -1,0 +1,41 @@
+<html>
+<head>
+  <style>
+    #skoti_menu > a {
+      font-size: 50px;
+      margin: 30px 20px 30px 20px;
+    }
+  </style>
+  <script>
+    var hasInitBeenExecuted = false;
+
+    function android_init() {
+      if(!hasInitBeenExecuted) {
+        hasInitBeenExecuted = true;
+        //alert('testing...');
+        // calls like
+        searchController.setShopSearchResults('5000');
+        // go here
+      }
+    }
+
+    function refresh() {
+      screenController.refreshScreen();
+    }
+
+    function syncInventory() {
+      screenController.syncInventorySkoti();
+    }
+  </script>
+</head>
+<body onload="android_init()">
+  <div id="skoti_menu">
+    <a href="epublishing://library_skoti">Show library</a><br/>
+    <a href="epublishing://closeshop_skoti">Close shop</a><br/>
+    <a href="epublishing://openbook_skoti?deliverableid=Xa2JaRvxm0vH6j8S5yQJH">Open skoti book</a><br/>
+    <a onClick=refresh() href="#">Refresh Screen</a><br/>
+    <a onClick=syncInventory() href="#">Sync Skoti's Inventory</a><br/>
+    <a href="#">Empty</a>
+  </div>
+</body>
+</html>

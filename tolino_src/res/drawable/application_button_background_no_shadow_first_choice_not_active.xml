@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@drawable/application_button_background_no_shadow_not_active" android:state_activated="false" />
+    <item android:state_pressed="true" android:drawable="@drawable/application_button_background_no_shadow_active" android:state_activated="true" />
+    <item android:state_enabled="false" android:drawable="@drawable/application_button_background_no_shadow_disabled" android:state_activated="false" />
+    <item android:state_enabled="false" android:drawable="@drawable/application_button_background_no_shadow_disabled" android:state_activated="true" />
+    <item android:drawable="@drawable/application_button_background_no_shadow_not_active" android:state_activated="false" />
+    <item android:drawable="@drawable/application_button_background_no_shadow_active" android:state_activated="true" />
+</selector>

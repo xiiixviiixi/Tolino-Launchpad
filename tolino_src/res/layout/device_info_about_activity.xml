@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/device_info_about_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/global_padding" android:layout_marginTop="@dimen/space_boarder_m" android:layout_marginRight="@dimen/global_padding" android:layout_marginBottom="@dimen/space_boarder_xxs">
+        <de.telekom.epub.ui.views.TelekomTextView android:textSize="@dimen/text_size_23" android:id="@id/settings_about_activity_firstline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_about_activity_content_preface" style="@style/device_info_about_activity_content_style" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_3xs">
+            <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_xxs" android:text="@string/device_info_about_activity_developer" style="@style/device_info_about_activity_content_style" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" style="@style/divider_secondary" />
+    <LinearLayout android:orientation="vertical" android:id="@id/device_info_about_activity_cloud_section" android:layout_width="match_parent" android:layout_height="@dimen/device_info_about_activity_cloud_section_height" android:layout_marginTop="@dimen/space_boarder_m" android:layout_weight="@integer/device_info_activity_weight">
+        <de.telekom.epub.ui.views.TelekomTextView android:textSize="@dimen/text_size_23" android:id="@id/device_info_about_activity_cloud_headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/global_padding" android:layout_marginRight="@dimen/global_padding" style="@style/device_info_about_activity_content_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/device_info_about_activity_cloud_info1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/global_padding" android:layout_marginTop="@dimen/space_boarder_s" android:layout_marginRight="@dimen/global_padding" style="@style/device_info_about_activity_content_style" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:layout_gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <ImageView android:layout_gravity="center|bottom" android:layout_width="213.0dp" android:layout_height="130.0dp" android:src="@drawable/tolino_cloud" android:scaleType="center" />
+                </FrameLayout>
+                <de.telekom.epub.ui.views.TelekomTextView android:gravity="bottom" android:id="@id/device_info_about_activity_cloud_info2" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginRight="@dimen/global_padding" android:layout_weight="1.0" style="@style/device_info_about_activity_content_style" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" style="@style/divider_secondary" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/settings_about_activity_licenses_button" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:paddingLeft="@dimen/global_padding" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/settings_about_activity_category_licenses_subtext" android:layout_weight="1.0" style="@style/application_menu_item_text_firstline_style" />
+        <ImageView android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_chevron_right_menu" android:scaleType="fitCenter" android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" />
+    </LinearLayout>
+    <View android:layout_width="match_parent" style="@style/divider_secondary" />
+</LinearLayout>

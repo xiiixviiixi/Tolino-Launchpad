@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/global_padding" android:paddingTop="@dimen/space_boarder_3xs" android:paddingRight="@dimen/global_padding" android:paddingBottom="@dimen/space_boarder_3xs" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/title" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/settings_device_info_activity_section_headline_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/settings_device_settings_activity_detail_marginBottom" style="@style/application_menu_item_text_secondline_style" />
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/drop_down_view" android:background="@drawable/application_button_background" android:paddingLeft="@dimen/space_boarder_m" android:paddingRight="@dimen/space_boarder_xs" android:layout_width="@dimen/settings_device_settings_activity_button_width" android:layout_height="@dimen/application_button_height" android:layout_marginBottom="@dimen/space_boarder_m">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@id/drop_down_text" android:duplicateParentState="true" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" style="@style/application_button_text_style" />
+        <com.shamanland.fonticon.FontIconView android:layout_gravity="center_vertical" android:duplicateParentState="true" android:text="@string/ic_dropdown" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="right" android:orientation="vertical" android:id="@id/device_settings_activity_illumination_information" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/global_padding" android:paddingRight="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:id="@id/reading_img" android:background="@drawable/icv_ebook" android:layout_width="225.0dp" android:layout_height="165.0dp" android:layout_marginTop="@dimen/settings_read_more_img_top_margin" />
+        <RelativeLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/settings_read_more_txt_top_margin">
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/title" android:paddingBottom="7.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting_lites_beta_title" android:layout_centerVertical="true" style="@style/settings_device_info_activity_section_headline_text_style" />
+            <View android:id="@id/settings_lites_beta_badge" android:background="@drawable/lites_beta_badge" android:layout_width="@dimen/reading_beta_button_width" android:layout_height="@dimen/reading_beta_button_height" android:layout_marginTop="8.0dp" android:layout_toRightOf="@id/title" android:layout_centerInParent="true" android:layout_marginStart="8.0dp" />
+        </RelativeLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/global_padding" android:paddingRight="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/settings_read_more_descr_top_margin">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_lites_beta_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting_lites_beta_desc" android:maxLines="4" style="@style/settings_wifi_activity_tip_area_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_lites_beta_desc2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dp" android:text="@string/setting_lites_beta_desc2" android:maxLines="10" style="@style/settings_wifi_activity_tip_area_text_style" />
+    </LinearLayout>
+</LinearLayout>

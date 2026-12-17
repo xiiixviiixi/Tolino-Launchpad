@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/content_main_menu_with_tabs_header" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu" />
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:id="@id/content_main_menu_tab_layout" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:layout_width="match_parent" android:layout_height="@dimen/tab_area_height">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/content_main_menu_tab_title" android:layout_marginRight="8.0dp" android:text="@string/content_activity_tab_title" style="@style/tab_button" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/content_main_menu_tab_author" android:layout_marginRight="8.0dp" android:text="@string/content_activity_tab_author" style="@style/tab_button" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/content_main_menu_tab_collections" android:text="@string/content_activity_tab_collections" style="@style/tab_button" />
+    </LinearLayout>
+    <include layout="@layout/application_select_all_header" />
+</LinearLayout>

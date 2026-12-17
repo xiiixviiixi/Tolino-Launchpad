@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.shamanland.fonticon.FontIconView android:textSize="17.0dp" android:layout_gravity="center_vertical" android:id="@id/dialog_font_settings_userfonts_list_item_icon" android:duplicateParentState="true" android:text="@string/ic_navigate_small_left" style="@style/iconfont_no_pressed_state" />
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="left" android:id="@id/dialog_font_settings_userfonts_list_item_title" android:paddingLeft="@dimen/space_boarder_m" android:paddingTop="10.0dp" android:paddingRight="@dimen/space_boarder_m" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/dialog_font_settings_userfonts_list_item_text_style" />
+</LinearLayout>

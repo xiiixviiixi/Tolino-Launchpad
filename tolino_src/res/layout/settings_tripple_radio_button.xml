@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/settings_reading_homebutton_area" android:paddingLeft="@dimen/global_padding" android:paddingTop="@dimen/space_boarder_xxs" android:paddingRight="@dimen/global_padding" android:paddingBottom="@dimen/space_boarder_3xs" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/title" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/settings_device_info_activity_section_headline_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/description" android:paddingBottom="2.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lineSpacingMultiplier="0.9" style="@style/application_menu_item_text_secondline_style" />
+    <RadioGroup android:orientation="vertical" android:id="@id/radio_group" android:paddingTop="@dimen/space_boarder_3xs" android:paddingRight="@dimen/application_dialog_radio_button_area_paddingLeftRight" android:paddingBottom="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="-3.0dp">
+        <de.telekom.epub.ui.views.TelekomRadioButton android:gravity="left|center" android:id="@id/radio1" android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft" android:layout_width="match_parent" android:layout_height="@dimen/settings_reading_radio_button_height" style="@style/application_radiobutton_style_settings" />
+        <de.telekom.epub.ui.views.TelekomRadioButton android:gravity="left|center" android:id="@id/radio2" android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft" android:layout_width="match_parent" android:layout_height="@dimen/settings_reading_radio_button_height" style="@style/application_radiobutton_style_settings" />
+        <de.telekom.epub.ui.views.TelekomRadioButton android:gravity="left|center" android:id="@id/radio3" android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft" android:layout_width="match_parent" android:layout_height="@dimen/settings_reading_radio_button_height" style="@style/application_radiobutton_style_settings" />
+    </RadioGroup>
+</LinearLayout>

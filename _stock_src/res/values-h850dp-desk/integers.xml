@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="grid_items_collection_horizontal">1</integer>
+    <integer name="grid_items_collection_vertical">1</integer>
+    <integer name="grid_items_title_horizontal">2</integer>
+    <integer name="grid_items_title_vertical">1</integer>
+    <integer name="list_items_content">4</integer>
+    <integer name="list_items_settings_wifi">6</integer>
+    <integer name="list_items_toc">6</integer>
+    <integer name="list_items_window_size">8</integer>
+</resources>

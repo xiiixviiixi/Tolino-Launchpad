@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/application_paging_view_letter_bar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_a" android:text="A" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_b" android:text="B" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_c" android:text="C" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_d" android:text="D" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_e" android:text="E" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_f" android:text="F" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_g" android:text="G" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_h" android:text="H" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_i" android:text="I" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_j" android:text="J" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_k" android:text="K" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_l" android:text="L" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_m" android:text="M" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_n" android:text="N" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_o" android:text="O" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_p" android:text="P" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_q" android:text="Q" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_r" android:text="R" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_s" android:text="S" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_t" android:text="T" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_u" android:text="U" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_v" android:text="V" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_w" android:text="W" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_x" android:text="X" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_y" android:text="Y" style="@style/application_pagingview_letter_bar_button_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_z" android:text="Z" style="@style/application_pagingview_letter_bar_button_text_style" />
+</LinearLayout>

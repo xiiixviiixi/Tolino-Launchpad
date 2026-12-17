@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="guided_tour_content1_text1_marginTop">99.0dp</dimen>
+    <dimen name="guided_tour_content2_text3_reading_marginTop">480.0dp</dimen>
+    <dimen name="guided_tour_content3_text1_marginTop">414.0dp</dimen>
+    <dimen name="home_activity_app_area_second_cover_height">468.0dp</dimen>
+</resources>

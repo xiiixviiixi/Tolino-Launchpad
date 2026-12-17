@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:drawable="@drawable/application_seekbar_progress_bar_default" />
+    <item android:id="@android:id/secondaryProgress">
+        <clip android:drawable="@drawable/transparent_image" />
+    </item>
+    <item android:id="@android:id/progress">
+        <clip android:drawable="@drawable/application_seekbar_progress_bar_progress_deactivated" />
+    </item>
+</layer-list>

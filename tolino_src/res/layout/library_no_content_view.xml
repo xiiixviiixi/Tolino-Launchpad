@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal|center_vertical" android:orientation="vertical" android:paddingLeft="32.0dp" android:paddingRight="32.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@id/nothing_to_read_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/content_activity_empty1" style="@style/application_head_menu_headline_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_horizontal" android:id="@id/library_no_content_text_top" android:paddingLeft="@dimen/empty_view_description_paddingLeftRight" android:paddingRight="@dimen/empty_view_description_paddingLeftRight" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_m" style="@style/empty_text_style" />
+    <LinearLayout android:orientation="vertical" android:id="@id/library_no_content_layout_text_bottom" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:background="@color/application_divider" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="@dimen/library_no_content_view_small_margin_big" android:layout_marginBottom="@dimen/library_no_content_view_small_margin_big" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_horizontal" android:id="@id/library_no_content_text_bottom" android:paddingLeft="@dimen/empty_view_description_paddingLeftRight" android:paddingRight="@dimen/empty_view_description_paddingLeftRight" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/empty_text_style" />
+    </LinearLayout>
+    <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="center" android:id="@id/library_no_content_view_button_shop_or_activate" android:layout_width="wrap_content" android:layout_height="56.0dp" android:minWidth="180.0dp" android:paddingLeft="28.0dp" android:paddingRight="28.0dp" android:layout_marginTop="28.0dp" android:gravity="center" style="@style/application_button_first_choice_style" />
+</LinearLayout>

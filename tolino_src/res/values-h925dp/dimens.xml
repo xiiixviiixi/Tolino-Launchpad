@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="guided_tour_content2_text3_reading_marginTop">520.0dp</dimen>
+    <dimen name="reader_menu_seek_bar_width">620.0dp</dimen>
+</resources>

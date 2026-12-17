@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/global_padding" android:paddingTop="@dimen/settings_device_settings_activity_marginTop" android:paddingRight="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_device_settings_activity_autoshutdown_headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity_autoshutdown_title" style="@style/settings_device_info_activity_section_headline_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/settings_device_settings_activity_autoshutdown_detail_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity_autoshutdown_detail" style="@style/settings_device_settings_activity_detail_text_style" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_device_settings_activity_autoshutdown_radio_area_state" android:paddingRight="@dimen/settings_device_settings_activity_password_radio_area_text_paddingRight" android:paddingBottom="@dimen/settings_device_settings_activity_password_radio_area_paddingTopBottom" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/settings_device_settings_activity_autoshutdown_state_off" android:layout_weight="1.0" style="@style/settings_device_settings_activity_detail_text_style" />
+        <de.telekom.epub.ui.views.TelekomSwitchButton android:id="@id/settings_device_settings_activity_autoshutdown_switch_on_off" android:layout_width="@dimen/application_button_switch_width" android:layout_height="@dimen/application_head_menu_button_height" />
+    </LinearLayout>
+</LinearLayout>

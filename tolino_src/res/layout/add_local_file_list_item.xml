@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="left" android:id="@id/add_local_file_list_item_title" android:paddingLeft="@dimen/space_boarder_m" android:paddingRight="@dimen/space_boarder_m" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/add_local_file_list_item_text_style" />
+</LinearLayout>

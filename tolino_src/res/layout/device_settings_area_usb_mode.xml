@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="@dimen/settings_device_settings_activity_marginTop" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/global_padding" android:layout_marginRight="@dimen/global_padding"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity2_umsmtp_title" style="@style/settings_device_info_activity_section_headline_text_style" />
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/settings_device_settings_activity2_umsmtp_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity2_umsmtp_description" style="@style/settings_device_settings_activity_detail_text_style" />
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="@dimen/settings_device_settings_activity_password_radio_area_paddingLeftRight" android:paddingTop="@dimen/settings_device_settings_activity_password_state_area_paddingTopBottom" android:paddingRight="@dimen/settings_device_settings_activity_password_radio_area_paddingLeftRight" android:layout_width="match_parent" android:layout_height="@dimen/settings_device_settings_activity2_radio_height" android:baselineAligned="false">
+        <LinearLayout android:orientation="vertical" android:paddingRight="@dimen/settings_device_settings_activity2_text_paddingRight" android:paddingBottom="@dimen/space_boarder_s" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/settings_device_settings_activity2_umsmtp_text" style="@style/settings_device_settings_activity_detail_text_style" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <de.telekom.epub.ui.views.TelekomTextView android:paddingLeft="4.0dp" android:paddingRight="@dimen/settings_device_settings_password_activity_headarea_paddingRight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity2_ums_label" style="@style/settings_device_settings_activity_password_head_area_title_style" />
+                <de.telekom.epub.ui.views.TelekomTextView android:paddingLeft="0.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity2_mtp_label" style="@style/settings_device_settings_activity_password_head_area_title_style" />
+            </LinearLayout>
+            <RadioGroup android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/settings_device_settings_activity_password_radio_button_group_marginLeft" android:layout_marginTop="@dimen/settings_device_settings_activity_password_radio_button_group_marginTop">
+                <de.telekom.epub.ui.views.TelekomRadioButton android:id="@id/settings_device_settings_activity_2_usb_radio_area_radio_button_ums" android:layout_width="wrap_content" android:layout_height="@dimen/application_dialog_radio_button_height" style="@style/application_radiobutton_style" />
+                <de.telekom.epub.ui.views.TelekomRadioButton android:id="@id/settings_device_settings_activity_2_usb_radio_area_radio_button_mtp" android:layout_width="wrap_content" android:layout_height="@dimen/application_dialog_radio_button_height" android:layout_marginLeft="@dimen/settings_device_settings_activity2_ums_radio_button_gap" style="@style/application_radiobutton_style" />
+            </RadioGroup>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

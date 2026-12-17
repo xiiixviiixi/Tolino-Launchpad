@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/family_sharing_quit_family_setup_top_vspace" />
+    <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/ic_family_sharing_setup_activity_quit" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/family_sharing_quit_family_setup_mid_vspace" />
+    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/family_sharing_setup_activity_quit" style="@style/family_sharing_setup_style_large" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding_small" />
+    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/family_sharing_setup_activity_quit_sub" style="@style/family_sharing_setup_style_base" />
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <LinearLayout android:gravity="right" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="bottom" android:id="@id/family_sharing_setup_activity_quit_button_back" android:layout_width="wrap_content" android:layout_marginBottom="10.0dp" android:text="@string/family_sharing_setup_activity_quit_button_back" android:layout_marginEnd="20.0dp" style="@style/application_button_style" />
+        <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="bottom" android:id="@id/family_sharing_setup_activity_quit_button_quit" android:layout_width="wrap_content" android:layout_marginBottom="10.0dp" android:text="@string/family_sharing_setup_activity_quit_button_quit" android:layout_marginEnd="20.0dp" style="@style/application_button_first_choice_style" />
+    </LinearLayout>
+</LinearLayout>

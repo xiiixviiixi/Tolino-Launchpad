@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding_small" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/family_sharing_setup_activity_share_a_book_sup1_text_view" android:text="@string/family_sharing_setup_activity_share_a_book_sup1" style="@style/family_sharing_setup_style_base" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/family_sharing_setup_activity_share_a_book_sup2_text_view" android:text="@string/family_sharing_setup_activity_share_a_book_sup2" style="@style/family_sharing_setup_style_base" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/family_sharing_setup_step_7_vspace" />
+    <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/ic_family_sharing_setup_activity_share_a_book" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding_small" />
+    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/family_sharing_setup_activity_share_a_book" style="@style/family_sharing_setup_style_large" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding_small" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/family_sharing_setup_activity_share_a_book_sub1_text_view" android:text="@string/family_sharing_setup_activity_share_a_book_sub1" style="@style/family_sharing_setup_style_base" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/family_sharing_setup_activity_share_a_book_sub2_text_view" android:text="@string/family_sharing_setup_activity_share_a_book_sub2" style="@style/family_sharing_setup_style_base" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding_small" />
+    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/family_sharing_setup_activity_share_a_book_sub3" style="@style/family_sharing_setup_style_base" />
+</LinearLayout>

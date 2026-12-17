@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/browser_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="8.0dp" android:paddingTop="2.0dp" android:paddingRight="12.0dp" android:paddingBottom="1.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.shamanland.fonticon.FontIconView android:layout_gravity="center_vertical" android:id="@id/browser_activity_close" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_back" style="@style/iconfont" />
+        <include layout="@layout/browser_url_search_input" />
+        <com.shamanland.fonticon.FontIconView android:textSize="30.0sp" android:id="@id/browser_activity_button_bookmarks" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" style="@style/iconfont" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/browser_activity_button_rotate" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_rotate" style="@style/iconfont" />
+    </LinearLayout>
+    <View android:layout_width="match_parent" style="@style/divider_secondary" />
+    <FrameLayout android:id="@id/browser_activity_webview_container" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@layout/progress_bar" />
+    </FrameLayout>
+</LinearLayout>

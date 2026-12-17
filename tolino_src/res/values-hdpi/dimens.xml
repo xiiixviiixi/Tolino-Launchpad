@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="application_content_big_indicator_sleeve_bottom_right_font_offset_y">22.0dp</dimen>
+    <dimen name="application_content_big_indicator_sleeve_bottom_right_offset_y">3.0dp</dimen>
+    <dimen name="application_content_big_indicator_sleeve_top_left_offset_x">3.0dp</dimen>
+    <dimen name="application_content_big_indicator_sleeve_top_left_offset_y">3.0dp</dimen>
+    <dimen name="application_content_middle_indicator_sleeve_bottom_right_font_offset_y">13.0dp</dimen>
+    <dimen name="application_content_middle_indicator_sleeve_bottom_right_offset_x">3.0dp</dimen>
+    <dimen name="application_content_middle_indicator_sleeve_bottom_right_offset_y">3.0dp</dimen>
+    <dimen name="application_content_middle_indicator_sleeve_top_left_font_offset_y">-0.5dp</dimen>
+    <dimen name="application_content_middle_indicator_sleeve_top_left_offset_x">2.0dp</dimen>
+    <dimen name="application_content_middle_indicator_sleeve_top_left_offset_y">1.5dp</dimen>
+    <dimen name="application_head_menu_search_outline_width">1.0dp</dimen>
+    <dimen name="collections_and_author_content_list_item_name_maxLength">430.0dp</dimen>
+    <dimen name="settings_device_settings_activity_view_height">@integer/default_wrap_content</dimen>
+    <dimen name="settings_list_item_height_menu">70.0dp</dimen>
+    <dimen name="settings_menu_activity_area_wifi_state_height">190.0dp</dimen>
+    <dimen name="tab_area_height">53.0dp</dimen>
+</resources>

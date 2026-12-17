@@ -1,0 +1,248 @@
+/*
+@font-face { font-family: "firaSans"; src: url("../../common/fonts/FiraSans-Regular.woff") format("woff"), url("../../common/fonts/FiraSans-Regular.ttf") format("truetype"), url("../../common/fonts/FiraSans-Regular.otf") format("opentype"); font-style: normal; font-weight: normal; }
+@font-face { font-family: "bitter"; src: url("../../common/fonts/Bitter-Regular.woff") format("woff"), url("../../common/fonts/Bitter-Regular.ttf") format("truetype"), url("../../common/fonts/Bitter-Regular.otf") format("opentype"); font-style: normal; font-weight: normal; }
+*/
+
+html { position: relative; height: 100%; overflow: hidden; margin: 0; padding: 0; }
+
+html.rx-default-font { font-size: 1.6rem; font-family: serif; }
+
+html.rx-default-font h1, html.rx-default-font h2, html.rx-default-font h3, html.rx-default-font h4, html.rx-default-font h5, html.rx-default-font h6 { font-family: sans-serif; }
+
+html.rx-cursor-prev { cursor: url(assets/common/cursor-arrow-left.png) 0 18, w-resize; }
+
+html.rx-cursor-prev.isie, html.cursor-prev.isedge { cursor: w-resize; cursor: url(assets/common/cursor-arrow-left.cur), w-resize; }
+
+html.rx-cursor-next { cursor: url(assets/common/cursor-arrow-right.png) 23 18, e-resize; }
+
+html.rx-cursor-next.isie, html.rx-cursor-next.isedge { cursor: e-resize; cursor: url(assets/common/cursor-arrow-right.cur), e-resize; }
+
+html.rx-cursor-auto { cursor: auto; }
+
+body { background: transparent; margin: 0 auto; -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
+
+body.rx-user-select-none { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
+
+body a.rx-link { color: #4698cb; text-decoration: underline; border: none; word-wrap: break-word; }
+
+body a.rx-link:hover { cursor: pointer; }
+
+body a.rx-link:visited { color: #cccccc; }
+
+body a.rx-link-noteref { text-decoration: none; }
+
+body a.rx-link-noteref::before { content: " ["; }
+
+body a.rx-link-noteref::after { content: "]"; }
+
+body video { max-width: 100%; width: 100%; height: auto; display: block; margin-left: auto; margin-right: auto; }
+
+body div.rx-media-caption { position: relative; width: 80%; margin: -56px auto 56px; color: #999999; font-family: sans-serif; font-size: 1.6rem; text-align: center; }
+
+.isie body div.rx-media-caption { margin-top: -72px; }
+
+body.rx-content-hidden { visibility: hidden; }
+
+body .rx-interactive-elem { cursor: pointer; }
+
+html.touchevents body .rx-interactive-elem { border: 1px dashed #fa3; }
+
+body .epub-media-overlay-active { background-color: rgba(63, 127, 255, 0.5); }
+
+body .epub-media-overlay-paused { background-color: rgba(0, 0, 0, 0.1); }
+
+body [rx-note-ref], body [rx-back-ref] { position: relative; text-indent: 0; font-size: 0.9em; color: #4698cb; -webkit-text-fill-color: #4698cb; text-decoration: none; border: none; vertical-align: super; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
+
+body [rx-note-ref]:hover, body [rx-back-ref]:hover { cursor: pointer; }
+
+body [rx-note-ref] *, body [rx-back-ref] * { vertical-align: initial; }
+
+body .rx-note-ref-bracket[rx-note-ref]::before { content: "["; }
+
+body .rx-note-ref-bracket[rx-note-ref]::after { content: "]"; }
+
+body .rx-note-popover { position: absolute; min-width: 14em; margin: 0; font-size: 0.9em; line-height: 1.4; text-align: left; border: 2px #e0e0e0 solid; background-color: white; color: #4c4c4c; -webkit-text-fill-color: #4c4c4c; border-radius: 6px; cursor: default; z-index: 1; }
+
+body .rx-note-popover-before, body .rx-note-popover-after { position: absolute; border-color: transparent; border-style: solid; height: 0; width: 0; pointer-events: none }
+
+body .rx-note-popover .rx-note-content { padding: 8px; max-height: 9em; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+body .rx-note-popover .rx-note-content::-webkit-scrollbar { display: block; height: 10px; width: 10px; }
+
+body .rx-note-popover .rx-note-content::-webkit-scrollbar-thumb { background-clip: padding-box; background-color: #e0e0e0; border: 3px solid transparent; border-radius: 5px; height: 3px; }
+
+body .rx-note-popover .rx-note-content::-webkit-scrollbar-track { display: none; }
+
+body .rx-note-popover .rx-note-footer { position: relative; min-height: 2em; border-top: 1px #e0e0e0 solid; }
+
+body .rx-note-popover .rx-note-link { position: absolute; right: 8px; height: 40px; padding-top: 8px; font-family: sans-serif; font-size: 0.9em; color: #4698cb; -webkit-text-fill-color: #4698cb; }
+
+body .rx-note-popover .rx-note-link:hover { cursor: pointer; }
+
+body x-mark[data-meta="comment"] { background-color: rgba(251, 250, 56, 0.5); border-style: solid; border-color: rgba(251, 250, 56, 0.5); border-width: 2px 0; }
+
+body x-mark[data-meta="searchMark"] { background-color: #a2cbe5; }
+
+body x-mark[data-meta="dogear"] { visibility: hidden; }
+
+body [data-page-number]::before { content: attr(data-page-number); position: static; float: left; font-family: sans-serif; font-weight: normal; font-style: normal; color: #b2b2b2; margin-left: -30px; text-indent: 0; text-decoration: none; letter-spacing: initial; }
+
+body.fs_1 [data-page-number]::before, body.fs_2 [data-page-number]::before, body.fs_3 [data-page-number]::before, body.fs_4 [data-page-number]::before, body.fs_5 [data-page-number]::before, body.fs_6 [data-page-number]::before, body.fs_7 [data-page-number]::before { font-size: 12px; }
+body.fs_8 [data-page-number]::before, body.fs_9 [data-page-number]::before, body.fs_10 [data-page-number]::before, body.fs_11 [data-page-number]::before, body.fs_12 [data-page-number]::before, body.fs_13 [data-page-number]::before { font-size: 14px; }
+body.fs_14 [data-page-number]::before, body.fs_15 [data-page-number]::before, body.fs_16 [data-page-number]::before, body.fs_17 [data-page-number]::before, body.fs_18 [data-page-number]::before, body.fs_19 [data-page-number]::before, body.fs_20 [data-page-number]::before { font-size: 16px; }
+
+body.rx-reflowable.rx-epd { transition: transform 0s; margin-right: 32px; margin-left: 32px; }
+body.rx-reflowable.rx-epd .rxVSpace { margin: 0 !important; height: 0px; }
+
+body.rx-reflowable.rx-scroll { -webkit-overflow-scrolling: touch; transition: transform .4s ease-out; margin-left: 32px; }
+
+body.rx-reflowable.rx-scroll .rxVSpace { margin: 0 !important; height: 16px; }
+
+body.rx-reflowable.rx-multi-column { position: relative; margin-top: 0; margin-bottom: 0; height: 94%; /* Little Android native browser support hack */ height: calc(100%); left: 0px; column-width: 600px; /* default size, overruled on resize */ column-fill: auto; transition: transform .3s ease-out; column-gap: 64px; margin-right: 32px; margin-left: 32px; }
+
+body.rx-reflowable.rx-multi-column .rxVSpace { margin: 0 !important; height: 0; }
+
+body.rx-pre-paginated { position: relative; left: 0px; line-height: normal; margin: 0; overflow: hidden; }
+
+body.rx-reflowable.bitter { font-family: "bitter"; }
+body.rx-reflowable.droidSerif { font-family: "droidSerif"; }
+body.rx-reflowable.firaSans { font-family: "firaSans"; }
+body.rx-reflowable.openDyslexic { font-family: "openDyslexic"; }
+body.rx-reflowable.sourceSans { font-family: "sourceSans"; }
+body.rx-reflowable.vollkorn { font-family: "vollkorn"; }
+
+body.rx-reflowable.fw_100  { font-weight: 100; }
+body.rx-reflowable.fw_200  { font-weight: 200; }
+body.rx-reflowable.fw_300  { font-weight: 300; }
+body.rx-reflowable.fw_400  { font-weight: 400; }
+body.rx-reflowable.fw_500  { font-weight: 500; }
+body.rx-reflowable.fw_600  { font-weight: 600; }
+body.rx-reflowable.fw_700  { font-weight: 700; }
+body.rx-reflowable.fw_800  { font-weight: 800; }
+body.rx-reflowable.fw_900  { font-weight: 900; }
+
+
+  body.rx-reflowable.fs_1 { font-size: 0.6rem; }
+  body.rx-reflowable.fs_2 { font-size: 0.65rem; }
+  body.rx-reflowable.fs_3 { font-size: 0.7rem; }
+  body.rx-reflowable.fs_4 { font-size: 0.75rem; }
+  body.rx-reflowable.fs_5 { font-size: 0.85rem; }
+  body.rx-reflowable.fs_6 { font-size: 1rem; }
+  body.rx-reflowable.fs_7 { font-size: 1.15rem; }
+  body.rx-reflowable.fs_8 { font-size: 1.35rem; }
+  body.rx-reflowable.fs_9 { font-size: 1.55rem; }
+  body.rx-reflowable.fs_10 { font-size: 1.75rem; }
+  body.rx-reflowable.fs_11 { font-size: 2.05rem; }
+  body.rx-reflowable.fs_12 { font-size: 2.3rem; }
+  body.rx-reflowable.fs_13 { font-size: 2.65rem; }
+  body.rx-reflowable.fs_14 { font-size: 2.95rem; }
+  body.rx-reflowable.fs_15 { font-size: 3.35rem; }
+  body.rx-reflowable.fs_16 { font-size: 3.7rem; }
+  body.rx-reflowable.fs_17 { font-size: 4.15rem; }
+  body.rx-reflowable.fs_18 { font-size: 4.6rem; }
+  body.rx-reflowable.fs_19 { font-size: 5.05rem; }
+  body.rx-reflowable.fs_20 { font-size: 5.55rem; }
+  
+  body.rx-reflowable.openDyslexic.fs_1 { font-size: 0.55rem; }
+  body.rx-reflowable.openDyslexic.fs_2 { font-size: 0.6rem; }
+  body.rx-reflowable.openDyslexic.fs_3 { font-size: 0.65rem; }
+  body.rx-reflowable.openDyslexic.fs_4 { font-size: 0.7rem; }
+  body.rx-reflowable.openDyslexic.fs_5 { font-size: 0.8rem; }
+  body.rx-reflowable.openDyslexic.fs_6 { font-size: 0.95rem; }
+  body.rx-reflowable.openDyslexic.fs_7 { font-size: 1.1rem; }
+  body.rx-reflowable.openDyslexic.fs_8 { font-size: 1.25rem; }
+  body.rx-reflowable.openDyslexic.fs_9 { font-size: 1.45rem; }
+  body.rx-reflowable.openDyslexic.fs_10 { font-size: 1.7rem; }
+  body.rx-reflowable.openDyslexic.fs_11 { font-size: 1.95rem; }
+  body.rx-reflowable.openDyslexic.fs_12 { font-size: 2.2rem; }
+  body.rx-reflowable.openDyslexic.fs_13 { font-size: 2.5rem; }
+  body.rx-reflowable.openDyslexic.fs_14 { font-size: 2.8rem; }
+  body.rx-reflowable.openDyslexic.fs_15 { font-size: 3.15rem; }
+  body.rx-reflowable.openDyslexic.fs_16 { font-size: 3.55rem; }
+  body.rx-reflowable.openDyslexic.fs_17 { font-size: 3.95rem; }
+  body.rx-reflowable.openDyslexic.fs_18 { font-size: 4.35rem; }
+  body.rx-reflowable.openDyslexic.fs_19 { font-size: 4.8rem; }
+  body.rx-reflowable.openDyslexic.fs_20 { font-size: 5.25rem; }
+  
+  body.rx-reflowable.sourceSans.fs_1 { font-size: 0.65rem; }
+  body.rx-reflowable.sourceSans.fs_2 { font-size: 0.65rem; }
+  body.rx-reflowable.sourceSans.fs_3 { font-size: 0.7rem; }
+  body.rx-reflowable.sourceSans.fs_4 { font-size: 0.8rem; }
+  body.rx-reflowable.sourceSans.fs_5 { font-size: 0.9rem; }
+  body.rx-reflowable.sourceSans.fs_6 { font-size: 1.05rem; }
+  body.rx-reflowable.sourceSans.fs_7 { font-size: 1.2rem; }
+  body.rx-reflowable.sourceSans.fs_8 { font-size: 1.4rem; }
+  body.rx-reflowable.sourceSans.fs_9 { font-size: 1.6rem; }
+  body.rx-reflowable.sourceSans.fs_10 { font-size: 1.85rem; }
+  body.rx-reflowable.sourceSans.fs_11 { font-size: 2.15rem; }
+  body.rx-reflowable.sourceSans.fs_12 { font-size: 2.45rem; }
+  body.rx-reflowable.sourceSans.fs_13 { font-size: 2.75rem; }
+  body.rx-reflowable.sourceSans.fs_14 { font-size: 3.1rem; }
+  body.rx-reflowable.sourceSans.fs_15 { font-size: 3.5rem; }
+  body.rx-reflowable.sourceSans.fs_16 { font-size: 3.9rem; }
+  body.rx-reflowable.sourceSans.fs_17 { font-size: 4.35rem; }
+  body.rx-reflowable.sourceSans.fs_18 { font-size: 4.8rem; }
+  body.rx-reflowable.sourceSans.fs_19 { font-size: 5.3rem; }
+  body.rx-reflowable.sourceSans.fs_20 { font-size: 5.8rem; }
+  
+  body.rx-reflowable.vollkorn.fs_1 { font-size: 0.65rem; }
+  body.rx-reflowable.vollkorn.fs_2 { font-size: 0.65rem; }
+  body.rx-reflowable.vollkorn.fs_3 { font-size: 0.7rem; }
+  body.rx-reflowable.vollkorn.fs_4 { font-size: 0.8rem; }
+  body.rx-reflowable.vollkorn.fs_5 { font-size: 0.9rem; }
+  body.rx-reflowable.vollkorn.fs_6 { font-size: 1.05rem; }
+  body.rx-reflowable.vollkorn.fs_7 { font-size: 1.2rem; }
+  body.rx-reflowable.vollkorn.fs_8 { font-size: 1.4rem; }
+  body.rx-reflowable.vollkorn.fs_9 { font-size: 1.6rem; }
+  body.rx-reflowable.vollkorn.fs_10 { font-size: 1.85rem; }
+  body.rx-reflowable.vollkorn.fs_11 { font-size: 2.15rem; }
+  body.rx-reflowable.vollkorn.fs_12 { font-size: 2.45rem; }
+  body.rx-reflowable.vollkorn.fs_13 { font-size: 2.75rem; }
+  body.rx-reflowable.vollkorn.fs_14 { font-size: 3.1rem; }
+  body.rx-reflowable.vollkorn.fs_15 { font-size: 3.5rem; }
+  body.rx-reflowable.vollkorn.fs_16 { font-size: 3.9rem; }
+  body.rx-reflowable.vollkorn.fs_17 { font-size: 4.35rem; }
+  body.rx-reflowable.vollkorn.fs_18 { font-size: 4.8rem; }
+  body.rx-reflowable.vollkorn.fs_19 { font-size: 5.3rem; }
+  body.rx-reflowable.vollkorn.fs_20 { font-size: 5.8rem; }
+
+
+body.rx-reflowable { max-width: calc(100% - 64px); }
+
+body.rx-reflowable img { max-width: 100%; max-height: 100%; }
+
+body.rx-reflowable.rx-narrow { line-height: 1.15; }
+
+body.rx-reflowable.rx-normal { line-height: 1.4; }
+
+body.rx-reflowable.rx-wide { line-height: 1.8; }
+
+body.rx-reflowable.rx-left { text-align: left; }
+
+body.rx-reflowable.rx-center { text-align: center; }
+
+body.rx-reflowable.rx-justify { text-align: justify; }
+
+body.rx-reflowable.rx-bg-normal { background-color: white; }
+
+body.rx-reflowable.rx-bg-sepia { background-color: #eaddc7; }
+
+body.rx-reflowable.rx-bg-night { background-color: black; color: white !important; }
+
+body.rx-word-spacing-min { word-spacing: 0rem; }
+body.rx-word-spacing-medium { word-spacing: 0.25rem; }
+body.rx-word-spacing-max{ word-spacing: 0.5rem; }
+
+body.rx-letter-spacing-min { letter-spacing: -0.1rem; }
+body.rx-letter-spacing-medium { letter-spacing: 0rem; }
+body.rx-letter-spacing-max { letter-spacing: 0.2rem; }
+
+body span.koboSpan { word-wrap: break-word; }
+
+body.rx-hyphenation { -webkit-hyphens: auto; -ms-hyphens: auto; hyphens: auto; }
+
+body.rx-text-legibility { text-rendering: optimizeLegibility; }
+
+body.rx-text-speed { text-rendering: optimizeSpeed; }
+
+html.rx-no-animation body { transition-duration: 0s !important; }

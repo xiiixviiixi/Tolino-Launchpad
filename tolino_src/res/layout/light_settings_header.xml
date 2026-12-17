@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@id/light_settings_dialog_close_button" android:background="@drawable/menu_close_button" android:visibility="gone" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/light_settings_menu_back_button" android:visibility="gone" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_back" android:layout_marginStart="@dimen/application_head_menu_button_bar_paddingLeft" style="@style/iconfont" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/light_settings_header_title" android:layout_width="wrap_content" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/settings_menu_activity_light_button_text" android:layout_marginStart="10.0dp" style="@style/application_head_menu_headline_text_style" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/light_settings_header_show_more_area" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:layout_marginEnd="@dimen/reader_menu_button_margin" android:layout_alignParentEnd="true">
+        <TextView android:layout_gravity="center_vertical" android:id="@id/light_settings_header_show_more_area_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/brightness_more_information" style="@style/body_xl" />
+        <View android:layout_gravity="center_vertical" android:background="@drawable/menu_next_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" />
+    </LinearLayout>
+</RelativeLayout>

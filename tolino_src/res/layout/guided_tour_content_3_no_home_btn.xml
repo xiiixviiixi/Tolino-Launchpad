@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/guided_tour_image_3" android:background="@drawable/guided_tour_image_3_no_home_button" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/global_padding" android:text="@string/guided_tour_content_3_no_button_text_1" android:layout_marginStart="@dimen/global_padding" style="@style/guided_tour_text_style_header" />
+    <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_3_no_button_text_2" android:layout_marginStart="@dimen/global_padding" style="@style/guided_tour_text_style" />
+    <Space android:id="@id/datSpaceIsUglyButWeRedoFtuSoWhatEver" android:visibility="gone" android:layout_width="match_parent" android:layout_height="133.69998dp" />
+    <ImageView android:layout_gravity="left|center" android:id="@id/layout_ftu_4_light_icon" android:layout_width="36.0dp" android:layout_height="36.0dp" android:layout_marginTop="@dimen/guided_tour_content3_text3_marginTop" android:src="@drawable/icon_light_xxxhdpi" android:layout_marginStart="@dimen/global_padding" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/layout_textblock_3_page_3_ftu" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/guided_tour_content_3_no_button_text_3" android:layout_marginStart="@dimen/global_padding" style="@style/guided_tour_text_style_header" />
+    <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_3_no_button_text_4" android:layout_marginStart="@dimen/global_padding" style="@style/guided_tour_text_style" />
+</LinearLayout>

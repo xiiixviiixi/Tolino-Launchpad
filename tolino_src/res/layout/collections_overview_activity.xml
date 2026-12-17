@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/collections_overview_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:context="http://schemas.android.com/apk/res-auto" xmlns:button="http://schemas.android.com/apk/res-auto">
+    <include layout="@layout/content_main_menu_with_tabs" />
+    <include layout="@layout/application_paging_view" />
+    <de.telekom.epub.ui.views.ContextMenu android:orientation="vertical" android:id="@id/collections_overview_activity_context_menu" android:background="@drawable/transparent_image" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="@dimen/context_menu_horizontal_margin_LeftRight" button:context_content="@id/content_activity_context_menu_content" button:context_handle="@id/content_activity_context_menu_handle" button:context_indicator_bottom_scr="@drawable/context_menu_position_indicator_bottom" button:context_indicator_top_scr="@drawable/context_menu_position_indicator_top">
+        <LinearLayout android:orientation="vertical" android:id="@id/content_activity_context_menu_handle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/viewer_context_menu_button_minWidth">
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_button_download_all" button:label_text="@string/content_context_menu_download_all" style="@style/viewer_context_menu_button_top_style" />
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_button_upload_all" button:label_text="@string/content_context_menu_upload_all" style="@style/viewer_context_menu_button_middle_style" />
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_button_delete_collection" button:label_text="@string/content_overflow_menu_delete_collection" style="@style/viewer_context_menu_button_middle_style" />
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_button_rename_collection" button:label_text="@string/content_context_menu_rename_collection" style="@style/viewer_context_menu_button_middle_style" />
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_hide_from_home_button" button:label_text="@string/content_context_menu_hide_from_home" style="@style/viewer_context_menu_button_middle_style" />
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/content_context_menu_button_add_titles_to_collection" button:label_text="@string/content_context_menu_add_titles_to_collection" style="@style/viewer_context_menu_button_bottom_style" />
+        </LinearLayout>
+        <View android:id="@id/content_activity_context_menu_content" android:layout_width="0.0dp" android:layout_height="0.0dp" />
+    </de.telekom.epub.ui.views.ContextMenu>
+    <de.telekom.epub.ui.views.ContextMenu android:orientation="vertical" android:id="@id/collections_overview_activity_overflow_menu" android:background="@drawable/transparent_image" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginRight="@dimen/context_menu_horizontal_margin_LeftRight" button:context_content="@id/content_activity_overflow_menu_content" button:context_handle="@id/content_activity_overflow_menu_handle" button:context_indicator_bottom_scr="@drawable/context_menu_position_indicator_bottom" button:context_indicator_top_scr="@drawable/context_menu_position_indicator_top">
+        <LinearLayout android:orientation="vertical" android:id="@id/content_activity_overflow_menu_handle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/viewer_context_menu_button_minWidth">
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/collections_overview_activity_overflow_menu_button_download_all" button:label_text="@string/content_overflow_menu_download_all" style="@style/viewer_context_menu_button_top_style" />
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/collections_overview_activity_overflow_menu_button_upload_all" button:label_text="@string/content_overflow_menu_upload_all" style="@style/viewer_context_menu_button_middle_style" />
+            <de.telekom.epub.ui.views.MenuSliderButton android:id="@id/collections_overview_activity_overflow_menu_button_delete_collections" button:label_text="@string/content_overflow_menu_delete_collection" style="@style/viewer_context_menu_button_bottom_style" />
+        </LinearLayout>
+        <View android:id="@id/content_activity_overflow_menu_content" android:layout_width="0.0dp" android:layout_height="0.0dp" />
+    </de.telekom.epub.ui.views.ContextMenu>
+</RelativeLayout>

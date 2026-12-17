@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="@dimen/family_member_view_height">
+        <RelativeLayout android:gravity="center" android:paddingLeft="50.0dp" android:paddingRight="50.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/char_circle" android:background="@drawable/ic_family_sharing_settings_activity_owner_char_circle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <de.telekom.epub.ui.views.TelekomTextView android:textStyle="bold" android:textColor="@color/full_white" android:id="@id/family_sharing_settings_activity_char_circle_text_view" android:paddingTop="4.0dp" android:text="U" android:layout_alignTop="@id/char_circle" android:layout_alignBottom="@id/char_circle" android:textAllCaps="true" android:layout_alignStart="@id/char_circle" android:layout_alignEnd="@id/char_circle" style="@style/family_sharing_settings_style_large" />
+        </RelativeLayout>
+        <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent">
+            <de.telekom.epub.ui.views.TelekomTextView android:ellipsize="end" android:id="@id/family_sharing_settings_activity_member_name_text_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/family_sharing_settings_activity_max_linewidth_owner" android:text="Owner" android:maxLines="1" style="@style/family_sharing_settings_style_base" />
+            <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/global_padding_small" android:text="@string/family_sharing_settings_activity_me" style="@style/family_sharing_settings_style_base" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@id/first_time_usage_language_selection_activity"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#ffffffff"
+    android:paddingLeft="24.0dp"
+    android:paddingRight="24.0dp"
+    android:paddingTop="16.0dp"
+    android:paddingBottom="20.0dp">
+
+    <com.shamanland.fonticon.FontIconView
+        android:id="@id/first_time_usage_language_selection_activity_welcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24.0dp"
+        android:textSize="140.0dp"
+        android:text="@string/il_welcome"
+        app:viewFontNumber="1"
+        style="@style/iconfont_no_pressed_state" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_weight="1.0" />
+
+    <de.telekom.epub.ui.views.TelekomButton
+        android:id="@+id/ftu_language_button"
+        android:layout_width="match_parent"
+        android:layout_height="54.0dp"
+        android:layout_marginBottom="12.0dp"
+        android:background="@drawable/ftu_language_button_bg"
+        android:gravity="center"
+        android:singleLine="true"
+        android:textAllCaps="false"
+        android:textColor="#ff000000"
+        android:textSize="20.0sp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <de.telekom.epub.ui.views.TelekomButton
+        android:id="@+id/ftu_language_next"
+        android:layout_width="match_parent"
+        android:layout_height="54.0dp"
+        android:background="@drawable/ftu_next_button_bg"
+        android:gravity="center"
+        android:singleLine="true"
+        android:text="@string/ftu_next"
+        android:textAllCaps="false"
+        android:textColor="#ffffffff"
+        android:textSize="20.0sp" />
+
+    <ListView
+        android:id="@id/languageSelectionListView"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:visibility="gone" />
+</LinearLayout>

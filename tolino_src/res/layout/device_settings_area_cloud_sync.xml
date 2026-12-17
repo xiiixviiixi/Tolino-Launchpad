@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/global_padding" android:paddingTop="@dimen/settings_device_settings_activity_marginTop" android:paddingRight="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_device_settings_activity_screen_cloud_sync_headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_menu_context_menu_cloud_sync_title" style="@style/settings_device_info_activity_section_headline_text_style" />
+        <View android:background="@drawable/lites_beta_badge" android:layout_width="@dimen/reading_beta_button_width" android:layout_height="@dimen/reading_beta_button_height" android:layout_marginStart="@dimen/reader_menu_button_margin" />
+    </LinearLayout>
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/settings_device_settings_activity_screen_cloud_sync_detail_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/settings_device_settings_activity_detail_marginBottom" android:text="@string/settings_menu_context_menu_cloud_sync_descr" style="@style/settings_device_settings_activity_detail_text_style" />
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/settings_device_settings_activity_screen_cloud_sync_button" android:background="@drawable/application_button_background" android:layout_width="@dimen/settings_device_settings_activity_button_width" android:layout_height="@dimen/application_button_height" android:layout_marginBottom="@dimen/settings_device_settings_activity_marginBottom" android:paddingStart="@dimen/space_boarder_m" android:paddingEnd="@dimen/space_boarder_xs">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@id/settings_device_settings_activity_screen_cloud_sync_button_text" android:duplicateParentState="true" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" style="@style/application_button_text_style" />
+        <com.shamanland.fonticon.FontIconView android:layout_gravity="center_vertical" android:duplicateParentState="true" android:text="@string/ic_dropdown" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+</LinearLayout>

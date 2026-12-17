@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<de.telekom.epub.ui.views.MovableImageView android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" image:moveable_image_height="@dimen/viewer_selection_indicator_height" image:moveable_image_padding="@dimen/viewer_selection_indicator_padding" image:moveable_image_width="@dimen/viewer_selection_indicator_width"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:image="http://schemas.android.com/apk/res/de.telekom.epub" />

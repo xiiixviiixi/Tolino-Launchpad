@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_gravity="top" android:id="@id/mainLayout" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/dateTimeDialog" android:background="@drawable/application_dialog_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/application_dialog_marginLeftRight" android:layout_marginRight="@dimen/application_dialog_marginLeftRight" android:layout_above="@id/settings_time_date_dialog_keyboard" android:layout_centerVertical="true">
+        <RelativeLayout android:padding="@dimen/application_dialog_headline_area_padding" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_height">
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/time_date_dialog_headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time_date_dialog_headline" android:layout_centerInParent="true" style="@style/application_dialog_headline_text_style" />
+            <com.shamanland.fonticon.FontIconView android:id="@id/time_date_dialog_close_button" android:layout_width="@dimen/application_dialog_headline_area_close_button_width" android:layout_height="@dimen/application_dialog_headline_area_close_button_height" android:text="@string/ic_close_large" android:layout_centerVertical="true" android:layout_alignParentEnd="true" style="@style/iconfont_no_pressed_state" />
+        </RelativeLayout>
+        <View android:background="@color/application_dialog_area_background_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" />
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TableLayout android:id="@id/tableDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_m" android:layout_centerHorizontal="true">
+                <TableRow android:layout_marginBottom="10.0dp">
+                    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/time_date_dialog_date_details_day" android:text="@string/time_date_dialog_date_day" style="@style/time_date_dialog_content_text_style" />
+                    <TextView />
+                    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/time_date_dialog_date_details_month" android:text="@string/time_date_dialog_date_month" style="@style/time_date_dialog_content_text_style" />
+                    <TextView />
+                    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/time_date_dialog_date_details_year" android:text="@string/time_date_dialog_date_year" style="@style/time_date_dialog_content_text_style" />
+                </TableRow>
+                <TableRow>
+                    <de.telekom.epub.ui.views.TelekomEditText android:id="@id/time_date_dialog_date_day" android:layout_width="@dimen/time_date_dialog_edit_text_small_width" android:singleLine="true" android:maxLength="2" android:inputType="none" android:textAlignment="center" android:layout_marginEnd="10.0dp" style="@style/application_input_field_style" />
+                    <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time_date_dialog_delimiter_date" android:layout_marginEnd="10.0dp" style="@style/time_date_dialog_content_text_style" />
+                    <de.telekom.epub.ui.views.TelekomEditText android:id="@id/time_date_dialog_date_month" android:layout_width="@dimen/time_date_dialog_edit_text_small_width" android:singleLine="true" android:maxLength="2" android:inputType="none" android:textAlignment="center" android:layout_marginEnd="10.0dp" style="@style/application_input_field_style" />
+                    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/time_date_dialog_delimiter_date" android:layout_marginEnd="10.0dp" style="@style/time_date_dialog_content_text_style" />
+                    <de.telekom.epub.ui.views.TelekomEditText android:id="@id/time_date_dialog_date_year" android:layout_width="@dimen/time_date_dialog_edit_text_large_width" android:singleLine="true" android:maxLength="4" android:inputType="none" android:textAlignment="center" style="@style/application_input_field_style" />
+                </TableRow>
+            </TableLayout>
+            <View android:id="@id/dateSeparator" android:background="@color/application_divider" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_area_divider_width" android:layout_marginTop="@dimen/time_date_dialog_divider_marginTop" android:layout_below="@id/tableDate" />
+            <TableLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_m" android:layout_below="@id/dateSeparator" android:layout_centerHorizontal="true" android:layout_alignStart="@id/tableDate" android:layout_alignEnd="@id/tableDate">
+                <TableRow android:layout_marginBottom="10.0dp">
+                    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/time_date_dialog_time_details_hour" android:text="@string/time_date_dialog_time_hour" style="@style/time_date_dialog_content_text_style" />
+                    <TextView />
+                    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/time_date_dialog_time_details_minute" android:text="@string/time_date_dialog_time_minute" style="@style/time_date_dialog_content_text_style" />
+                </TableRow>
+                <TableRow>
+                    <de.telekom.epub.ui.views.TelekomEditText android:id="@id/time_date_dialog_time_hour" android:layout_width="@dimen/time_date_dialog_edit_text_small_width" android:singleLine="true" android:maxLength="2" android:inputType="none" android:textAlignment="center" android:layout_marginEnd="10.0dp" style="@style/application_input_field_style" />
+                    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/time_date_dialog_delimter_hours_and_minutes" android:layout_marginEnd="10.0dp" style="@style/time_date_dialog_content_text_style" />
+                    <de.telekom.epub.ui.views.TelekomEditText android:id="@id/time_date_dialog_time_minute" android:layout_width="@dimen/time_date_dialog_edit_text_small_width" android:singleLine="true" android:maxLength="2" android:inputType="none" android:textAlignment="center" android:layout_marginEnd="10.0dp" style="@style/application_input_field_style" />
+                </TableRow>
+            </TableLayout>
+        </RelativeLayout>
+        <View android:background="@color/application_dialog_area_background_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_area_divider_width" android:layout_marginTop="@dimen/space_boarder_m" />
+        <LinearLayout android:orientation="horizontal" android:padding="@dimen/space_boarder_m" android:paddingBottom="@dimen/application_dialog_button_bar_paddingBottom" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:id="@id/time_date_dialog_button_cancel" android:layout_width="@dimen/application_dialog_button_width" android:text="@string/dialog_cancel" style="@style/application_button_style" />
+            <View android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+            <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:id="@id/time_date_dialog_button_ok" android:layout_width="@dimen/application_dialog_button_width" android:text="@string/application_button_apply" style="@style/application_button_first_choice_style" />
+        </LinearLayout>
+    </LinearLayout>
+    <de.telekom.epub.ui.views.KeyboardView android:id="@id/settings_time_date_dialog_keyboard" android:background="@drawable/application_bottom_menu_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/time_date_dialog_keyboard_marginTop" android:layout_alignParentBottom="true" android:layout_alignParentStart="true" android:layout_alignParentEnd="true" />
+</RelativeLayout>

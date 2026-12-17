@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/browser_bookmarks_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/application_main_menu_slimtop" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.shamanland.fonticon.FontIconView android:id="@id/browser_bookmarks_activity_header_button_back" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:layout_marginLeft="@dimen/application_head_menu_button_bar_paddingLeft" android:text="@string/ic_back" android:layout_alignParentLeft="true" style="@style/iconfont" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="left|center" android:id="@id/browser_bookmarks_activity_header_title" android:paddingLeft="@dimen/application_main_menu_slimtop_headline_paddingLeftRight" android:paddingRight="@dimen/application_main_menu_slimtop_headline_paddingLeftRight" android:layout_width="match_parent" android:layout_height="@dimen/application_head_menu_button_height" android:layout_centerHorizontal="true" style="@style/application_head_menu_headline_text_style" />
+        <LinearLayout android:orientation="horizontal" android:id="@id/browser_bookmarks_activity_container_option_modes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/application_head_menu_button_bar_paddingRight" android:layout_alignParentRight="true">
+            <com.shamanland.fonticon.FontIconView android:id="@id/browser_bookmarks_activity_button_add_bookmark" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_zoom_in" style="@style/iconfont" />
+            <com.shamanland.fonticon.FontIconView android:id="@id/browser_bookmarks_activity_button_edit_mode" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_edit" style="@style/iconfont" />
+            <com.shamanland.fonticon.FontIconView android:id="@id/browser_bookmarks_activity_button_delete_mode" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_delete" style="@style/iconfont" />
+        </LinearLayout>
+        <de.telekom.epub.ui.views.TelekomButton android:id="@id/browser_bookmarks_activity_button_delete" android:visibility="gone" android:layout_width="wrap_content" android:layout_marginRight="@dimen/space_boarder_m" android:text="@string/application_button_delete" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/application_button_style" />
+    </RelativeLayout>
+    <include layout="@layout/application_paging_view" />
+</LinearLayout>

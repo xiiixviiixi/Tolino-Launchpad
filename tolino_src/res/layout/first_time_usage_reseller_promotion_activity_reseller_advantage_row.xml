@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableRow
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:textSize="@dimen/text_size_23" android:textColor="@color/application_text_base" android:paddingLeft="@dimen/space_boarder_m" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/application_bullet_point" />
+    <de.telekom.epub.ui.views.TelekomTextView android:textSize="@dimen/text_size_23" android:textColor="@color/application_text_base" android:id="@id/first_time_usage_reseller_promotion_activity_reseller_advantage_row_text" android:paddingLeft="@dimen/space_boarder_xs" android:paddingTop="2.0dp" android:paddingRight="@dimen/first_time_usage_reseller_promotion_activity_reseller_advantage_row_text_paddingRight" android:paddingBottom="2.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</TableRow>

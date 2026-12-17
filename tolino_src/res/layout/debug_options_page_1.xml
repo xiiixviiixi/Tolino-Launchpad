@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/debug_options_environment" />
+    <View android:layout_width="match_parent" android:layout_height="10.0dp" />
+    <include layout="@layout/debug_options_engine_selection" />
+    <RelativeLayout android:orientation="horizontal" android:id="@id/debug_option_adb_switch_area" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="50.0dp">
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="usb debugging (adb)" android:layout_alignParentStart="true" style="@style/body_m" />
+        <Switch android:textColor="@color/full_black" android:id="@id/debug_option_adb_switch" android:layout_width="wrap_content" android:layout_height="match_parent" android:thumb="@drawable/custom_switch_thumb" android:track="@drawable/custom_switch_track" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:id="@id/debug_option_touchlog_area" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="50.0dp">
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="enable touch log on longpress search button" android:layout_alignParentStart="true" style="@style/body_m" />
+        <Switch android:textColor="@color/full_black" android:id="@id/debug_option_touchlog_switch" android:layout_width="wrap_content" android:layout_height="match_parent" android:thumb="@drawable/custom_switch_thumb" android:track="@drawable/custom_switch_track" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="50.0dp">
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="show debug dialog quick access button" android:layout_alignParentStart="true" style="@style/body_m" />
+        <Switch android:textColor="@color/full_black" android:id="@id/debug_option_show_quick_access_switch" android:layout_width="wrap_content" android:layout_height="match_parent" android:thumb="@drawable/custom_switch_thumb" android:track="@drawable/custom_switch_track" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="50.0dp">
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="show homescreen version debug string" android:layout_alignParentStart="true" style="@style/body_m" />
+        <Switch android:textColor="@color/full_black" android:id="@id/debug_option_homescreen_debug_string_switch" android:layout_width="wrap_content" android:layout_height="match_parent" android:thumb="@drawable/custom_switch_thumb" android:track="@drawable/custom_switch_track" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="50.0dp">
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="Battery low warning &amp; text selection " android:layout_alignParentStart="true" style="@style/body_m" />
+        <Switch android:textColor="@color/full_black" android:id="@id/debug_option_battery_low_warning_and_selection_enabled" android:layout_width="wrap_content" android:layout_height="match_parent" android:thumb="@drawable/custom_switch_thumb" android:track="@drawable/custom_switch_track" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="50.0dp">
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="battery log" android:layout_alignParentStart="true" style="@style/body_m" />
+        <Switch android:textColor="@color/full_black" android:id="@id/debug_option_battery_log_switch" android:layout_width="wrap_content" android:layout_height="match_parent" android:thumb="@drawable/custom_switch_thumb" android:track="@drawable/custom_switch_track" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:paddingTop="5.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+        <Button android:textSize="20.0sp" android:id="@id/debug_option_clear_app" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="clear app (pm clear)" android:layout_weight="1.0" />
+        <Button android:textSize="20.0sp" android:id="@id/debug_option_print_device_info" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="create deviceInfo.txt file" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:paddingTop="5.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+        <Button android:textSize="20.0sp" android:id="@id/debug_option_batteryreport" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/button_text_batterystats" android:layout_weight="1.0" />
+        <Button android:textSize="20.0sp" android:id="@id/debug_option_bugreport" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/button_text_bugreport" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:paddingTop="5.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+        <Button android:textSize="20.0sp" android:id="@id/debug_option_nps_reset" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Reset nps trigger" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

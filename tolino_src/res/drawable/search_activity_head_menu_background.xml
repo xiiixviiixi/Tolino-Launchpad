@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/application_button_first_choice_text_color_disabled" />
+        </shape>
+    </item>
+    <item android:bottom="@dimen/application_head_menu_search_outline_width">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/application_background_base" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/application_head_menu_height" android:paddingStart="0.0dp" android:paddingEnd="@dimen/application_head_menu_button_bar_paddingRight">
+        <com.shamanland.fonticon.FontIconView android:id="@id/application_head_menu_button_back" android:layout_width="54.0dp" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_back" android:layout_marginStart="@dimen/application_head_menu_button_bar_paddingLeft" style="@style/iconfont" />
+        <FrameLayout android:gravity="center_vertical" android:layout_width="0.0dp" android:layout_height="@dimen/application_head_menu_button_height" android:layout_weight="1.0" android:paddingStart="@dimen/application_head_menu_heading_area_paddingLeft" android:paddingEnd="@dimen/space_boarder_xs">
+            <de.telekom.epub.ui.views.TelekomTextView android:layout_gravity="center_vertical" android:id="@id/application_head_menu_heading" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/application_head_menu_headline_text_style" />
+        </FrameLayout>
+        <LinearLayout android:gravity="center" android:id="@id/application_main_menu_button_family" android:visibility="gone" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height">
+            <ImageView android:padding="@dimen/family_icon_padding" android:src="@drawable/ic_family_sharing_selector" style="@style/iconfont" />
+        </LinearLayout>
+        <ImageView android:id="@+id/content_main_menu_button_local_cloud" android:visibility="gone" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:padding="13.0dp" android:scaleType="fitCenter" android:src="@drawable/ic_cloud_mode" android:clickable="true" android:focusable="true" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/application_main_menu_button_search" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_search" style="@style/iconfont" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/application_main_menu_button_sync" android:visibility="gone" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_sync" style="@style/iconfont" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/application_main_menu_button_view_mode_and_sort" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_eye" style="@style/iconfont" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/application_main_menu_button_add" android:visibility="gone" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_collection_add" style="@style/iconfont" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/application_main_menu_button_overflow" android:layout_width="@dimen/application_main_menu_button_overflow_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_overflow" style="@style/iconfont" />
+        <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="center_vertical" android:id="@id/application_main_menu_button_ready" android:visibility="gone" android:layout_width="wrap_content" android:text="@string/application_button_delete" android:layout_marginEnd="@dimen/space_boarder_m" style="@style/application_button_no_shadow_first_choice_style" />
+    </LinearLayout>
+</merge>

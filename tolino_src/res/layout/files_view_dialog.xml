@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/application_dialog_width"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:orientation="vertical"
+    android:background="@drawable/application_dialog_background">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_height"
+        android:padding="@dimen/application_dialog_headline_area_padding">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="@string/files_view_title"
+            style="@style/application_dialog_headline_text_style" />
+
+        <com.shamanland.fonticon.FontIconView
+            android:id="@+id/files_view_close"
+            android:layout_width="@dimen/application_dialog_headline_area_close_button_width"
+            android:layout_height="@dimen/application_dialog_headline_area_close_button_height"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:text="@string/ic_close_large"
+            android:clickable="true"
+            android:focusable="true"
+            style="@style/iconfont_no_pressed_state" />
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_divider_width"
+        android:background="@color/application_dialog_area_background_outline" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/application_dialog_headline_area_padding"
+        android:text="@string/files_view_view_header"
+        style="@style/application_dialog_headline_text_style" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_divider_width"
+        android:background="@color/application_dialog_area_background_outline" />
+
+    <RadioGroup
+        android:id="@+id/files_view_mode_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/application_dialog_radio_button_area_paddingLeftRight"
+        android:paddingRight="@dimen/application_dialog_radio_button_area_paddingLeftRight">
+
+        <RadioButton
+            android:id="@+id/files_view_mode_list"
+            android:layout_width="match_parent"
+            android:layout_height="44.0dp"
+            android:layout_marginLeft="@dimen/space_boarder_m"
+            android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft"
+            android:gravity="left|center"
+            android:checked="true"
+            android:text="@string/files_view_mode_list"
+            style="@style/application_radiobutton_style" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/application_dialog_area_divider_width"
+            style="@style/dialog_line_style_list" />
+
+        <RadioButton
+            android:id="@+id/files_view_mode_grid"
+            android:layout_width="match_parent"
+            android:layout_height="44.0dp"
+            android:layout_marginLeft="@dimen/space_boarder_m"
+            android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft"
+            android:gravity="left|center"
+            android:text="@string/files_view_mode_grid"
+            style="@style/application_radiobutton_style" />
+    </RadioGroup>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_divider_width"
+        android:background="@color/application_dialog_area_background_outline" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/application_dialog_headline_area_padding"
+        android:text="@string/files_view_hidden_header"
+        style="@style/application_dialog_headline_text_style" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_divider_width"
+        android:background="@color/application_dialog_area_background_outline" />
+
+    <CheckBox
+        android:id="@+id/files_view_show_hidden"
+        android:layout_width="match_parent"
+        android:layout_height="44.0dp"
+        android:layout_marginLeft="@dimen/space_boarder_m"
+        android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft"
+        android:gravity="left|center"
+        android:text="@string/files_show_hidden"
+        style="@style/application_radiobutton_style" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_divider_width"
+        android:background="@color/application_dialog_area_background_outline" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/application_dialog_headline_area_padding"
+        android:text="@string/files_view_order_header"
+        style="@style/application_dialog_headline_text_style" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_divider_width"
+        android:background="@color/application_dialog_area_background_outline" />
+
+    <RadioGroup
+        android:id="@+id/files_view_sort_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/application_dialog_radio_button_area_paddingLeftRight"
+        android:paddingRight="@dimen/application_dialog_radio_button_area_paddingLeftRight">
+
+        <RadioButton
+            android:id="@+id/files_view_sort_name"
+            android:layout_width="match_parent"
+            android:layout_height="44.0dp"
+            android:layout_marginLeft="@dimen/space_boarder_m"
+            android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft"
+            android:gravity="left|center"
+            android:checked="true"
+            android:text="@string/files_sort_name"
+            style="@style/application_radiobutton_style" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/application_dialog_area_divider_width"
+            style="@style/dialog_line_style_list" />
+
+        <RadioButton
+            android:id="@+id/files_view_sort_size"
+            android:layout_width="match_parent"
+            android:layout_height="44.0dp"
+            android:layout_marginLeft="@dimen/space_boarder_m"
+            android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft"
+            android:gravity="left|center"
+            android:text="@string/files_sort_size"
+            style="@style/application_radiobutton_style" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/application_dialog_area_divider_width"
+            style="@style/dialog_line_style_list" />
+
+        <RadioButton
+            android:id="@+id/files_view_sort_date"
+            android:layout_width="match_parent"
+            android:layout_height="44.0dp"
+            android:layout_marginLeft="@dimen/space_boarder_m"
+            android:paddingLeft="@dimen/application_dialog_radio_button_paddingLeft"
+            android:gravity="left|center"
+            android:text="@string/files_sort_date"
+            style="@style/application_radiobutton_style" />
+    </RadioGroup>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/application_dialog_headline_area_divider_width"
+        android:background="@color/application_dialog_area_background_outline" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_boarder_m"
+        android:paddingBottom="@dimen/application_dialog_button_bar_paddingBottom">
+
+        <Button
+            android:id="@+id/files_view_cancel"
+            android:layout_width="@dimen/application_dialog_button_width"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/files_cancel"
+            style="@style/application_button_style" />
+
+        <View
+            android:layout_width="0.0dp"
+            android:layout_height="1.0dp"
+            android:layout_weight="1.0" />
+
+        <Button
+            android:id="@+id/files_view_apply"
+            android:layout_width="@dimen/application_dialog_button_width"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/application_button_apply"
+            style="@style/application_button_first_choice_style" />
+    </LinearLayout>
+</LinearLayout>

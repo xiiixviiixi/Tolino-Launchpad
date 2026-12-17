@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_activity_activation_area_message_array">
+        <item>Su biblioteca digital siempre disponible en su ${PRODUCT_NAME}</item>
+        <item>Almacenar gratuitamente todos sus libros en ${CLOUD_NAME}</item>
+        <item>Comprar libros en su ${PRODUCT_NAME} y leerlos inmediatamente</item>
+        <item>Acceso a muchas pruebas gratuitas de lectura para usted</item>
+    </string-array>
+    <string-array name="settings_account_change_user_activity_info_area_message_array">
+        <item>Sus ajustes individuales</item>
+        <item>Las colecciones de libros creadas</item>
+        <item>Los títulos no almacenados en ${CLOUD_NAME}</item>
+    </string-array>
+    <string-array name="wifi_ip_settings">
+        <item>DHCP</item>
+        <item>Estático</item>
+    </string-array>
+    <string-array name="wifi_network_setup">
+        <item>Off</item>
+        <item>Pulsador</item>
+        <item>PIN del punto de acceso</item>
+        <item>PIN de este dispositivo</item>
+    </string-array>
+    <string-array name="wifi_proxy_settings">
+        <item>Ninguno</item>
+        <item>Manual</item>
+    </string-array>
+    <string-array name="wifi_security">
+        <item>ninguna</item>
+        <item>WEP</item>
+        <item>WPA/WPA2 PSK</item>
+        <item>802.1x EAP</item>
+    </string-array>
+    <string-array name="wifi_signal">
+        <item>Mala</item>
+        <item>Media</item>
+        <item>Buena</item>
+        <item>Muy buena</item>
+        <item>Excelente</item>
+    </string-array>
+</resources>

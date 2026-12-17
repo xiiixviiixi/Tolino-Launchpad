@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:background="@color/application_background_base" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.shamanland.fonticon.FontIconView android:layout_gravity="right" android:id="@id/family_sharing_activity_shared_button_close" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_close_large" style="@style/iconfont_no_pressed_state" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/family_sharing_activity_vspace" />
+    <ImageView android:id="@id/family_sharing_activity_shared_book_cover" android:background="@color/full_black" android:padding="1.0dp" android:layout_width="179.0dp" android:layout_height="263.0dp" android:src="@drawable/transparent_image" android:scaleType="fitXY" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="50.0dp" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_family_sharing_activity_shared_hand_book" android:paddingEnd="@dimen/global_padding_medium" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_share_arrow" android:paddingEnd="@dimen/global_padding_medium" />
+        <RelativeLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/char_circle" android:background="@drawable/ic_family_sharing_activity_shared_char_circle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <de.telekom.epub.ui.views.TelekomTextView android:textSize="74.0dp" android:gravity="center" android:id="@id/family_sharing_activity_shared_char_circle_text" android:paddingTop="5.0dp" android:text="M" android:layout_alignTop="@id/char_circle" android:layout_alignBottom="@id/char_circle" android:textAllCaps="true" android:layout_alignStart="@id/char_circle" android:layout_alignEnd="@id/char_circle" style="@style/family_sharing_setup_style_base" />
+        </RelativeLayout>
+    </LinearLayout>
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="50.0dp" />
+    <de.telekom.epub.ui.views.TelekomTextView android:ellipsize="end" android:id="@id/family_sharing_activity_shared_text" android:paddingLeft="@dimen/family_text_padding" android:paddingRight="@dimen/family_text_padding" android:text="@string/family_sharing_activity_shared" android:maxLines="3" style="@style/family_sharing_setup_style_base" />
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <LinearLayout android:gravity="right" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="bottom" android:id="@id/family_sharing_activity_go_to_my_family_button" android:layout_width="wrap_content" android:layout_marginBottom="10.0dp" android:text="@string/family_sharing_activity_button_go_to_my_family" android:layout_marginEnd="20.0dp" style="@style/application_button_style" />
+        <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="bottom" android:id="@id/family_sharing_activity_share_another_book_button" android:layout_width="wrap_content" android:layout_marginBottom="10.0dp" android:text="@string/family_sharing_activity_button_share_another_book" android:layout_marginEnd="20.0dp" style="@style/application_button_first_choice_style" />
+    </LinearLayout>
+</LinearLayout>

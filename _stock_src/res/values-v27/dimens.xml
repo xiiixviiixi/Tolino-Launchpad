@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="application_checkBox_marginRight">23.0dp</dimen>
+    <dimen name="application_content_list_item_checkbox_marginRight">30.0dp</dimen>
+    <dimen name="application_dialog_width">454.0dp</dimen>
+    <dimen name="checkBox_marginRight_lightBox">9.0dp</dimen>
+    <dimen name="checkBox_marginRight_pinLock">10.0dp</dimen>
+    <dimen name="checkBox_marginRight_selectAll">9.0dp</dimen>
+    <dimen name="global_padding">26.0dp</dimen>
+    <dimen name="radioButton_marginRight_settings_timeszones">9.0dp</dimen>
+    <dimen name="recommendation_in_readerview_recommendation_image_width">93.0dp</dimen>
+    <dimen name="settings_language_menu_activity_list_item_checkbox_marginRight">9.0dp</dimen>
+    <dimen name="time_date_dialog_v6_kludge">90.0dp</dimen>
+</resources>

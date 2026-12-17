@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:orientation="vertical" android:background="@color/application_background_base" android:paddingTop="@dimen/global_padding_small" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/vp_layout" android:background="@color/application_background_base" android:paddingTop="@dimen/global_padding_small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <androidx.viewpager.widget.ViewPager android:id="@id/viewpager" android:background="@color/application_background_base" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <RelativeLayout android:id="@id/application_pagingview_navigation_bar" android:background="@drawable/application_bottom_menu_background" android:layout_width="match_parent" android:layout_height="@dimen/application_pagingview_navigation_bar_height">
+            <com.shamanland.fonticon.FontIconView android:id="@id/application_pagingview_navigation_bar_button_previous" android:paddingLeft="@dimen/application_pagingview_navigation_bar_button_padding_outer" android:paddingRight="@dimen/application_pagingview_navigation_bar_button_padding_inner" android:layout_width="wrap_content" android:layout_height="@dimen/application_pagingview_navigation_bar_button_height" android:text="@string/ic_navigate_left" android:layout_alignParentLeft="true" style="@style/iconfont_hide_disabled" />
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@id/application_pagingview_navigation_bar_button_gotopage" android:layout_width="@dimen/application_pagingview_navigation_bar_button_gotopage_width" android:layout_height="@dimen/application_pagingview_navigation_bar_button_height" android:layout_centerHorizontal="true" style="@style/application_pagingview_navigation_bar_button_gotopage_text_style" />
+            <include layout="@layout/application_paging_view_letter_bar" />
+            <com.shamanland.fonticon.FontIconView android:id="@id/application_pagingview_navigation_bar_button_next" android:paddingLeft="@dimen/application_pagingview_navigation_bar_button_padding_inner" android:paddingRight="@dimen/application_pagingview_navigation_bar_button_padding_outer" android:layout_width="wrap_content" android:layout_height="@dimen/application_pagingview_navigation_bar_button_height" android:text="@string/ic_navigate_right" android:layout_alignParentRight="true" style="@style/iconfont_hide_disabled" />
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

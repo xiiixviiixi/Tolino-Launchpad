@@ -1,0 +1,6 @@
+# Config of LED colour temperature limits
+# One row for lower boundary (warm white) between 0-100
+# One row for upper boundary (cold white) between 0-100
+# Reboot needed to update
+5
+90

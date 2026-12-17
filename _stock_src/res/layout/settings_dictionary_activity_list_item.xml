@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:paddingRight="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomCheckBox android:layout_gravity="center_vertical" android:id="@id/settings_dictionary_activity_list_item_checkbox" android:focusable="false" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/checkBox_marginRight_lightBox" />
+    <com.shamanland.fonticon.FontIconView android:textSize="30.0sp" android:gravity="center_vertical" android:id="@id/settings_dictionary_activity_list_item_download_status_imageview" android:layout_marginRight="@dimen/space_boarder_m" style="@style/iconfont" />
+    <LinearLayout android:gravity="left|center" android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="left" android:id="@id/settings_dictionary_activity_list_item_first_text" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/application_menu_item_text_firstline_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="left" android:id="@id/settings_dictionary_activity_list_item_second_text" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/application_menu_item_text_secondline_style" />
+    </LinearLayout>
+    <com.shamanland.fonticon.FontIconView android:gravity="center_vertical" android:id="@id/settings_dictionary_activity_list_item_update_imageview" android:visibility="gone" android:text="@string/ic_reload" style="@style/iconfont_hide_disabled" />
+</LinearLayout>

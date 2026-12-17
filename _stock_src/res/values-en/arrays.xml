@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_activity_activation_area_message_array">
+        <item>Your digital library with you all the time, on your ${PRODUCT_NAME}</item>
+        <item>All books stored securely and free in the ${CLOUD_NAME}</item>
+        <item>Buy titles on your ${PRODUCT_NAME} and read right away</item>
+        <item>Many extracts are available to you for free</item>
+    </string-array>
+    <string-array name="settings_account_change_user_activity_info_area_message_array">
+        <item>Your personal settings</item>
+        <item>Your collections</item>
+        <item>Titles not stored in the ${CLOUD_NAME}</item>
+    </string-array>
+    <string-array name="wifi_ip_settings">
+        <item>DHCP</item>
+        <item>static</item>
+    </string-array>
+    <string-array name="wifi_network_setup">
+        <item>off</item>
+        <item>Push-button</item>
+        <item>PIN for accesspoint</item>
+        <item>PIN for this device</item>
+    </string-array>
+    <string-array name="wifi_proxy_settings">
+        <item>None</item>
+        <item>Manual</item>
+    </string-array>
+    <string-array name="wifi_security">
+        <item>none</item>
+        <item>WEP</item>
+        <item>WPA/WPA2 PSK</item>
+        <item>802.1x EAP</item>
+    </string-array>
+    <string-array name="wifi_signal">
+        <item>low</item>
+        <item>medium</item>
+        <item>good</item>
+        <item>very good</item>
+        <item>excellent</item>
+    </string-array>
+</resources>

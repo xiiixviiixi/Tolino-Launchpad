@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/epub_viewer_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:context="http://schemas.android.com/apk/res-auto">
+    <de.telekom.epub.ui.views.EpubView android:id="@id/epub_viewer_activity_epub_view" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="" />
+    <ImageView android:id="@id/epub_viewer_activity_start_image" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignParentTop="true" />
+    <include android:id="@id/epub_viewer_activity_selection_indicator_start" layout="@layout/viewer_selection_indicator" />
+    <include android:id="@id/epub_viewer_activity_selection_indicator_end" layout="@layout/viewer_selection_indicator" />
+    <de.telekom.epub.ui.views.ContextMenu android:orientation="vertical" android:id="@id/epub_viewer_activity_context_menu" android:background="@drawable/transparent_image" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" context:context_content="@id/epub_viewer_activity_context_menu_content" context:context_handle="@id/epub_viewer_activity_context_menu_handle" context:context_indicator_bottom_scr="@drawable/context_menu_position_indicator_bottom" context:context_indicator_top_scr="@drawable/context_menu_position_indicator_top">
+        <include android:id="@id/epub_viewer_activity_context_menu_handle" layout="@layout/viewer_context_menu_handle" />
+        <View android:id="@id/epub_viewer_activity_context_menu_content" android:layout_width="0.0dp" android:layout_height="0.0dp" />
+    </de.telekom.epub.ui.views.ContextMenu>
+    <include layout="@layout/viewer_main_menu" />
+    <include layout="@layout/viewer_search_menu" />
+    <include layout="@layout/viewer_content_list" />
+    <include android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/application_statusbar_height" layout="@layout/viewer_dictionary" />
+    <include layout="@layout/viewer_menu_highlight" />
+    <de.telekom.epub.ui.views.FontScalingView android:orientation="horizontal" android:id="@id/epub_viewer_activity_font_scaling_view" android:background="@drawable/application_dialog_background" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/viewer_font_scaling_view_space_top" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" />
+</RelativeLayout>

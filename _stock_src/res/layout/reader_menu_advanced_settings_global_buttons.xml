@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="end|bottom" android:orientation="horizontal" android:id="@id/reader_menu_advanced_settings_global_buttons" android:paddingBottom="20.0dp" android:layout_width="match_parent" android:layout_height="96.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomButton android:textSize="20.0sp" android:id="@id/reader_menu_advanced_settings_reset_to_default" android:padding="15.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/reader_menu_reset_to_default" style="@style/application_button_style" />
+    <de.telekom.epub.ui.views.TelekomButton android:textSize="20.0sp" android:id="@id/reader_menu_advanced_settings_apply_current_as_default" android:padding="15.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/reader_menu_apply_as_default" android:layout_marginStart="20.0dp" style="@style/application_button_style" />
+</LinearLayout>

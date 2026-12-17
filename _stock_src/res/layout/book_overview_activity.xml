@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/reader_menu_custom_statusbar" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/book_overview_close_button" android:background="@drawable/menu_back_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_margin="@dimen/reader_menu_button_margin" />
+        <TextView android:layout_gravity="bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/reader_menu_button_margin" android:layout_marginRight="@dimen/reader_menu_button_margin" android:layout_marginBottom="2.5dp" android:text="@string/product_detail_headline" style="@style/heading_1" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="@dimen/tab_area_height" android:layout_marginTop="20.0dp">
+        <TextView android:id="@id/book_overview_about_tab" android:text="@string/book_overview_about_tab" android:textAllCaps="true" style="@style/tab" />
+        <TextView android:id="@id/book_overview_toc_tab" android:text="@string/viewer_content_list_header_text_toc" android:textAllCaps="true" style="@style/tab" />
+    </LinearLayout>
+    <include android:visibility="gone" layout="@layout/book_overview_about" />
+    <include android:visibility="gone" layout="@layout/book_overview_table_of_content" />
+    <include android:visibility="gone" layout="@layout/book_overview_notes" />
+</LinearLayout>

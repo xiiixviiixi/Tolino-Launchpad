@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/notes_page_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#ffffffff">
+
+    <!-- Keep-style single line top bar: one bordered box with note, checklist, draw -->
+    <LinearLayout
+        android:id="@+id/notes_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="48.0dp"
+        android:layout_marginLeft="20.0dp"
+        android:layout_marginRight="20.0dp"
+        android:layout_marginTop="4.0dp"
+        android:layout_marginBottom="4.0dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/notes_top_container">
+
+        <TextView
+            android:id="@+id/notes_note_box"
+            android:layout_width="0.0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.0"
+            android:gravity="center_vertical"
+            android:paddingLeft="20.0dp"
+            android:paddingRight="8.0dp"
+            android:singleLine="true"
+            android:text="@string/notes_take_a_note"
+            android:textColor="#ff000000"
+            android:textSize="14.0sp"
+            android:tag="new_text" />
+
+        <View
+            android:layout_width="1.0dp"
+            android:layout_height="24.0dp"
+            android:background="#ff000000" />
+
+        <ImageView
+            android:id="@+id/notes_new_check"
+            android:layout_width="46.0dp"
+            android:layout_height="match_parent"
+            android:padding="9.5dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_notes_check"
+            android:tag="new_check" />
+
+        <View
+            android:layout_width="1.0dp"
+            android:layout_height="24.0dp"
+            android:background="#ff000000" />
+
+        <ImageView
+            android:id="@+id/notes_new_draw"
+            android:layout_width="46.0dp"
+            android:layout_height="match_parent"
+            android:layout_marginRight="9.25dp"
+            android:padding="8.5dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_notes_draw"
+            android:tag="new_draw" />
+    </LinearLayout>
+
+    <!-- Editor, shown in place of the list -->
+    <LinearLayout
+        android:id="@+id/notes_editor"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_weight="1.0"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp">
+
+        <!-- Title, larger and bold; body slightly smaller and normal -->
+        <EditText
+            android:id="@+id/notes_editor_title"
+            android:layout_width="match_parent"
+            android:layout_height="48.0dp"
+            android:background="@null"
+            android:hint="@string/notes_title_hint"
+            android:inputType="textCapSentences"
+            android:paddingLeft="6.0dp"
+            android:paddingRight="6.0dp"
+            android:singleLine="true"
+            android:textColor="#ff000000"
+            android:textSize="24.0sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/notes_editor_body"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:layout_weight="1.0"
+            android:background="@null"
+            android:gravity="top|left"
+            android:hint="@string/notes_body_hint"
+            android:inputType="textMultiLine|textCapSentences"
+            android:paddingLeft="6.0dp"
+            android:paddingRight="6.0dp"
+            android:paddingTop="4.0dp"
+            android:textColor="#ff000000"
+            android:textSize="20.0sp" />
+
+        <ScrollView
+            android:id="@+id/notes_todo_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:layout_weight="1.0"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/notes_todo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/notes_todo_add"
+                    android:layout_width="match_parent"
+                    android:layout_height="36.0dp"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="0.0dp"
+                    android:drawableLeft="@drawable/ic_notes_plus"
+                    android:drawablePadding="4.5dp"
+                    android:text="@string/notes_add_item"
+                    android:textColor="#ff000000"
+                    android:textSize="22.0sp"
+                    android:visibility="gone"
+                    android:tag="add_row" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/notes_list_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_weight="1.0">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/notes_grid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="20.0dp"
+                android:paddingRight="20.0dp"
+                android:paddingTop="6.0dp"
+                android:paddingBottom="10.0dp" />
+
+            <TextView
+                android:id="@+id/notes_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="40.0dp"
+                android:text="@string/notes_empty"
+                android:textColor="#ff000000"
+                android:textSize="16.0sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

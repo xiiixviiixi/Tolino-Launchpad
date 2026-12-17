@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="28" android:compileSdkVersionCodename="9" android:installLocation="internalOnly" android:sharedUserId="android.uid.system" package="de.telekom.epub" platformBuildVersionCode="28" platformBuildVersionName="9">
+    <supports-screens android:anyDensity="true" android:largeScreens="true" android:normalScreens="true" android:resizeable="true" android:smallScreens="true"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.MASTER_CLEAR"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.REBOOT"/>
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.RESTART_PACKAGES"/>
+    <uses-permission android:name="android.permission.SET_TIME"/>
+    <uses-permission android:name="android.permission.SET_TIME_ZONE"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.DEVICE_POWER"/>
+    <uses-permission android:name="android.permission.INJECT_EVENTS"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:icon="@drawable/application_icon" android:label="@string/application_name" android:name="de.telekom.epub.application.EPubApplication" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/Theme.WhiteBackground">
+        <service android:name="de.telekom.epub.business.service.BackendService"/>
+        <service android:exported="false" android:name="de.telekom.epub.utils.service.DataRecoveryService"/>
+        <activity android:alwaysRetainTaskState="true" android:configChanges="orientation|screenSize" android:launchMode="singleTask" android:name="de.telekom.epub.ui.activities.HomeActivity" android:screenOrientation="userPortrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="openbook" android:scheme="pageplace"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.first_time_usage.FirstTimeUsageLanguageSelectionActivity" android:screenOrientation="user"/>
+        <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.first_time_usage.FirstTimeUsageCountrySelectionActivity" android:screenOrientation="user"/>
+        <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.first_time_usage.FirstTimeUsageResellerPromotionActivity" android:screenOrientation="user"/>
+        <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SleepScreenSelectionActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.first_time_usage.FirstTimeUsageResellerSelectionActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.first_time_usage.GuidedTourActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.ContentActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.AuthorsActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.AuthorContentActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.ProductDetailActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.ArchiveActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.CollectionsOverviewActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.CollectionContentActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.CollectionsNewEditActivity" android:screenOrientation="user"/>
+        <activity android:configChanges="orientation|screenSize" android:exported="true" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.OpenReaderActivity" android:theme="@style/Theme.Transparent"/>
+        <activity android:configChanges="orientation|screenSize" android:exported="true" android:launchMode="singleTop" android:name="de.telekom.epub.reader.ReaderOpeningActivity" android:theme="@style/Theme.Transparent"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.AddLocalFilesActivity" android:screenOrientation="user" android:theme="@style/Theme.Transparent"/>
+        <activity android:configChanges="orientation|screenSize" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.PDFViewerActivity" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.EpubViewerActivity" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.TouchPrecisionTestActivity" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.TxtViewerActivity" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.LoginActivity" android:screenOrientation="user" android:theme="@style/WebViewActivityTheme"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.UserInformationActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.MenuActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsMenuActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsIlluminationMoreInfoActivity" android:screenOrientation="user" android:theme="@style/Theme.Transparent"/>
+        <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsLanguageMenuActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsPasswordActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsTimezoneActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.AccountMenuActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.DeviceManagementActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.AccountChangeUserActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.AccountHandshakeActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.AccountAdobeActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.AccountChangeShopActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsWifiActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.DeviceInfoActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.DeviceInfoContactActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.DeviceInfoAboutActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsDictionaryActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsDictionaryDeletionActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.UpdateActivity" android:screenOrientation="user"/>
+        <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.HandleUpdateActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.UsbStorageActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.SearchActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.ShopWebViewActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.ShopSelectionWebViewActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.DownloadDictionaryActivity" android:screenOrientation="user" android:theme="@style/Theme.Transparent"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.BrowserBookmarksActivity" android:screenOrientation="user"/>
+        <activity android:configChanges="orientation|screenSize" android:label="tolino BrowserActivity" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.BrowserActivity">
+            <intent-filter>
+                <action android:name="android.speech.action.VOICE_SEARCH_RESULTS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <data android:scheme="about"/>
+                <data android:scheme="javascript"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <data android:scheme="inline"/>
+                <data android:mimeType="text/html"/>
+                <data android:mimeType="text/plain"/>
+                <data android:mimeType="application/xhtml+xml"/>
+                <data android:mimeType="application/vnd.wap.xhtml+xml"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.WEB_SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme=""/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.OpenExternalFileActivity" android:screenOrientation="user" android:theme="@style/Theme.Transparent">
+            <intent-filter android:icon="@drawable/application_icon" android:label="@string/application_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*" android:mimeType="application/vnd.adobe.adept+xml" android:pathPattern=".*" android:scheme="http"/>
+                <data android:host="*" android:mimeType="application/vnd.adobe.adept+xml" android:pathPattern=".*" android:scheme="https"/>
+                <data android:host="*" android:mimeType="application/vnd.adobe.adept+xml" android:pathPattern=".*" android:scheme="content"/>
+                <data android:host="*" android:mimeType="application/vnd.adobe.adept+xml" android:pathPattern=".*" android:scheme="file"/>
+            </intent-filter>
+            <intent-filter android:icon="@drawable/application_icon" android:label="@string/application_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*" android:pathPattern=".*\\.acsm" android:scheme="http"/>
+                <data android:host="*" android:pathPattern=".*\\.acsm" android:scheme="https"/>
+                <data android:host="*" android:pathPattern=".*\\.acsm" android:scheme="content"/>
+                <data android:host="*" android:pathPattern=".*\\.acsm" android:scheme="file"/>
+            </intent-filter>
+            <intent-filter android:icon="@drawable/application_icon" android:label="@string/application_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*" android:mimeType="application/pdf" android:pathPattern=".*\\.pdf" android:scheme="http"/>
+                <data android:host="*" android:mimeType="application/pdf" android:pathPattern=".*\\.pdf" android:scheme="https"/>
+                <data android:host="*" android:mimeType="application/pdf" android:pathPattern=".*\\.pdf" android:scheme="content"/>
+                <data android:host="*" android:mimeType="application/pdf" android:pathPattern=".*\\.pdf" android:scheme="file"/>
+            </intent-filter>
+            <intent-filter android:icon="@drawable/application_icon" android:label="@string/application_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*" android:pathPattern=".*\\.pdf" android:scheme="http"/>
+                <data android:host="*" android:pathPattern=".*\\.pdf" android:scheme="https"/>
+                <data android:host="*" android:pathPattern=".*\\.pdf" android:scheme="content"/>
+                <data android:host="*" android:pathPattern=".*\\.pdf" android:scheme="file"/>
+            </intent-filter>
+            <intent-filter android:icon="@drawable/application_icon" android:label="@string/application_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*" android:mimeType="application/epub+zip" android:pathPattern=".*\\.epub" android:scheme="http"/>
+                <data android:host="*" android:mimeType="application/epub+zip" android:pathPattern=".*\\.epub" android:scheme="https"/>
+                <data android:host="*" android:mimeType="application/epub+zip" android:pathPattern=".*\\.epub" android:scheme="content"/>
+                <data android:host="*" android:mimeType="application/epub+zip" android:pathPattern=".*\\.epub" android:scheme="file"/>
+            </intent-filter>
+            <intent-filter android:icon="@drawable/application_icon" android:label="@string/application_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*" android:mimeType="application/epub" android:pathPattern=".*\\.epub" android:scheme="http"/>
+                <data android:host="*" android:mimeType="application/epub" android:pathPattern=".*\\.epub" android:scheme="https"/>
+                <data android:host="*" android:mimeType="application/epub" android:pathPattern=".*\\.epub" android:scheme="content"/>
+                <data android:host="*" android:mimeType="application/epub" android:pathPattern=".*\\.epub" android:scheme="file"/>
+            </intent-filter>
+            <intent-filter android:icon="@drawable/application_icon" android:label="@string/application_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*" android:pathPattern=".*\\.epub" android:scheme="http"/>
+                <data android:host="*" android:pathPattern=".*\\.epub" android:scheme="https"/>
+                <data android:host="*" android:pathPattern=".*\\.epub" android:scheme="content"/>
+                <data android:host="*" android:pathPattern=".*\\.epub" android:scheme="file"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="tolino SlideshowActivity" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.SlideshowActivity" android:screenOrientation="user" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+        <activity android:label="@string/app_name" android:name="com.hughes.android.dictionary.DictionaryManagerActivity"/>
+        <activity android:configChanges="orientation|screenSize" android:label="ReadiumViewerActivity" android:name="de.telekom.epub.ui.activities.ReadiumViewerActivity" android:taskAffinity="org.readium.sdk.android.launcher.ReadiumViewerActivity" android:theme="@style/Theme.WhiteBackgroundNoStatus">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.GET_CONTENT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:pathPattern=".*\\.epub"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.GET_CONTENT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:mimeType="application/epub+zip"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name="de.telekom.epub.application.receiver.SystemEventReceiver">
+            <intent-filter>
+                <action android:name="de.telekom.epub.intent.BROADCAST_ACTION_UPDATE_AVAILABLE"/>
+                <action android:name="android.intent.action.ACTION_LOCALE_CHANGED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.UMS_CONNECTED"/>
+                <action android:name="de.telekom.epub.action.STORAGE_CHANGE_EXTERN"/>
+                <action android:name="de.telekom.epub.action.STORAGE_CHANGE_INTERN"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_CHECKING"/>
+                <action android:name="android.intent.action.MEDIA_MOUNTED"/>
+                <action android:name="android.intent.action.MEDIA_NOFS"/>
+                <action android:name="android.intent.action.MEDIA_SCANNER_FINISHED"/>
+                <action android:name="android.intent.action.MEDIA_SCANNER_SCAN_FILE"/>
+                <action android:name="android.intent.action.MEDIA_SCANNER_STARTED"/>
+                <action android:name="android.intent.action.MEDIA_SHARED"/>
+                <action android:name="android.intent.action.MEDIA_UNMOUNTABLE"/>
+                <action android:name="android.intent.action.MEDIA_UNMOUNTED"/>
+                <action android:name="android.intent.action.MEDIA_BAD_REMOVAL"/>
+                <action android:name="android.intent.action.MEDIA_EJECT"/>
+                <action android:name="android.intent.action.MEDIA_REMOVED"/>
+                <data android:scheme="file"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="de.telekom.epub.utils.wifi.WifiHotspotDataUsageTracker$WifiConnectionChangedReceiver">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsReadingActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsReadingMoreInfoActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsPagingButtonsActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsPinCodeActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsTimeActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsExtendedActivity" android:screenOrientation="user"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize" android:name="de.telekom.epub.reader.ReaderActivity" android:screenOrientation="user"/>
+        <activity android:name="de.telekom.epub.reader.book_overview.BookOverviewActivity"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.familysharing.FamilySharingSetupActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.familysharing.FamilySharingSettingsActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.familysharing.FamilySharingActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.skoti.SkotiListActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.skoti.SkotiLibraryActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.skoti.SkotiWebViewActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.skoti.SkotiDeviceManagementActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:name="de.telekom.epub.ui.activities.AuthorizationActivity"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.FeedbackActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.FeedbackShowPage" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.NpsScoreActivity" android:screenOrientation="user" android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        <activity android:name="de.telekom.epub.reader.menu.LitesMenuMoreInformationActivity"/>
+        <activity android:name="de.telekom.epub.reader.book_overview.DogearOverviewActivity"/>
+        <activity android:name="de.telekom.epub.ui.lightSettings.LightSettingsMenuActivity"/>
+        <activity android:name="de.telekom.epub.debug.DebugOptionsActivity"/>
+        <activity android:name="de.telekom.epub.debug.RefreshTestActivity"/>
+        <meta-data android:name="com.google.android.backup.api_key" android:value="AEdPqrEAAAAIUa0cU0ZHbBpYXJqm0vVUP5IAjr5D4iUeX7UwiQ"/>
+        <activity android:name="com.hughes.android.dictionary.DictionaryActivity"/>
+        <activity android:name="com.hughes.android.dictionary.HtmlDisplayActivity"/>
+        <activity android:label="Readium [ContainerList]" android:name="org.readium.sdk.android.launcher.ContainerList"/>
+        <activity android:label="Readium [BookDataActivity]" android:launchMode="singleTask" android:name="org.readium.sdk.android.launcher.BookDataActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".ContainerList"/>
+        </activity>
+        <activity android:label="MetaDataActivity" android:name="org.readium.sdk.android.launcher.MetaDataActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:label="SpineItemsActivity" android:name="org.readium.sdk.android.launcher.SpineItemsActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:label="ListOfFiguresActivity" android:name="org.readium.sdk.android.launcher.ListOfFiguresActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:label="ListOfIllustrationsActivity" android:name="org.readium.sdk.android.launcher.ListOfIllustrationsActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:label="ListOfTablesActivity" android:name="org.readium.sdk.android.launcher.ListOfTablesActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:label="PageListActivity" android:name="org.readium.sdk.android.launcher.PageListActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:label="TableOfContentsActivity" android:name="org.readium.sdk.android.launcher.TableOfContentsActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:label="BookmarksActivity" android:name="org.readium.sdk.android.launcher.BookmarksActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
+        </activity>
+        <activity android:configChanges="orientation|screenSize" android:label="Readium [WebViewActivity]" android:name="org.readium.sdk.android.launcher.WebViewActivity"/>
+        <service android:directBootAware="true" android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/>
+    </application>
+</manifest>

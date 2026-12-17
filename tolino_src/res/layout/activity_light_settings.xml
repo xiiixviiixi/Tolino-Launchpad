@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/activity_light_settings_root" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/light_settings_header" />
+    <View android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="@dimen/hairline_height" />
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/light_settings_brightness" />
+    <include android:id="@id/light_settings_extended_brightness_layout" android:visibility="gone" layout="@layout/light_settings_brightness_boost" />
+    <include android:id="@id/light_settings_color_layout" android:visibility="gone" layout="@layout/light_settings_color" />
+    <include layout="@layout/light_settings_nightmode" />
+</LinearLayout>

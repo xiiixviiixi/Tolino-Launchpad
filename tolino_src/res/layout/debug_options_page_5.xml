@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:paddingTop="5.0dp" android:layout_width="match_parent" android:layout_height="60.0dp" android:weightSum="4.0">
+        <TextView android:gravity="center" android:id="@id/debug_option_ota_group_title" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="OTA group:" android:layout_alignParentStart="true" style="@style/body_m" />
+        <TextView android:gravity="center" android:id="@id/debug_option_ota_group_value" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_alignParentStart="true" style="@style/body_m" />
+        <Button android:id="@id/debug_option_ota_group_none" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="-" android:layout_weight="1.0" />
+        <Button android:id="@id/debug_option_ota_group_alpha" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="α" android:layout_weight="1.0" />
+        <Button android:id="@id/debug_option_ota_group_beta" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="β" android:layout_weight="1.0" />
+        <Button android:id="@id/debug_option_ota_group_gamma" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="γ" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

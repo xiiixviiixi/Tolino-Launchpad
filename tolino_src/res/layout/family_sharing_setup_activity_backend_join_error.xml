@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/ic_family_sharing_setup_activity_quit" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="120.0dp" />
+    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/family_sharing_setup_activity_backend_join_error_text" style="@style/family_sharing_setup_style_large" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/family_sharing_setup_activity_join_error_text" android:layout_width="350.0dp" android:text="@string/family_sharing_setup_activity_backend_join_error_text_generic" style="@style/family_sharing_setup_style_base" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding" />
+    <de.telekom.epub.ui.views.TelekomButton android:id="@id/family_sharing_setup_activity_join_error_close_button" android:layout_width="wrap_content" android:text="@string/dialog_close" style="@style/application_button_first_choice_style" />
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+</LinearLayout>

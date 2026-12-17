@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="end" android:orientation="vertical" android:layout_width="180.0dp" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="end|center" android:orientation="vertical" android:background="@drawable/application_dialog_background" android:padding="@dimen/space_boarder_xxs" android:layout_width="180.0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/viewer_menu_context_menu_text_width_ng">
+        <Space android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <FrameLayout android:layout_gravity="center_vertical" android:layout_width="@dimen/application_dialog_button_width" android:layout_height="0.0dp" android:layout_marginTop="@dimen/space_boarder_3xs" android:layout_marginBottom="@dimen/space_boarder_3xs" android:layout_weight="1.0">
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/last_read_book_dialog_imageView1" android:background="@drawable/application_dialog_background" android:padding="@dimen/space_boarder_xxs" android:layout_width="wrap_content" android:layout_height="@dimen/lightbox_progress_dialog_progress_cover_height" android:src="@drawable/tolino_improvised_page_button_graphic" />
+        </FrameLayout>
+        <FrameLayout android:layout_gravity="center_vertical" android:layout_width="@dimen/application_dialog_button_width" android:layout_height="0.0dp" android:layout_marginTop="@dimen/space_boarder_3xs" android:layout_marginBottom="@dimen/space_boarder_3xs" android:layout_weight="1.0">
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/last_read_book_dialog_imageView2" android:background="@drawable/application_dialog_background" android:padding="@dimen/space_boarder_xxs" android:layout_width="wrap_content" android:layout_height="@dimen/lightbox_progress_dialog_progress_cover_height" android:src="@drawable/tolino_improvised_page_button_graphic" />
+        </FrameLayout>
+        <FrameLayout android:layout_gravity="center_vertical" android:layout_width="@dimen/application_dialog_button_width" android:layout_height="0.0dp" android:layout_marginTop="@dimen/space_boarder_3xs" android:layout_marginBottom="@dimen/space_boarder_3xs" android:layout_weight="1.0">
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/last_read_book_dialog_imageView3" android:background="@drawable/application_dialog_background" android:padding="@dimen/space_boarder_xxs" android:layout_width="wrap_content" android:layout_height="@dimen/lightbox_progress_dialog_progress_cover_height" android:src="@drawable/tolino_improvised_page_button_graphic" />
+        </FrameLayout>
+        <Space android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

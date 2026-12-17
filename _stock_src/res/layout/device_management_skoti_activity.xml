@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/device_management_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <de.telekom.epub.ui.views.TolinoWebView android:id="@id/device_management_skoti_activity_webview" android:focusable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/application_main_menu_slimtop" />
+</RelativeLayout>

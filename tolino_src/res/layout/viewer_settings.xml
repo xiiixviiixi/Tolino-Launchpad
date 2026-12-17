@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:id="@id/scrollView" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:paddingLeft="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/fontSize" style="?android:listSeparatorTextViewStyle" />
+            <EditText android:id="@id/fontSize" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:hint="@string/fontSize" android:inputType="number" />
+            <TextView android:paddingLeft="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/columnGap" style="?android:listSeparatorTextViewStyle" />
+            <EditText android:id="@id/columnGap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:hint="@string/columnGap" android:inputType="number" />
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="2.0">
+                    <TextView android:ellipsize="end" android:id="@id/textView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/syntheticSpread" android:lines="1" style="?android:listSeparatorTextViewStyle" />
+                    <RadioGroup android:orientation="vertical" android:id="@id/spreadSettings" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <RadioButton android:id="@id/spreadAuto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/auto" android:layout_weight="1.0" />
+                        <RadioButton android:id="@id/spreadSingle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/single" android:layout_weight="1.0" />
+                        <RadioButton android:id="@id/spreadDouble" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/double_" android:singleLine="false" android:layout_weight="1.0" />
+                    </RadioGroup>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_weight="1.0">
+                    <TextView android:ellipsize="end" android:id="@id/textView2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scrollMode" android:lines="1" style="?android:listSeparatorTextViewStyle" />
+                    <RadioGroup android:orientation="vertical" android:id="@id/scrollSettings" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <RadioButton android:id="@id/scrollAuto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Auto" android:layout_weight="1.0" />
+                        <RadioButton android:id="@id/scrollDocument" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Document" android:layout_weight="1.0" />
+                        <RadioButton android:id="@id/scrollContinuous" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Continuous" android:singleLine="false" android:layout_weight="1.0" />
+                    </RadioGroup>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

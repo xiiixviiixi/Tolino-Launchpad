@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height_menu">
+        <RelativeLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/char_circle" android:background="@drawable/ic_family_sharing_activity_char_circle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <de.telekom.epub.ui.views.TelekomTextView android:textStyle="bold" android:gravity="center" android:id="@id/family_sharing_settings_activity_char_circle_text_view" android:paddingTop="2.0dp" android:text="U" android:layout_alignTop="@id/char_circle" android:layout_alignBottom="@id/char_circle" android:textAllCaps="true" android:layout_alignStart="@id/char_circle" android:layout_alignEnd="@id/char_circle" style="@style/family_sharing_setup_style_base" />
+        </RelativeLayout>
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/family_sharing_settings_activity_member_name_text_view" android:paddingLeft="@dimen/global_padding_medium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Username" style="@style/family_sharing_setup_style_base" />
+        <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/family_sharing_settings_activity_user_list_item_button_overflow" android:layout_width="@dimen/application_main_menu_button_overflow_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_overflow" style="@style/iconfont" />
+    </LinearLayout>
+    <View android:id="@id/family_sharing_settings_activity_user_list_item_divider" android:background="@color/application_dialog_area_background_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" />
+</LinearLayout>

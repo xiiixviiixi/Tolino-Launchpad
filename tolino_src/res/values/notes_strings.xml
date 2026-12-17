@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_take_a_note">Take a note…</string>
+    <string name="notes_title_hint">Title</string>
+    <string name="notes_body_hint">Note</string>
+    <string name="notes_add_item">item</string>
+    <string name="notes_cancel">Cancel</string>
+    <string name="notes_clear">Clear</string>
+    <string name="notes_empty">No notes yet</string>
+    <string name="notes_item_hint">Item</string>
+    <string name="notes_delete_title">Delete note?</string>
+    <string name="notes_delete_message">This note will be deleted.</string>
+    <string name="notes_delete_confirm">Delete</string>
+    <string name="notes_discard_title">Discard drawing?</string>
+    <string name="notes_discard_message">Your changes will be lost.</string>
+    <string name="notes_discard_confirm">Discard</string>
+</resources>

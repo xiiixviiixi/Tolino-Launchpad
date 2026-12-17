@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/ic_family_sharing_setup_activity_start" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_marginBottom="@dimen/global_padding_small" android:text="@string/family_sharing_setup_activity_start_your_family" style="@style/family_sharing_setup_style_large" />
+        <de.telekom.epub.ui.views.TelekomTextView android:text="@string/family_sharing_setup_activity_start_your_family_sub1" style="@style/family_sharing_setup_style_base" />
+        <de.telekom.epub.ui.views.TelekomTextView android:text="@string/family_sharing_setup_activity_start_your_family_sub2" style="@style/family_sharing_setup_style_base" />
+        <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding" />
+        <de.telekom.epub.ui.views.TelekomButton android:textSize="22.0sp" android:gravity="center" android:id="@id/family_sharing_setup_activity_button_start" android:layout_width="wrap_content" android:layout_height="@dimen/family_sharing_button_height" android:text="@string/application_button_start" style="@style/application_button_first_choice_style" />
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/settings_dictionary_deletion_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/application_main_menu_slimtop" />
+        <include layout="@layout/application_select_all_header" />
+        <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="@dimen/hairline_height_for_layout" />
+    </LinearLayout>
+    <include layout="@layout/application_paging_view" />
+</LinearLayout>

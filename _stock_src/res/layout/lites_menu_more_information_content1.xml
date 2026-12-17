@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/global_padding" android:paddingEnd="@dimen/global_padding"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/lites_menu_more_info_readability_title" style="@style/body_l_bold" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lites_menu_more_info_readability_desc" android:layout_weight="1.0" style="@style/body_l" />
+        <View android:layout_width="@dimen/application_dialog_area_divider_width" android:layout_height="match_parent" android:layout_marginStart="@dimen/global_padding" android:layout_marginEnd="@dimen/global_padding" style="@style/divider_secondary" />
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lites_menu_more_info_readability_example" style="@style/body_l_bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lites_menu_more_info_readability_example_desc" style="@style/body_l" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:paddingTop="@dimen/global_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/lites_menu_more_info_font_title" style="@style/body_l_bold" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lites_menu_more_info_font_desc" android:layout_weight="1.0" style="@style/body_l" />
+        <View android:layout_width="@dimen/application_dialog_area_divider_width" android:layout_height="match_parent" android:layout_marginStart="@dimen/global_padding" android:layout_marginEnd="@dimen/global_padding" style="@style/divider_secondary" />
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:id="@id/lites_menu_more_information_vollkorn_example" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lites_menu_more_info_font_example" style="@style/body_l_bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lites_menu_more_info_font_example_desc" style="@style/body_l" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

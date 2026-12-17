@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/account_change_user_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_boarder_m">
+            <LinearLayout android:orientation="horizontal" android:paddingLeft="@dimen/space_boarder_m" android:paddingTop="@dimen/space_boarder_m" android:paddingRight="@dimen/global_padding" android:paddingBottom="@dimen/space_boarder_xs" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.shamanland.fonticon.FontIconView android:text="@string/ic_info" style="@style/iconfont_larger" />
+                <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/space_boarder_m" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <de.telekom.epub.ui.views.TelekomTextView android:paddingBottom="@dimen/space_boarder_xs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_account_change_user_activity_info_section_text" style="@style/setting_account_activity_text_style_info_section_text_style" />
+                    <LinearLayout android:orientation="vertical" android:id="@id/account_activity_user_change_info_section_bullet_points_area" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+            <View android:background="@color/application_divider" android:layout_width="match_parent" android:layout_height="2.0dp" />
+        </LinearLayout>
+        <de.telekom.epub.ui.views.TelekomButton android:textSize="@dimen/text_size_20" android:textColor="@color/application_button_text_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/account_change_user_activity_change_user_button" android:background="@drawable/application_button_background" android:paddingLeft="@dimen/space_boarder_m" android:paddingRight="@dimen/space_boarder_m" android:layout_width="wrap_content" android:layout_height="@dimen/application_button_height" android:text="@string/settings_account_change_user_activity_change_user_button" />
+    </LinearLayout>
+</LinearLayout>

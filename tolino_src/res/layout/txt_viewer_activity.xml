@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/txt_viewer_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TxtView android:id="@id/txt_viewer_activity_txt_view" android:paddingLeft="@dimen/txt_viewer_activity_txt_view_paddingLeftRight" android:paddingTop="@dimen/txt_viewer_activity_txt_view_paddingTop" android:paddingRight="@dimen/txt_viewer_activity_txt_view_paddingLeftRight" android:paddingBottom="@dimen/txt_viewer_activity_txt_view_paddingBottom" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:id="@id/txt_viewer_activity_dogear_button" android:paddingLeft="@dimen/dogear_touch_extension" android:paddingBottom="@dimen/dogear_touch_extension" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:layout_alignParentRight="true">
+        <ImageView android:id="@id/txt_viewer_activity_dogear" android:layout_width="@dimen/dogear_image_width" android:layout_height="@dimen/dogear_image_height" android:layout_marginRight="@dimen/dogear_image_margin_right" android:src="@drawable/txt_viewer_dogear_image" android:scaleType="fitXY" />
+    </LinearLayout>
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@id/txt_viewer_activity_page_position" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_boarder_xxs" android:layout_alignParentBottom="true" style="@style/txt_viewer_activity_page_position_style" />
+    <include layout="@layout/viewer_main_menu" />
+    <include layout="@layout/viewer_search_menu" />
+    <include layout="@layout/viewer_content_list" />
+</RelativeLayout>

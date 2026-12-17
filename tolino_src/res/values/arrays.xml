@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="debug_option_engines">
+        <item>@string/settings_device_settings_activity_rendering_engine_auto</item>
+        <item>@string/settings_device_settings_activity_rendering_engine_readium</item>
+        <item>@string/settings_device_settings_activity_rendering_engine_rmsdk</item>
+        <item>Lites_TENG</item>
+        <item>Lites_Readium</item>
+    </string-array>
+    <string-array name="debug_option_envs">
+        <item>@string/settings_menu_context_menu_appproperties_level_1</item>
+        <item>@string/settings_menu_context_menu_appproperties_level_2</item>
+        <item>@string/settings_menu_context_menu_appproperties_level_3</item>
+        <item>@string/settings_menu_context_menu_appproperties_level_4</item>
+    </string-array>
+    <integer-array name="font_sizes_for_dialog">
+        <item>16</item>
+        <item>16</item>
+        <item>17</item>
+        <item>15</item>
+        <item>19</item>
+        <item>19</item>
+        <item>19</item>
+        <item>17</item>
+    </integer-array>
+    <integer-array name="font_sizes_for_dialog_label">
+        <item>16</item>
+        <item>16</item>
+        <item>17</item>
+        <item>15</item>
+        <item>19</item>
+        <item>19</item>
+        <item>19</item>
+        <item>17</item>
+    </integer-array>
+    <string-array name="home_activity_activation_area_message_array">
+        <item>Your digital library with you all the time, on your ${PRODUCT_NAME}</item>
+        <item>All books stored securely and free in the ${CLOUD_NAME}</item>
+        <item>Buy titles on your ${PRODUCT_NAME} and read right away</item>
+        <item>Many extracts are available to you for free</item>
+    </string-array>
+    <string-array name="page_button_functions">
+        <item>Keine</item>
+        <item>Home button</item>
+        <item>Einstellungen</item>
+        <item>Zuletzt gelesenes Buch</item>
+        <item>Lichteinstellungen</item>
+        <item>Browser</item>
+        <item>Heller</item>
+        <item>Dunkler</item>
+        <item>Wärmer</item>
+        <item>Kälter</item>
+        <item>Ausschalten</item>
+        <item>Autom. blättern on/off</item>
+    </string-array>
+    <integer-array name="publisher_fontsize">
+        <item>16</item>
+        <item>18</item>
+        <item>20</item>
+        <item>23</item>
+        <item>26</item>
+        <item>31</item>
+        <item>38</item>
+        <item>48</item>
+        <item>64</item>
+        <item>82</item>
+        <item>102</item>
+    </integer-array>
+    <integer-array name="publisher_lineheight">
+        <item>125</item>
+        <item>140</item>
+        <item>160</item>
+    </integer-array>
+    <string-array name="settings_account_change_user_activity_info_area_message_array">
+        <item>Your personal settings</item>
+        <item>Your collections</item>
+        <item>Titles not stored in the ${CLOUD_NAME}</item>
+    </string-array>
+    <array name="sync_font_icon">
+        <item>@string/ic_sync</item>
+        <item>14.0sp</item>
+    </array>
+    <string-array name="sync_not_ok_font_icon">
+        <item>@string/ic_sync_nok</item>
+    </string-array>
+    <string-array name="sync_ok_font_icon">
+        <item>@string/ic_sync_ok</item>
+    </string-array>
+    <string-array name="wifi_eap_method">
+        <item>PEAP</item>
+        <item>TLS</item>
+        <item>TTLS</item>
+        <item>PWD</item>
+    </string-array>
+    <string-array name="wifi_ip_settings">
+        <item>DHCP</item>
+        <item>static</item>
+    </string-array>
+    <string-array name="wifi_network_setup">
+        <item>off</item>
+        <item>Push-button</item>
+        <item>PIN for accesspoint</item>
+        <item>PIN for this device</item>
+    </string-array>
+    <string-array name="wifi_phase2_entries">
+        <item>-</item>
+        <item>MSCHAPV2</item>
+        <item>GTC</item>
+    </string-array>
+    <string-array name="wifi_proxy_settings">
+        <item>None</item>
+        <item>Manual</item>
+    </string-array>
+    <string-array name="wifi_security">
+        <item>none</item>
+        <item>WEP</item>
+        <item>WPA/WPA2 PSK</item>
+        <item>802.1x EAP</item>
+    </string-array>
+    <string-array name="wifi_signal">
+        <item>low</item>
+        <item>medium</item>
+        <item>good</item>
+        <item>very good</item>
+        <item>excellent</item>
+    </string-array>
+</resources>

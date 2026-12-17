@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="guided_tour_content1_text1_image1_marginTop">80.0dp</dimen>
+    <dimen name="guided_tour_content3_text3_marginTop">575.0dp</dimen>
+</resources>

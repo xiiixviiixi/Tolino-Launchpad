@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/viewer_content_list_toc_list_element_currentChapterIndicator" android:background="@color/application_text_base" android:visibility="gone" android:layout_width="12.0dp" android:layout_height="match_parent" android:layout_alignParentLeft="true" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/viewer_content_list_toc_list_element_chapter_name" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginLeft="@dimen/global_padding" android:layout_weight="1.0" style="@style/viewer_content_list_toc_list_element_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_gravity="center_vertical" android:id="@id/viewer_content_list_toc_list_element_location" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dp" android:layout_marginRight="@dimen/global_padding" style="@style/viewer_content_list_toc_list_element_location_text_style" />
+    </LinearLayout>
+    <View android:id="@id/viewer_content_list_toc_list_element_elementSeparatorLine" android:background="@color/design_tertiary" android:layout_width="match_parent" android:layout_height="@dimen/application_divider_thickness_normal" android:layout_marginLeft="@dimen/global_padding" android:layout_marginRight="@dimen/global_padding" android:layout_alignParentBottom="true" />
+</RelativeLayout>

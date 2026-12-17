@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@id/viewer_dictionary_menu_language_selection_container_inner" android:background="@drawable/application_dialog_background" android:layout_width="@dimen/viewer_dictionary_menu_language_selection_dialog_width" android:layout_height="@dimen/viewer_dictionary_menu_language_selection_dialog_height_max" android:layout_centerInParent="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:padding="@dimen/application_dialog_headline_area_padding" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_height">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/viewer_dictionary_menu_language_selection_title" android:layout_centerInParent="true" style="@style/application_dialog_headline_text_style" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/viewer_dictionary_menu_language_selection_close_button" android:layout_width="@dimen/application_dialog_headline_area_close_button_width" android:layout_height="@dimen/application_dialog_headline_area_close_button_height" android:text="@string/ic_close_large" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/iconfont_no_pressed_state" />
+    </RelativeLayout>
+    <View android:background="@color/application_dialog_area_background_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" />
+    <de.telekom.epub.ui.views.TelekomTextView android:id="@id/viewer_dictionary_menu_language_selection_warningDictionaryMissing" android:paddingLeft="12.0dp" android:paddingTop="12.0dp" android:paddingRight="12.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/lightbox_progress_dialog_message_text_style" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginLeft="@dimen/viewer_dictionary_menu_language_selection_list_margin_leftRight" android:layout_marginRight="@dimen/viewer_dictionary_menu_language_selection_list_margin_leftRight" android:layout_weight="1.0">
+        <include layout="@layout/application_paging_view" />
+    </LinearLayout>
+    <View android:background="@color/application_dialog_area_background_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_area_divider_width" />
+    <LinearLayout android:orientation="horizontal" android:padding="@dimen/space_boarder_m" android:paddingBottom="@dimen/application_dialog_button_bar_paddingBottom" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:id="@id/viewer_dictionary_menu_language_selection_button_cancel" android:layout_width="@dimen/application_dialog_button_width" android:text="@string/dialog_cancel" style="@style/application_button_style" />
+        <View android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+        <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:id="@id/viewer_dictionary_menu_language_selection_button_activate" android:layout_width="@dimen/application_dialog_button_width" android:text="@string/application_button_apply" style="@style/application_button_first_choice_style" />
+    </LinearLayout>
+</LinearLayout>

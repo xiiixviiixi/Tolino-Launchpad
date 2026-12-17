@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomCheckBox android:layout_gravity="center_vertical" android:id="@id/browser_bookmark_activity_list_item_checkbox" android:focusable="false" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/application_checkBox_marginRight" />
+    <com.shamanland.fonticon.FontIconView android:layout_gravity="center" android:id="@id/browser_bookmark_activity_list_item_editmode_icon" android:visibility="gone" android:layout_marginRight="@dimen/global_padding" android:text="@string/ic_edit" style="@style/iconfont" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:paddingRight="@dimen/global_padding" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <de.telekom.epub.ui.views.TelekomTextView android:ellipsize="end" android:id="@id/browser_bookmark_activity_list_item_first_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" style="@style/application_menu_item_text_firstline_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:ellipsize="end" android:id="@id/browser_bookmark_activity_list_item_second_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" style="@style/application_menu_item_text_secondline_style" />
+    </LinearLayout>
+    <com.shamanland.fonticon.FontIconView android:id="@id/browser_bookmark_activity_list_item_navigate_icon" android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+</LinearLayout>

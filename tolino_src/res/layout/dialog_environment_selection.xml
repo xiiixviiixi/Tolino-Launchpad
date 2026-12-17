@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ftu_environment_selection_dialog" android:background="@drawable/application_dialog_background" android:padding="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:padding="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BACKEND OPTIONS" android:layout_centerInParent="true" style="@style/body_xl_bold" />
+        <Button android:id="@id/debug_options_close_button" android:background="@drawable/menu_close_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <include layout="@layout/debug_options_environment" />
+</LinearLayout>

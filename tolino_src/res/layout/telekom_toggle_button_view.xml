@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="end" android:id="@id/btnNotActive" android:paddingLeft="@dimen/space_boarder_m" android:paddingTop="@dimen/space_boarder_xs" android:paddingRight="@dimen/space_boarder_m" android:paddingBottom="@dimen/space_boarder_xs" android:focusable="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/nps_component_yes" style="@style/application_button_no_shadow_style" />
+    <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="end" android:id="@id/btnActive" android:paddingLeft="@dimen/space_boarder_m" android:paddingTop="@dimen/space_boarder_xs" android:paddingRight="@dimen/space_boarder_m" android:paddingBottom="@dimen/space_boarder_xs" android:focusable="false" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/nps_component_no" style="@style/application_button_no_shadow_first_choice_style" />
+</androidx.appcompat.widget.LinearLayoutCompat>

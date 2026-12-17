@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@+id/application_pagingview" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <View android:background="@color/application_background_base" android:layout_width="match_parent" android:layout_height="0.0dp" />
+        <de.telekom.epub.ui.views.PagingView android:orientation="vertical" android:id="@+id/application_pagingview_view" android:background="#ffffffff" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:id="@+id/application_pagingview_empty_view_container" android:paddingTop="@dimen/application_pagingview_empty_view_paddingTop" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:layout_gravity="top" android:id="@+id/application_pagingview_empty_view_text" android:paddingLeft="@dimen/empty_view_description_paddingLeftRight" android:paddingRight="@dimen/empty_view_description_paddingLeftRight" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/empty_view_description_marginBottom" style="@style/empty_text_style" />
+            <de.telekom.epub.ui.views.TelekomButton android:id="@+id/application_pagingview_empty_view_button" android:visibility="gone" android:layout_width="wrap_content" style="@style/application_button_style" />
+        </LinearLayout>
+        <View android:id="@+id/application_pagingview_padding_bottom" android:background="@color/application_background_base" android:layout_width="match_parent" android:layout_height="0.0dp" />
+        <RelativeLayout android:id="@+id/application_pagingview_navigation_bar" android:paddingLeft="10.0dp" android:paddingRight="10.0dp" android:background="@color/application_background_base" android:layout_width="match_parent" android:layout_height="30.0dp" android:layout_marginBottom="12.0dp">
+            <ImageView android:id="@id/application_pagingview_navigation_bar_button_previous" android:src="@drawable/chevron_left_icon" android:scaleType="fitCenter" android:layout_width="60.0dp" android:layout_height="20.0dp" android:layout_centerVertical="true" android:layout_alignParentLeft="true" />
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@id/application_pagingview_navigation_bar_button_gotopage" android:layout_width="@dimen/application_pagingview_navigation_bar_button_gotopage_width" android:layout_height="match_parent" android:layout_centerHorizontal="true" android:textSize="20.0dp" style="@style/application_pagingview_navigation_bar_button_gotopage_text_style" />
+            <include layout="@layout/application_paging_view_letter_bar" />
+            <ImageView android:id="@id/application_pagingview_navigation_bar_button_next" android:src="@drawable/chevron_right_icon" android:scaleType="fitCenter" android:layout_width="60.0dp" android:layout_height="20.0dp" android:layout_centerVertical="true" android:layout_alignParentRight="true" />
+        </RelativeLayout>
+    </LinearLayout>
+    <de.telekom.epub.ui.views.KeyboardView android:id="@id/application_pagingview_paging_keyboard" android:background="@drawable/application_bottom_menu_background" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" />
+</RelativeLayout>

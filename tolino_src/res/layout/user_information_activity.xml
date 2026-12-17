@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/user_information_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:orientation="vertical" android:padding="@dimen/space_boarder_m" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/application_main_menu_slimtop">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/user_information_activity_headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/user_information_activity_headline_marginBottom" style="@style/user_information_activity_headline_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/user_information_activity_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/user_information_activity_message_marginBottom" style="@style/user_information_activity_message_text_style" />
+        <LinearLayout android:orientation="vertical" android:id="@id/user_information_activity_message_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/user_information_activity_message_marginBottom" />
+        <LinearLayout android:orientation="horizontal" android:paddingRight="@dimen/space_boarder_m" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <de.telekom.epub.ui.views.TelekomButton android:id="@id/user_information_activity_negative_button" android:layout_width="0.0dp" android:layout_marginRight="@dimen/user_information_activity_button_gap" android:layout_weight="1.0" style="@style/application_button_style" />
+            <de.telekom.epub.ui.views.TelekomButton android:id="@id/user_information_activity_positive_button" android:layout_width="0.0dp" android:layout_marginLeft="@dimen/user_information_activity_button_gap" android:layout_weight="1.0" style="@style/application_button_first_choice_style" />
+        </LinearLayout>
+    </LinearLayout>
+    <RelativeLayout android:background="@drawable/user_information_activity_logo_area_background" android:layout_width="match_parent" android:layout_height="@dimen/user_information_activity_logo_area_height" android:layout_alignParentBottom="true">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/user_information_activity_reseller_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" style="@style/user_information_activity_reseller_name_style" />
+        <ImageView android:id="@id/user_information_activity_reseller_logo" android:layout_width="match_parent" android:layout_height="@dimen/home_activity_reseller_logo_height" android:scaleType="fitCenter" android:layout_centerInParent="true" />
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/settingsPagingButtonsMainLayout" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="9.0" layout="@layout/device_setting_area_page_button_hotkeys" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_area_divider_width" />
+        <include layout="@layout/device_settings_area_page_button_direction" />
+    </LinearLayout>
+</LinearLayout>

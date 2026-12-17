@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/home_activity_bottom_nav"
+    android:orientation="horizontal"
+    android:background="#ffffffff"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.activities.NavItem android:id="@+id/nav_bookshelf"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:clickable="true"
+        android:focusable="true">
+        <ImageView android:layout_width="34.0dp" android:layout_height="34.0dp" android:src="@drawable/nav_home" android:scaleType="fitCenter"/>
+    </de.telekom.epub.ui.activities.NavItem>
+    <de.telekom.epub.ui.activities.NavItem android:id="@+id/nav_library"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:clickable="true"
+        android:focusable="true">
+        <ImageView android:layout_width="34.0dp" android:layout_height="34.0dp" android:src="@drawable/nav_library" android:scaleType="fitCenter"/>
+    </de.telekom.epub.ui.activities.NavItem>
+    <de.telekom.epub.ui.activities.NavItem android:id="@+id/nav_apps"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:clickable="true"
+        android:focusable="true">
+        <ImageView android:layout_width="34.0dp" android:layout_height="34.0dp" android:src="@drawable/nav_apps" android:scaleType="fitCenter"/>
+    </de.telekom.epub.ui.activities.NavItem>
+    <de.telekom.epub.ui.activities.NavItem android:id="@+id/nav_notes"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:clickable="true"
+        android:focusable="true">
+        <ImageView android:layout_width="34.0dp" android:layout_height="34.0dp" android:src="@drawable/nav_notes" android:scaleType="fitCenter"/>
+    </de.telekom.epub.ui.activities.NavItem>
+    <de.telekom.epub.ui.activities.NavItem android:id="@+id/nav_menu"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:clickable="true"
+        android:focusable="true">
+        <ImageView android:layout_width="34.0dp" android:layout_height="34.0dp" android:src="@drawable/nav_menu" android:scaleType="fitCenter"/>
+    </de.telekom.epub.ui.activities.NavItem>
+</LinearLayout>

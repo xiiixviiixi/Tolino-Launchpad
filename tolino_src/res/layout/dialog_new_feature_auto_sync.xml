@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@id/dialog_new_feature_auto_sync_layout" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/reader_menu_button_margin">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_gravity="center_vertical" android:id="@id/btnMoreInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/more_information" />
+        <View android:layout_gravity="center_vertical" android:background="@drawable/menu_next_button" android:layout_width="@dimen/reader_menu_button_size" android:layout_height="@dimen/reader_menu_button_size" />
+    </LinearLayout>
+    <de.telekom.epub.ui.views.TelekomTextView android:paddingBottom="@dimen/global_padding_small" android:text="@string/new_feature" style="@style/family_sharing_setup_style_bold" />
+    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_autosync_upload" />
+        <androidx.legacy.widget.Space android:layout_width="10.0dp" android:layout_height="match_parent" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_autosync_download" />
+    </LinearLayout>
+    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/auto_sync" style="@style/family_sharing_setup_style_large" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding" />
+    <de.telekom.epub.ui.views.TelekomTextView android:paddingLeft="@dimen/family_text_padding" android:paddingRight="@dimen/family_text_padding" android:text="@string/new_feature_auto_sync_text" style="@style/family_sharing_setup_style_base" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="90.0dp" />
+    <RadioGroup android:layout_gravity="center" android:id="@id/radioGroup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checkedButton="@id/optLevel4">
+        <de.telekom.epub.ui.views.TelekomRadioButton android:id="@id/optLevel4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_menu_context_menu_cloud_sync_level_4" style="@style/application_radiobutton_style" />
+        <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="28.0dp" />
+        <de.telekom.epub.ui.views.TelekomRadioButton android:id="@id/optLevel3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_menu_context_menu_cloud_sync_level_3" style="@style/application_radiobutton_style" />
+        <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="28.0dp" />
+        <de.telekom.epub.ui.views.TelekomRadioButton android:id="@id/optLevel2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_menu_context_menu_cloud_sync_level_2" style="@style/application_radiobutton_style" />
+        <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="28.0dp" />
+        <de.telekom.epub.ui.views.TelekomRadioButton android:id="@id/optLevel1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_menu_context_menu_cloud_sync_level_1" style="@style/application_radiobutton_style" />
+        <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="28.0dp" />
+    </RadioGroup>
+    <de.telekom.epub.ui.views.TelekomButton android:textSize="22.0sp" android:layout_gravity="center" android:id="@id/btnOk" android:paddingLeft="53.0dp" android:paddingTop="13.0dp" android:paddingRight="53.0dp" android:paddingBottom="13.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/lightbox_dialog_button_minWidth" android:text="@string/application_button_apply" style="@style/application_button_first_choice_style" />
+</LinearLayout>

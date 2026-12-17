@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="family_sharing_settings_style_base">
+        <item name="android:textSize">22.0sp</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="family_sharing_settings_style_large" parent="@style/family_sharing_settings_style_base">
+        <item name="android:textSize">34.0sp</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="family_sharing_setup_style_base">
+        <item name="android:textSize">25.0sp</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="family_sharing_setup_style_large" parent="@style/family_sharing_setup_style_base">
+        <item name="android:textSize">47.0sp</item>
+    </style>
+</resources>

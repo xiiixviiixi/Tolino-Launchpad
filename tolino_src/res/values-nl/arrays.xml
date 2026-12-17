@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_activity_activation_area_message_array">
+        <item>Met uw ${PRODUCT_NAME} heeft u uw digitale bibliotheek bij de hand</item>
+        <item>Sla al uw titels gratis op in de ${CLOUD_NAME}</item>
+        <item>Schaf titels aan op uw ${PRODUCT_NAME} en begin meteen met lezen</item>
+        <item>Gratis toegang tot fragmenten van veel boeken</item>
+    </string-array>
+    <string-array name="settings_account_change_user_activity_info_area_message_array">
+        <item>Je persoonlijke instellingen</item>
+        <item>Verzamelingen die door jou werden aangemaakt</item>
+        <item>Titels die niet in de cloud zijn opgeslagen</item>
+    </string-array>
+    <string-array name="wifi_ip_settings">
+        <item>DHCP</item>
+        <item>Statisch</item>
+    </string-array>
+    <string-array name="wifi_network_setup">
+        <item>uit</item>
+        <item>Push-knop</item>
+        <item>PIN van de router</item>
+        <item>PIN van dit apparaat</item>
+    </string-array>
+    <string-array name="wifi_proxy_settings">
+        <item>geen</item>
+        <item>handmatig</item>
+    </string-array>
+    <string-array name="wifi_security">
+        <item>geen</item>
+        <item>WEP</item>
+        <item>WPA/WPA2 PSK</item>
+        <item>802.1x EAP</item>
+    </string-array>
+    <string-array name="wifi_signal">
+        <item>slecht</item>
+        <item>gemiddeld</item>
+        <item>goed</item>
+        <item>zeer goed</item>
+        <item>uitstekend</item>
+    </string-array>
+</resources>

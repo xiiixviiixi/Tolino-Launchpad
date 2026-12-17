@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:paddingLeft="@dimen/global_padding" android:paddingRight="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/settings_device_settings_activity_marginTop" android:paddingRight="@dimen/settings_device_settings_activity_tap2flip_radio_area_text_paddingRight" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="4.0">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Automatische rotation" style="@style/settings_device_info_activity_section_headline_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="40.0dp" android:text="Standardmäßig im Buch" style="@style/settings_device_settings_activity_detail_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="25.0dp" android:text="Standardmäßig im System" style="@style/settings_device_settings_activity_detail_text_style" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/settings_device_settings_activity_marginTop" android:paddingRight="@dimen/settings_device_settings_activity_tap2flip_radio_area_text_paddingRight" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <de.telekom.epub.ui.views.TelekomSwitchButton android:id="@id/settings_device_settings_activity_automatic_book_rotation_switch_on_off" android:layout_width="@dimen/application_button_switch_width" android:layout_height="@dimen/application_head_menu_button_height" android:layout_marginTop="65.0dp" android:checked="true" />
+        <de.telekom.epub.ui.views.TelekomSwitchButton android:id="@id/settings_device_settings_activity_automatic_system_rotation_switch_on_off" android:layout_width="@dimen/application_button_switch_width" android:layout_height="@dimen/application_head_menu_button_height" android:layout_marginTop="5.0dp" android:checked="true" />
+    </LinearLayout>
+</LinearLayout>

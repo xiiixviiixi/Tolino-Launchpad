@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/dogear_list_item_main_layout" android:layout_width="match_parent" android:layout_height="94.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="92.0dp" android:weightSum="100.0">
+        <FrameLayout android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="15.0">
+            <FrameLayout android:layout_gravity="center" android:background="@drawable/tolino_apps_backghround_dogear_circle" android:layout_width="80.0dp" android:layout_height="80.0dp">
+                <View android:layout_gravity="center" android:background="@drawable/dogear_tolino_apps_style" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_margin="20.0dp" />
+            </FrameLayout>
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:weightSum="2.0" android:layout_weight="70.0">
+            <TextView android:ellipsize="end" android:gravity="center_vertical" android:id="@id/dogear_date" android:padding="@dimen/dogear_item_txt_padding" android:layout_width="match_parent" android:layout_height="0.0dp" android:maxLines="1" android:layout_weight="1.0" style="@style/body_l" />
+            <TextView android:ellipsize="end" android:gravity="center_vertical" android:id="@id/dogear_text" android:padding="@dimen/dogear_item_txt_padding" android:layout_width="match_parent" android:layout_height="0.0dp" android:maxLines="1" android:layout_weight="1.0" style="@style/body_l" />
+        </LinearLayout>
+        <FrameLayout android:id="@id/deleteIcon" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="15.0">
+            <View android:layout_gravity="center" android:background="@drawable/ic_delete_tolino_web" android:layout_width="32.0dp" android:layout_height="36.0dp" />
+        </FrameLayout>
+    </LinearLayout>
+    <View android:background="@color/light_grey" android:layout_width="match_parent" android:layout_height="2.0dp" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp" />
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/wait_dialog" android:padding="30.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/application_dialog_background" android:padding="30.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@id/custom_loading_imageView" android:background="@color/full_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dp" />
+        <TextView android:textSize="22.0sp" android:textColor="@color/full_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lites_wait_dialog_title" />
+    </LinearLayout>
+</LinearLayout>

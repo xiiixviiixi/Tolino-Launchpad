@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="dictionary_selection_dialog_maximumNumberOfElements">7</integer>
+    <integer name="grid_items_collection_horizontal">1</integer>
+    <integer name="grid_items_collection_vertical">1</integer>
+    <integer name="grid_items_title_horizontal">2</integer>
+    <integer name="grid_items_title_vertical">1</integer>
+    <integer name="list_items_content">4</integer>
+    <integer name="list_items_languages_window_size">8</integer>
+    <integer name="list_items_settings_wifi">5</integer>
+    <integer name="list_items_timezones">8</integer>
+    <integer name="list_items_toc">6</integer>
+    <integer name="list_items_window_size">7</integer>
+    <integer name="viewer_content_list_dogear_list_element_name_text_lines">4</integer>
+    <integer name="viewer_content_list_highlight_list_element_marker_text_lines">4</integer>
+    <integer name="viewer_content_list_note_list_element_note_text_lines">3</integer>
+</resources>

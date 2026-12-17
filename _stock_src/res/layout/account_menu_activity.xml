@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/account_menu_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <de.telekom.epub.ui.views.TelekomTextView android:textSize="@dimen/text_size_20" android:textColor="@color/application_text_base" android:id="@id/account_menu_activity_login_text" android:padding="@dimen/global_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/account_menu_activity_login_button" android:layout_width="wrap_content" style="@style/application_button_style" />
+    <View android:id="@id/account_activity_separator_line" android:background="@color/application_divider" android:layout_width="match_parent" android:layout_height="@dimen/application_divider_thickness_normal" android:layout_marginTop="@dimen/space_boarder_m" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/account_menu_activity_handshake_button" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/settings_account_menu_activity_category_handshake" android:layout_weight="1.0" style="@style/application_menu_item_text_firstline_style" />
+        <com.shamanland.fonticon.FontIconView android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/account_menu_activity_change_shop_button" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height">
+        <com.shamanland.fonticon.FontIconView android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/account_menu_activity_adobe_account_button" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height">
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_adobe_account_button_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_account_menu_activity_category_adobe_account_headline" style="@style/application_menu_item_text_firstline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_adobe_account_button_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_account_menu_activity_category_adobe_account_subtext" style="@style/application_menu_item_text_secondline_style" />
+        </LinearLayout>
+        <com.shamanland.fonticon.FontIconView android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/account_menu_activity_lcp_button" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height">
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_lcp_button_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/myaccount_lcp_title" style="@style/application_menu_item_text_firstline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_lcp_button_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/myaccount_lcp_desc" style="@style/application_menu_item_text_secondline_style" />
+        </LinearLayout>
+        <com.shamanland.fonticon.FontIconView android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/account_menu_activity_clearBrowserCache_button" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height">
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_clearBrowserCache_button_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/myaccount_browser_title" style="@style/application_menu_item_text_firstline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_clearBrowserCache_button_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/myaccount_browser_description" style="@style/application_menu_item_text_secondline_style" />
+        </LinearLayout>
+        <com.shamanland.fonticon.FontIconView android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/account_menu_activity_family_sharing_button" android:background="@drawable/application_list_item_background" android:paddingLeft="@dimen/global_padding" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height">
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_family_sharing_button_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/myaccount_family_sharing_title" style="@style/application_menu_item_text_firstline_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/account_menu_activity_family_sharing_button_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/myaccount_family_sharing_desc" style="@style/application_menu_item_text_secondline_style" />
+        </LinearLayout>
+        <com.shamanland.fonticon.FontIconView android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" android:text="@string/ic_navigate_small_right" style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+</LinearLayout>

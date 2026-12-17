@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomRadioButton android:layout_gravity="center_vertical" android:id="@id/settings_timezone_activity_timezone_checkbox" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/space_boarder_m" android:layout_marginRight="@dimen/radioButton_marginRight_settings_timeszones" android:checked="false" />
+    <LinearLayout android:gravity="left|center" android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="left" android:id="@id/settings_timezone_activity_timezone_list_item_first_text" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/application_menu_item_text_firstline_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="left" android:id="@id/settings_timezone_activity_timezone_list_item_second_text" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/application_menu_item_text_secondline_style" />
+    </LinearLayout>
+</LinearLayout>

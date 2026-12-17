@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/application_outline" />
+        </shape>
+    </item>
+    <item android:top="@dimen/user_information_activity_logo_area_outline_width">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/application_background_base" />
+            <padding android:top="@dimen/user_information_activity_logo_area_outline_width" />
+        </shape>
+    </item>
+</layer-list>

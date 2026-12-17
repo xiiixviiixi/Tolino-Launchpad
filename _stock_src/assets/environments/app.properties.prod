@@ -1,0 +1,20 @@
+<prod>
+BASE_API_URL=https://api.pageplace.de
+CONFIG_URL=https://api.pageplace.de/v1/resellers
+FTU_COUNTRIES_RESELLERS_URL=https://api.pageplace.de/v1/reseller-group/devices
+FTU_REPORTING_SELECTED_RESELLER_URL=https://api.pageplace.de/v1/client-metrics/reseller-selection
+UPDATE_CHECK_URL=https://api.pageplace.de/v1/devices/versioncheck
+HOTSPOT_NETDATA_URL=https://api.pageplace.de/v1/devices/netdata
+PING_URL=https://api.pageplace.de/online-check?responseStatus=204
+BOSH_TIME_URL=https://api.pageplace.de/v1/server-time
+INVENTORY_URL=https://api.pageplace.de
+FAMILY_URL=https://api.pageplace.de
+FAMILY_RESELLERS_URL=https://api.pageplace.de/v1/reseller-group/family/resellers
+FEEDBACK_URL=https://api.pageplace.de/v1/feedback
+LOST_DATA_RECOVERY_URL=https://bosh.pageplace.de/bosh/rest/admin/v1/usercontentrecovery
+RECOMMENDATIONS_URL=https://api.pageplace.de/v2/recommendations
+DEBUG=FALSE
+ENVNAME= [prod]
+SHOW_VERSION=TRUE
+REPORT_ERRORS=TRUE
+</prod>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_activity_activation_area_message_array">
+        <item>La tua biblioteca digitale sempre con te sul tuo ${PRODUCT_NAME}</item>
+        <item>Salva gratuitamente tutti i tuoi titoli nel ${CLOUD_NAME}</item>
+        <item>Acquista gli ebook dal tuo ${PRODUCT_NAME} e comincia a leggere da subito</item>
+        <item>Sono disponibili moltissime anteprime di lettura digitale</item>
+    </string-array>
+    <string-array name="settings_account_change_user_activity_info_area_message_array">
+        <item>Impostazioni personali</item>
+        <item>Le tue raccolte</item>
+        <item>Titolo non salvato nel ${CLOUD_NAME}</item>
+    </string-array>
+    <string-array name="wifi_ip_settings">
+        <item>DHCP</item>
+        <item>Statico</item>
+    </string-array>
+    <string-array name="wifi_network_setup">
+        <item>Attivo</item>
+        <item>Pulsante-Push</item>
+        <item>PIN di accesso</item>
+        <item>PIN del dispositivo</item>
+    </string-array>
+    <string-array name="wifi_proxy_settings">
+        <item>Nessuno</item>
+        <item>Manuale</item>
+    </string-array>
+    <string-array name="wifi_security">
+        <item>nessuna</item>
+        <item>WEP</item>
+        <item>WPA/WPA2 PSK</item>
+        <item>802.1x EAP</item>
+    </string-array>
+    <string-array name="wifi_signal">
+        <item>Cattivo</item>
+        <item>Discreto</item>
+        <item>Buono</item>
+        <item>Molto buono</item>
+        <item>Eccellente</item>
+    </string-array>
+</resources>

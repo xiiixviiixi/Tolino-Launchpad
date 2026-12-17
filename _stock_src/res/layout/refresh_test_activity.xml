@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:gravity="center" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="REFRESH TEST ACTIVITY" style="@style/body_xl_bold" />
+    <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="2.0dp" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="2.0" android:layout_marginStart="5.0dp" android:layout_marginEnd="5.0dp">
+        <TextView android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Current mode:" android:layout_weight="1.0" style="@style/body_l" />
+        <TextView android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Current mask:" android:layout_weight="1.0" style="@style/body_l" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="2.0" android:layout_marginStart="5.0dp" android:layout_marginEnd="5.0dp">
+        <Spinner android:id="@id/refresh_mode_selection_spinner" android:background="@android:drawable/btn_dropdown" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:spinnerMode="dropdown" />
+        <Spinner android:id="@id/refresh_mask_selection_spinner" android:background="@android:drawable/btn_dropdown" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:spinnerMode="dropdown" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="10.0dp" android:weightSum="2.0">
+        <Button android:layout_gravity="center" android:id="@id/refresh_test_start_button" android:padding="15.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Start" android:layout_weight="1.0" style="@style/body_xl_bold" />
+        <Button android:layout_gravity="center" android:id="@id/refresh_test_stop_button" android:padding="15.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Stop" android:layout_weight="1.0" style="@style/body_xl_bold" />
+    </LinearLayout>
+    <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="2.0dp" />
+    <FrameLayout android:id="@id/refresh_test_area" android:layout_width="match_parent" android:layout_height="match_parent">
+        <View android:id="@id/refresh_test_object" android:background="@drawable/application_icon" android:layout_width="100.0dp" android:layout_height="100.0dp" />
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/viewer_dictionary" android:background="@color/application_background_base" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/viewer_dictionary_search_main_menu" android:background="@drawable/application_head_menu_background" android:paddingLeft="@dimen/application_head_menu_button_bar_paddingLeft" android:paddingRight="@dimen/application_head_menu_button_bar_paddingRight" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true">
+        <com.shamanland.fonticon.FontIconView android:id="@id/viewer_dictionary_search_main_menu_button_back" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_back" style="@style/iconfont" />
+        <include layout="@layout/application_search_input" />
+    </LinearLayout>
+    <ViewStub android:id="@id/stub_viewer_dictionary_content" android:layout="@layout/viewer_dictionary_content" android:inflatedId="@id/panel_viewer_dictionary_content" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/viewer_dictionary_search_main_menu" />
+</RelativeLayout>

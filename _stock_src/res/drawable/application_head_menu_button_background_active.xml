@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/application_head_menu_button_background_default_color" />
+        </shape>
+    </item>
+    <item android:left="@dimen/application_head_menu_button_inner_paddingLeftRight" android:top="@dimen/application_head_menu_button_inner_paddingTop" android:right="@dimen/application_head_menu_button_inner_paddingLeftRight" android:bottom="@dimen/application_head_menu_button_inner_paddingBottom">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/application_head_menu_button_background_active_color" />
+            <corners android:radius="@dimen/application_head_menu_button_corner_radius" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/first_time_usage_language_selection_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.shamanland.fonticon.FontIconView android:textSize="@dimen/first_time_usage_language_selection_activity_welcome_size" android:layout_gravity="center|top" android:id="@id/first_time_usage_language_selection_activity_welcome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/first_time_usage_language_selection_activity_welcome_margin" android:text="@string/il_welcome" app:viewFontNumber="1" style="@style/iconfont_no_pressed_state" />
+    <ListView android:id="@id/languageSelectionListView" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:stackFromBottom="true" />
+</LinearLayout>

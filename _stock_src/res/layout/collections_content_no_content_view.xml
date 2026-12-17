@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/collections_content_empty_view" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:paddingLeft="@dimen/empty_view_description_paddingLeftRight" android:paddingRight="@dimen/empty_view_description_paddingLeftRight" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/collection_content_no_content_view_margin_big" android:text="@string/collections_content_empty_text" style="@style/empty_text_style" />
+    <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/collections_content_empty_button_add_title" android:layout_width="wrap_content" android:layout_height="@dimen/application_button_height" android:layout_marginTop="@dimen/collection_content_no_content_view_margin_big" android:text="@string/collections_content_empty_button" style="@style/application_button_first_choice_style" />
+</LinearLayout>

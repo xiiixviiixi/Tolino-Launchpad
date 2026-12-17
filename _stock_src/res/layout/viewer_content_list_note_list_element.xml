@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:background="@drawable/application_list_item_background" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.shamanland.fonticon.FontIconView android:textColor="@color/application_button_text_color_disabled" android:paddingTop="@dimen/viewer_content_list_element_paddingTop" android:layout_marginLeft="@dimen/menu_list_item_icon_padding_correction_left" android:scaleType="center" android:text="@string/ic_selection_start" style="@style/iconfont" />
+    <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/viewer_content_list_element_gap" android:paddingTop="@dimen/viewer_content_list_element_paddingTop" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/viewer_content_list_note_list_element_marker" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/viewer_content_list_note_list_element_marker_marginBottom" style="@style/viewer_content_list_note_list_element_marker_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/viewer_content_list_note_list_element_note" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/viewer_content_list_note_list_element_note_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/viewer_content_list_note_list_element_location_date_time" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/viewer_content_list_note_list_element_location_date_time_text_style" />
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/viewer_content_list_element_gap" android:layout_marginRight="@dimen/space_boarder_xs">
+        <com.shamanland.fonticon.FontIconView android:id="@id/viewer_content_list_comment_list_element_delete_button" android:visibility="gone" android:layout_width="@dimen/viewer_content_list_note_dogear_highlight_button_width" android:layout_height="@dimen/viewer_content_list_note_dogear_highlight_button_height" android:text="@string/ic_delete" style="@style/iconfont_smaller" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/viewer_content_list_comment_list_element_edit_button" android:visibility="gone" android:layout_width="@dimen/viewer_content_list_note_dogear_highlight_button_width" android:layout_height="@dimen/viewer_content_list_note_dogear_highlight_button_height" android:text="@string/ic_edit" style="@style/iconfont_smaller" />
+    </LinearLayout>
+</LinearLayout>

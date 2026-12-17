@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/family_sharing_settings_activity_edit_item_height">
+        <ImageView android:id="@id/char_circle" android:background="@drawable/ic_family_sharing_settings_activity_add_member_small" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/family_sharing_settings_activity_member_name_text_view" android:paddingLeft="@dimen/global_padding_small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/family_sharing_settings_activity_add_member" style="@style/family_sharing_settings_style_base" />
+        <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <com.shamanland.fonticon.FontIconView android:id="@id/family_sharing_settings_activity_user_list_item_button_overflow" android:layout_width="@dimen/application_main_menu_button_overflow_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_arrow_right_light" style="@style/family_sharing_settings_style_iconfont" />
+    </LinearLayout>
+</LinearLayout>

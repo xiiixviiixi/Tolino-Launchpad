@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@+id/readium_viewer_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:context="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@+id/reader_content_column" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:id="@+id/reader_thin_top" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/reader_thin_bar_background" android:paddingLeft="8.0dp" android:paddingRight="8.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="22.0dp">
+            <TextView android:id="@+id/reader_thin_title" android:singleLine="true" android:ellipsize="end" android:textColor="#ff000000" android:textSize="11.0sp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <android.widget.TextClock android:id="@+id/reader_thin_clock" android:textColor="#ff000000" android:textSize="11.0sp" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6.0dp" />
+            <ImageView android:id="@+id/reader_thin_battery" android:scaleType="fitCenter" android:src="@drawable/head_battery_full" android:layout_width="16.0dp" android:layout_height="16.0dp" android:layout_marginLeft="4.0dp" />
+        </LinearLayout>
+        <RelativeLayout android:id="@+id/screenshotContainerWithoutMenu" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+            <FrameLayout android:id="@+id/webview" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="34.0dp" android:layout_marginBottom="31.0dp" />
+            <ImageView android:id="@+id/dogearDrawableView" android:paddingLeft="32.0dp" android:paddingRight="32.0dp" android:paddingBottom="10.0dp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="47.0dp" android:layout_alignParentTop="true" android:layout_alignParentRight="true" />
+            <de.telekom.epub.ui.views.TelekomTextView android:textSize="@dimen/epub_page_page_number_font_size" android:textColor="@color/application_text_base" android:gravity="center_horizontal" android:id="@+id/pageNumberView" android:paddingBottom="15.0dp" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+            <ImageView android:id="@+id/readium_viewer_activity_start_image" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignParentTop="true" />
+        </RelativeLayout>
+        <LinearLayout android:id="@+id/reader_thin_bottom" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/reader_thin_bar_background" android:paddingLeft="8.0dp" android:paddingRight="8.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="22.0dp">
+            <ProgressBar android:id="@+id/reader_thin_progress" style="?android:attr/progressBarStyleHorizontal" android:max="100" android:progressDrawable="@drawable/reader_thin_progress" android:indeterminate="false" android:layout_width="0.0dp" android:layout_height="4.0dp" android:layout_weight="1.0" />
+            <TextView android:id="@+id/reader_thin_page" android:gravity="right" android:singleLine="true" android:textColor="#ff000000" android:textSize="11.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <de.telekom.epub.ui.views.ContextMenu android:orientation="vertical" android:id="@+id/epub_viewer_activity_context_menu" android:background="@drawable/transparent_image" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" context:context_content="@+id/epub_viewer_activity_context_menu_content" context:context_handle="@+id/epub_viewer_activity_context_menu_handle" context:context_indicator_bottom_scr="@drawable/context_menu_position_indicator_bottom" context:context_indicator_top_scr="@drawable/context_menu_position_indicator_top">
+        <include android:id="@+id/epub_viewer_activity_context_menu_handle" layout="@layout/viewer_context_menu_handle" />
+        <View android:id="@+id/epub_viewer_activity_context_menu_content" android:layout_width="0.0dp" android:layout_height="0.0dp" />
+    </de.telekom.epub.ui.views.ContextMenu>
+    <include layout="@layout/viewer_main_menu" />
+    <LinearLayout android:id="@+id/reader_overlay_top" android:orientation="vertical" android:background="@drawable/reader_overlay_top_background" android:paddingBottom="3.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true">
+        <include layout="@layout/home_activity_main_menu" />
+    </LinearLayout>
+    <include layout="@layout/viewer_search_menu" />
+    <include layout="@layout/viewer_content_list" />
+    <include android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/application_statusbar_height" layout="@layout/viewer_dictionary" />
+    <include layout="@layout/viewer_menu_highlight" />
+    <de.telekom.epub.ui.views.FontScalingView android:orientation="horizontal" android:id="@+id/readium_viewer_activity_font_scaling_view" android:background="@drawable/application_dialog_background" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/viewer_font_scaling_view_space_top" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" />
+</RelativeLayout>

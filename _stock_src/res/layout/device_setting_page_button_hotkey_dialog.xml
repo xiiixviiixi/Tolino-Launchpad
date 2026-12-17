@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/application_dialog_background" android:layout_width="@dimen/application_dialog_width" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@id/dialog_enter_care_credentials_title" android:padding="@dimen/application_dialog_headline_area_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Einstellung" style="@style/application_dialog_headline_text_style" />
+    <View android:background="@color/application_dialog_area_background_outline" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" android:layout_marginBottom="@dimen/space_boarder_xxs" />
+    <de.telekom.epub.ui.views.TelekomTextView android:textColor="@color/full_black" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bitte tragen sie unten die gewünschte Dauer zwischen dem seitenblättern ein:" />
+    <Space android:layout_width="wrap_content" android:layout_height="@dimen/default_padding" />
+    <de.telekom.epub.ui.views.TelekomEditText android:layout_gravity="center_horizontal" android:id="@id/input_seconds_delay_between_autopaging_dialog" android:layout_width="@dimen/application_light_button_width" android:layout_height="wrap_content" android:inputType="number" />
+    <Space android:layout_width="wrap_content" android:layout_height="@dimen/default_padding" />
+    <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="center_horizontal" android:id="@id/submit_button_delay_between_autopaging_dialog" android:layout_width="@dimen/application_dialog_button_width" android:layout_height="@dimen/application_button_height" android:text="Ok" />
+    <Space android:layout_width="wrap_content" android:layout_height="@dimen/default_padding" />
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/collections_new_edit_activity" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/collections_new_edit_edit_area" android:paddingTop="@dimen/space_boarder_m" android:paddingBottom="@dimen/space_boarder_xs" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <de.telekom.epub.ui.views.TelekomTextView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/collections_new_edit_old_collection_name" style="@style/collections_new_edit_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:layout_gravity="center_horizontal" android:id="@id/collections_new_edit_edit_area_old_collection_name" android:paddingTop="@dimen/space_boarder_xs" android:paddingBottom="@dimen/space_boarder_m" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/collections_new_edit_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/collections_new_edit_rename_collection_name" style="@style/collections_new_edit_text_style" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/collections_new_edit_new_area" android:paddingTop="@dimen/space_boarder_m" android:paddingBottom="@dimen/space_boarder_xs" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <de.telekom.epub.ui.views.TelekomTextView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/collections_new_edit_new_collection_name" style="@style/collections_new_edit_text_style" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/collections_new_edit_text_layout_marginLeftRight" android:layout_marginRight="@dimen/collections_new_edit_text_layout_marginLeftRight">
+            <de.telekom.epub.ui.views.TelekomEditText android:id="@id/collections_new_edit_collection_name_input_field" android:layout_width="match_parent" android:layout_marginBottom="@dimen/collections_new_edit_text_marginBottom" android:maxLength="255" android:inputType="textCapWords|textNoSuggestions" android:textIsSelectable="false" style="@style/application_input_field_style" />
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/collections_new_edit_cancel_button" android:layout_width="match_parent" android:layout_marginRight="@dimen/space_boarder_l" android:text="@string/dialog_cancel" android:layout_weight="1.0" style="@style/application_button_style" />
+                <de.telekom.epub.ui.views.TelekomButton android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/collections_new_edit_create_button" android:layout_width="match_parent" android:layout_height="@dimen/application_button_height" android:layout_marginLeft="@dimen/space_boarder_l" android:text="@string/application_button_apply" android:layout_weight="1.0" style="@style/application_button_first_choice_style" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

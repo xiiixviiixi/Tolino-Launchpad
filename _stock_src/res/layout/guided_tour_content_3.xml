@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/guided_tour_image_3" android:layout_width="match_parent" android:layout_height="@dimen/guided_tour_activity_image_height" style="@style/guided_tour_image_style"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/guided_tour_content3_text1_marginTop" android:layout_marginStart="@dimen/global_padding">
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content3_text1_title" style="@style/guided_tour_text_style_header" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginRight="@dimen/guided_tour_content3_marginRight" android:text="@string/guided_tour_content_3_text_2" style="@style/guided_tour_text_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/guided_tour_content_3_text_1" style="@style/guided_tour_text_style" />
+    </LinearLayout>
+</LinearLayout>

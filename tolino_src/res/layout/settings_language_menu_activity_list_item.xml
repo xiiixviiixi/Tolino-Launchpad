@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <de.telekom.epub.ui.views.TelekomRadioButton android:layout_gravity="center_vertical" android:id="@id/settings_language_menu_activity_list_item_checkbox" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/global_padding" android:layout_marginRight="@dimen/settings_language_menu_activity_list_item_checkbox_marginRight" android:checked="false" />
+    <de.telekom.epub.ui.views.TelekomTextView android:gravity="left|center" android:id="@id/settings_language_menu_activity_list_item_first_text" android:layout_width="match_parent" android:layout_height="match_parent" style="@style/application_content_list_item_second_text_style" />
+</LinearLayout>

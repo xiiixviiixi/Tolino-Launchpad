@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:focusable="false" android:focusableInTouchMode="false" android:clickable="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:gravity="center_vertical" android:id="@id/bookname_item" android:background="#ffffff" android:paddingLeft="20.0dp" android:layout_width="match_parent" android:layout_height="48.0dp" android:textIsSelectable="false" />
+</LinearLayout>

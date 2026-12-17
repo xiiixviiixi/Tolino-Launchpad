@@ -1,0 +1,11 @@
+# Scan the project root files only. Ignore all subfolders.
+_dx
+_fw
+_msg_src
+_pe_src
+_res_v2_backup
+_stock_src
+assets
+build_tmp
+tolino_src
+tools

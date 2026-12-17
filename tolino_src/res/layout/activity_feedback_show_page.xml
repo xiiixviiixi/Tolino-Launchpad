@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/activity_feedback_show_page" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:background="@drawable/application_head_menu_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/application_main_menu_slimtop_button_x" android:background="@drawable/close_big_default" android:padding="1.0dp" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:layout_marginStart="@dimen/application_head_menu_button_bar_paddingLeft" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:id="@id/feedback_show_lastpage_title" android:layout_width="match_parent" android:layout_height="@dimen/application_head_menu_button_height" android:layout_marginStart="@dimen/application_head_menu_text_paddingLeft" style="@style/application_head_menu_headline_text_style" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="@dimen/space_boarder_m" android:layout_marginTop="@dimen/space_boarder_m" android:layout_marginRight="@dimen/space_boarder_m" android:layout_marginBottom="@dimen/space_boarder_m">
+        <ImageView android:id="@id/feedback_show_last_page_image" android:background="@drawable/application_border" android:padding="1.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/settings_menu_activity" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/menu_skoti_discover" android:background="@drawable/application_list_item_background" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height_menu" android:paddingStart="@dimen/menu_list_item_icon_padding_correction_left">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/skoti_lib_discover" android:layout_weight="1.0" android:layout_marginStart="@dimen/menu_list_item_icon_padding_correction_left" style="@style/application_menu_item_text_firstline_style" />
+        <ImageView android:layout_width="@dimen/application_head_menu_icon_button_img_width" android:layout_height="@dimen/application_head_menu_icon_button_img_height" android:src="@drawable/icv_arrow_right" android:layout_marginStart="@dimen/application_head_menu_arrow_img_margin_start" android:layout_marginEnd="@dimen/application_head_menu_arrow_img_margin_end" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/menu_skoti_read" android:background="@drawable/application_list_item_background" android:layout_width="match_parent" android:layout_height="@dimen/settings_list_item_height_menu" android:paddingStart="@dimen/menu_list_item_icon_padding_correction_left">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center_vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/skoti_lib_read" android:layout_weight="1.0" android:layout_marginStart="@dimen/menu_list_item_icon_padding_correction_left" style="@style/application_menu_item_text_firstline_style" />
+        <ImageView android:layout_width="@dimen/application_head_menu_icon_button_img_width" android:layout_height="@dimen/application_head_menu_icon_button_img_height" android:src="@drawable/icv_arrow_right" android:layout_marginStart="@dimen/application_head_menu_arrow_img_margin_start" android:layout_marginEnd="@dimen/application_head_menu_arrow_img_margin_end" />
+    </LinearLayout>
+</LinearLayout>

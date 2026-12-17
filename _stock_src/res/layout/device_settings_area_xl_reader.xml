@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/global_padding" android:paddingTop="@dimen/settings_device_settings_activity_marginTop" android:paddingRight="@dimen/global_padding" android:layout_width="match_parent" android:layout_height="@dimen/settings_device_settings_activity_view_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:id="@id/light_gesture_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/settings_device_settings_activity_marginTop" android:paddingRight="@dimen/settings_device_settings_activity_tap2flip_radio_area_text_paddingRight" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_device_settings_activity_xlreader_headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity_xlreader_title" style="@style/settings_device_info_activity_section_headline_text_style" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/settings_device_settings_activity_xlreader_detail_text" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/settings_device_settings_activity_xlreader_detail" style="@style/settings_device_settings_activity_detail_text_style" />
+        </LinearLayout>
+        <de.telekom.epub.ui.views.TelekomSwitchButton android:id="@id/settings_device_settings_activity_xlreader_radio_area_switch_on_off" android:layout_width="@dimen/application_button_switch_width" android:layout_height="@dimen/application_head_menu_button_height" android:layout_marginTop="4.0dp" />
+    </LinearLayout>
+</LinearLayout>

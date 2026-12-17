@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/application_background_base" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/space_boarder_m" android:paddingRight="@dimen/space_boarder_m" android:layout_width="match_parent" android:layout_height="@dimen/recommendation_in_readerview_recommendation_header">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_s" android:layout_marginBottom="@dimen/space_boarder_3xs">
+            <Button android:layout_gravity="center" android:id="@id/recos_close_button" android:background="@drawable/icv_close_big" android:layout_width="@dimen/recommendation_in_readerview_headline_text_size" android:layout_height="@dimen/recommendation_in_readerview_headline_text_size" android:layout_marginStart="@dimen/space_boarder_s" android:layout_marginEnd="@dimen/space_boarder_m" />
+            <de.telekom.epub.ui.views.TelekomTextView android:id="@id/recommendation_in_readerview_header_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recommendation_in_readerview_recommendation_header_title" style="@style/recommendation_in_readerview_header_text_style" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <de.telekom.epub.ui.views.GridCoverImageView android:layout_gravity="center" android:id="@id/product_detail_view_cover" android:layout_width="@dimen/reco_curr_book_with" android:layout_height="@dimen/reco_curr_book_height" style="@style/application_grid_cover_image_style_middle" />
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <de.telekom.epub.ui.views.TelekomTextView android:textSize="18.0sp" android:textColor="#000" android:layout_gravity="top" android:id="@id/recos_curr_book_descr_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_xs" android:text="@string/recos_curr_book_descr" android:layout_marginStart="@dimen/space_boarder_xs" />
+                <de.telekom.epub.ui.views.TelekomTextView android:textStyle="bold" android:gravity="center" android:layout_gravity="end" android:id="@id/recos_sample_buy_full_book" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/round_button_height_big" android:layout_marginTop="@dimen/space_boarder_xs" android:text="@string/recos_buy_btn" style="@style/application_round_button_full_bg_style" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_boarder_xxs">
+            <de.telekom.epub.ui.views.TelekomCheckBox android:id="@id/mark_as_read_checkbox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/checkBox_marginRight_pinLock" />
+            <de.telekom.epub.ui.views.TelekomTextView android:textSize="18.0sp" android:layout_gravity="center" android:id="@id/mark_as_read_tv" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/recos_mark_as_read" android:textAllCaps="true" android:paddingStart="0.0dp" android:paddingEnd="@dimen/space_boarder_bu" style="@style/application_dialog_headline_text_style" />
+        </LinearLayout>
+        <de.telekom.epub.ui.views.TelekomTextView android:textSize="18.0sp" android:textColor="#000" android:id="@id/recos_mark_as_read_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recos_mark_as_read_descr" />
+    </LinearLayout>
+    <View android:background="@color/application_divider" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/recommendation_in_readerview_logo_area_height">
+        <ImageView android:layout_gravity="center_vertical" android:id="@id/recommendation_in_readerview_reseller_logo" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/home_activity_reseller_logo_height" android:scaleType="fitCenter" />
+        <de.telekom.epub.ui.views.TelekomTextView android:textSize="20.0sp" android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/recos_editor_recommends" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0">
+            <include android:id="@id/recommendation_in_readerview_recommendation1" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" layout="@layout/recommendation_in_readerview_recommendation_item" />
+            <include android:id="@id/recommendation_in_readerview_recommendation2" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" layout="@layout/recommendation_in_readerview_recommendation_item" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0">
+            <include android:id="@id/recommendation_in_readerview_recommendation3" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" layout="@layout/recommendation_in_readerview_recommendation_item" />
+            <include android:id="@id/recommendation_in_readerview_recommendation4" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" layout="@layout/recommendation_in_readerview_recommendation_item" />
+        </LinearLayout>
+    </LinearLayout>
+    <RelativeLayout android:background="#bbbbbb" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="10.0" android:layout_centerVertical="true">
+            <de.telekom.epub.ui.views.TelekomTextView android:textSize="18.0sp" android:textColor="#000" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/recos_footer_shop_descr" android:layout_weight="6.0" android:layout_marginStart="40.0dp" />
+        </LinearLayout>
+        <de.telekom.epub.ui.views.TelekomTextView android:textStyle="bold" android:gravity="center" android:id="@id/recosShopBtn" android:layout_width="wrap_content" android:layout_height="@dimen/round_button_height_big" android:layout_marginBottom="@dimen/space_boarder_xs" android:text="@string/recos_bottom_browse_shop_btn" android:layout_centerVertical="true" android:layout_marginEnd="40.0dp" android:layout_alignParentEnd="true" style="@style/application_round_button_full_bg_style" />
+    </RelativeLayout>
+</LinearLayout>

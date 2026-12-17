@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="viewer_menu_context_font_fontsize_seekbar_width">815.0dp</dimen>
+    <dimen name="viewer_menu_context_font_more_label_height">139.0dp</dimen>
+    <dimen name="viewer_menu_context_font_viewswitcher_height">426.0dp</dimen>
+    <dimen name="viewer_menu_context_font_viewswitcher_height_collapsed">396.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_font_page_2_radio_buttons_area">287.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_font_page_2_radio_buttons_size">176.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_text_width_ng">897.0dp</dimen>
+    <dimen name="viewer_menu_context_menu_text_width_ng_first_column">488.0dp</dimen>
+</resources>

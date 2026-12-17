@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/application_dialog_background" android:layout_width="@dimen/family_sharing_settings_activity_edit_dialog_width" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:paddingLeft="@dimen/global_padding_medium" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/family_sharing_settings_activity_edit_title" style="@style/family_sharing_settings_style_base" />
+        <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <com.shamanland.fonticon.FontIconView android:layout_gravity="right" android:id="@id/family_sharing_settings_activity_edit_close_button" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:layout_marginLeft="@dimen/application_head_menu_button_bar_paddingLeft" android:text="@string/ic_close_large" style="@style/iconfont" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingLeft="@dimen/global_padding_medium" android:paddingRight="@dimen/global_padding_medium" android:paddingBottom="@dimen/global_padding_medium" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@layout/family_sharing_settings_edit_owner_item" />
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/family_sharing_settings_activity_leave_family_button" android:layout_width="match_parent" android:layout_height="48.0dp">
+                <de.telekom.epub.ui.views.TelekomTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/family_sharing_settings_activity_leave_family_button" style="@style/family_sharing_settings_style_base" />
+                <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+                <com.shamanland.fonticon.FontIconView android:id="@id/family_sharing_settings_activity_user_list_item_button_overflow" android:layout_width="@dimen/application_main_menu_button_overflow_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_arrow_right_light" style="@style/family_sharing_settings_style_iconfont" />
+            </LinearLayout>
+            <View android:id="@id/family_sharing_settings_activity_user_list_item_divider" android:background="@color/application_text_subbase" android:layout_width="match_parent" android:layout_height="@dimen/application_dialog_headline_area_divider_width" android:layout_marginTop="@dimen/space_boarder_bu" android:layout_marginBottom="@dimen/space_boarder_bu" />
+            <LinearLayout android:orientation="vertical" android:id="@id/family_sharing_settings_activity_edit_members_list" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <include layout="@layout/family_sharing_settings_edit_member_list_item" />
+            </LinearLayout>
+        </LinearLayout>
+        <de.telekom.epub.ui.views.TelekomButton android:layout_gravity="right" android:id="@id/family_sharing_settings_edit_family_button_done" android:paddingLeft="@dimen/space_boarder_m" android:paddingTop="@dimen/space_boarder_xs" android:paddingRight="@dimen/space_boarder_m" android:paddingBottom="@dimen/space_boarder_xs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/application_button_done" style="@style/application_button_first_choice_style" />
+    </LinearLayout>
+</LinearLayout>

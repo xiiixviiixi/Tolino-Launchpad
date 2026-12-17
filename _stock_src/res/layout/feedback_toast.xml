@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/application_dialog_background_grey" android:layout_width="@dimen/product_detail_view_cover_width" android:layout_height="@dimen/font_size_change_button_xxxl_font_size"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="@dimen/font_size_change_button_xxxl_font_size" android:minWidth="@dimen/product_detail_view_cover_width">
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@id/feedback_info_dialog_title" android:paddingLeft="10.0dp" android:paddingRight="10.0dp" android:layout_width="wrap_content" android:layout_height="@dimen/application_input_field_height" android:text="@string/feedback_info_toast" style="@style/time_date_dialog_content_text_style" />
+    </LinearLayout>
+</LinearLayout>

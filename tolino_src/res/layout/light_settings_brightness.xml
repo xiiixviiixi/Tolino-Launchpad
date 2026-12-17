@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/light_settings_brightness_subtitle" android:padding="@dimen/global_padding_small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/application_light_margin" android:text="@string/brightness_color_title" android:layout_centerVertical="true" android:layout_marginStart="@dimen/application_light_margin" android:layout_alignParentStart="true" style="@style/device_info_light_subtitles" />
+        <de.telekom.epub.ui.views.TelekomSwitchButton android:layout_gravity="center_vertical" android:id="@id/light_settings_light_on_off_switch" android:layout_width="@dimen/application_button_switch_width" android:layout_height="@dimen/application_head_menu_button_height" android:button="@null" android:layout_centerInParent="true" android:layout_marginEnd="@dimen/space_boarder_s" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <SeekBar android:id="@id/light_settings_brightness_seekbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/application_light_slider_margin" android:paddingStart="@dimen/global_padding" android:paddingEnd="@dimen/global_padding" style="@style/application_seekbar_bar_style" />
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/application_light_margin" android:layout_marginEnd="@dimen/application_light_margin">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/light_settings_reduce_brightness" android:padding="@dimen/space_boarder_xs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity_brightness_color_dark" android:layout_centerInParent="true" android:layout_alignParentStart="true" style="@style/application_slider_light_textbutton_style" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/light_settings_increase_brightness" android:padding="@dimen/space_boarder_xs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_device_settings_activity_brightness_color_bright" android:layout_centerInParent="true" android:layout_alignParentEnd="true" style="@style/application_slider_light_textbutton_style" />
+    </RelativeLayout>
+</LinearLayout>

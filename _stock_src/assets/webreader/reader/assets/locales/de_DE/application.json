@@ -1,0 +1,126 @@
+{
+  "__MISSING_TRANSLATION__":
+    "__NO_TRANSLATION_AVAILABLE__",
+
+  "Add":
+    "Hinzufügen",
+  "Add note":
+    "Notiz hinzufügen",
+  "Add text note":
+    "Notiz erstellen",
+
+  "Background":
+    "Hintergrund",
+  "Buy now":
+    "Jetzt kaufen",
+
+  "Cancel":
+    "Abbrechen",
+  "Clear search history":
+    "Suchverlauf löschen",
+  "Close full-text search":
+    "Volltextsuche schließen",
+  "Close title":
+    "Titel schließen",
+
+  "Default":
+    "Verlagsschrift",
+  "Default settings":
+    "Verlagsstandard",
+  "Do not show this message again":
+    "Diesen Dialog nicht mehr anzeigen",
+  "Do you really want to open {{url}}?":
+    "Wollen Sie wirklich die externe Ver\u00adknüpfung {{url}} öffnen?",
+
+  "Edit text note":
+    "Notiz bearbeiten",
+  "Enter search term":
+    "Suchbegriff eingeben",
+  "Error":
+    "Hinweis",
+
+  "Font":
+    "Schrift",
+  "Font family":
+    "Schriftart",
+  "Font size":
+    "Schriftgröße",
+  "Fonts":
+    "Schriftart",
+
+  "Go back to page":
+    "Zurück zur Seite",
+
+  "Justification":
+    "Textausrichtung",
+
+  "Layout":
+    "Layout",
+  "Line height":
+    "Zeilenabstand",
+  "Line spacing":
+    "Zeilenabstand",
+  "List of annotations":
+    "Notizverzeichnis",
+
+  "Margins":
+    "Ränder",
+  "Mark text":
+    "Textstelle markieren",
+  "Match":
+    "Treffer",
+
+  "No matches":
+    "Kein Treffer",
+  "Note":
+    "Hinweis",
+
+  "of":
+    "von",
+  "OK":
+    "OK",
+  "Once you have set a bookmark, marked a spot in the text, or added a note, it will be listed here":
+    "Sobald Sie Lesezeichen gesetzt, Stellen im Text markiert oder Notizen hinzugefügt haben, werden diese hier aufgelistet.",
+  "Open external link":
+    "Externe Verknüpfung öffnen",
+  "Open link":
+    "Verknüpfung öffnen",
+  "Opening not possible":
+    "Öffnen nicht möglich",
+
+  "Page transitions":
+    "Seitenwechsel",
+  "Pages remaining in chapter":
+    "Verbleibende Seiten im Kapitel",
+  "Please enter at least three characters to display relevant search results":
+    "Bitte geben Sie mindestens drei Zeichen ein, um relevante Suchergebnisse im Buch zu erhalten",
+  "Publishers default":
+    "Verlagsstandard",
+  "Publishers font":
+    "Verlagsschrift",
+
+  "Reading mode":
+    "Lesemodus",
+  "Reading settings":
+    "Texteinstellungen",
+  "Remove text mark":
+    "Markierung löschen",
+
+  "Save":
+    "Speichern",
+
+  "Table of contents":
+    "Inhaltsverzeichnis",
+  "The content is corrupt or uses an unsupported digital rights management eg Adobe DRM For DRM titles please use a third party app like Adobe Digital Editions":
+    "Der Inhalt ist beschädigt oder mit einem nicht unterstützten Kopierschutz (Adobe DRM) versehen. Nutzen Sie bei kopiergeschützten Titeln z.B. die Onleihe-App oder Adobe Digital Editions.",
+  "Text align":
+    "Textausrichtung",
+  "Text alignment":
+    "Textausrichtung",
+  "There are no entries in your notes directory":
+    "Es gibt keine Einträge in Ihrem Notizverzeichnis.",
+  "To footnote":
+    "Zur Fußnote",
+  "Turn pages with volume keys":
+    "Blättern mit Lautstärketasten"
+}

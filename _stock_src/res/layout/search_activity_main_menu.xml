@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/search_activity_head_menu_background" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/application_head_menu_button_bar_paddingLeft" android:paddingRight="@dimen/application_head_menu_button_bar_paddingRight" android:layout_width="match_parent" android:layout_height="@dimen/application_head_menu_height">
+        <com.shamanland.fonticon.FontIconView android:id="@id/search_activity_main_menu_button_cancel" android:layout_width="@dimen/application_head_menu_icon_button_width" android:layout_height="@dimen/application_head_menu_button_height" android:text="@string/ic_back" style="@style/iconfont" />
+        <include layout="@layout/application_search_input" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/tab_area_height">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/search_activity_local_search" android:paddingBottom="@dimen/space_boarder_xxs" android:text="@string/search_activity_my_library" style="@style/tab" />
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/search_activity_shop_search" android:paddingBottom="@dimen/space_boarder_xxs" android:text="@string/search_activity_shop" style="@style/tab" />
+    </LinearLayout>
+    <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="1.0px" />
+</LinearLayout>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="application_dialog_headline_text_style" parent="@style/base_double_line_text_style">
+        <item name="android:textSize">@dimen/text_size_26</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="base_double_line_text_style">
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:lines">2</item>
+        <item name="android:singleLine">false</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="collections_new_edit_text_style" parent="@style/base_single_line_text_style">
+        <item name="android:textSize">@dimen/text_size_20</item>
+    </style>
+    <style name="family_sharing_settings_style_base">
+        <item name="android:textSize">19.0sp</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="family_sharing_settings_style_circle" parent="@style/family_sharing_settings_style_base">
+        <item name="android:textSize">15.0sp</item>
+    </style>
+    <style name="family_sharing_settings_style_large" parent="@style/family_sharing_settings_style_base">
+        <item name="android:textSize">24.0sp</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="family_sharing_setup_style_base">
+        <item name="android:textSize">20.0sp</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="family_sharing_setup_style_large" parent="@style/family_sharing_setup_style_base">
+        <item name="android:textSize">28.0sp</item>
+    </style>
+    <style name="home_activity_button_text_style" parent="@style/base_single_line_text_style">
+        <item name="android:textSize">25.0sp</item>
+    </style>
+    <style name="product_detail_view_abstract_text_style">
+        <item name="android:textSize">@dimen/text_size_14</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:singleLine">false</item>
+    </style>
+    <style name="product_detail_view_additional_multi_line_text_style">
+        <item name="android:textSize">@dimen/text_size_14</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">6</item>
+        <item name="android:singleLine">false</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="product_detail_view_additional_text_headline_style" parent="@style/product_detail_view_author_text_style">
+        <item name="android:textSize">@dimen/text_size_14</item>
+        <item name="telekom_typeface">fira_hal</item>
+    </style>
+    <style name="product_detail_view_additional_text_style" parent="@style/product_detail_view_author_text_style">
+        <item name="android:textSize">@dimen/text_size_14</item>
+    </style>
+    <style name="product_detail_view_title_text_style">
+        <item name="android:textSize">@dimen/text_size_31</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:singleLine">false</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="settings_account_handshake_headline">
+        <item name="android:textSize">@dimen/text_size_23</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:gravity">center</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="settings_account_handshake_text">
+        <item name="android:textSize">@dimen/text_size_20</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:paddingLeft">@dimen/global_padding</item>
+        <item name="android:paddingRight">@dimen/global_padding</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="settings_adobe_account_activity_description_text_style">
+        <item name="android:textSize">@dimen/text_size_17</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="android:paddingBottom">2.0dp</item>
+        <item name="android:lineSpacingMultiplier">0.9</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="settings_adobe_account_activity_footer_text1_style">
+        <item name="android:textSize">@dimen/text_size_20</item>
+        <item name="android:textColor">@color/application_text_base</item>
+        <item name="telekom_typeface">fira_nor</item>
+    </style>
+    <style name="settings_adobe_account_activity_footer_text2_style" parent="@style/settings_adobe_account_activity_footer_text1_style">
+        <item name="android:textSize">@dimen/text_size_17</item>
+    </style>
+    <style name="settings_adobe_account_activity_footer_text3_style" parent="@style/settings_adobe_account_activity_footer_text1_style">
+        <item name="android:textSize">@dimen/text_size_17</item>
+        <item name="telekom_typeface">fira_hal</item>
+    </style>
+    <style name="settings_adobe_account_activity_footer_text4_style" parent="@style/settings_adobe_account_activity_footer_text1_style">
+        <item name="android:textSize">@dimen/text_size_17</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+</resources>

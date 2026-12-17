@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer-array name="font_sizes_for_dialog">
+        <item>21</item>
+        <item>21</item>
+        <item>22</item>
+        <item>20</item>
+        <item>24</item>
+        <item>24</item>
+        <item>24</item>
+        <item>22</item>
+    </integer-array>
+    <integer-array name="font_sizes_for_dialog_label">
+        <item>16</item>
+        <item>16</item>
+        <item>17</item>
+        <item>15</item>
+        <item>19</item>
+        <item>19</item>
+        <item>19</item>
+        <item>17</item>
+    </integer-array>
+    <integer-array name="publisher_fontsize">
+        <item>26</item>
+        <item>31</item>
+        <item>38</item>
+        <item>43</item>
+        <item>48</item>
+        <item>56</item>
+        <item>64</item>
+        <item>73</item>
+        <item>82</item>
+        <item>92</item>
+        <item>102</item>
+    </integer-array>
+</resources>

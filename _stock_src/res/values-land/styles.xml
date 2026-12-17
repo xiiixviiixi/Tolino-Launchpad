@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="recommendation_in_readerview_recommendation_title_text_style_main" parent="@style/recommendation_in_readerview_recommendation_title_text_style">
+        <item name="android:maxLines">2</item>
+        <item name="android:lines">2</item>
+    </style>
+</resources>

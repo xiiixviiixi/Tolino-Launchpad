@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/full_white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/ic_family_sharing_settings_activity_your_family" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="120.0dp" />
+    <de.telekom.epub.ui.views.TelekomTextView android:text="@string/progress_dialog_not_cancelable_message" style="@style/family_sharing_setup_style_large" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding" />
+    <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="@dimen/global_padding" />
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+</LinearLayout>

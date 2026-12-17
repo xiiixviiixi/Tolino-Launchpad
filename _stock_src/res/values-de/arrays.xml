@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_activity_activation_area_message_array">
+        <item>Deine digitale Bibliothek immer dabei auf Deinem ${PRODUCT_NAME}</item>
+        <item>Alle Deine Titel kostenlos in der ${CLOUD_NAME} sichern</item>
+        <item>Titel auf Deinem ${PRODUCT_NAME} kaufen und sofort lesen</item>
+        <item>Viele Leseproben sind für Dich gratis abrufbar</item>
+    </string-array>
+    <string-array name="settings_account_change_user_activity_info_area_message_array">
+        <item>Deine persönlichen Einstellungen</item>
+        <item>Deine erstellten Sammlungen</item>
+        <item>Nicht in der ${CLOUD_NAME} gespeicherte Titel</item>
+    </string-array>
+    <string-array name="wifi_ip_settings">
+        <item>DHCP</item>
+        <item>Statisch</item>
+    </string-array>
+    <string-array name="wifi_network_setup">
+        <item>Aus</item>
+        <item>Push-Taste</item>
+        <item>PIN von Zugangspunkt</item>
+        <item>PIN von diesem Gerät</item>
+    </string-array>
+    <string-array name="wifi_proxy_settings">
+        <item>Keiner</item>
+        <item>Manuell</item>
+    </string-array>
+    <string-array name="wifi_security">
+        <item>keine</item>
+        <item>WEP</item>
+        <item>WPA/WPA2 PSK</item>
+        <item>802.1x EAP</item>
+    </string-array>
+    <string-array name="wifi_signal">
+        <item>Schlecht</item>
+        <item>Mittel</item>
+        <item>Gut</item>
+        <item>Sehr Gut</item>
+        <item>Exzellent</item>
+    </string-array>
+</resources>
