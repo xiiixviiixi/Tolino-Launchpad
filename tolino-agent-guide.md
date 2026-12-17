@@ -158,7 +158,7 @@ Then run `bash _setup.sh` to start the launcher and complete the language and WL
 1. **Dynamic Resource Lookup**: new helper classes resolve newly added views/icons with `Resources.getIdentifier(name, "id" | "drawable" | "string", packageName)` because numeric `0x7f...` IDs shift on rebuild.
 2. **Safe View Removal**: stock activities call `findViewById(...)` and setters without null checks. Keep legacy IDs in XML at `0.0dp` + `visibility="gone"` (e.g. `home_to_the_library_text`, `menu_activity_shop_button`, `menu_activity_skoti_button`, `home_activity_app_area_bottom_part`, `menu_activity_browser_button`).
 3. **2:3 Bento Math**: small book `96×144 dp`; right column `202 dp` wide (`2×96 + 10`), top-right `202×303`, bottom-right pair `96×144`; right column height `303 + 12 + 144 = 459`; left hero `306×459`; grid `522×459`.
-4. **Same-Process Recovery**: catch at `Thread.setDefaultUncaughtExceptionHandler`, restart the activity with `NEW_TASK | CLEAR_TASK` flags, then call `Looper.loop()` again inside a catch loop. Persist any toast/dialog text before restarting the activity.
+4. **Same-Process Recovery**: catch at `Thread.setDefaultUncaughtExceptionHandler`, restart the activity with `NEW_TASK | RESET_TASK_IF_NEEDED | CLEAR_TASK` flags (`0x10208000`), then call `Looper.loop()` again inside a catch loop. Persist any toast/dialog text before restarting the activity.
 5. **Smali Branch Sense**: `if-eqz` branches on zero/null; `if-nez` branches on non-zero/non-null. Many early bugs came from inverted guards (`if-nez` used as "bail out if null"). Check every guard and every `if-ne`/`if-eq` dispatch when adding code.
 
 ---

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start the launcher and complete the first-run flow (language, WLAN skip, tour).
+# Start the launcher and complete the first-run flow (language, WLAN skip).
 cd "X:/Documents/The Standard Software Company/Tolino/Launcher" || exit 1
 export MSYS2_ARG_CONV_EXCL='*'
 

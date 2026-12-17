@@ -24,7 +24,7 @@ adb install TolinoLaunchpad.apk
 
 A clean install wipes app data, including the launcher login and settings. The first start shows the setup steps (language and WLAN skip). Log in to Thalia to use cloud books.
 
-After the first start, press Home and pick Tolino Launchpad as the home app.
+After the first start, press Home and pick the launcher entry as the home app. It shows as `tolino` in the default locale, or `Tolino Custom` with the German locale.
 
 The release APK is signed with the project key. A build signed with a different key needs an uninstall before install.
 
@@ -33,7 +33,7 @@ The release APK is signed with the project key. A build signed with a different 
 - **Home screen:** 3-page bento grid of up to 12 book covers with a fixed 2:3 aspect ratio, page dots, a library shortcut, and a full-height app drawer for user-installed apps.
 - **Bottom navigation:** five tabs: Home, Notes, Apps, Library, and Menu.
 - **Notes:** in-launcher notes with text, checklists, and drawings. Notes are stored on the device in `notes.dat`.
-- **Apps:** grid of installed apps, without system apps.
+- **Apps:** grid of installed apps, without system apps (the built-in browser is also listed).
 - **Library:** opens the stock My Books page. A Local/Cloud toggle filters books, authors, and collections by local or cloud content, and updates the counts.
 - **Menu:** in-launcher page with WiFi and flight mode, battery and memory info, Settings, My accounts, Information, and Files. Stock shop, Skoobe, and browser rows are hidden.
 - **Files:** file manager for `/sdcard` and `/storage/sdcard1`. Supports list and grid view, opening files, copy, move, and delete.
