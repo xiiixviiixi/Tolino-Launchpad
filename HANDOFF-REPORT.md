@@ -1,5 +1,7 @@
 # Handoff Report — Tolino Custom Launcher (session on Linux box)
 
+> **Historical notes (Dec 2026).** Some commands and feature notes here are stale. See `README.md`, `AGENTS.md`, and `tolino-agent-guide.md` for the current build, signing, and feature status.
+
 Continue this work from the **Windows machine** (this Linux box has no java/adb; bundled tools are Windows .exe).
 
 ## Project layout

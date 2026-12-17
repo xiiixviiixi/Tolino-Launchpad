@@ -1,166 +1,186 @@
-# Tolino Custom Launcher (`com.tsswco.tolinolauncher`) — Engineering Report & Agent Guide
+# Tolino Launchpad (`com.tsswco.tolinolauncher`) — Engineering Report & Agent Guide
 
 **Target Device:** Tolino Page 2 (Android 4.4.2 KitKat / API 19, `armeabi-v7a`, `758×1024`, `212dpi` / `~1.33` density)  
 **Source APK:** `TolinoStock.apk` (stock `de.telekom.epub`)  
-**Output APK:** `TolinoLaunchpad_aligned.apk` (`com.tsswco.tolinolauncher`, label `"Tolino Custom"`)  
-**Workspace:** `x:\Documents\The Standard Software Company\Tolino\Launcher\`
+**Output APK:** `TolinoLaunchpad_aligned.apk` (`com.tsswco.tolinolauncher`, version `16.2.2`, versionCode `36`)  
+**Repository:** <https://github.com/xiiixviiixi/Tolino-Launchpad> (branch `main`, release `v16.2.2`)  
+**Last updated:** 2026-12-17
 
 ---
 
-## 1. Tools & Environment Used
+## 1. Tools & Environment
 
 | Tool | Location / Version | Purpose |
 | :--- | :--- | :--- |
-| **Portable OpenJDK 17** | `tools\jdk\jdk-17.0.21.1+2\bin\java.exe` (`keytool.exe`) | Runs `apktool.jar`, `apksigner.jar`, and keystore generation |
-| **Apktool** | `tools\apktool.jar` (v3.0.3) | Decompiles `TolinoStock.apk` to `tolino_src\` and rebuilds `TolinoLaunchpad_unsigned.apk` via `aapt2` |
-| **Android Build-Tools 34** | `tools\build-tools\android-14\zipalign.exe` | 4-byte aligns APK entries (`-f 4`) before signing |
-| **apksigner** | `tools\build-tools\android-14\lib\apksigner.jar` | Signs APK with **v1 JAR signing only** (`--v1-signing-enabled true --v2-signing-enabled false --min-sdk-version 19`) |
-| **Keystore** | `tolino_custom.jks` (alias `tolino`, pass `tolino1234`) | Release/custom signing key for `com.tsswco.tolinolauncher` |
-| **ADB** | `adb.exe` (Google Platform Tools in PATH) | Installs APK (`adb install -r`), launches activities, runs `uiautomator`, inspects `dumpsys` and `logcat` |
-| **UI Automator** | `adb shell uiautomator dump` | Verifies exact pixel bounds, text values, and visibility states on the E-Ink display |
-| **PowerShell + .NET `System.Drawing`** | Windows PowerShell 5.1 | Generates crisp 96×96 monochrome PNG icons (`ic_app_drawer.png`, `ic_app_drawer_close.png`, `ic_library.png`) |
+| **Portable OpenJDK 17** | `tools\jdk17\jdk-17.0.21.1+2\bin\java.exe` (also copied at `tools\jdk\...`) | Runs `apktool.jar` |
+| **Apktool** | `tools\apktool.jar` (v3.0.3) | Rebuilds `tolino_src\` into `TolinoLaunchpad_unsigned.apk` via `aapt2` |
+| **Android Build-Tools 34** | `tools\build-tools\android-14\` | `zipalign.exe` (4-byte alignment) and `apksigner.bat` |
+| **Keystore** | `tolino_custom.jks` (alias `tolino`; not in the repo) | Signing key for `com.tsswco.tolinolauncher`; password is in `_sign.ps1` |
+| **ADB** | `adb.exe` (Google Platform Tools in PATH) | Install, launch, `uiautomator`, `dumpsys`, `logcat` |
+| **PowerShell + Git Bash** | Windows PowerShell 5.1, Git Bash | Runs build/sign scripts |
+| **Tools folder** | `tools\` | Local only and gitignored; the repo does not include JDK/apktool/build-tools |
 
 ---
 
 ## 2. Build, Sign & Install Pipeline
 
-Always run this exact sequence from the workspace root (`x:\Documents\The Standard Software Company\Tolino\Launcher\`):
+Preferred path from the workspace root (`X:\Documents\The Standard Software Company\Tolino\Launcher\`):
 
-```powershell
-# 1. Clean stale build output if any previous build failed or was interrupted
-if (Test-Path "tolino_src\build") { Remove-Item -Recurse -Force "tolino_src\build" }
-
-# 2. Rebuild APK with apktool
-& ".\tools\jdk\jdk-17.0.21.1+2\bin\java.exe" -jar ".\tools\apktool.jar" b tolino_src -o TolinoLaunchpad_unsigned.apk
-
-# 3. Zipalign (4-byte alignment)
-& ".\tools\build-tools\android-14\zipalign.exe" -f 4 TolinoLaunchpad_unsigned.apk TolinoLaunchpad_aligned.apk
-
-# 4. Sign with v1 JAR signing (required for Android 4.4.2 KitKat)
-& ".\tools\jdk\jdk-17.0.21.1+2\bin\java.exe" -jar ".\tools\build-tools\android-14\lib\apksigner.jar" sign `
-  --ks tolino_custom.jks --ks-key-alias tolino `
-  --ks-pass pass:tolino1234 --key-pass pass:tolino1234 `
-  --v1-signing-enabled true --v2-signing-enabled false --min-sdk-version 19 `
-  --out TolinoLaunchpad_aligned.apk TolinoLaunchpad_aligned.apk
-
-# 5. Install on connected Tolino Page 2
-adb install -r TolinoLaunchpad_aligned.apk
+```bash
+bash _deploy.sh
 ```
 
+`_deploy.sh` does this sequence and stops on the first failure:
+
+1. Removes `tolino_src/build`.
+2. Builds with `tools/jdk17/.../java.exe -jar tools/apktool.jar b tolino_src -o TolinoLaunchpad_unsigned.apk` and checks the log for `Built apk into:`.
+3. Runs `unzip -tq` on the unsigned APK.
+4. Calls `_sign.ps1` to produce `TolinoLaunchpad_aligned.apk`.
+5. Checks for a `META-INF/*.RSA` entry and the `TOLINO_NAV` marker in `classes2.dex` (proves the fresh custom code is in the APK).
+6. Force-stops, uninstalls, installs the APK cleanly, and prints `DEPLOY_OK (data wiped, run _setup.sh)` on success (or an error such as `INSTALL FAILED`).
+
+Then run `bash _setup.sh` to start the launcher and complete the language and WLAN-skip steps. A clean install wipes app data and login; for cloud books, log in again.
+
+`_sign.ps1` does:
+
+```powershell
+& "$bt\zipalign.exe" -f 4 TolinoLaunchpad_unsigned.apk TolinoLaunchpad_aligned.apk
+& "$bt\apksigner.bat" sign --ks tolino_custom.jks --ks-key-alias tolino --min-sdk-version 19 TolinoLaunchpad_aligned.apk
+& "$bt\apksigner.bat" verify --min-sdk-version 19 TolinoLaunchpad_aligned.apk
+```
+
+- Signing is **in place** on `TolinoLaunchpad_aligned.apk`. If a build fails, delete any old aligned APK; `_deploy.sh` deletes it before signing.
+- Android 4.4.2 needs a **v1 (JAR) signature**. `--min-sdk-version 19` makes `apksigner` add v1 together with v2/v3, which is fine. A v2-only APK will not install on 4.4.2.
+- `adb install -r` on this device can keep the old code. `_deploy.sh` always uninstalls and installs clean.
+- Scripts contain hardcoded workspace paths (`X:/Documents/...`); update the `cd`/`Set-Location` lines if the workspace moves.
+- The keystore is not in the repo. To build a fork, use your own key and update `_sign.ps1`.
+- `_fix_build.ps1` moves API 21+ resource dirs to `_res_v2_backup/` and removes stale lines from `res/values/public.xml` when aapt2 reports `no definition for declared symbol`. `_fix_manifest.ps1` strips newer manifest attributes (`compileSdkVersion`, `appComponentFactory`, `networkSecurityConfig`, `directBootAware`).
+
 ---
 
-## 3. Report of Everything Implemented & Verified
+## 3. Report of Implemented Features
 
-### A. Side-by-Side Cloning & Android 4.4.2 Hardening
+### A. Side-by-Side Clone & Android 4.4.2 Hardening
 1. **Manifest & Package Rename (`tolino_src/AndroidManifest.xml`)**:
-   - Renamed package from `de.telekom.epub` to `com.tsswco.tolinolauncher` (with matching provider authorities/permissions so it installs alongside stock `de.telekom.epub`).
-   - Removed `android:sharedUserId="android.uid.system"` (required because third-party keys cannot use `android.uid.system`).
-   - Preserved `CATEGORY_HOME` and `CATEGORY_DEFAULT` on `de.telekom.epub.ui.activities.HomeActivity` so Android recognizes **Tolino Custom** as a home launcher.
-2. **App Labels & XML Namespaces**:
-   - Updated `application_name` to `Tolino Custom` in `res/values/strings.xml` and `res/values-de/strings.xml`.
-   - Updated 30 layout/resource XML files from `http://schemas.android.com/apk/res/de.telekom.epub` to `http://schemas.android.com/apk/res-auto`.
-3. **USB Mass Storage Startup Deadlock Fix (`tolino_src/smali_classes3/de/telekom/epub/application/EpubApplicationInitializer$1$1.smali`)**:
-   - Without `android.uid.system`, calling `disableUsbMassStorage()` throws `SecurityException`, which originally looped indefinitely on `"Please wait"`.
-   - Capped the retry loop to 2 attempts (`1s`) so `HomeActivity` launches cleanly.
-4. **Crash Logging (`tolino_src/smali/de/telekom/epub/application/EPubApplication.smali`)**:
-   - Added `TOLINO_CRASH` `Log.e` inside `uncaughtException(Thread, Throwable)` for reliable ADB diagnostics.
+   - Package changed from `de.telekom.epub` to `com.tsswco.tolinolauncher`, with matching provider authorities/permissions so it installs alongside stock `de.telekom.epub`.
+   - Removed `android:sharedUserId="android.uid.system"` (third-party keys cannot use it).
+   - Kept `CATEGORY_HOME` and `CATEGORY_DEFAULT` on `HomeActivity` so Android treats it as a home launcher.
+2. **App Labels**:
+   - Default `values/strings.xml` `application_name` is still `tolino`; `values-de/strings.xml` says `Tolino Custom`. The output APK was renamed to `TolinoLaunchpad_aligned.apk`; the in-app label was not changed.
+   - Layout/resource XML files use `http://schemas.android.com/apk/res-auto`.
+3. **USB Mass Storage Startup Deadlock Fix (`EpubApplicationInitializer$1$1.smali`)**:
+   - Without `android.uid.system`, `disableUsbMassStorage()` throws `SecurityException` and the stock retry loop ran forever on "Please wait".
+   - The loop is capped at 2 attempts (about 1 s) so `HomeActivity` starts.
+4. **Crash Logging (`EPubApplication.smali`)**:
+   - `uncaughtException(Thread, Throwable)` logs under `TOLINO_CRASH` for ADB diagnostics.
 5. **Multi-DEX Placement (`tolino_src/smali_classes2/`)**:
-   - `classes.dex` (`smali/`) is at the 65,536 DEX method/field reference ceiling (`65539` hit if new classes are added there).
-   - Placed all new helper classes (`CustomLauncherHelper.smali`, `CustomLauncherHelper$AppClickListener.smali`, `CustomLauncherHelper$AppDrawerClickListener.smali`, `CustomLauncherHelper$DotClickListener.smali`, `CustomLauncherHelper$ScrollClickListener.smali`) in `tolino_src/smali_classes2/`.
+   - `classes.dex` (`smali/`) is at the 65,536 method/field reference limit.
+   - All new helper classes live in `tolino_src/smali_classes2/de/telekom/epub/ui/activities/`: `CustomLauncherHelper` and its `$*` inner listeners, `NavItem`, `AppsPage`, `NotesPage`, `NoteDrawView`, `FilesPage`, `MenuPage`, `ChromePage`, `CrashGuard`, `HomeHiddenHelper`, `HeadIcons`, `LightButton`, `LauncherNav`, `ReaderChrome`, `ReaderFastOpen`, and their inner classes.
 
----
+### B. Home Screen (3-Page 2:3 Bento Grid, Bottom Bar, App Drawer)
+1. **Header**: the family-sharing header button stays hidden. The stock Thalia store shelf (`home_activity_app_area_bottom_part`) is hidden in `home_activity.xml`.
+2. **Bento grid**:
+   - `DbHelper.selectDeliverablesForHomescreen` queries up to 12 books (3 pages × 4).
+   - `HomeActivity` cover init/swipe code calls `CustomLauncherHelper` (`filterBooksForPage`, `setBentoPage`, `navigateBentoPage`, `fixMissingCover`).
+   - `home_activity_bento_grid` is centered with fixed 2:3 dp sizes:
+     - Left hero (`home_activity_app_area_last_read_cover`): `306×459 dp` (verified `405×608 px`, ratio `0.6661`)
+     - Top-right (`home_activity_app_area_first_cover`): `202×303 dp` (verified `268×401 px`, ratio `0.6683`)
+     - Bottom-right pair (`home_activity_app_area_second_cover`, `home_activity_app_area_book4_cover`): `96×144 dp` each (verified `127×191 px`, ratio `0.6649`)
+     - Grid bounds: `[33,231][725,839]` (equal top/bottom clearance).
+3. **Bottom bar (inside the home area)**:
+   - Bottom-left page dots `home_activity_bento_dots_row` (`● ○ ○`) with `DotClickListener`.
+   - Bottom-right library shortcut `home_activity_app_area_library_button` (`ic_library.png`) opens stock `ContentActivity`; it keeps the hidden `home_to_the_library_text` view that stock code binds. Next to it is the app drawer button (`ic_app_drawer.png` / `ic_app_drawer_close.png`).
+4. **Full-height App Drawer** (`home_activity_app_drawer_page`, `ScrollView` + `TableLayout` grid):
+   - Overlays from the top of the screen down to the bottom bar.
+   - Lists user-installed/downloaded/sideloaded apps (`FLAG_SYSTEM == 0`) plus the built-in `BrowserActivity`; hides system apps.
+   - `showAppDrawer`/`closeAppDrawer` swap the drawer visibility, hide/show the dots and library button, and swap the drawer icon.
+5. **Empty home**: `setupHomeEmpty` handles the empty-library hint.
+6. **Hide items**: `HomeHiddenHelper` stores hidden books, authors, and collections in SharedPreferences, filters them out of home deliverables (`HomeActivity$AppAreaAsyncTask`), and toggles hiding from the library context menus (`ContextMenuHandlerLibraryForDeliverables/ForAuthors/ForCollections`).
 
-### B. Home Screen Redesign (3-Page 2:3 Bento Grid + Bottom Bar + Full-Page App Drawer)
-1. **Header (`tolino_src/res/layout/home_activity_main_menu.xml`, `HomeActivity.smali`)**:
-   - Kept `home_activity_main_menu_button_family_layout` hidden (`visibility="gone"` and `View.GONE`).
-   - Removed the app drawer icon from the top header (moved to bottom-right).
-2. **3-Page Bento Grid with Fixed 2:3 Aspect Ratio & Vertical Centering (`tolino_src/res/layout/home_activity_top_area.xml`)**:
-   - Removed the stock Thalia store bottom shelf (`home_activity_app_area_bottom_part` hidden at `0.0dp` in `home_activity.xml`).
-   - Configured `DbHelper.selectDeliverablesForHomescreen` (`tolino_src/smali/de/telekom/epub/persistence/db/DbHelper.smali`) to query up to `12` books (`3` pages × `4` books/page).
-   - Wired `HomeActivity.findLibraryAreaViews()`, `initLibraryCovers(List)`, `initLibraryCoverSlot(...)`, and `HomeActivity$5.smali` swipe callbacks to `CustomLauncherHelper` (`filterBooksForPage`, `setBentoPage`, `navigateBentoPage`, `fixMissingCover`).
-   - Centered `home_activity_bento_grid` vertically and horizontally (`layout_centerInParent="true"`) above the `48.0dp` bottom bar with exact **2:3** dp dimensions:
-     - Left hero (`home_activity_app_area_last_read_cover`): `306.0dp × 459.0dp` (verified `405×608 px`, `w/h = 0.6661`)
-     - Top-right (`home_activity_app_area_first_cover`): `202.0dp × 303.0dp` (verified `268×401 px`, `w/h = 0.6683`)
-     - Bottom-right pair (`home_activity_app_area_second_cover`, `home_activity_app_area_book4_cover`): `96.0dp × 144.0dp` each (verified `127×191 px`, `w/h = 0.6649`)
-     - `home_activity_bento_grid` bounds: `[33,231][725,839]` (`119px` equal top/bottom clearance between `y=112` and `y=958`).
-3. **Bottom Bar: Left Dots + Right Library & App Drawer Icons (`home_activity_top_area.xml`)**:
-   - **Bottom-Left**: `home_activity_bento_dots_row` (`● ○ ○`, `[24,958][129,1022]`) with clickable dots (`DotClickListener`).
-   - **Bottom-Right**:
-     - `home_activity_app_area_library_button` (`[609,958][673,1022]`) displaying `ic_library.png`, opening `ContentActivity` (Tolino Library) while preserving the hidden `home_to_the_library_text` `TextView` required by `HomeActivity`.
-     - `home_activity_main_menu_button_apps` (`[673,958][737,1022]`) to the right of the library button, displaying `ic_app_drawer.png`.
-4. **Full-Height App Drawer Overlay (`home_activity.xml`, `CustomLauncherHelper.smali`)**:
-   - `home_activity_app_drawer_page` (`ScrollView` + `TableLayout` `home_activity_app_drawer_grid`) overlays from the top of the screen (`y=34`, covering the header) down to `layout_marginBottom="48.0dp"` (top of the bottom bar).
-   - Filters strictly to user-installed / downloaded / sideloaded apps (`(ApplicationInfo.flags & FLAG_SYSTEM) == 0`) plus the built-in `BrowserActivity`, excluding system apps (`Settings`, `MsgE 6`, `PowerEnhancer`, etc.).
-   - Verified `showAppDrawer` / `closeAppDrawer` toggle:
-     - When open: `home_activity_app_drawer_page` is `VISIBLE` (`[0,34][758,929]`), `home_activity_bento_dots_row` and `home_activity_app_area_library_button` are `GONE`, and the drawer button icon swaps to `ic_app_drawer_close.png`.
-     - When closed: drawer is `GONE`, dots and library button are `VISIBLE`, and the icon restores to `ic_app_drawer.png`.
+### B2. Local / Cloud Mode
+- Static flag `CustomLauncherHelper.showCloudBooks` (`false` = Local, the default).
+- `filterLibraryDeliverables`: Local keeps `hasLocalContent()`; Cloud keeps `isInCloud()`.
+- `filterAuthors` and `filterCollections` filter their lists and recompute counts from the filtered books (keep the unknown-author row).
+- Toggle buttons: `content_main_menu_button_local_cloud` (`application_main_menu.xml`) and `home_activity_main_menu_button_local_cloud` (`home_activity_main_menu.xml`), with `ic_cloud_mode.png` / `ic_local_mode.png`.
+- Wired in `onResume` of `ContentActivity`, `AuthorsActivity`, `CollectionsOverviewActivity`, `AuthorContentActivity`, `CollectionContentActivity` (`setupLibraryLocalCloudToggle`), and through `setupAppBar` (`setupHomeLocalCloudToggle`).
+- `CustomLauncherHelper$LocalCloudClickListener` flips the flag, logs `TOLINO_MODE:click`, and calls `refreshForModeChange` to reload the current page. Its toast branch must use `if-nez` to pick the cloud label (it was inverted once and showed the wrong label).
+- Verified on device (final APK, 2026-12-17): Home local/cloud counts, Library Titles/Authors/Collections filters, and toggle round-trips work with the same process and no crash logs.
 
----
-
-### C. Settings / Menu Page Updates (`menu_activity.xml`, `MenuActivity.smali`)
-1. **Header Divider & Clean WLAN/Flight Mode Section**:
-   - Restored `android:background="@drawable/application_head_menu_background"` on the header bar so the hairline divider below the menu header is visible.
-   - Kept `@color/application_background_base` on `menu_activity_area_wifi_state` (`168.0dp` height) and added `@style/divider_secondary` dividers around the Battery/Memory section.
-2. **Removed Thalia Shop & Skoobe Buttons**:
-   - Set `menu_activity_shop_button` and `menu_activity_skoti_button` to `visibility="gone"` in `menu_activity.xml` and forced `View.GONE` (`0x8`) in `MenuActivity.smali` so runtime state checks never re-enable them.
-3. **Battery & Internal Memory Section**:
-   - Copied `device_info_activity_middleSection` (`176.0dp` height, two columns with `divider_secondary_vertical`) from `device_info_activity.xml` directly below `menu_activity_area_wifi_state`.
-   - Implemented `CustomLauncherHelper.initMenuBatteryAndMemory(Activity)` + `getBatteryIconRes(int)` in `smali_classes2/` and hooked it into `MenuActivity.onResume()`.
-   - Verified live values on device: `Battery:` (`100 %` + rotated icon), `Internal memory:` (`297.5 MB used`, `5.5 GB free`, `5.8 GB in total` at `[420,490][561,531]`), and all 4 menu rows (`Browser`..`Information and help`) visible with zero crashes.
-4. **Menu runs inside the launcher (2026-12-13)**:
-   - The Menu tab no longer starts `MenuActivity`. `CustomLauncherHelper.showPage` page 4 calls `MenuPage.show(Activity)`, which inflates `menu_activity.xml` into `home_activity_content_area` with `FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)`. The launcher header and bottom nav stay visible; `MenuPage.hide()` removes the page on tab switch.
-   - Helper classes in `smali_classes2/`: `MenuPage`, `MenuPage$Click`, `MenuPage$Switch`.
-   - The stock menu header row (back arrow, "Menu" title) is hidden. The stock "Setup now" / "Log in now" button moved to the My accounts page: `CustomLauncherHelper.initAccountLoginButton(Activity)` shows `account_menu_activity_login_button` with the stock label and wires `CustomLauncherHelper$LoginSetupClickListener` (setup flow while the config is missing, login flow afterwards). Hooked into `AccountMenuActivity.onCreate/onResume` after stock `initViewVisibility()`.
-   - `menu_activity_browser_button` is `visibility="gone"` + `0.0dp`: Web browser row removed.
-   - The page root is opaque and clickable so taps on empty areas cannot reach the bookshelf below.
-5. **Library runs inside the launcher (2026-12-14)**: `NavItem` maps `nav_library` -> page 3 (nav order: Home 0, Library, Apps, Notes, Menu 4). `CustomLauncherHelper.showPage` page 3 calls `LibraryPage.show(Activity)`; page 0 keeps the stock bento bookshelf via `setBentoPage(activity, 0)`. `LibraryPage` inflates `library_page_page.xml` into `home_activity_content_area` (`My books` title, Titles/Authors/Collections tabs, `library_page_list` rows from `library_page_row.xml` filled via `fillBooks/fillAuthors/fillCollections`). Row taps use `LibraryPage$Open` -> stock `OpenReaderActivity`. `LibraryPage.hide()` runs on every tab switch. `ChromePage` (`attach`/`routeFromSubPage`/`applyPendingPage`) re-shows launcher chrome when returning from stock sub pages (Settings/My accounts/Information).
-   - Verified on device 2026-12-14: tab 3 shows 8 book rows, Authors tab 9 rows, Collections 1 row (`English`), nav round-trip 4->0->3 clean, book tap opens `OpenReaderActivity`, zero `TOLINO_CRASH`.
-
----
+### C. Menu, Notes, Apps & Files Pages
+1. **Menu (`MenuPage`)**: runs as a page inside `home_activity_content_area` with the launcher header and bottom nav still visible. The stock menu header row (back arrow, title, Setup now) is hidden; the root is opaque and consumes stray taps.
+   - WiFi and flight mode rows (`menu_activity_wlan`, `menu_activity_flightmode`); `MenuPage$Wifi`/`MenuPage$Switch` drive `WifiManager` and log `TOLINO_WIFI`.
+   - Battery and memory section (`initMenuBatteryAndMemory`, `getBatteryIconRes`) copied from the stock device-info layout; verified live values on device earlier (`100 %`, `297.5 MB used`, `5.5 GB free`, `5.8 GB in total`).
+   - Rows: Settings (`SettingsMenuActivity`), My accounts (`AccountMenuActivity`), Information (`DeviceInfoActivity`), and Files (`menu_activity_files_button`, opens the Files page). Stock Thalia shop, Skoobe, and browser rows are hidden (`visibility="gone"` + `0.0dp` and forced `View.GONE`).
+   - The "Setup now" / "Log in now" button moved to My accounts: `initAccountLoginButton` + `CustomLauncherHelper$LoginSetupClickListener` starts stock setup when config is missing, otherwise stock login. Hooked in `AccountMenuActivity.onCreate/onResume` after `initViewVisibility`.
+2. **Notes (`NotesPage`, `NoteDrawView`)**: in-launcher page for text notes, checklists, and drawings; stored on device in `notes.dat`. Supports back handling (`handleBack`) and delete/discard confirmations. Reachable from the `nav_notes` tab (page 1).
+3. **Apps (`AppsPage`, `AppsPage$Launcher`)**: 4-column grid of installed apps; tiles start the app; second tap or another tab closes it. Reachable from `nav_apps` (page 2). The old `if-nez`/`if-eqz` inverted-guard crashes are fixed (see `REPORT_APPS_PAGE.md`).
+4. **Files (`FilesPage`)**: file manager rooted at `/sdcard` and `/storage/sdcard1`. Lists rows or grid, opens files via `ACTION_VIEW`, supports delete (recursive for folders), copy, and move (with destination picker). Opened as page 5 from the Menu Files row; `goUp` handles back.
+5. **Library button / nav**: opens the stock `ContentActivity` ("My books"). The earlier custom in-launcher `LibraryPage` was removed; the Local/Cloud filters run inside the stock Content/Authors/Collections activities instead.
 
 ### C2. Bottom Navigation Bar (five tabs, `home_activity_bottom_nav.xml`)
-1. **Hosting**: five `NavItem`s inside `home_activity` between `home_activity_content_area` (`layout_weight="1.0"`) and the screen bottom. Taps route through `NavItem.onClick` -> `CustomLauncherHelper.showPage(activity, page)`.
-2. **Geometry (fixed 2026-12-13)**: the root carried `android:paddingBottom="72.0dp"` (= 95 px at 212 dpi), which left a white band below the bar. Removed, and the `<include>` is now `layout_height="@dimen/application_head_menu_button_height"` so the bar is **exactly the same height as the header**: header `0,0–758,78`, content `0,78–758,946`, nav `0,946–758,1024` (78 px each, 868 px content area).
-3. **Item sizes**: `NavItem` uses `layout_height="match_parent"`; icons are `34.0dp` (ImageView) / `26.0sp` (FontIconView) with a `10.0sp` label, so nothing clips inside 78 px.
+- Five `NavItem`s hosted in `home_activity` between `home_activity_content_area` and the screen bottom.
+- Geometry (fixed 2026-12-13): root has no extra bottom padding; the `<include>` height is `@dimen/application_head_menu_button_height`, so header `0,0–758,78`, content `0,78–758,946`, nav `0,946–758,1024` (78 px each). Icons are `34.0dp`/`26.0sp` with a `10.0sp` label so nothing clips.
+- `NavItem.onClick` maps IDs by name, logs `TOLINO_NAV`, sets the active page, and calls `CustomLauncherHelper.showPage`:
+  - `nav_bookshelf` -> page 0 Home bento
+  - `nav_notes` -> page 1 Notes
+  - `nav_apps` -> page 2 Apps
+  - `nav_library` -> page 3 opens stock `ContentActivity`
+  - `nav_menu` -> page 4 Menu
+- Each tab switch hides the other in-launcher pages and closes the app drawer. `ChromePage` re-shows launcher chrome and routes back to the right page when returning from stock sub-pages (Settings, My accounts, Information).
 
----
+### D. Reader Improvements
+- `ReaderChrome`: custom in-reader chrome (header/bars, font and margin controls, fullscreen offset, active menu tracking, touch catcher, dropdown/divider drawables). Logs `TOLINO_GEST` and `TOLINO_SEL` for gesture/selection diagnostics.
+- `ReaderFastOpen`: speeds up opening local books by passing a prebuilt Readium `Container` into `ReadiumViewerActivity` (`onResume`, `openLocalAsync`, `postOpen`, container handoff).
+- `HeadIcons`: refreshes header WiFi, battery, and local/cloud mode icons. `LightButton`: front-light toggle.
 
-### D. Device Diagnostics Findings (External to Launcher)
-- **KOReader Crash**: Inspected `/data/app/org.koreader.launcher-2.apk` (`v2026.07.1`) and found it only bundles `lib/arm64-v8a/` native libraries, whereas the Tolino Page 2 ABI (`ro.product.cpu.abi`) is 32-bit `armeabi-v7a`. Installing an `armeabi-v7a` build of KOReader resolves this.
-- **Book Covers**: Stock `de.telekom.epub` stores imported EPUBs under `/sdcard/.tolino/epub/`; `CustomLauncherHelper.fixMissingCover` extracts covers via `EpubParser` + `BitmapManager` when the EPUB exists at `contentPath`.
+### E. Crash Guard (2026-12-17)
+- **Class:** `tolino_src/smali_classes2/de/telekom/epub/ui/activities/CrashGuard.smali` (implements `Thread$UncaughtExceptionHandler`).
+- **Installed** in `CustomLauncherHelper.setupAppBar` and `setupHomeLocalCloudToggle` (`CrashGuard.install`). It also cancels any old alarm-based restart `PendingIntent` left by earlier builds.
+- **Background-thread exceptions:** logged as `TOLINO_GUARD: background error contained` and swallowed.
+- **Main-thread exceptions:**
+  1. Log `TOLINO_CRASH` with the stack trace.
+  2. Save `"The launcher hit an error and restarted safely."` in SharedPreferences `tolino_guard`, key `pending_message`.
+  3. Start a new `HomeActivity` in the **same process** with `Intent` flags `0x10208000` (`NEW_TASK | RESET_TASK_IF_NEEDED | CLEAR_TASK`).
+  4. Re-enter the main looper via `CrashGuard.runMainLoop()`, which runs `Looper.loop()` in a `try/catch (Throwable)`. A repeated error is caught there, logged as `TOLINO_GUARD`, and triggers another restart/loop.
+- **Recovery dialog:** `CrashGuard.showRecoveryIfNeeded(Activity)` runs when Home sets up. It reads and clears `pending_message`, shows an `AlertDialog` titled `Launcher recovered` with an `OK` button, and falls back to a `Toast` if the dialog fails.
+- **Why not kill/restart the process:** killing the process and relying on `AlarmManager`/HOME caused Android to show `ResolverActivity` or the stock launcher while the app was dead. Same-process recovery keeps the launcher on screen. Do not revert to the kill+alarm approach.
+- **Verified:** with a temporary main-thread `RuntimeException` (removed afterwards), the same PID survived one and then repeated crashes, `HomeActivity` returned in about 0.7–0.9 s, no stock launcher/resolver started, the recovery dialog was visible, and closing `OK` did not crash. `TOLINO_CRASH`, `TOLINO_GUARD: recovering from main thread error`, and the re-entry stack trace were present in logcat.
+- **Not directly reproduced:** the specific stock "Please wait" / "Note" dialogs. Behavior was tested through deliberate main-thread exceptions.
+
+### F. Device Diagnostics (External to Launcher)
+- **KOReader crash:** `/data/app/org.koreader.launcher-2.apk` (`v2026.07.1`) only bundles `lib/arm64-v8a/`, while the Page 2 is 32-bit `armeabi-v7a`. Install an `armeabi-v7a` build.
+- **Book covers:** stock `de.telekom.epub` stores imported EPUBs under `/sdcard/.tolino/epub/`; `CustomLauncherHelper.fixMissingCover` extracts covers via `EpubParser` + `BitmapManager` when the EPUB is at `contentPath`.
 
 ---
 
 ## 4. How Key Patterns Were Done
 
-1. **Dynamic Resource Lookup in `CustomLauncherHelper.smali`**:
-   - Instead of hardcoding `0x7f08xxxx` IDs in new helper classes (which shift if `aapt2` assigns new IDs), `CustomLauncherHelper` uses `Resources.getIdentifier(name, "id" | "drawable", packageName)` for all newly added views and icons (`home_activity_app_drawer_page`, `home_activity_bento_dots_row`, `ic_app_drawer`, `ic_app_drawer_close`, etc.).
-2. **Safe View Removal via `visibility="gone"` + `0.0dp`**:
-   - Stock Tolino `Activity` classes call `findViewById(...)` and immediately invoke `.setOnClickListener(...)`, `.setTypeface(...)`, or `.setVisibility(...)` without null checks. Keeping legacy IDs in XML as `0.0dp` + `visibility="gone"` (e.g., `home_to_the_library_text`, `menu_activity_shop_button`, `menu_activity_skoti_button`, `home_activity_app_area_bottom_part`) prevents `NullPointerException`s without rewriting dozens of stock Smali methods.
-3. **2:3 Bento Aspect Ratio Math (`570dp` width on `758×1024` @ `~1.33` density)**:
-   - Let small book width `W3 = 96dp` → `H3 = 144dp` (2:3).
-   - Right column width `WR = 2×96 + 10 = 202dp` → top-right `W2 = 202dp`, `H2 = 303dp` (2:3).
-   - Right column total height = `303 + 12 + 144 = 459dp`.
-   - Left hero `H1 = 459dp` → `W1 = 459 / 1.5 = 306dp` (2:3).
-   - Total grid = `522dp × 459dp`, leaving equal horizontal (`~24dp`) and vertical (`~90dp`) margins when centered.
+1. **Dynamic Resource Lookup**: new helper classes resolve newly added views/icons with `Resources.getIdentifier(name, "id" | "drawable" | "string", packageName)` because numeric `0x7f...` IDs shift on rebuild.
+2. **Safe View Removal**: stock activities call `findViewById(...)` and setters without null checks. Keep legacy IDs in XML at `0.0dp` + `visibility="gone"` (e.g. `home_to_the_library_text`, `menu_activity_shop_button`, `menu_activity_skoti_button`, `home_activity_app_area_bottom_part`, `menu_activity_browser_button`).
+3. **2:3 Bento Math**: small book `96×144 dp`; right column `202 dp` wide (`2×96 + 10`), top-right `202×303`, bottom-right pair `96×144`; right column height `303 + 12 + 144 = 459`; left hero `306×459`; grid `522×459`.
+4. **Same-Process Recovery**: catch at `Thread.setDefaultUncaughtExceptionHandler`, restart the activity with `NEW_TASK | CLEAR_TASK` flags, then call `Looper.loop()` again inside a catch loop. Persist any toast/dialog text before restarting the activity.
+5. **Smali Branch Sense**: `if-eqz` branches on zero/null; `if-nez` branches on non-zero/non-null. Many early bugs came from inverted guards (`if-nez` used as "bail out if null"). Check every guard and every `if-ne`/`if-eq` dispatch when adding code.
 
 ---
 
 ## 5. Do's and Don'ts (Playbook for Future Work)
 
 ### What TO DO
-- **DO put all new Smali classes and methods in `tolino_src/smali_classes2/`** to avoid exceeding the `classes.dex` 65,536-reference limit.
-- **DO delete `tolino_src\build` before rebuilding** if a previous `apktool b` failed or was cancelled.
-- **DO sign with `--v1-signing-enabled true --v2-signing-enabled false --min-sdk-version 19`**, because Android 4.4.2 (`dalvikvm`) rejects v2-only signatures.
-- **DO check screen wake state (`adb shell "dumpsys power | grep mScreenOn"`)** before running `uiautomator dump` or `input tap`; Tolino E-Ink sleeps rapidly, and `uiautomator` returns `[0,0][0,0]` bounds when the screen is off.
-- **DO verify UI layout bounds with `uiautomator dump` and errors with `adb logcat -d -s TOLINO_CRASH:E AndroidRuntime:E`** after every install.
-- **DO wrap new Smali helper code in `try { ... } catch (Throwable t)`** when touching file paths, `PackageManager`, or `UsbUtils` so edge-case device states never crash the launcher.
-- **DO use `Resources.getIdentifier(...)`** for newly added `@+id/...` and `@drawable/...` references inside `smali_classes2/`.
+- **Put all new Smali classes and methods in `tolino_src/smali_classes2/`** to stay under the `classes.dex` 65,536-reference limit.
+- **Delete `tolino_src\build` before rebuilding** if a previous `apktool b` failed or was cancelled.
+- **Use `_sign.ps1` / `_deploy.sh`** so the APK is zipaligned and signed with a v1 signature (`--min-sdk-version 19`). Verify signing flags if you change the script; 4.4.2 rejects v2-only APKs.
+- **Check `adb shell "dumpsys power | grep mScreenOn"`** before `uiautomator dump` or `input tap`; the E-Ink screen sleeps quickly and `uiautomator` returns `[0,0][0,0]` when asleep.
+- **Verify UI bounds with `uiautomator dump`** and errors with `adb logcat -d -s TOLINO_CRASH:E TOLINO_GUARD:E AndroidRuntime:E` after every install.
+- **Wrap new Smali helper code in `try { ... } catch (Throwable t)`** when touching file paths, `PackageManager`, `UsbUtils`, or other edge-case device state.
+- **Use `Resources.getIdentifier(...)`** for newly added `@+id/...`, `@drawable/...`, and string references inside `smali_classes2/`.
+- **Clean up after device tests**: remove local/device UI dumps, screenshots, crash files, and build logs; keep them out of git (see `.gitignore`).
 
 ### What NOT TO DO
-- **DO NOT re-add `android:sharedUserId="android.uid.system"`** to `AndroidManifest.xml` — installation will fail with `INSTALL_FAILED_SHARED_USER_INCOMPATIBLE` unless signed with the OEM platform key.
-- **DO NOT delete stock XML view IDs that `HomeActivity` or `MenuActivity` still bind with `findViewById`** — hide them (`visibility="gone"`, `0.0dp`) and guard Smali `setVisibility` calls instead.
-- **DO NOT add classes or large methods to `tolino_src/smali/` (`classes.dex`)** — it is at the 64K DEX reference limit.
-- **DO NOT rely on `layout_weight` without explicit/matching container dimensions for `GridCoverImageView`**, or `fit_xy` covers will stretch to screen aspect ratios instead of `2:3`.
-- **DO NOT install `arm64-v8a`-only APKs** (like 64-bit KOReader) onto the Tolino Page 2 — the device is `armeabi-v7a` (32-bit ARM).
-- **DO NOT use `adb shell cmd package ...`** — `cmd` does not exist on Android 4.4.2; use `pm`, `am`, and `dumpsys` directly.
+- **Do not re-add `android:sharedUserId="android.uid.system"`** — install fails with `INSTALL_FAILED_SHARED_USER_INCOMPATIBLE` unless signed with the OEM platform key.
+- **Do not delete stock XML view IDs** that stock activities bind with `findViewById` — hide them (`visibility="gone"`, `0.0dp`) and guard Smali visibility calls instead.
+- **Do not add classes or large methods to `tolino_src/smali/`** (`classes.dex`).
+- **Do not replace `CrashGuard` with a process kill/restart** — it drops back to the stock launcher during recovery.
+- **Do not rely on `layout_weight` without explicit container dimensions for `GridCoverImageView`**, or `fit_xy` covers stretch away from 2:3.
+- **Do not install `arm64-v8a`-only APKs** (such as 64-bit KOReader); the Page 2 is 32-bit `armeabi-v7a`.
+- **Do not use `adb shell cmd ...`** — `cmd` does not exist on Android 4.4.2; use `pm`, `am`, and `dumpsys`.
+- **Do not commit `tolino_custom.jks`, `tools/`, build logs, or device dumps.** The repo `.gitignore` keeps them out, and `/tools/` is anchored to the repo root so it does not match source folders named `tools` (such as the bundled Mozilla Rhino `tools` package).

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build, sign, install and prove that the device runs the new code.
-# Stops on the first failure. Prints DEPLOY_OK or STALE_INSTALL at the end.
+# Stops on the first failure. Prints DEPLOY_OK (data wiped, run _setup.sh) on success.
 cd "X:/Documents/The Standard Software Company/Tolino/Launcher" || exit 1
 export MSYS2_ARG_CONV_EXCL='*'
 

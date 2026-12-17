@@ -1,20 +1,18 @@
-# Toolchains and binaries (download/set up locally)
-tools/
+# Local toolchains and binaries (not in repo)
+/tools/
 
 # Local agent/chat scratch files
-.freebuff/
-.cloud-attachments/
+/.freebuff/
+/.cloud-attachments/
 
 # Build outputs and logs
-tolino_src/build/
-build1.log
-sign.log
-build_err.txt
-TolinoLaunchpad_unsigned.apk
+/tolino_src/build/
+/*.log
+/build_err.txt
+/TolinoLaunchpad_unsigned.apk
 *.idsig
-*.log
 *.tmp
 
-# Signing key - keep private
+# Signing keys - keep private
 *.jks
 *.keystore

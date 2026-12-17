@@ -1,5 +1,7 @@
 # Tolino Launcher - Apps page: work report
 
+> **Historical notes (Dec 2026).** This report records the Apps-page debugging history. For current status and build steps, see `README.md`, `AGENTS.md`, and `tolino-agent-guide.md`. The in-launcher LibraryPage mentioned in older notes was later removed (the Library tab opens stock `ContentActivity`).
+
 Date: 2026-12-13
 Goal: the Apps button in the bottom bar opens an Apps page that lists all installed apps.
 
