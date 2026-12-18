@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="24.0dp" android:paddingRight="24.0dp" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@+id/files_delete_progress_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="12.0dp" android:textColor="#ff000000" android:textSize="16.0sp" />
+    <ProgressBar android:id="@+id/files_delete_progress_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:max="100" />
+</LinearLayout>

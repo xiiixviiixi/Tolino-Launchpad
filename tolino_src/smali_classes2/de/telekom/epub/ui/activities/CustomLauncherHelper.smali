@@ -1288,7 +1288,7 @@
     invoke-virtual {v2, v4}, Lde/telekom/epub/business/beans/BeanCollections;->setItemCount(I)V
     invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
     move-result v3
-    if-eqz v3, :loop
+    if-nez v3, :loop
 
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     goto :loop

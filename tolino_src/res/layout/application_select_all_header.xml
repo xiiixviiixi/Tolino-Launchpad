@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/application_select_all_header" android:paddingLeft="@dimen/application_select_all_header_paddingLeft" android:paddingRight="@dimen/space_boarder_m" android:paddingBottom="@dimen/space_boarder_xxs" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/tab_area_height"
+<de.telekom.epub.ui.activities.SelectAllHeader android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/application_select_all_header" android:paddingLeft="16.0dp" android:paddingRight="12.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="38.0dp" android:baselineAligned="false"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <de.telekom.epub.ui.views.TelekomCheckBox android:id="@id/application_select_all_header_checkbox" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/checkBox_marginRight_selectAll" />
     <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_select_all_header_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/application_button_select_all" style="@style/application_select_all_header_text_style" />
-</LinearLayout>
+    <View android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+    <de.telekom.epub.ui.views.TelekomButton android:id="@+id/select_all_header_cancel" android:layout_width="wrap_content" android:layout_height="32.0dp" android:text="@string/dialog_cancel" style="@style/application_select_all_header_cancel_style" />
+    <de.telekom.epub.ui.views.TelekomButton android:id="@+id/select_all_header_done" android:layout_width="wrap_content" android:layout_height="32.0dp" android:text="@string/application_button_done" style="@style/application_select_all_header_done_style" />
+</de.telekom.epub.ui.activities.SelectAllHeader>

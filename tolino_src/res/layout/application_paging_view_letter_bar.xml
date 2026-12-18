@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="horizontal" android:id="@id/application_paging_view_letter_bar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true"
+<LinearLayout android:orientation="horizontal" android:id="@id/application_paging_view_letter_bar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_centerVertical="true"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_a" android:text="A" style="@style/application_pagingview_letter_bar_button_text_style" />
     <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_pagingview_letter_bar_button_b" android:text="B" style="@style/application_pagingview_letter_bar_button_text_style" />

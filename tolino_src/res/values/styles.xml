@@ -1605,7 +1605,23 @@
         <item name="android:thumbOffset">@dimen/application_seekbar_thumb_offset</item>
     </style>
     <style name="application_select_all_header_text_style" parent="@style/base_single_line_text_style">
-        <item name="android:textSize">@dimen/text_size_23</item>
+        <item name="android:textSize">@dimen/text_size_15</item>
+    </style>
+    <style name="application_select_all_header_cancel_style" parent="@style/application_button_no_shadow_style">
+        <item name="android:layout_height">32.0dp</item>
+        <item name="android:minHeight">0.0dp</item>
+        <item name="android:minWidth">0.0dp</item>
+        <item name="android:paddingLeft">12.0dp</item>
+        <item name="android:paddingRight">12.0dp</item>
+        <item name="android:paddingTop">0.0dp</item>
+        <item name="android:paddingBottom">0.0dp</item>
+        <item name="android:textSize">@dimen/text_size_14</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="application_select_all_header_done_style" parent="@style/application_select_all_header_cancel_style">
+        <item name="android:background">@drawable/application_button_background_no_shadow_first_choice</item>
+        <item name="android:textColor">@color/application_button_first_choice_text_color</item>
+        <item name="android:layout_marginLeft">8.0dp</item>
     </style>
     <style name="application_slider_light_textbutton_style">
         <item name="android:textSize">@dimen/application_light_button_text_size_textview</item>

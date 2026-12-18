@@ -1449,6 +1449,9 @@ Um schnell durch ein Buch zu blättern, wische einfach mit dem Finger vom rechte
     <string name="files_delete_title">Löschen</string>
     <string name="files_delete_message">Diesen Eintrag löschen? Ordner werden mit allen Inhalten gelöscht.</string>
     <string name="files_delete_failed">Eintrag konnte nicht gelöscht werden</string>
+    <string name="files_deleting_title">Wird gelöscht</string>
+    <string name="files_deleting_preparing">Wird vorbereitet...</string>
+    <string name="files_deleting_progress">%1$d von %2$d werden gelöscht...</string>
     <string name="files_no_app">Keine App kann diese Datei öffnen</string>
     <string name="files_empty">Dieser Ordner ist leer</string>
     <string name="files_unreadable">Dieser Ordner kann nicht gelesen werden</string>
