@@ -3784,7 +3784,6 @@
     <public type="id" name="wps_icons" id="0x7f08071f" />
     <public type="id" name="wps_text" id="0x7f080720" />
     <public type="id" name="wrap_content" id="0x7f080721" />
-    <public type="id" name="content_overflow_menu_sync_button" id="0x7f080722" />
     <public type="integer" name="abc_config_activityDefaultDur" id="0x7f090000" />
     <public type="integer" name="abc_config_activityShortDur" id="0x7f090001" />
     <public type="integer" name="application_checkbox_size" id="0x7f090002" />
@@ -4038,9 +4037,6 @@
     <public type="layout" name="guided_tour_content_4_no_home_btn" id="0x7f0b00c1" />
     <public type="layout" name="handle_update_activity" id="0x7f0b00c2" />
     <public type="layout" name="home_activity" id="0x7f0b00c3" />
-    <public type="layout" name="home_activity_bottom_area" id="0x7f0b00c4" />
-    <public type="layout" name="home_activity_bottom_area_activation" id="0x7f0b00c5" />
-    <public type="layout" name="home_activity_bottom_area_recos" id="0x7f0b00c6" />
     <public type="layout" name="home_activity_main_menu" id="0x7f0b00c7" />
     <public type="layout" name="home_activity_top_area" id="0x7f0b00c8" />
     <public type="layout" name="html_display_activity" id="0x7f0b00c9" />

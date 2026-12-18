@@ -44,8 +44,6 @@
 
 .field private overflowMenuButtonShare:Landroid/view/View;
 
-.field private overflowMenuButtonSync:Landroid/view/View;
-
 .field private overflowMenuButtonUpload:Landroid/view/View;
 
 
@@ -249,7 +247,7 @@
 .end method
 
 .method private initOverflowMenuButtons()V
-    .locals 4
+    .locals 2
 
     .line 124
     iget-object v0, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenu:Lde/telekom/epub/ui/views/ContextMenu;
@@ -435,57 +433,6 @@
     invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     :cond_8
-    iget-object v1, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenu:Lde/telekom/epub/ui/views/ContextMenu;
-
-    invoke-virtual {v1}, Lde/telekom/epub/ui/views/ContextMenu;->getContext()Landroid/content/Context;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-
-    move-result-object v3
-
-    iget-object v1, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenu:Lde/telekom/epub/ui/views/ContextMenu;
-
-    invoke-virtual {v1}, Lde/telekom/epub/ui/views/ContextMenu;->getContext()Landroid/content/Context;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    const-string v2, "content_overflow_menu_sync_button"
-
-    const-string v0, "id"
-
-    invoke-virtual {v1, v2, v0, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v1
-
-    iget-object v0, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenu:Lde/telekom/epub/ui/views/ContextMenu;
-
-    invoke-virtual {v0, v1}, Lde/telekom/epub/ui/views/ContextMenu;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenuButtonSync:Landroid/view/View;
-
-    if-nez v0, :sync_done
-
-    new-instance v1, Lde/telekom/epub/ui/activities/CustomLauncherHelper$OverflowSyncClickListener;
-
-    iget-object v2, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenu:Lde/telekom/epub/ui/views/ContextMenu;
-
-    invoke-virtual {v2}, Lde/telekom/epub/ui/views/ContextMenu;->getContext()Landroid/content/Context;
-
-    move-result-object v2
-
-    invoke-direct {v1, v2, p0}, Lde/telekom/epub/ui/activities/CustomLauncherHelper$OverflowSyncClickListener;-><init>(Landroid/content/Context;Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;)V
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    :sync_done
     return-void
 .end method
 
@@ -962,31 +909,6 @@
     :cond_16
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v2, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenuButtonSync:Landroid/view/View;
-
-    if-nez v2, :sync_vis_done
-
-    invoke-static {}, Lde/telekom/epub/business/TokenManager;->getInstance()Lde/telekom/epub/business/TokenManager;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Lde/telekom/epub/business/TokenManager;->hasRefreshToken()Z
-
-    move-result v3
-
-    if-eqz v3, :sync_vis_hide
-
-    const/4 v3, 0x0
-
-    goto :sync_vis_set
-
-    :sync_vis_hide
-    const/16 v3, 0x8
-
-    :sync_vis_set
-    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
-
-    :sync_vis_done
     .line 260
     iget-object v0, p0, Lde/telekom/epub/ui/handler/OverflowMenuHandlerLibraryForDeliverables;->overflowMenu:Lde/telekom/epub/ui/views/ContextMenu;
 

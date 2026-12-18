@@ -182,5 +182,9 @@
     goto :goto_0
 
     :cond_2
+    iget-object v0, p0, Lde/telekom/epub/ui/utils/SleepscreenUtil$1;->val$context:Landroid/content/Context;
+
+    invoke-static {v0}, Lde/telekom/epub/ui/utils/ExternalSleepScreen;->sync(Landroid/content/Context;)V
+
     return-void
 .end method

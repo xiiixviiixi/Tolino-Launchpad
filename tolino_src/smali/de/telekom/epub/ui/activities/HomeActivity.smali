@@ -141,7 +141,6 @@
 .field private recommendationAreaResellerName:Landroid/widget/TextView;
 
 .field private searchButton:Landroid/view/View;
-.field private debugButton:Landroid/view/View;
 
 .field private shopButton:Landroid/widget/LinearLayout;
 
@@ -894,20 +893,6 @@
     iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeActivity;->searchButton:Landroid/view/View;
 
     invoke-static {v1, v0, v0, v0, v0}, Lde/telekom/epub/utils/Utils;->extendTouchArea(Landroid/view/View;IIII)V
-    .line 735
-    const v0, 0x7f080442
-    .line 736
-    invoke-virtual {p0, v0}, Lde/telekom/epub/ui/activities/HomeActivity;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    if-eqz v0, :debug_done
-    iput-object v0, p0, Lde/telekom/epub/ui/activities/HomeActivity;->debugButton:Landroid/view/View;
-    .line 737
-    new-instance v1, Lde/telekom/epub/ui/activities/CustomLauncherHelper$DebugButtonClickListener;
-    invoke-direct {v1, p0}, Lde/telekom/epub/ui/activities/CustomLauncherHelper$DebugButtonClickListener;-><init>(Landroid/app/Activity;)V
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    .line 735
-
-    :debug_done
     return-void
 .end method
 .method private findLibraryAreaViews()V

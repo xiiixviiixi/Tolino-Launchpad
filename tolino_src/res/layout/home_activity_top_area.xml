@@ -33,7 +33,6 @@
             </LinearLayout>
         </RelativeLayout>
         <RelativeLayout android:id="@+id/home_activity_bento_bottom_bar" android:paddingLeft="18.0dp" android:paddingRight="16.0dp" android:layout_width="match_parent" android:layout_height="64.0dp" android:layout_alignParentBottom="true">
-            <View android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
             <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/home_activity_bento_dots_row" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
                 <TextView android:textSize="13.0dp" android:textColor="#FF000000" android:gravity="center" android:id="@+id/home_activity_bento_dot_0" android:paddingLeft="4.0dp" android:paddingRight="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" text="\u25cf" />
                 <TextView android:textSize="13.0dp" android:textColor="#FF000000" android:gravity="center" android:id="@+id/home_activity_bento_dot_1" android:paddingLeft="4.0dp" android:paddingRight="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" text="\u25cb" />

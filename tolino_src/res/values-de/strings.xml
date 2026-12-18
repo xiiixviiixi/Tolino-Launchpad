@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="application_name">Tolino Custom</string>
+    <string name="application_name">Tolino Launchpad</string>
     <string name="AF">Afrikaans</string>
     <string name="AR">Arabisch</string>
     <string name="AZ">Azeri</string>

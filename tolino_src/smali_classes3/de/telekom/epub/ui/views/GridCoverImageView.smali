@@ -189,6 +189,8 @@
 
 .field private isPreview:Z
 
+.field private lastReadProgress:I
+
 .field private lastReadIndicatorHeight:I
 
 .field private lastReadIndicatorOffsetTop:I
@@ -758,11 +760,11 @@
     if-eqz v0, :cond_0
 
     .line 580
-    iget-object v0, p0, Lde/telekom/epub/ui/views/GridCoverImageView;->drawableIndicatorLastRead:Landroid/graphics/drawable/Drawable;
+    iget-object v0, p0, Lde/telekom/epub/ui/views/GridCoverImageView;->rectBoundsCover:Landroid/graphics/Rect;
 
-    iget-object v1, p0, Lde/telekom/epub/ui/views/GridCoverImageView;->rectBoundsIndicatorLastRead:Landroid/graphics/Rect;
+    iget v1, p0, Lde/telekom/epub/ui/views/GridCoverImageView;->lastReadProgress:I
 
-    invoke-direct {p0, p1, v0, v1}, Lde/telekom/epub/ui/views/GridCoverImageView;->drawDrawable(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;Landroid/graphics/Rect;)V
+    invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/utils/ReadProgressBadge;->draw(Landroid/graphics/Canvas;Landroid/graphics/Rect;I)V
 
     .line 582
     :cond_0
@@ -3819,6 +3821,12 @@
 
     .line 967
     iput-object p1, p0, Lde/telekom/epub/ui/views/GridCoverImageView;->imageProvider:Lde/telekom/epub/provider/CoverImageProvider;
+
+    invoke-static {p2}, Lde/telekom/epub/ui/utils/ReadProgressBadge;->compute(Lde/telekom/epub/business/beans/BeanDeliverable;)I
+
+    move-result v0
+
+    iput v0, p0, Lde/telekom/epub/ui/views/GridCoverImageView;->lastReadProgress:I
 
     .line 968
     invoke-virtual {p2}, Lde/telekom/epub/business/beans/BeanDeliverable;->getPublishingType()Lde/telekom/epub/business/types/PublishingType;

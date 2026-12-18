@@ -291,6 +291,17 @@
 
     if-eq v2, v3, :cond_1
 
+    invoke-static {p2}, Lde/telekom/epub/ui/utils/SleepCoverHighRes;->load(Lde/telekom/epub/business/beans/BeanDeliverable;)Landroid/graphics/Bitmap;
+
+    move-result-object v2
+
+    if-eqz v2, :no_highres
+
+    iput-object v2, p0, Lde/telekom/epub/ui/utils/sleepscreenmodules/LastReadBookSleepScreen;->lastReadBookImage:Landroid/graphics/Bitmap;
+
+    goto :cond_1
+
+    :no_highres
     .line 42
     invoke-virtual {p2}, Lde/telekom/epub/business/beans/BeanDeliverable;->isDefaultCover()Z
 

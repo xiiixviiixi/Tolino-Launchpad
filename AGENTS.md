@@ -6,11 +6,11 @@ apktool-based modding workspace for the Tolino Page 2 launcher (Tolino Launchpad
 - Device (adb-connected): Android 4.4.2 / API 19, `armeabi-v7a`, 758×1024 @ 212 dpi.
 - `tolino_src/` — the only build source. `_stock_src/` — pristine decompile backup. `_res_v2_backup/` — API 21+ resources moved out of the build tree (used by `_fix_build.ps1`).
 - `tools/` — local toolchain (JDK 17, apktool, Android build-tools). Gitignored, not in the repo.
-- Custom code: `tolino_src/smali_classes2/de/telekom/epub/ui/activities/` (`CustomLauncherHelper` + inner `$*` listeners, `NavItem`, `AppsPage`, `NotesPage`, `NoteDrawView`, `FilesPage`, `MenuPage`, `ChromePage`, `CrashGuard`, `HomeHiddenHelper`, `HeadIcons`, `LightButton`, `LauncherNav`, `ReaderChrome`, `ReaderFastOpen`), plus patched stock classes in `smali_classes3/`.
+- Custom code: `tolino_src/smali_classes2/de/telekom/epub/ui/activities/` (`CustomLauncherHelper` + inner `$*` listeners, `NavItem`, `AppsPage`, `NotesPage`, `NoteDrawView`, `FilesPage`, `MenuPage`, `ChromePage`, `CrashGuard`, `HomeHiddenHelper`, `HeadIcons`, `LightButton`, `LauncherNav`, `ReaderChrome`, `ReaderFastOpen`), `tolino_src/smali_classes2/de/telekom/epub/ui/utils/` (`ReadProgressBadge`, `ExternalSleepScreen`, `SleepCoverHighRes`), plus patched stock classes in `smali_classes3/`.
 - No tests, lint, or CI. Verification is a successful build + adb checks on the physical device.
 - Git repo: `origin` = `https://github.com/xiiixviiixi/Tolino-Launchpad.git`, branch `main`. Release `v16.2.2` has the signed APK as `TolinoLaunchpad.apk`.
 - Local-only files (see `.gitignore`): `/tools/`, `/.freebuff/`, `/.cloud-attachments/`, `tolino_custom.jks`, build output, logs, `TolinoLaunchpad_unsigned.apk`, `*.idsig`. Never commit the keystore.
-- Docs: `README.md` (repo front page), `tolino-agent-guide.md` (features, layout math, Smali patterns), `HANDOFF-REPORT.md` and `REPORT_APPS_PAGE.md` (historical notes; trust the code and current scripts over them).
+- Docs: `README.md` (repo front page, logo and UI screenshots in `docs/assets/`), `tolino-agent-guide.md` (features, layout math, Smali patterns, verification), `docs/archive/` (historical notes; trust the code and current scripts over them).
 
 ## Build / sign / deploy
 Preferred path (bash is not on PATH; Git Bash is installed):
@@ -38,7 +38,7 @@ adb install TolinoLaunchpad_aligned.apk
 ## Hard constraints
 - **Never add classes/methods to `tolino_src/smali/`**: `classes.dex` is at the 64K method-reference limit (fails with `Unsigned short value out of range: 65536` in `com/ibm/icu/impl/BMPSet`). Put new classes in `smali_classes2/`.
 - **Do not re-add `android:sharedUserId="android.uid.system"`** — a third-party key cannot use it (`INSTALL_FAILED_SHARED_USER_INCOMPATIBLE`).
-- **Do not delete stock view IDs.** Stock activities call `findViewById(...)` and setters without null checks. Hide views with `visibility="gone"` + `0.0dp` (e.g. `home_to_the_library_text`, `menu_activity_shop_button`, `menu_activity_skoti_button`).
+- **Do not delete stock view IDs.** Stock activities call `findViewById(...)` and setters without null checks. Hide views with `visibility="gone"` + `0.0dp` (e.g. `home_to_the_library_text`, `menu_activity_shop_button`, `menu_activity_skoti_button`, `home_activity_app_area_empty_area_library_button`).
 - Resolve newly added resource IDs from Smali with `Resources.getIdentifier(name, type, packageName)`; hardcoded `0x7f...` values shift on rebuild.
 - Keep API 21+ resource dirs (`res/*-v21`, `*-v23`, `watch*`) out of `tolino_src/res`; they live in `_res_v2_backup/`.
 - 4.4.2 has no `adb shell cmd`; use `pm`, `am`, `dumpsys`. The device has no `head`, `su`, or `adb exec-out`. In Git Bash use POSIX syntax and `MSYS2_ARG_CONV_EXCL='*'` for adb path arguments.
@@ -59,25 +59,29 @@ adb install TolinoLaunchpad_aligned.apk
 ## Product notes
 - Package `com.tsswco.tolinolauncher`, version `16.2.2`, versionCode `36` (`tolino_src/apktool.yml`), installed alongside stock `de.telekom.epub`.
 - Home/launcher activity: `de.telekom.epub.ui.activities.HomeActivity` (has both `CATEGORY_HOME` and `CATEGORY_LAUNCHER`).
-- Output APK: `TolinoLaunchpad_aligned.apk`. App label: `tolino` in `values/strings.xml`, `Tolino Custom` in `values-de/strings.xml` (not renamed).
-- Bottom nav mapping (`NavItem.onClick` -> `CustomLauncherHelper.showPage`):
+- Output APK: `TolinoLaunchpad_aligned.apk`. App label: `Tolino Launchpad` in both `values/strings.xml` and `values-de/strings.xml`.
+- Bottom nav order (left to right): Home (`nav_bookshelf`), Library (`nav_library`), Apps (`nav_apps`), Notes (`nav_notes`), Menu (`nav_menu`).
   - `nav_bookshelf` -> page 0: Home bento bookshelf.
-  - `nav_notes` -> page 1: `NotesPage` (notes, checklists, drawings; stored in `notes.dat`).
+  - `nav_library` -> page 1: opens stock `ContentActivity` (the custom in-launcher LibraryPage was removed).
   - `nav_apps` -> page 2: `AppsPage` toggle (installed apps).
-  - `nav_library` -> page 3: opens stock `ContentActivity` (the custom in-launcher LibraryPage was removed).
-  - `nav_menu` -> page 4: `MenuPage` (battery/memory, WiFi, Settings, My accounts, Information, Files row).
-  - Page 5: `FilesPage` file manager, opened from the Menu row (`menu_activity_files_button`).
+  - `nav_notes` -> page 3: `NotesPage` (notes, checklists, drawings; stored in `notes.dat`).
+  - `nav_menu` -> page 4: `MenuPage` (battery/memory, Wi-Fi, flight mode, File manager, Settings, My accounts, Information & help).
+  - `FilesPage` opens from the Menu row (`menu_activity_files_button`).
 - In-launcher pages (`MenuPage`, `NotesPage`, `AppsPage`, `FilesPage`) inflate into `home_activity_content_area`; each show/hide call hides the other pages. `ChromePage` re-attaches launcher chrome when returning from stock sub-pages (Settings, My accounts, Information).
 - Local/Cloud mode: static flag `CustomLauncherHelper.showCloudBooks` (false = Local). Filtering is in `filterLibraryDeliverables` (Local = `hasLocalContent()`, Cloud = `isInCloud()`), plus `filterAuthors`/`filterCollections` (recompute counts from the filtered books; keep the unknown-author row). Toggle buttons: `content_main_menu_button_local_cloud`, `home_activity_main_menu_button_local_cloud`; icons `ic_cloud_mode.png`/`ic_local_mode.png`. Wired in `onResume` of Content/Authors/Collections/AuthorContent/CollectionContent activities and via `setupHomeLocalCloudToggle` from `setupAppBar`. `LocalCloudClickListener` switches the flag and reloads the activity/home. Do not invert its text branch: cloud label uses `if-nez`.
+- Local/Cloud button visibility: `HeadIcons.syncMode` hides the button when setup is not complete (`ApplicationEnviromentProperties.isConfigLoaded()` false) or the user is not logged in (`TokenManager.hasRefreshToken()` false). It also hides the button on pages other than Home and the library pages, and forces Local mode while Wi-Fi is off.
 - Home hidden items: `HomeHiddenHelper` filters hidden books/authors/collections from the home deliverables and supports toggling from the library context menus (prefs-backed).
-- `HeadIcons` updates header WiFi/battery/mode icons; `LightButton` toggles the front light; `LauncherNav` shows/hides the bottom nav; `ReaderChrome` and `ReaderFastOpen` implement the in-reader chrome and local book opening.
+- Reading progress badge: `GridCoverImageView.drawIndicator` calls `ReadProgressBadge.draw` instead of drawing the stock bookmark. `ReadProgressBadge.compute` derives 0–100 from `BeanDeliverable` progress or page numbers.
+- Sleep screen: `SleepscreenUtil$1` calls `ExternalSleepScreen.sync(Context)`; the helper copies the selected image to `/sdcard/suspend_others.jpg` so the stock policy finds it. `LastReadBookSleepScreen` tries `SleepCoverHighRes.load(BeanDeliverable)` first, which reads `/sdcard/.tolino/cover_images_original/<id>` and scales to a maximum of 768×1024.
+- `HeadIcons` updates header Wi-Fi/battery/mode icons; `LightButton` toggles the front light; `LauncherNav` shows/hides the bottom nav; `ReaderChrome` and `ReaderFastOpen` implement the in-reader chrome and local book opening.
 - Crash guard: `CrashGuard.install(Context)` is called from `CustomLauncherHelper.setupAppBar` and `setupHomeLocalCloudToggle`. It sets the default uncaught exception handler. Background errors are logged (`TOLINO_GUARD: background error contained`) and swallowed. Main-thread errors: log `TOLINO_CRASH`, save the recovery message, start a new `HomeActivity` with flags `0x10208000` in the **same process**, then re-enter `Looper.loop()` via `CrashGuard.runMainLoop()`. Repeated errors are caught in `runMainLoop()`, logged under `TOLINO_GUARD`, and restart the activity again. `showRecoveryIfNeeded` shows the `Launcher recovered` dialog (Toast fallback).
 - Crash recovery was verified with deliberate main-thread `RuntimeException`s (trigger removed): the PID survived one and repeated crashes, `HomeActivity` returned in under a second, no stock launcher/resolver started, and closing the recovery dialog did not crash. Specific stock "Please wait"/"Note" dialogs were not directly reproduced; behavior was tested through those deliberate exceptions.
+- Legacy UI cleanup: old `home_activity_bottom_area*` layouts and old layout variants (`layout-h700dp-desk/home_activity_top_area.xml`, `layout-h850dp-desk/home_activity_top_area.xml`, `layout-h850dp/home_activity_bottom_area_recos.xml`) are removed. Unused old launcher listeners, placeholder/menu helpers, the debug button hook, and the old library overflow "Sync" stub are removed. Keep the hidden stock views that stock code still binds (`home_activity_app_area_empty_area_library_button`, `home_activity_app_area_library_button`, etc.).
 
 ## Existing docs
-- `README.md` — public overview, install steps, repo layout, build instructions.
-- `tolino-agent-guide.md` — implemented features, layout math, Smali patterns, crash guard.
-- `HANDOFF-REPORT.md` — historical handoff notes and a device checklist.
-- `REPORT_APPS_PAGE.md` — historical Apps-page crash history and stale-install pitfalls.
+- `README.md` — public overview, logo, UI screenshots, install steps, repository layout, build instructions.
+- `tolino-agent-guide.md` — implemented features, layout math, Smali patterns, crash guard, verification.
+- `docs/archive/HANDOFF-REPORT.md` — historical handoff notes.
+- `docs/archive/REPORT_APPS_PAGE.md` — historical Apps-page debugging notes.
 
-Trust build scripts and current code over prose; older sections of `HANDOFF-REPORT.md` and `REPORT_APPS_PAGE.md` are historical and contain stale build/signing commands and removed features (v1-only signing, in-launcher LibraryPage, `TOLINO_NAV` removal step).
+Trust build scripts and current code over prose; `docs/archive/` files are historical and contain stale build/signing commands and removed features (v1-only signing, in-launcher LibraryPage, `TOLINO_NAV` removal step).

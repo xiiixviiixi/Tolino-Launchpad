@@ -3,8 +3,7 @@
 .source "NavItem.java"
 .implements Landroid/view/View$OnClickListener;
 
-# Kept for the (currently dormant) setupBottomNavFull wiring; routing uses the
-# view context instead, so a missing host activity can never break navigation.
+# Host activity for icon refresh; routing uses the view context instead.
 .field private static hostActivity:Landroid/app/Activity;
 
 # Active tab, so every bar can swap its icon.

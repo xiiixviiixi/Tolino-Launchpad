@@ -191,7 +191,7 @@ remaining"</string>
     <string name="application_menu_context_menu_sort_sortByPurchaseDate">Date added</string>
     <string name="application_menu_context_menu_sort_sortByRecent">Date used</string>
     <string name="application_menu_context_menu_sort_sortByTitle">Title</string>
-    <string name="application_name">tolino</string>
+    <string name="application_name">Tolino Launchpad</string>
     <string name="application_paging_keyboard_input_hint">Enter page number</string>
     <string name="application_paging_view_goto_button_format">%1$d of %2$d</string>
     <string name="application_search_input_field_hint">Enter search term</string>
@@ -888,7 +888,6 @@ Important note: Titles you have marked as finished will not be displayed in your
     <string name="lcp_return_successful_dialog_title">Buch erfolgreich zurückgegeben!</string>
     <string name="left">&lt;&lt;</string>
     <string name="library_headline">My books</string>
-    <string name="library_page_empty">Nothing here yet</string>
     <string name="library_headline_select">Selection</string>
     <string name="library_information_header_text_author">You have %1$d books by this author</string>
     <string name="library_information_header_text_author_single_book">You have one book by this author</string>
@@ -1641,7 +1640,6 @@ To quickly browse through a book, swipe from the left or right edge of the scree
     <string name="nav_files">File manager</string>
     <string name="nav_library">Library</string>
     <string name="nav_menu">Menu</string>
-    <string name="content_overflow_menu_sync">Sync</string>
     <string name="files_title">File manager</string>
     <string name="files_up">Up</string>
     <string name="files_delete">Delete</string>

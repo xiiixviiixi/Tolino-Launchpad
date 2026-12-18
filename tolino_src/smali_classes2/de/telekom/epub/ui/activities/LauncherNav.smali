@@ -12,15 +12,6 @@
     return-void
 .end method
 
-.method public static hide(Landroid/app/Activity;)V
-    .locals 1
-
-    const/16 v0, 0x8
-
-    invoke-static {p0, v0}, Lde/telekom/epub/ui/activities/LauncherNav;->set(Landroid/app/Activity;I)V
-
-    return-void
-.end method
 
 .method private static set(Landroid/app/Activity;I)V
     .locals 4

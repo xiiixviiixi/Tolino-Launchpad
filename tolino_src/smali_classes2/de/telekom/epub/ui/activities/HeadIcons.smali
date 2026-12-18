@@ -220,12 +220,32 @@
     move-result-object v2
     if-eqz v2, :done
 
+    # Hide the mode button until setup is complete and the user is logged in.
+    invoke-static {}, Lde/telekom/epub/application/ApplicationEnviromentProperties;->getInstance()Lde/telekom/epub/application/ApplicationEnviromentProperties;
+    move-result-object v3
+    invoke-virtual {v3}, Lde/telekom/epub/application/ApplicationEnviromentProperties;->isConfigLoaded()Z
+    move-result v3
+    if-eqz v3, :hide_mode
+
+    invoke-static {}, Lde/telekom/epub/business/TokenManager;->getInstance()Lde/telekom/epub/business/TokenManager;
+    move-result-object v3
+    invoke-virtual {v3}, Lde/telekom/epub/business/TokenManager;->hasRefreshToken()Z
+    move-result v3
+    if-eqz v3, :hide_mode
+
     # Hide the mode button on every page except Home and library pages.
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HeadIcons;->isModePage(Landroid/app/Activity;)Z
     move-result v5
     if-nez v5, :page_ok
     const/16 v5, 0x8
     invoke-virtual {v2, v5}, Landroid/view/View;->setVisibility(I)V
+    return-void
+
+    :hide_mode
+    const/4 v3, 0x0
+    sput-boolean v3, Lde/telekom/epub/ui/activities/CustomLauncherHelper;->showCloudBooks:Z
+    const/16 v3, 0x8
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
     return-void
 
     :page_ok

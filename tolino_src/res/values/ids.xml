@@ -472,7 +472,6 @@
     <id name="content_overflow_menu_remove_from_collection_button" />
     <id name="content_overflow_menu_remove_from_collection_finished_reading_button" />
     <id name="content_overflow_menu_share_button" />
-    <id name="content_overflow_menu_sync_button" />
     <id name="content_overflow_menu_upload_button" />
     <id name="coverArea" />
     <id name="coverImgView" />

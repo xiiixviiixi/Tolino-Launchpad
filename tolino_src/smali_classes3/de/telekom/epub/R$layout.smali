@@ -406,11 +406,8 @@
 
 .field public static final home_activity:I = 0x7f0b00c3
 
-.field public static final home_activity_bottom_area:I = 0x7f0b00c4
 
-.field public static final home_activity_bottom_area_activation:I = 0x7f0b00c5
 
-.field public static final home_activity_bottom_area_recos:I = 0x7f0b00c6
 
 .field public static final home_activity_main_menu:I = 0x7f0b00c7
 
