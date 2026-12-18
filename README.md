@@ -20,7 +20,7 @@ Tolino Launchpad is a modified build of the stock Tolino app (`de.telekom.epub`)
 <table>
   <tr>
     <td align="center"><a href="docs/assets/screenshots/home.png"><img src="docs/assets/screenshots/home.png" width="220" alt="Home screen"></a><br><sub><b>Home</b> — bento bookshelf</sub></td>
-    <td align="center"><a href="docs/assets/screenshots/library.png"><img src="docs/assets/screenshots/library.png" width="220" alt="Library screen"></a><br><sub><b>Library</b> — My Books</sub></td>
+    <td align="center"><a href="docs/assets/screenshots/reader.png"><img src="docs/assets/screenshots/reader.png" width="220" alt="Reader screen"></a><br><sub><b>Reader</b> — reading view with custom controls</sub></td>
     <td align="center"><a href="docs/assets/screenshots/apps.png"><img src="docs/assets/screenshots/apps.png" width="220" alt="Apps screen"></a><br><sub><b>Apps</b> — installed apps</sub></td>
   </tr>
   <tr>
