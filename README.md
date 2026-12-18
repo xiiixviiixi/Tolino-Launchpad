@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.png" alt="Tolino Launchpad logo" width="160">
+  <img src="docs/assets/logo-color.png" alt="Tolino Launchpad logo" width="160">
 </p>
 
 <h1 align="center">Tolino Launchpad</h1>
