@@ -46,7 +46,7 @@ Tolino Launchpad is a modified build of the stock Tolino app (`de.telekom.epub`)
 
 - **Home screen:** 3-page bento grid of up to 12 book covers with a fixed 2:3 aspect ratio, page dots, reading-progress badges, and hidden items.
 - **Bottom navigation:** five tabs: Home, Library, Apps, Notes, and Menu.
-- **Library:** stock My Books, Authors, Collections, Archive, and Search pages with the launcher header and bottom bar. A Local/Cloud toggle filters books, authors, and collections by local or cloud content and updates the counts.
+- **Library:** stock My Books, Authors, Collections, Archive, and Search pages with the launcher header and bottom bar. A Local/Cloud toggle filters books, authors, and collections by local or cloud content and updates the counts. Collection selection uses a compact select-all bar.
 - **My accounts:** account and library rows with the login/logout button and a QR code for the tolino web library.
 - **Notes:** in-launcher text notes, checklists, and drawings, stored on the device in `notes.dat`.
 - **Apps:** grid of installed apps, without system apps. Built-in tiles: Browser, News, Calculator, Chess, 2048, and Manga.
@@ -59,7 +59,7 @@ Tolino Launchpad is a modified build of the stock Tolino app (`de.telekom.epub`)
 - **Dictionary and translation:** select a word or passage in the reader to use StarDict dictionaries (stored in `/storage/sdcard1/Dictionaries`, with a download/settings screen) and a translation panel. The reader also supports user fonts and bundled font families.
 - **Recent apps:** a Recent apps button in the Advanced settings header opens the Android recent apps panel.
 - **Menu:** in-launcher page with Wi-Fi and flight mode, battery and memory info, File manager, Settings, My accounts, and Information & help. Stock shop, Skoobe, and browser rows are hidden.
-- **Files:** file manager for `/sdcard` and `/storage/sdcard1`. Supports list and grid views, opening files, copy, move, delete, and sort.
+- **Files:** file manager for `/sdcard` and `/storage/sdcard1`. Supports list and grid views, opening files, copy, move, delete, and sort. Deleting files shows a progress dialog.
 - **Hide items:** hide books, authors, or collections from library context menus and from the home screen.
 - **Sleep screen:** supports the stock sleep-screen choices, including Last book read, Own image, and the high-resolution cover path.
 - **Crash recovery:** `CrashGuard` catches main-thread errors, restarts `HomeActivity` in the same process, and shows a "Launcher recovered" dialog. The launcher stays open instead of falling back to the stock launcher.

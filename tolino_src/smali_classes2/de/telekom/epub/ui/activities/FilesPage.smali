@@ -593,68 +593,40 @@
 .end method
 
 .method public static deleteConfirmed()V
-    .locals 6
+    .locals 5
 
     sget-object v0, Lde/telekom/epub/ui/activities/FilesPage;->pendingDelete:Ljava/io/File;
     const/4 v1, 0x0
     sput-object v1, Lde/telekom/epub/ui/activities/FilesPage;->pendingDelete:Ljava/io/File;
+
+    sget-object v2, Lde/telekom/epub/ui/activities/FilesPage;->act:Landroid/app/Activity;
+    if-eqz v2, :done
+
+    new-instance v3, Ljava/util/ArrayList;
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+    const/4 v4, 0x0
+
     if-eqz v0, :batch
 
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/FilesPage;->deleteRecursive(Ljava/io/File;)Z
-    move-result v2
-    if-nez v2, :ok
-
-    const-string v0, "files_delete_failed"
-    const-string v1, "Could not delete item"
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/FilesPage;->str(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v0
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/FilesPage;->toast(Ljava/lang/String;)V
-    return-void
-
-    :ok
-    sget-object v0, Lde/telekom/epub/ui/activities/FilesPage;->currentDir:Ljava/io/File;
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/FilesPage;->loadDir(Ljava/io/File;)V
-    return-void
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto :start
 
     :batch
     sget-object v0, Lde/telekom/epub/ui/activities/FilesPage;->selected:Ljava/util/ArrayList;
     if-eqz v0, :done
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
     move-result v1
-    if-gtz v1, :done
-    const/4 v2, 0x0
-    const/4 v3, 0x0
+    if-nez v1, :done
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+    const/4 v4, 0x1
 
-    :del_loop
-    if-ge v3, v1, :del_done
-    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-    move-result-object v4
-    check-cast v4, Ljava/lang/String;
-    new-instance v5, Ljava/io/File;
-    invoke-direct {v5, v4}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-    invoke-static {v5}, Lde/telekom/epub/ui/activities/FilesPage;->deleteRecursive(Ljava/io/File;)Z
-    move-result v4
-    if-nez v4, :del_next
-    add-int/lit8 v2, v2, 0x1
-
-    :del_next
-    add-int/lit8 v3, v3, 0x1
-    goto :del_loop
-
-    :del_done
-    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
-    const/4 v0, 0x0
-    sput-boolean v0, Lde/telekom/epub/ui/activities/FilesPage;->selectMode:Z
-    sput-boolean v0, Lde/telekom/epub/ui/activities/FilesPage;->destMode:Z
-    invoke-static {}, Lde/telekom/epub/ui/activities/FilesPage;->updateSelectionUi()V
-    sget-object v0, Lde/telekom/epub/ui/activities/FilesPage;->currentDir:Ljava/io/File;
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/FilesPage;->loadDir(Ljava/io/File;)V
-    if-lez v2, :done
-    const-string v0, "files_delete_failed"
-    const-string v1, "Could not delete item"
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/FilesPage;->str(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v0
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/FilesPage;->toast(Ljava/lang/String;)V
+    :start
+    invoke-virtual {v3}, Ljava/util/ArrayList;->isEmpty()Z
+    move-result v0
+    if-nez v0, :done
+    invoke-static {v2, v3, v4}, Lde/telekom/epub/ui/activities/FilesDeleteTask;->start(Landroid/app/Activity;Ljava/util/ArrayList;Z)V
 
     :done
     return-void

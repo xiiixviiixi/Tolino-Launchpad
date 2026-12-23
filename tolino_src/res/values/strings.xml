@@ -1648,6 +1648,9 @@ To quickly browse through a book, swipe from the left or right edge of the scree
     <string name="files_delete_title">Delete</string>
     <string name="files_delete_message">Delete this item? Folders are deleted with all contents.</string>
     <string name="files_delete_failed">Could not delete item</string>
+    <string name="files_deleting_title">Deleting</string>
+    <string name="files_deleting_preparing">Preparing...</string>
+    <string name="files_deleting_progress">Deleting %1$d of %2$d...</string>
     <string name="files_no_app">No app can open this file</string>
     <string name="files_empty">This folder is empty</string>
     <string name="files_unreadable">Cannot read this folder</string>

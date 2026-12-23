@@ -2,8 +2,8 @@
 <LinearLayout android:orientation="vertical" android:id="@id/content_main_menu_without_tabs_header" android:layout_width="match_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <include layout="@layout/application_main_menu" />
-    <LinearLayout android:orientation="horizontal" android:id="@id/content_main_menu_tab_layout" android:layout_width="match_parent" android:layout_height="@dimen/tab_area_height">
-        <de.telekom.epub.ui.views.TelekomTextView android:textSize="@dimen/text_size_20" android:textColor="@color/design_tertiary" android:id="@id/application_information_header_text" android:paddingLeft="@dimen/application_information_header_text_paddingLeft" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/content_main_menu_tab_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <de.telekom.epub.ui.views.TelekomTextView android:id="@id/application_information_header_text" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
         <include layout="@layout/application_select_all_header" />
     </LinearLayout>
     <View android:background="@color/full_black" android:layout_width="match_parent" android:layout_height="@dimen/hairline_height_for_layout" />
