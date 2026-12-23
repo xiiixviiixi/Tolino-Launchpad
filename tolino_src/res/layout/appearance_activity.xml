@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@+id/appearance_root" android:background="#FFFFFFFF" android:layout_width="match_parent" android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/application_main_menu_slimtop" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.0" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:paddingLeft="30.0dp" android:paddingRight="30.0dp" android:paddingTop="8.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:id="@+id/appearance_list" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

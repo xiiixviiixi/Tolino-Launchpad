@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chess main menu: launcher header, mode pills, CPU options, START GAME, recent matches. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/chess_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#ffffffff">
+
+    <!-- Launcher-style app header: back, clock, light, Wi-Fi, battery, refresh -->
+    <include layout="@layout/chess_header" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_weight="1.0"
+        android:orientation="vertical"
+        android:paddingLeft="12.0dp"
+        android:paddingRight="12.0dp"
+        android:paddingTop="10.0dp"
+        android:paddingBottom="10.0dp">
+
+        <!-- Mode selector: two equal pills -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64px"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chess_mode_cpu"
+                android:layout_width="0.0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.0"
+                android:layout_marginRight="4px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="vs CPU"
+                android:textColor="@color/chess_pill_text"
+                android:textSize="15.0sp"
+                android:textStyle="bold"
+                android:background="@drawable/chess_pill_bg"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/chess_mode_2p"
+                android:layout_width="0.0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.0"
+                android:layout_marginLeft="4px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="2 Players"
+                android:textColor="@color/chess_pill_text"
+                android:textSize="15.0sp"
+                android:textStyle="bold"
+                android:background="@drawable/chess_pill_bg"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <!-- CPU options, hidden in 2 Players mode -->
+        <LinearLayout
+            android:id="@+id/chess_cpu_options"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8.0dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="4.0dp"
+                android:singleLine="true"
+                android:text="DIFFICULTY"
+                android:textColor="#ff444444"
+                android:textSize="11.0sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="64px"
+                android:layout_marginTop="4.0dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chess_diff_easy"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.0"
+                    android:layout_marginRight="3px"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="Easy"
+                    android:textColor="@color/chess_pill_text"
+                    android:textSize="14.0sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/chess_pill_bg"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/chess_diff_med"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.0"
+                    android:layout_marginLeft="3px"
+                    android:layout_marginRight="3px"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="Med"
+                    android:textColor="@color/chess_pill_text"
+                    android:textSize="14.0sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/chess_pill_bg"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/chess_diff_hard"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.0"
+                    android:layout_marginLeft="3px"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="Hard"
+                    android:textColor="@color/chess_pill_text"
+                    android:textSize="14.0sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/chess_pill_bg"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8.0dp"
+                android:paddingLeft="4.0dp"
+                android:singleLine="true"
+                android:text="PLAY AS"
+                android:textColor="#ff444444"
+                android:textSize="11.0sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="64px"
+                android:layout_marginTop="4.0dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chess_color_white"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.0"
+                    android:layout_marginRight="3px"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="White"
+                    android:textColor="@color/chess_pill_text"
+                    android:textSize="14.0sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/chess_pill_bg"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/chess_color_black"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.0"
+                    android:layout_marginLeft="3px"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="Black"
+                    android:textColor="@color/chess_pill_text"
+                    android:textSize="14.0sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/chess_pill_bg"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Primary action -->
+        <TextView
+            android:id="@+id/chess_start"
+            android:layout_width="match_parent"
+            android:layout_height="64px"
+            android:layout_marginTop="12.0dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="START GAME"
+            android:textColor="@color/chess_primary_text"
+            android:textSize="18.0sp"
+            android:textStyle="bold"
+            android:background="@drawable/chess_primary_bg"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Recent games header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64px"
+            android:layout_marginTop="6.0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0.0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:singleLine="true"
+                android:text="RECENT GAMES"
+                android:textColor="#ff000000"
+                android:textSize="13.0sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chess_view_all"
+                android:layout_width="wrap_content"
+                android:layout_height="64px"
+                android:minWidth="64px"
+                android:paddingLeft="10.0dp"
+                android:paddingRight="2.0dp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="VIEW ALL"
+                android:textColor="#ff000000"
+                android:textSize="13.0sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/chess_recent_list"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:layout_weight="1.0"
+            android:orientation="vertical" />
+    </LinearLayout>
+</LinearLayout>

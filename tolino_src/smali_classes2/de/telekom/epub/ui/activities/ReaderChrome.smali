@@ -499,63 +499,15 @@
 .method private static applyHeaderOffset(Landroid/app/Activity;ZI)V
     .locals 1
 
-    nop
+    const/4 p1, 0x0
 
-    const/4 v0, 0x0
+    const-string v0, "reader_content_column"
 
-    if-eqz p1, :cond_2
-
-    const/4 p1, 0x2
-
-    if-lt p2, p1, :cond_2
-
-    const-string p1, "reader_overlay_top"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/ReaderChrome;->view(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
-
-    move-result p2
-
-    if-gtz p2, :cond_1
-
-    invoke-virtual {p1}, Landroid/view/View;->getMeasuredHeight()I
-
-    move-result p2
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p2, 0x0
-
-    :cond_1
-    :goto_0
-    if-gtz p2, :cond_3
-
-    const/16 p1, 0x3b
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/ReaderChrome;->dp(Landroid/app/Activity;I)I
-
-    move-result p2
-
-    goto :goto_1
-
-    :cond_2
-    const/4 p2, 0x0
-
-    :cond_3
-    :goto_1
-    const-string p1, "reader_content_column"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/ReaderChrome;->view(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p0, v0}, Lde/telekom/epub/ui/activities/ReaderChrome;->view(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p0
 
-    invoke-static {p0, v0, p2, v0, v0}, Lde/telekom/epub/ui/activities/ReaderChrome;->setMargins(Landroid/view/View;IIII)Z
+    invoke-static {p0, p1, p1, p1, p1}, Lde/telekom/epub/ui/activities/ReaderChrome;->setMargins(Landroid/view/View;IIII)Z
 
     return-void
 .end method
@@ -5929,11 +5881,11 @@
     :goto_2
     const-string v9, "reader_thin_top"
 
-    invoke-static {p0, v9, v8}, Lde/telekom/epub/ui/activities/ReaderChrome;->setVis(Landroid/app/Activity;Ljava/lang/String;I)V
+    invoke-static {p0, v9, v7}, Lde/telekom/epub/ui/activities/ReaderChrome;->setVis(Landroid/app/Activity;Ljava/lang/String;I)V
 
     const-string v9, "reader_thin_bottom"
 
-    invoke-static {p0, v9, v8}, Lde/telekom/epub/ui/activities/ReaderChrome;->setVis(Landroid/app/Activity;Ljava/lang/String;I)V
+    invoke-static {p0, v9, v7}, Lde/telekom/epub/ui/activities/ReaderChrome;->setVis(Landroid/app/Activity;Ljava/lang/String;I)V
 
     if-eqz v0, :cond_3
 
@@ -6049,7 +6001,7 @@
     :goto_6
     invoke-static {p0, v0, v1}, Lde/telekom/epub/ui/activities/ReaderChrome;->applyHeaderOffset(Landroid/app/Activity;ZI)V
 
-    if-gt v1, v4, :cond_d
+    nop
 
     const/4 v2, 0x1
 
@@ -6091,20 +6043,8 @@
     :try_start_1
     const-string v0, "viewer_main_menu_button_brightness"
 
-    invoke-static {p0}, Lde/telekom/epub/ui/activities/ReaderChrome;->isLightOn(Landroid/content/Context;)Z
+    const-string v1, "ic_reader_customize"
 
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    const-string v1, "head_light_on"
-
-    goto :goto_1
-
-    :cond_0
-    const-string v1, "head_light_off"
-
-    :goto_1
     invoke-static {p0, v0, v1}, Lde/telekom/epub/ui/activities/ReaderChrome;->setImage(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1

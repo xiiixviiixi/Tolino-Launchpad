@@ -110,6 +110,14 @@
 .end method
 
 .method private static build(Landroid/content/Context;)Landroid/view/View;
+    .locals 1
+
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/AppsSimpleView;->build(Landroid/content/Context;)Landroid/view/View;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method private static buildLegacy(Landroid/content/Context;)Landroid/view/View;
     .locals 15
 
     new-instance v0, Landroid/widget/ScrollView;
@@ -217,7 +225,7 @@
     const/high16 v10, 0x40400000    # 3.0f
     invoke-virtual {v6, v10}, Landroid/widget/LinearLayout;->setWeightSum(F)V
     const/16 v10, 0x0
-    const/16 v11, 0x14
+    const/16 v11, 0x8
     invoke-virtual {v6, v10, v11, v10, v11}, Landroid/view/View;->setPadding(IIII)V
     invoke-virtual {v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -239,6 +247,9 @@
     invoke-virtual {v7, v2}, Landroid/content/pm/ResolveInfo;->loadIcon(Landroid/content/pm/PackageManager;)Landroid/graphics/drawable/Drawable;
     move-result-object v13
 
+    invoke-static {p0, v9, v13}, Lde/telekom/epub/ui/activities/AppsPage;->iconFor(Landroid/content/Context;Ljava/lang/String;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+    move-result-object v13
+
     invoke-static {p0, v12, v13, v11}, Lde/telekom/epub/ui/activities/AppsPage;->cell(Landroid/content/Context;Ljava/lang/CharSequence;Landroid/graphics/drawable/Drawable;Landroid/content/Intent;)Landroid/view/View;
     move-result-object v12
 
@@ -247,6 +258,9 @@
     const/4 v9, -0x2
     const/high16 v8, 0x3f800000
     invoke-direct {v14, v10, v9, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    const/4 v10, 0x5
+    const/4 v11, 0x0
+    invoke-virtual {v14, v10, v11, v10, v11}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
     invoke-virtual {v12, v14}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     invoke-virtual {v6, v12}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -269,7 +283,7 @@
     const/high16 v2, 0x40400000    # 3.0f
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setWeightSum(F)V
     const/16 v2, 0x0
-    const/16 v3, 0x14
+    const/16 v3, 0x8
     invoke-virtual {v1, v2, v3, v2, v3}, Landroid/view/View;->setPadding(IIII)V
     invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -301,10 +315,104 @@
     const/4 v5, -0x2
     const/high16 v2, 0x3f800000    # 1.0f
     invoke-direct {v6, v7, v5, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    const/4 v5, 0x5
+    invoke-virtual {v6, v5, v7, v5, v7}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
     invoke-virtual {v4, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     invoke-virtual {v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
+    invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/AppsPage;->drawerNews(Landroid/content/Context;Landroid/widget/LinearLayout;)V
+
     return-object v1
+.end method
+
+.method private static drawerNews(Landroid/content/Context;Landroid/widget/LinearLayout;)V
+    .locals 9
+
+    const/4 v0, 0x0
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v1
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "ic_news_launchpad"
+    const-string v4, "drawable"
+    invoke-virtual {v1, v3, v4, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v3
+    if-eqz v3, :icon_done
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+
+    :icon_done
+    new-instance v3, Landroid/content/Intent;
+    const-class v4, Lde/telekom/epub/ui/news/NewsFeedActivity;
+    invoke-direct {v3, p0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const-string v4, "News"
+    invoke-static {p0, v4, v0, v3}, Lde/telekom/epub/ui/activities/AppsPage;->cell(Landroid/content/Context;Ljava/lang/CharSequence;Landroid/graphics/drawable/Drawable;Landroid/content/Intent;)Landroid/view/View;
+    move-result-object v4
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v6, 0x0
+    const/4 v7, -0x2
+    const/high16 v8, 0x3f800000    # 1.0f
+    invoke-direct {v5, v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    const/4 v0, 0x5
+    invoke-virtual {v5, v0, v6, v0, v6}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
+    invoke-virtual {v4, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private static iconFor(Landroid/content/Context;Ljava/lang/String;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+    .locals 4
+
+    const/4 v0, 0x0
+    if-eqz p1, :fallback
+
+    const-string v1, "com.android.settings"
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :check_koreader
+
+    const-string v0, "ic_app_settings"
+    goto :have_name
+
+    :check_koreader
+    invoke-virtual {p1}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+    move-result-object v1
+    const-string v2, "koreader"
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-eqz v1, :fallback
+
+    const-string v0, "ic_app_koreader"
+
+    :have_name
+    if-eqz v0, :fallback
+
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v1
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "drawable"
+    invoke-virtual {v1, v0, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v0
+    if-eqz v0, :fallback
+
+    :try_start_0
+    invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    if-eqz v0, :fallback
+    return-object v0
+
+    :catch_0
+    move-exception v0
+
+    :fallback
+    return-object p2
 .end method
 
 .method private static cell(Landroid/content/Context;Ljava/lang/CharSequence;Landroid/graphics/drawable/Drawable;Landroid/content/Intent;)Landroid/view/View;
@@ -314,6 +422,19 @@
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v1, 0x1
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v3
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object v4
+    const-string v2, "app_drawer_card"
+    const-string v1, "drawable"
+    invoke-virtual {v3, v2, v1, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v1
+    if-eqz v1, :card_bg_done
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundResource(I)V
+
+    :card_bg_done
     const/16 v1, 0x11
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
     const/16 v1, 0x8
@@ -340,10 +461,14 @@
     new-instance v1, Landroid/widget/TextView;
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    const/high16 v2, 0x41400000
+    const/high16 v2, 0x41600000
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
     const/high16 v2, -0x1000000
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+    move-result-object v2
+    const/4 v3, 0x0
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setAntiAlias(Z)V
     const/16 v2, 0x11
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
     const/4 v2, 0x1

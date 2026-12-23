@@ -1410,6 +1410,8 @@
     .line 54
     invoke-virtual {p0, p1}, Lde/telekom/epub/ui/activities/menu/settings/SettingsExtendedActivity;->setContentView(I)V
 
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/RecentApps;->installHeaderButton(Landroid/app/Activity;)V
+
     .line 55
     new-instance p1, Lde/telekom/epub/ui/activities/menu/settings/SettingsExtendedActivityPresenter;
 

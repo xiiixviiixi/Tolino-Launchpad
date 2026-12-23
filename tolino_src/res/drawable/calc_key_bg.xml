@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keypad key: white fill, 2px black border, 3px hard offset shadow; pressed = inverted black fill. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#ff000000" />
+            <stroke android:width="2px" android:color="#ff000000" />
+            <corners android:radius="11.0dp" />
+        </shape>
+    </item>
+    <item>
+        <layer-list>
+            <item android:left="3px" android:top="3px">
+                <shape android:shape="rectangle">
+                    <solid android:color="#ff000000" />
+                    <corners android:radius="11.0dp" />
+                </shape>
+            </item>
+            <item android:right="3px" android:bottom="3px">
+                <shape android:shape="rectangle">
+                    <solid android:color="#ffffffff" />
+                    <stroke android:width="2px" android:color="#ff000000" />
+                    <corners android:radius="11.0dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

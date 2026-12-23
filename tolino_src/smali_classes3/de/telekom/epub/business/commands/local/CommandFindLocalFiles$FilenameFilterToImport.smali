@@ -85,6 +85,50 @@
 
     invoke-direct {v0, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
+    # Never import anything from the Manga root (manga module owns it).
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string p1, "/storage/sdcard1/manga"
+
+    invoke-virtual {v1, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :manga_ok
+
+    const/4 v2, 0x0
+
+    return v2
+
+    :manga_ok
+    const-string p1, "/sdcard/manga"
+
+    invoke-virtual {v1, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :manga_ok2
+
+    const/4 v2, 0x0
+
+    return v2
+
+    :manga_ok2
+    const-string p1, "/storage/emulated/0/manga"
+
+    invoke-virtual {v1, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :manga_ok3
+
+    const/4 v2, 0x0
+
+    return v2
+
+    :manga_ok3
     .line 79
     invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
 

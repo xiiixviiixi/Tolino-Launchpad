@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/eink_box" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@+id/row_cover_box" android:background="@drawable/eink_box" android:padding="1px" android:layout_width="0.0dp" android:layout_height="match_parent">
+        <ImageView android:id="@+id/row_cover" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="Book cover" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginLeft="12.0dp">
+        <TextView android:id="@+id/row_title" android:textSize="17.0sp" android:textStyle="bold" android:textColor="#FF000000" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/row_author" android:textSize="13.0sp" android:textColor="#FF000000" android:alpha="1.0" android:maxLines="1" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" />
+        <de.telekom.epub.ui.activities.EinkBar android:id="@+id/row_bar" android:layout_width="match_parent" android:layout_height="5.0dp" android:layout_marginTop="8.0dp" />
+        <TextView android:id="@+id/row_pct" android:textSize="14.0sp" android:textStyle="bold" android:textColor="#FF000000" android:maxLines="1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" />
+        <TextView android:id="@+id/row_meta" android:textSize="12.0sp" android:textColor="#FF000000" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" />
+    </LinearLayout>
+</LinearLayout>

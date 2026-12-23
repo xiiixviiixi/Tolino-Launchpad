@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/space_boarder_m"
+    android:paddingRight="@dimen/space_boarder_m"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/viewer_menu_context_menu_font_settings_height">
+    <de.telekom.epub.ui.views.TelekomTextView
+        android:layout_width="0.0px"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:gravity="left|center"
+        android:textSize="@dimen/text_size_19"
+        style="@style/application_dialog_headline_text_style" />
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:weightSum="3.0">
+        <com.shamanland.fonticon.FontIconView
+            android:layout_width="@dimen/viewer_menu_context_menu_font_icon_button_width"
+            android:layout_height="@dimen/viewer_menu_context_menu_font_icon_button_height"
+            android:text="@string/ic_font_lineheight_ng_s"
+            android:layout_weight="1.0"
+            style="@style/iconfont_selection_dark" />
+        <com.shamanland.fonticon.FontIconView
+            android:layout_width="@dimen/viewer_menu_context_menu_font_icon_button_width"
+            android:layout_height="@dimen/viewer_menu_context_menu_font_icon_button_height"
+            android:layout_marginLeft="@dimen/space_boarder_s"
+            android:layout_marginRight="@dimen/space_boarder_s"
+            android:text="@string/ic_font_lineheight_ng_m"
+            android:layout_weight="1.0"
+            style="@style/iconfont_selection_dark" />
+        <com.shamanland.fonticon.FontIconView
+            android:layout_width="@dimen/viewer_menu_context_menu_font_icon_button_width"
+            android:layout_height="@dimen/viewer_menu_context_menu_font_icon_button_height"
+            android:text="@string/ic_font_lineheight_ng_l"
+            android:layout_weight="1.0"
+            style="@style/iconfont_selection_dark" />
+    </LinearLayout>
+</LinearLayout>

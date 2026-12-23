@@ -1,1 +1,0 @@
-require.config({bundles: {"readium-plugin-search":["readium_plugin_search","readium_plugin_search/main"]}});

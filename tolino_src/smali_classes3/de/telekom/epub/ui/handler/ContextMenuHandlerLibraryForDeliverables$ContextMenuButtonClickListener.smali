@@ -199,7 +199,7 @@
 
     move-result-object v3
 
-    const-class v4, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;
+    const-class v4, Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {v1, v3, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

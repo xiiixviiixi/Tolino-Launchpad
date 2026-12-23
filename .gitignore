@@ -7,6 +7,7 @@
 
 # Build outputs and logs
 /tolino_src/build/
+/*_src/build/
 /*.log
 /build_err.txt
 /TolinoLaunchpad_unsigned.apk

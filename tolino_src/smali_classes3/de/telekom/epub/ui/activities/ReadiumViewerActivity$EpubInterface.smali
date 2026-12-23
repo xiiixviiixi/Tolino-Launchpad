@@ -1984,6 +1984,8 @@
 
     move-result-object v0
 
+    if-eqz v0, :ori_pending
+
     invoke-virtual {v0}, Lorg/readium/sdk/android/launcher/model/ReadiumJSApi;->initializeHighlight()V
 
     .line 2582
@@ -1995,6 +1997,16 @@
 
     invoke-virtual {v0, v1}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
+    goto :preload_not_ready
+
+    :ori_pending
+    const/4 v0, 0x1
+
+    iget-object v1, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$EpubInterface;->this$0:Lde/telekom/epub/ui/activities/ReadiumViewerActivity;
+
+    iput-boolean v0, v1, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mReaderReady:Z
+
+    :preload_not_ready
     return-void
 .end method
 

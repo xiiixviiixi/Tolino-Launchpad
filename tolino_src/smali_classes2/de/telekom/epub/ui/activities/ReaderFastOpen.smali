@@ -97,82 +97,13 @@
 .end method
 
 .method public static onResume(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)V
-    .locals 5
-
-    if-eqz p0, :cond_return
-
-    :try_start_0
-    sget-object v0, Lde/telekom/epub/ui/activities/ReaderFastOpen;->scheduled:Ljava/util/WeakHashMap;
-
-    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->containsKey(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_schedule
-
-    return-void
-
-    :cond_schedule
-    const/4 v1, 0x1
-
-    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v1
-
-    invoke-virtual {v0, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    invoke-virtual {p0}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v0
-
-    new-instance v1, Lde/telekom/epub/ui/activities/ReaderFastOpen$Init;
-
-    invoke-direct {v1, p0}, Lde/telekom/epub/ui/activities/ReaderFastOpen$Init;-><init>(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)V
-
-    const-wide/16 v2, 0x40
-
-    invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    :cond_return
-    return-void
-
-    :catchall_0
-    move-exception v0
+    .locals 0
 
     return-void
 .end method
 
 .method public static openLocalAsync(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;Ljava/lang/String;[B[B)V
-    .locals 2
-
-    if-eqz p0, :cond_0
-
-    :try_start_0
-    new-instance v0, Lde/telekom/epub/ui/activities/ReaderFastOpen$OpenTask;
-
-    invoke-direct {v0, p0, p1, p2, p3}, Lde/telekom/epub/ui/activities/ReaderFastOpen$OpenTask;-><init>(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;Ljava/lang/String;[B[B)V
-
-    new-instance v1, Ljava/lang/Thread;
-
-    const-string p1, "ReaderFastOpen"
-
-    invoke-direct {v1, v0, p1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-
-    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    :cond_0
-    return-void
-
-    :catchall_0
-    move-exception v0
+    .locals 0
 
     return-void
 .end method
@@ -192,42 +123,8 @@
 .end method
 
 .method public static postOpen(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)V
-    .locals 3
+    .locals 0
 
-    if-eqz p0, :cond_return
-
-    :try_start_0
-    invoke-static {}, Lde/telekom/epub/pagebuttons/PagingButtonManager;->getInstance()Lde/telekom/epub/pagebuttons/PagingButtonManager;
-
-    move-result-object v0
-
-    new-instance v1, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$19;
-
-    invoke-direct {v1, p0}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$19;-><init>(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)V
-
-    invoke-virtual {v0, v1}, Lde/telekom/epub/pagebuttons/PagingButtonManager;->assignControlledView(Lde/telekom/epub/pagebuttons/PagingButtonManager$PageButtonManagerView;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :after_paging
-
-    :catchall_0
-    move-exception v0
-
-    :after_paging
-    const-string v1, "initPageSlider"
-
-    invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->invokeNoArg(Ljava/lang/Object;Ljava/lang/String;)Z
-
-    const-string v1, "initContextMenuFunctionality"
-
-    invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->invokeNoArg(Ljava/lang/Object;Ljava/lang/String;)Z
-
-    const-string v1, "initDogearController"
-
-    invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->invokeNoArg(Ljava/lang/Object;Ljava/lang/String;)Z
-
-    :cond_return
     return-void
 .end method
 

@@ -1,6 +1,8 @@
 #!/bin/bash
 # Build, sign, install and prove that the device runs the new code.
-# Stops on the first failure. Prints DEPLOY_OK (data wiped, run _setup.sh) on success.
+# Updates in place so app data (setup, login, library) is kept. If an in-place
+# install is not possible, falls back to a clean install; the app restores its
+# private data from /sdcard/.tolino_launcher/backup on the next start.
 cd "X:/Documents/The Standard Software Company/Tolino/Launcher" || exit 1
 export MSYS2_ARG_CONV_EXCL='*'
 
@@ -25,12 +27,25 @@ unzip -l TolinoLaunchpad_aligned.apk | grep -q "META-INF/.*\.RSA" || { echo "SIG
 unzip -p TolinoLaunchpad_aligned.apk classes2.dex | grep -a -q "TOLINO_NAV" || { echo "SIGN FAILED (code missing)"; exit 1; }
 echo "sign ok"
 
-# `adb install -r` on this device can keep the old code, so always reinstall clean.
+echo "=== 3. INSTALL (keep app data) ==="
 adb shell am force-stop com.tsswco.tolinolauncher
+old_time=$(adb shell dumpsys package com.tsswco.tolinolauncher | grep -m1 "lastUpdateTime=" | tr -d '\r')
+adb install -r TolinoLaunchpad_aligned.apk > install.log 2>&1
+tail -1 install.log
+new_time=$(adb shell dumpsys package com.tsswco.tolinolauncher | grep -m1 "lastUpdateTime=" | tr -d '\r')
+if grep -q "Success" install.log \
+  && adb shell pm path com.tsswco.tolinolauncher | grep -q com.tsswco.tolinolauncher \
+  && [ -n "$new_time" ] && [ "$new_time" != "$old_time" ]; then
+  echo "DEPLOY_OK (update installed in place, app data kept)"
+  exit 0
+fi
+
+echo "In-place update not possible; doing a clean install"
+echo "(app data will be restored from /sdcard/.tolino_launcher/backup if a backup exists)"
 adb uninstall com.tsswco.tolinolauncher > /dev/null 2>&1
 adb install TolinoLaunchpad_aligned.apk 2>&1 | tail -1 | grep -q Success || { echo "INSTALL FAILED"; exit 1; }
 if adb shell pm path com.tsswco.tolinolauncher | grep -q com.tsswco.tolinolauncher; then
-  echo "DEPLOY_OK (data wiped, run _setup.sh)"
+  echo "DEPLOY_OK (clean install; launch the app to restore data from SD backup)"
 else
   echo "INSTALL MISSING"; exit 1
 fi

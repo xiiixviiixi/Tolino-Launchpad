@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/manga_reader_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ffffffff">
+
+    <de.telekom.epub.ui.manga.MangaReaderView
+        android:id="@+id/manga_reader_page_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top bar (pull down from top): back, clock, wifi, battery, illumination, controls -->
+    <LinearLayout
+        android:id="@+id/manga_reader_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#ffffffff"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:paddingLeft="12.0dp"
+            android:paddingRight="12.0dp">
+
+            <ImageView
+                android:id="@+id/manga_reader_back"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:paddingLeft="7.8dp"
+                android:paddingTop="5.0dp"
+                android:paddingRight="7.8dp"
+                android:paddingBottom="5.0dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_notes_back"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Back" />
+
+            <android.widget.TextClock
+                android:id="@+id/manga_reader_clock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@id/manga_reader_back"
+                android:layout_centerVertical="true"
+                android:textSize="27.0dp"
+                android:textStyle="normal"
+                android:textColor="#ff000000"
+                android:format12Hour="hh:mm a"
+                android:format24Hour="HH:mm" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/manga_reader_wifi"
+                    android:layout_width="48.0dp"
+                    android:layout_height="56.0dp"
+                    android:padding="10.5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/head_wifi_disconnected"
+                    android:contentDescription="Wi-Fi" />
+
+                <ImageView
+                    android:id="@+id/manga_reader_battery"
+                    android:layout_width="48.0dp"
+                    android:layout_height="56.0dp"
+                    android:padding="9.0dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/head_battery_full"
+                    android:contentDescription="Battery" />
+
+                <ImageView
+                    android:id="@+id/manga_reader_illumination"
+                    android:layout_width="48.0dp"
+                    android:layout_height="56.0dp"
+                    android:padding="9.0dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_manga_contrast"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Illumination" />
+
+                <ImageView
+                    android:id="@+id/manga_reader_controls"
+                    android:layout_width="48.0dp"
+                    android:layout_height="56.0dp"
+                    android:padding="9.0dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_reader_customize"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Reader controls" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Header bottom border with a gap under the active controls button -->
+        <LinearLayout
+            android:id="@+id/manga_reader_divider"
+            android:layout_width="match_parent"
+            android:layout_height="2px"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/manga_reader_divider_left"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#E6000000" />
+
+            <View
+                android:id="@+id/manga_reader_divider_gap"
+                android:layout_width="0dp"
+                android:layout_height="match_parent" />
+
+            <View
+                android:id="@+id/manga_reader_divider_right"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="#E6000000" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/manga_reader_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:padding="12px"
+        android:gravity="center"
+        android:background="#ffffffff"
+        android:textColor="#ff000000"
+        android:textSize="24px"
+        android:visibility="gone" />
+
+    <!-- Reader controls dropdown: under the header, square, no top border, bottom line -->
+    <LinearLayout
+        android:id="@+id/manga_reader_controls_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginTop="76px"
+        android:orientation="vertical"
+        android:background="#ffffffff"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Swipe scroll: toggle row (book reader customize row spacing) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="28.0dp">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                style="@style/device_info_light_subtitles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:text="Swipe scroll"
+                android:textSize="30px" />
+
+            <de.telekom.epub.ui.views.TelekomSwitchButton
+                android:id="@+id/manga_reader_swipe_switch"
+                android:layout_width="72.0dp"
+                android:layout_height="56.0dp"
+                android:button="@null" />
+        </LinearLayout>
+
+        <!-- Scroll distance: label row and slider -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="30.0dp">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                style="@style/device_info_light_subtitles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:text="Scroll distance"
+                android:textSize="30px" />
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                android:id="@+id/manga_reader_scroll_value"
+                style="@style/device_info_light_subtitles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:text="80%"
+                android:textSize="30px" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/manga_reader_scroll_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-2.0dp"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="30.0dp"
+            android:max="9"
+            style="@style/application_seekbar_bar_style" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="11.0dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:background="#ff000000" />
+
+        <!-- Continuous scrolling: toggle row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="28.0dp">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                style="@style/device_info_light_subtitles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:text="Continuous scroll"
+                android:textSize="30px" />
+
+            <de.telekom.epub.ui.views.TelekomSwitchButton
+                android:id="@+id/manga_reader_continuous_switch"
+                android:layout_width="72.0dp"
+                android:layout_height="56.0dp"
+                android:button="@null" />
+        </LinearLayout>
+
+        <!-- Zoom: label row and slider -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="30.0dp">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                style="@style/device_info_light_subtitles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:text="Zoom"
+                android:textSize="30px" />
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                android:id="@+id/manga_reader_zoom_value"
+                style="@style/device_info_light_subtitles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:text="100%"
+                android:textSize="30px" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/manga_reader_zoom_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-2.0dp"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="30.0dp"
+            android:max="5"
+            style="@style/application_seekbar_bar_style" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="11.0dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2px"
+            android:background="#E6000000" />
+    </LinearLayout>
+
+    <!-- Illumination dropdown: copied from the book reader light panel -->
+    <LinearLayout
+        android:id="@+id/manga_reader_illumination_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginTop="76px"
+        android:orientation="vertical"
+        android:background="#ffffffff"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Illumination: toggle row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="28.0dp">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                style="@style/device_info_light_subtitles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:text="Illumination"
+                android:textSize="30px" />
+
+            <de.telekom.epub.ui.views.TelekomSwitchButton
+                android:id="@+id/manga_reader_illumination_switch"
+                android:layout_width="72.0dp"
+                android:layout_height="56.0dp"
+                android:button="@null" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/manga_reader_brightness_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-2.0dp"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="30.0dp"
+            android:max="100"
+            style="@style/application_seekbar_bar_style" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="11.0dp" />
+
+        <!-- Dark mode: toggle row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="28.0dp">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                style="@style/device_info_light_subtitles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:text="Dark mode"
+                android:textSize="30px" />
+
+            <de.telekom.epub.ui.views.TelekomSwitchButton
+                android:id="@+id/manga_reader_dark_switch"
+                android:layout_width="72.0dp"
+                android:layout_height="56.0dp"
+                android:button="@null" />
+        </LinearLayout>
+
+        <!-- Contrast / darkness: section label and slider -->
+        <de.telekom.epub.ui.views.TelekomTextView
+            style="@style/device_info_light_subtitles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="30.0dp"
+            android:paddingTop="9.0dp"
+            android:paddingRight="30.0dp"
+            android:paddingBottom="3.0dp"
+            android:text="Contrast / darkness"
+            android:textSize="30px" />
+
+        <SeekBar
+            android:id="@+id/manga_reader_contrast_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10.0dp"
+            android:paddingLeft="30.0dp"
+            android:paddingRight="30.0dp"
+            android:max="56"
+            style="@style/application_seekbar_bar_style" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="30.0dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2px"
+            android:background="#E6000000" />
+    </LinearLayout>
+</FrameLayout>

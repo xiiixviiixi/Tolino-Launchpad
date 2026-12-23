@@ -21,7 +21,7 @@
     sget-object v0, Lde/telekom/epub/ui/activities/FilesPage;->act:Landroid/app/Activity;
     if-eqz v0, :done
 
-    const-string v1, "files_up"
+    const-string v1, "home_activity_notes_back"
     invoke-static {p1, v1}, Lde/telekom/epub/ui/activities/FilesPage;->isId(Landroid/view/View;Ljava/lang/String;)Z
     move-result v2
     if-eqz v2, :not_up

@@ -933,9 +933,12 @@
 
     new-instance v0, Landroid/content/Intent;
 
-    const-class v1, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;
+    const-class v1, Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    # Preload this book while the reader activity starts.
+    invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preloadForDeliverable(Landroid/content/Context;Lde/telekom/epub/business/beans/BeanDeliverable;)V
 
     const-string v1, "ACTION_START_EPUB_VIEWER_FROM_DELIVERABLE"
 
@@ -1198,9 +1201,12 @@
     .line 330
     new-instance p2, Landroid/content/Intent;
 
-    const-class v0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;
+    const-class v0, Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p2, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    # Preload this book while the reader activity starts.
+    invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preloadForPath(Landroid/content/Context;Ljava/lang/String;)V
 
     .line 331
     new-instance v0, Ljava/io/File;
@@ -1635,9 +1641,12 @@
     .line 921
     new-instance p2, Landroid/content/Intent;
 
-    const-class v1, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;
+    const-class v1, Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p2, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    # Preload this book while the reader activity starts.
+    invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preloadForDeliverable(Landroid/content/Context;Lde/telekom/epub/business/beans/BeanDeliverable;)V
 
     .line 922
     sget-object v1, Lde/telekom/epub/application/Globals$ReaderEngines;->READIUM:Lde/telekom/epub/application/Globals$ReaderEngines;

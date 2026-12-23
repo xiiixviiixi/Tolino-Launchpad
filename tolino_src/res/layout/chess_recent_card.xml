@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One recent finished match preview: result and mode/moves summary. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:background="@drawable/chess_card_bg"
+    android:paddingLeft="12.0dp"
+    android:paddingRight="16.0dp"
+    android:paddingTop="8.0dp"
+    android:paddingBottom="12.0dp">
+
+    <TextView
+        android:id="@+id/chess_recent_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:textColor="#ff000000"
+        android:textSize="17.0sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/chess_recent_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2.0dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="#ff444444"
+        android:textSize="13.0sp" />
+</LinearLayout>

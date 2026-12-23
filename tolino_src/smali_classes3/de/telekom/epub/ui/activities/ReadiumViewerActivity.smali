@@ -180,6 +180,8 @@
 
 .field private mViewerSettings:Lorg/readium/sdk/android/launcher/model/ViewerSettings;
 
+.field private mWebViewPreloaded:Z
+.field private mReaderReady:Z
 .field private mWebview:Lde/telekom/epub/ui/activities/ReadiumViewerActivity$ReadiumWebView;
 
 .field private needsLoanUpdate:Z
@@ -1483,11 +1485,39 @@
     .line 2117
     :goto_0
     iget-object v0, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mPackage:Lorg/readium/sdk/android/Package;
-
     if-nez v0, :cond_2
-
-    const/4 p1, 0x0
-
+    # Serve only the reader skeleton assets before the package is ready.
+    const-string v0, "/"
+    invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :pkg_null_no_slash
+    const/4 v0, 0x1
+    invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    move-result-object p1
+    :pkg_null_no_slash
+    const/16 v0, 0x3f
+    invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(I)I
+    move-result v0
+    if-ltz v0, :pkg_null_q_done
+    const/4 v1, 0x0
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object p1
+    :pkg_null_q_done
+    const/16 v0, 0x23
+    invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(I)I
+    move-result v0
+    if-ltz v0, :pkg_null_f_done
+    const/4 v1, 0x0
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object p1
+    :pkg_null_f_done
+    sget-object v0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->READIUM_SHARED_JS_FOLDER:Ljava/util/List;
+    invoke-interface {v0, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :pkg_null_serve
+    const/4 v0, 0x0
+    return-object v0
+    :pkg_null_serve
     return-object p1
 
     .line 2120
@@ -2299,6 +2329,8 @@
 
 .method private handleDeliverable()V
     .locals 12
+
+    return-void
 
     .line 434
     iget-object v0, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->deliverable:Lde/telekom/epub/business/beans/BeanDeliverable;
@@ -3866,6 +3898,8 @@
 .method private initLcpService()V
     .locals 3
 
+    return-void
+
     .line 384
     new-instance v0, Lde/telekom/epub/lcp/care/LCPReadiumContentProtection;
 
@@ -4030,6 +4064,8 @@
 .method private initWebView()V
     .locals 4
 
+    return-void
+
     const v0, 0x7f080714
 
     .line 1454
@@ -4147,11 +4183,14 @@
     iget-object v0, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mWebview:Lde/telekom/epub/ui/activities/ReadiumViewerActivity$ReadiumWebView;
 
     new-instance v1, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$25;
-
     invoke-direct {v1, p0}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$25;-><init>(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)V
-
     invoke-virtual {v0, v1}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$ReadiumWebView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
+    # Preload the reader page while the native EPUB open runs in the background.
+    iget-object v0, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mWebview:Lde/telekom/epub/ui/activities/ReadiumViewerActivity$ReadiumWebView;
+    const-string v1, "http://127.0.0.1:8080/reader.html"
+    invoke-virtual {v0, v1}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$ReadiumWebView;->loadUrl(Ljava/lang/String;)V
+    const/4 v0, 0x1
+    iput-boolean v0, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mWebViewPreloaded:Z
     return-void
 .end method
 
@@ -4613,6 +4652,9 @@
 .method private openBook([B[B)Z
     .locals 6
 
+    const/4 v0, 0x0
+    return v0
+
     invoke-static {p0}, Lorg/readium/sdk/android/EPub3;->setSdkErrorHandler(Lorg/readium/sdk/android/SdkErrorHandler;)V
 
     .line 709
@@ -4835,7 +4877,12 @@
     const-string p2, "http://127.0.0.1:8080/reader.html"
 
     .line 756
+    iget-boolean v0, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mWebViewPreloaded:Z
+    if-nez v0, :preloaded
     invoke-virtual {p1, p2}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$ReadiumWebView;->loadUrl(Ljava/lang/String;)V
+    :preloaded
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mWebViewPreloaded:Z
 
     .line 758
     invoke-direct {p0}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->setWebViewFrameSize()V
@@ -4880,11 +4927,21 @@
     iput-object p1, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mReadiumJSApi:Lorg/readium/sdk/android/launcher/model/ReadiumJSApi;
 
     .line 777
+    iget-boolean p1, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mReaderReady:Z
+
+    if-eqz p1, :open_book_done
+
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->mReaderReady:Z
+
     new-instance p1, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$11;
 
     invoke-direct {p1, p0}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity$11;-><init>(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)V
 
     invoke-virtual {p0, p1}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    :open_book_done
 
     .line 785
     iget-object p1, p0, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->pageChangeListener:Lde/telekom/epub/ui/activities/BasicViewerActivity$PageChangeListener;

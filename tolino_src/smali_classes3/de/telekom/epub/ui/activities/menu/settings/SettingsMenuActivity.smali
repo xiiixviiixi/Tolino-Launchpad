@@ -346,6 +346,9 @@
     :cond_2
     invoke-direct {p0}, Lde/telekom/epub/ui/activities/menu/settings/SettingsMenuActivity;->initLanguageMenuOption()V
 
+    const-string v1, "settings_menu_activity_appearance_button"
+    invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindSettingsRow(Landroid/app/Activity;Ljava/lang/String;)V
+
     return-void
 .end method
 

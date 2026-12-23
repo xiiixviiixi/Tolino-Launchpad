@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chess history: 5 cards per page, no scrolling. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/chess_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#ffffffff">
+
+    <!-- Launcher-style app header: back, clock, light, Wi-Fi, battery, refresh -->
+    <include layout="@layout/chess_header" />
+
+    <LinearLayout
+        android:id="@+id/chess_history_list"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_weight="1.0"
+        android:orientation="vertical"
+        android:paddingLeft="10.0dp"
+        android:paddingRight="10.0dp"
+        android:paddingTop="8.0dp"
+        android:paddingBottom="4.0dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64px"
+        android:layout_marginLeft="8.0dp"
+        android:layout_marginRight="8.0dp"
+        android:layout_marginBottom="8.0dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/chess_clear"
+            android:layout_width="wrap_content"
+            android:layout_height="64px"
+            android:layout_marginRight="4px"
+            android:minWidth="64px"
+            android:paddingLeft="14.0dp"
+            android:paddingRight="14.0dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="CLEAR"
+            android:textColor="@color/chess_button_text"
+            android:textSize="13.0sp"
+            android:textStyle="bold"
+            android:background="@drawable/chess_button_bg"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/chess_prev"
+            android:layout_width="wrap_content"
+            android:layout_height="64px"
+            android:minWidth="64px"
+            android:paddingLeft="14.0dp"
+            android:paddingRight="14.0dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="&lt; PREV"
+            android:textColor="@color/chess_button_text"
+            android:textSize="13.0sp"
+            android:textStyle="bold"
+            android:background="@drawable/chess_button_bg"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/chess_page_label"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="Page 1 of 1"
+            android:textColor="#ff000000"
+            android:textSize="14.0sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/chess_next"
+            android:layout_width="wrap_content"
+            android:layout_height="64px"
+            android:minWidth="64px"
+            android:paddingLeft="14.0dp"
+            android:paddingRight="14.0dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="NEXT &gt;"
+            android:textColor="@color/chess_button_text"
+            android:textSize="13.0sp"
+            android:textStyle="bold"
+            android:background="@drawable/chess_button_bg"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+</LinearLayout>

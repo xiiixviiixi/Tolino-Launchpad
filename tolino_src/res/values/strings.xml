@@ -1638,6 +1638,7 @@ To quickly browse through a book, swipe from the left or right edge of the scree
     <string name="nav_notes">Notes</string>
     <string name="nav_apps">Apps</string>
     <string name="nav_files">File manager</string>
+    <string name="menu_activity_recent_button_text">Recent apps</string>
     <string name="nav_library">Library</string>
     <string name="nav_menu">Menu</string>
     <string name="files_title">File manager</string>
@@ -1671,6 +1672,50 @@ To quickly browse through a book, swipe from the left or right edge of the scree
     <string name="files_sort_size">Size</string>
     <string name="files_sort_date">Date</string>
     <string name="files_show_hidden">Show hidden files</string>
+    <string name="settings_menu_activity_appearance_button_text">Appearance</string>
+    <string name="appearance_title">Appearance</string>
+    <string name="home_quote_text">A room without books is like a body without a soul.</string>
+    <string name="home_quote_source">— Cicero</string>
+    <string-array name="home_layout_names">
+        <item>Classic Grid</item>
+        <item>Editorial Hero</item>
+        <item>Typographic List</item>
+        <item>Focus + Queue</item>
+        <item>Quote + Shelf</item>
+        <item>Minimal Zen</item>
+        <item>Stats Dashboard</item>
+    </string-array>
+    <string-array name="home_layout_descs">
+        <item>2x2 cover grid with your last-read hero book</item>
+        <item>Large featured cover with title and next books below</item>
+        <item>Text-only ranked list with reading progress</item>
+        <item>One main book on the left, reading queue on the right</item>
+        <item>Large title panel above a row of covers</item>
+        <item>One centered cover and one line of text</item>
+        <item>Reading totals in outlined cells with quick continue</item>
+    </string-array>
+    <string name="launcher_update_allow_sources_title">Allow installation</string>
+    <string name="launcher_update_allow_sources_message">To install the update, turn on &quot;Unknown sources&quot; in Settings &gt; Security. Tap Open settings, turn it on, then return to Tolino Launchpad.</string>
+    <string name="launcher_update_open_settings">Open settings</string>
+    <string name="launcher_update_check_button">Check for updates</string>
+    <string name="launcher_update_title">Update available</string>
+    <string name="launcher_update_message">Tolino Launchpad %1$s is available.\nYou have version %2$s.\nYour books, settings and data stay on the device.</string>
+    <string name="launcher_update_now">Update</string>
+    <string name="launcher_update_later">Later</string>
+    <string name="launcher_update_checking">Checking for updates...</string>
+    <string name="launcher_update_up_to_date_title">Up to date</string>
+    <string name="launcher_update_up_to_date">You have the newest version (%1$s).</string>
+    <string name="launcher_update_downloading">Downloading update %1$s...</string>
+    <string name="launcher_update_failed_title">Update failed</string>
+    <string name="launcher_update_no_connection">No internet connection. Connect to Wi-Fi and try again.</string>
+    <string name="launcher_update_bad_file">The downloaded update file is not valid.</string>
+    <string name="launcher_update_bad_signature">The update file is not signed with the same key as this app. Installation stopped to protect your data.</string>
+    <string name="launcher_update_installer_missing">The package installer was not found.</string>
+    <string name="launcher_update_error">Could not check for updates. Check your connection and try again.</string>
+    <string name="launcher_update_download_error">Could not download the update. Check your connection and try again.</string>
+    <string name="launcher_update_ok">OK</string>
+    <string name="account_menu_activity_qr_caption">Scan to open your tolino web library</string>
+    <string name="account_menu_activity_qr_desc">QR code for the tolino web library</string>
 </resources>
 
 

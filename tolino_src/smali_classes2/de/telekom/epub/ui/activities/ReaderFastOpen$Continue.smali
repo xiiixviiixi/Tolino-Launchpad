@@ -32,55 +32,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 4
-
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/ReaderFastOpen$Continue;->activity:Lde/telekom/epub/ui/activities/ReadiumViewerActivity;
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->peekContainer(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)Lorg/readium/sdk/android/Container;
-
-    move-result-object v1
-
-    if-nez v1, :cond_1
-
-    return-void
-
-    :cond_1
-    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
-
-    move-result v2
-
-    if-nez v2, :discard
-
-    invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
-
-    move-result v2
-
-    if-nez v2, :discard
-
-    iget-object v2, p0, Lde/telekom/epub/ui/activities/ReaderFastOpen$Continue;->pw:[B
-
-    iget-object v3, p0, Lde/telekom/epub/ui/activities/ReaderFastOpen$Continue;->iv:[B
-
-    invoke-static {v0, v2, v3}, Lde/telekom/epub/ui/activities/ReadiumViewerActivity;->access$000(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;[B[B)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_done
-
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->postOpen(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)V
-
-    :cond_done
-    return-void
-
-    :discard
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->takeContainer(Lde/telekom/epub/ui/activities/ReadiumViewerActivity;)Lorg/readium/sdk/android/Container;
-
-    invoke-static {v1}, Lorg/readium/sdk/android/EPub3;->closeBook(Lorg/readium/sdk/android/Container;)V
+    .locals 0
 
     return-void
 .end method

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/manga_row_root"
+    android:layout_width="match_parent"
+    android:layout_height="104px"
+    android:layout_marginBottom="10px"
+    android:orientation="horizontal"
+    android:background="@drawable/manga_row"
+    android:paddingLeft="14px"
+    android:paddingRight="17px"
+    android:paddingTop="10px"
+    android:paddingBottom="13px"
+    android:gravity="center_vertical"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="0px"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/manga_row_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textColor="#ff000000"
+            android:textSize="21px"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/manga_row_tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6px"
+            android:background="#ff000000"
+            android:paddingLeft="7px"
+            android:paddingRight="7px"
+            android:paddingTop="2px"
+            android:paddingBottom="2px"
+            android:textColor="#ffffffff"
+            android:textSize="13px"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/manga_row_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10px"
+        android:singleLine="true"
+        android:textColor="#ff000000"
+        android:textSize="19px"
+        android:textStyle="bold" />
+</LinearLayout>

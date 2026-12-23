@@ -656,8 +656,10 @@
 
     const-string v5, "posdemo"
 
+    const-string v6, "manga"
+
     .line 237
-    filled-new-array {v1, v2, v3, v4, v5}, [Ljava/lang/String;
+    filled-new-array/range {v1 .. v6}, [Ljava/lang/String;
 
     move-result-object v1
 

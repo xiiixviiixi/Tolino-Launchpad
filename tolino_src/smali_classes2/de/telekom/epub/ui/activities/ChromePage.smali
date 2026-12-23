@@ -408,6 +408,12 @@
     const/4 v0, 0x0
     if-eqz p0, :done
 
+    # The stock MenuActivity is redirected to the launcher Menu page; never wrap it.
+    const-string v1, "de.telekom.epub.ui.activities.menu.MenuActivity"
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-nez v1, :done
+
     const-string v1, "de.telekom.epub.ui.activities.menu"
     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
     move-result v1
@@ -782,6 +788,34 @@
 .method public static setPendingPage(I)V
     .locals 0
     sput p0, Lde/telekom/epub/ui/activities/ChromePage;->pendingPage:I
+    return-void
+.end method
+
+# The stock MenuActivity calls this. It replaces the stock menu page with the
+# in-launcher Menu page (page 4) in HomeActivity.
+.method public static openMenuPage(Landroid/app/Activity;)V
+    .locals 3
+
+    if-eqz p0, :done
+
+    const/4 v0, 0x4
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/ChromePage;->setPendingPage(I)V
+
+    new-instance v1, Landroid/content/Intent;
+    invoke-direct {v1}, Landroid/content/Intent;-><init>()V
+    const-string v2, "de.telekom.epub.ui.activities.HomeActivity"
+    invoke-virtual {v1, p0, v2}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
+    move-result-object v1
+
+    # FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP
+    const v2, 0x24000000
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    :done
     return-void
 .end method
 

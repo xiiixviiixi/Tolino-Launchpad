@@ -43,6 +43,9 @@
 .method public onClick(Landroid/view/View;)V
     .locals 4
 
+    iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeActivity$DeliverableClickListener;->this$0:Lde/telekom/epub/ui/activities/HomeActivity;
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/ReadingStats;->beginSession(Landroid/content/Context;)V
+
     .line 229
     invoke-static {}, Lde/telekom/epub/ui/activities/HomeActivity;->access$1200()Ljava/lang/String;
 

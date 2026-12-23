@@ -1275,34 +1275,10 @@
 .method protected onCreate(Landroid/os/Bundle;)V
     .locals 1
 
-    .line 468
     invoke-super {p0, p1}, Lde/telekom/epub/ui/activities/BaseActivity;->onCreate(Landroid/os/Bundle;)V
 
-    const p1, 0x7f0b00e2
-
-    .line 469
-    invoke-virtual {p0, p1}, Lde/telekom/epub/ui/activities/menu/MenuActivity;->setContentView(I)V
-
-    .line 470
-    invoke-direct {p0}, Lde/telekom/epub/ui/activities/menu/MenuActivity;->fixOrientation()V
-
-    .line 471
-    invoke-direct {p0}, Lde/telekom/epub/ui/activities/menu/MenuActivity;->initCommonViews()V
-
-    .line 472
-    invoke-virtual {p0}, Lde/telekom/epub/ui/activities/menu/MenuActivity;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object p1
-
-    const-string v0, "wifi"
-
-    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/net/wifi/WifiManager;
-
-    iput-object p1, p0, Lde/telekom/epub/ui/activities/menu/MenuActivity;->mWifiManager:Landroid/net/wifi/WifiManager;
+    # The stock menu page is removed. Open the launcher Menu page instead.
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/ChromePage;->openMenuPage(Landroid/app/Activity;)V
 
     return-void
 .end method
@@ -1338,6 +1314,12 @@
 .method protected onResume()V
     .locals 3
 
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+    move-result v0
+    if-nez v0, :not_finishing
+    return-void
+
+    :not_finishing
     .line 500
     invoke-super {p0}, Lde/telekom/epub/ui/activities/BaseActivity;->onResume()V
 

@@ -43,6 +43,8 @@
 
     sput-object p0, Lde/telekom/epub/ui/activities/FilesPage;->act:Landroid/app/Activity;
 
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/FilesHeader;->show(Landroid/app/Activity;)V
+
     sget-object v1, Lde/telekom/epub/ui/activities/FilesPage;->selected:Ljava/util/ArrayList;
     if-nez v1, :sel_ready
     new-instance v1, Ljava/util/ArrayList;
@@ -165,7 +167,7 @@
     sput-object v4, Lde/telekom/epub/ui/activities/FilesPage;->emptyView:Landroid/widget/TextView;
 
     :empty_done
-    const-string v4, "files_up"
+    const-string v4, "home_activity_notes_back"
     invoke-static {p0, v3, v4}, Lde/telekom/epub/ui/activities/FilesPage;->child(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
     move-result-object v4
     if-eqz v4, :up_done
@@ -265,6 +267,12 @@
 .method public static hide()V
     .locals 3
 
+    sget-object v0, Lde/telekom/epub/ui/activities/FilesPage;->act:Landroid/app/Activity;
+    if-eqz v0, :header_done
+
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/FilesHeader;->hide(Landroid/app/Activity;)V
+
+    :header_done
     const/4 v2, 0x1
     invoke-static {v2}, Lde/telekom/epub/ui/activities/FilesPage;->navVisible(Z)V
 
@@ -517,7 +525,7 @@
     if-eqz v2, :move_up
     sget-object v0, Lde/telekom/epub/ui/activities/FilesPage;->act:Landroid/app/Activity;
     if-eqz v0, :done
-    const/4 v1, 0x4
+    const/4 v1, 0x2
     invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/CustomLauncherHelper;->showPage(Landroid/app/Activity;I)V
     return-void
 
@@ -807,7 +815,7 @@
 .end method
 
 .method public static child(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
-    .locals 5
+    .locals 6
 
     const/4 v0, 0x0
     if-eqz p1, :done
@@ -822,6 +830,12 @@
     if-eqz v4, :done
 
     invoke-virtual {p1, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    move-result-object v0
+    if-nez v0, :done
+    instance-of v5, p0, Landroid/app/Activity;
+    if-eqz v5, :done
+    check-cast p0, Landroid/app/Activity;
+    invoke-virtual {p0, v4}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
     move-result-object v0
 
     :done

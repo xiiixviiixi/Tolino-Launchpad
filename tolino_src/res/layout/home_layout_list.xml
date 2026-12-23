@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="#FFFFFFFF" android:paddingLeft="18.0dp" android:paddingRight="18.0dp" android:paddingTop="14.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:text="NOW READING" android:textSize="12.0sp" android:textStyle="bold" android:textColor="#FF000000" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <LinearLayout android:id="@+id/hero_block" android:orientation="vertical" android:paddingTop="6.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true">
+        <TextView android:id="@+id/hero_title" android:textSize="26.0sp" android:textStyle="bold" android:textColor="#FF000000" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/hero_author" android:textSize="15.0sp" android:textColor="#FF000000" android:alpha="1.0" android:maxLines="1" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" />
+        <de.telekom.epub.ui.activities.EinkBar android:id="@+id/hero_bar" android:layout_width="match_parent" android:layout_height="7.0dp" android:layout_marginTop="10.0dp" />
+        <TextView android:id="@+id/hero_status" android:textSize="14.0sp" android:textStyle="bold" android:textColor="#FF000000" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" />
+        <TextView android:id="@+id/hero_meta" android:textSize="13.0sp" android:textColor="#FF000000" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+    </LinearLayout>
+    <View android:background="#FF000000" android:layout_width="match_parent" android:layout_height="1px" />
+    <TextView android:text="ON DECK" android:textSize="12.0sp" android:textStyle="bold" android:textColor="#FF000000" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginBottom="4.0dp" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.0" android:fillViewport="true">
+        <LinearLayout android:id="@+id/list_container" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </ScrollView>
+</LinearLayout>

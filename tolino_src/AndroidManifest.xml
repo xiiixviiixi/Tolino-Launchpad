@@ -71,6 +71,7 @@
         <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.UserInformationActivity" android:screenOrientation="user"/>
         <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.MenuActivity" android:screenOrientation="user"/>
         <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsMenuActivity" android:screenOrientation="user"/>
+        <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.AppearanceActivity" android:screenOrientation="user"/>
         <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsIlluminationMoreInfoActivity" android:screenOrientation="user" android:theme="@style/Theme.Transparent"/>
         <activity android:configChanges="locale|layoutDirection" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsLanguageMenuActivity" android:screenOrientation="user"/>
         <activity android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.menu.settings.SettingsPasswordActivity" android:screenOrientation="user"/>
@@ -210,7 +211,7 @@
         </activity>
         <activity android:label="tolino SlideshowActivity" android:launchMode="singleTop" android:name="de.telekom.epub.ui.activities.SlideshowActivity" android:screenOrientation="user" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
         <activity android:label="@string/app_name" android:name="com.hughes.android.dictionary.DictionaryManagerActivity"/>
-        <activity android:configChanges="orientation|screenSize" android:label="ReadiumViewerActivity" android:name="de.telekom.epub.ui.activities.ReadiumViewerActivity" android:taskAffinity="org.readium.sdk.android.launcher.ReadiumViewerActivity" android:theme="@style/Theme.ReaderNoPreview">
+        <activity android:configChanges="orientation|screenSize" android:label="ReadiumViewerActivity" android:name="de.telekom.epub.ui.activities.NativeReaderActivity" android:taskAffinity="org.readium.sdk.android.launcher.ReadiumViewerActivity" android:theme="@style/Theme.ReaderNoPreview">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <action android:name="android.intent.action.VIEW"/>
@@ -293,38 +294,20 @@
         <activity android:name="de.telekom.epub.ui.lightSettings.LightSettingsMenuActivity"/>
         <activity android:name="de.telekom.epub.debug.DebugOptionsActivity"/>
         <activity android:name="de.telekom.epub.debug.RefreshTestActivity"/>
+        <activity android:configChanges="orientation|screenSize" android:label="News" android:launchMode="singleTop" android:name="de.telekom.epub.ui.news.NewsFeedActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="News" android:launchMode="singleTop" android:name="de.telekom.epub.ui.news.NewsReaderActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="Manga" android:launchMode="singleTop" android:name="de.telekom.epub.ui.manga.MangaActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="Manga" android:launchMode="singleTop" android:name="de.telekom.epub.ui.manga.MangaDetailActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="Manga" android:launchMode="singleTop" android:name="de.telekom.epub.ui.manga.MangaReaderActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="Calculator" android:launchMode="singleTop" android:name="de.telekom.epub.ui.calc.CalcActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="Chess" android:launchMode="singleTop" android:name="de.telekom.epub.ui.chess.ChessActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="Chess" android:launchMode="singleTop" android:name="de.telekom.epub.ui.chess.ChessGameActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="Chess" android:launchMode="singleTop" android:name="de.telekom.epub.ui.chess.ChessHistoryActivity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
+        <activity android:configChanges="orientation|screenSize" android:label="2048" android:launchMode="singleTop" android:name="de.telekom.epub.ui.game2048.Game2048Activity" android:screenOrientation="portrait" android:theme="@style/Theme.WhiteBackgroundNoStatus"/>
         <meta-data android:name="com.google.android.backup.api_key" android:value="AEdPqrEAAAAIUa0cU0ZHbBpYXJqm0vVUP5IAjr5D4iUeX7UwiQ"/>
         <activity android:name="com.hughes.android.dictionary.DictionaryActivity"/>
         <activity android:name="com.hughes.android.dictionary.HtmlDisplayActivity"/>
-        <activity android:label="Readium [ContainerList]" android:name="org.readium.sdk.android.launcher.ContainerList"/>
-        <activity android:label="Readium [BookDataActivity]" android:launchMode="singleTask" android:name="org.readium.sdk.android.launcher.BookDataActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".ContainerList"/>
-        </activity>
-        <activity android:label="MetaDataActivity" android:name="org.readium.sdk.android.launcher.MetaDataActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:label="SpineItemsActivity" android:name="org.readium.sdk.android.launcher.SpineItemsActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:label="ListOfFiguresActivity" android:name="org.readium.sdk.android.launcher.ListOfFiguresActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:label="ListOfIllustrationsActivity" android:name="org.readium.sdk.android.launcher.ListOfIllustrationsActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:label="ListOfTablesActivity" android:name="org.readium.sdk.android.launcher.ListOfTablesActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:label="PageListActivity" android:name="org.readium.sdk.android.launcher.PageListActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:label="TableOfContentsActivity" android:name="org.readium.sdk.android.launcher.TableOfContentsActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:label="BookmarksActivity" android:name="org.readium.sdk.android.launcher.BookmarksActivity">
-            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".BookDataActivity"/>
-        </activity>
-        <activity android:configChanges="orientation|screenSize" android:label="Readium [WebViewActivity]" android:name="org.readium.sdk.android.launcher.WebViewActivity"/>
         <service android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/>
+        <provider android:name="de.telekom.epub.keeper.KeeperInitProvider" android:authorities="com.tsswco.tolinolauncher.keeper" android:exported="false" android:initOrder="1000"/>
     </application>
 </manifest>

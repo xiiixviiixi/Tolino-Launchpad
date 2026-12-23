@@ -2145,6 +2145,9 @@
 
     invoke-interface {v0, v1, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
+    # Keep user fonts in place; the native reader scans /storage/sdcard1/Fonts itself.
+    return-void
+
     .line 479
     new-instance v0, Ljava/io/File;
 

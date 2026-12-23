@@ -1452,4 +1452,49 @@ Um schnell durch ein Buch zu blättern, wische einfach mit dem Finger vom rechte
     <string name="files_no_app">Keine App kann diese Datei öffnen</string>
     <string name="files_empty">Dieser Ordner ist leer</string>
     <string name="files_unreadable">Dieser Ordner kann nicht gelesen werden</string>
+    <string name="settings_menu_activity_appearance_button_text">Darstellung</string>
+    <string name="appearance_title">Darstellung</string>
+    <string name="home_quote_text">A room without books is like a body without a soul.</string>
+    <string name="home_quote_source">— Cicero</string>
+    <string-array name="home_layout_names">
+        <item>Classic Grid</item>
+        <item>Editorial Hero</item>
+        <item>Typographic List</item>
+        <item>Focus + Queue</item>
+        <item>Quote + Shelf</item>
+        <item>Minimal Zen</item>
+        <item>Stats Dashboard</item>
+    </string-array>
+    <string-array name="home_layout_descs">
+        <item>2x2-Raster mit dem zuletzt gelesenen Buch</item>
+        <item>Großes Cover mit Titel und weiteren Büchern darunter</item>
+        <item>Reine Textliste mit Lesefortschritt</item>
+        <item>Aktuelles Buch links, Lesewarteschlange rechts</item>
+        <item>Großer Titelblock über einer Reihe Cover</item>
+        <item>Ein mittiges Cover und eine Zeile Text</item>
+        <item>Lesestatistik in Rahmenfeldern mit Weiterlesen</item>
+    </string-array>
+    <string name="menu_activity_recent_button_text">Letzte Apps</string>
+    <string name="launcher_update_allow_sources_title">Installation erlauben</string>
+    <string name="launcher_update_allow_sources_message">Um das Update zu installieren, schalte &quot;Unbekannte Quellen&quot; in Einstellungen &gt; Sicherheit ein. Tippe auf Einstellungen öffnen, schalte es ein und kehre dann zu Tolino Launchpad zurück.</string>
+    <string name="launcher_update_open_settings">Einstellungen öffnen</string>
+    <string name="launcher_update_check_button">Nach Updates suchen</string>
+    <string name="launcher_update_title">Update verfügbar</string>
+    <string name="launcher_update_message">Tolino Launchpad %1$s ist verfügbar.\nDu hast Version %2$s.\nDeine Bücher, Einstellungen und Daten bleiben auf dem Gerät.</string>
+    <string name="launcher_update_now">Aktualisieren</string>
+    <string name="launcher_update_later">Später</string>
+    <string name="launcher_update_checking">Suche nach Updates...</string>
+    <string name="launcher_update_up_to_date_title">Aktuell</string>
+    <string name="launcher_update_up_to_date">Du hast die neueste Version (%1$s).</string>
+    <string name="launcher_update_downloading">Update %1$s wird heruntergeladen...</string>
+    <string name="launcher_update_failed_title">Update fehlgeschlagen</string>
+    <string name="launcher_update_no_connection">Keine Internetverbindung. Verbinde das Gerät mit WLAN und versuche es erneut.</string>
+    <string name="launcher_update_bad_file">Die heruntergeladene Update-Datei ist ungültig.</string>
+    <string name="launcher_update_bad_signature">Die Update-Datei hat eine andere Signatur als diese App. Die Installation wurde gestoppt, um Deine Daten zu schützen.</string>
+    <string name="launcher_update_installer_missing">Der Paket-Installer wurde nicht gefunden.</string>
+    <string name="launcher_update_error">Updates konnten nicht geprüft werden. Prüfe Deine Verbindung und versuche es erneut.</string>
+    <string name="launcher_update_download_error">Das Update konnte nicht heruntergeladen werden. Prüfe Deine Verbindung und versuche es erneut.</string>
+    <string name="launcher_update_ok">OK</string>
+    <string name="account_menu_activity_qr_caption">Scannen, um die tolino Web-Bibliothek zu öffnen</string>
+    <string name="account_menu_activity_qr_desc">QR-Code für die tolino Web-Bibliothek</string>
 </resources>

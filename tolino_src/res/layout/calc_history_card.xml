@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One history entry: monospace expression, bold result, order index and timestamp. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/calc_card_bg"
+    android:paddingLeft="10.0dp"
+    android:paddingRight="14.0dp"
+    android:paddingTop="8.0dp"
+    android:paddingBottom="12.0dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/calc_card_expr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="#ff444444"
+        android:textSize="13.0sp"
+        android:typeface="monospace" />
+
+    <TextView
+        android:id="@+id/calc_card_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2.0dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="#ff000000"
+        android:textSize="22.0sp"
+        android:textStyle="bold"
+        android:typeface="monospace" />
+
+    <TextView
+        android:id="@+id/calc_card_meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2.0dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="#ff444444"
+        android:textSize="10.0sp"
+        android:typeface="monospace" />
+</LinearLayout>

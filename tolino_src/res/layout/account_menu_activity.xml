@@ -40,4 +40,8 @@
         </LinearLayout>
         <ImageView android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_chevron_right_menu" android:scaleType="fitCenter" android:layout_marginRight="@dimen/menu_list_item_icon_padding_correction_right" />
     </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/account_menu_activity_qr_area" android:paddingLeft="16.0dp" android:paddingTop="8.0dp" android:paddingRight="16.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <ImageView android:id="@+id/account_menu_activity_qr_image" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:scaleType="fitCenter" android:src="@drawable/mytolino_web_library_qr" android:contentDescription="@string/account_menu_activity_qr_desc" />
+        <de.telekom.epub.ui.views.TelekomTextView android:gravity="center" android:id="@+id/account_menu_activity_qr_caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:paddingLeft="@dimen/global_padding" android:paddingRight="@dimen/global_padding" android:text="@string/account_menu_activity_qr_caption" style="@style/application_menu_item_text_secondline_style" />
+    </LinearLayout>
 </LinearLayout>

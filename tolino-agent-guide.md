@@ -6,8 +6,8 @@ Tolino Launchpad is a modified build of the stock Tolino app (`de.telekom.epub`)
 | :--- | :--- |
 | Target device | Tolino Page 2 — Android 4.4.2 / API 19, `armeabi-v7a`, 758 × 1024, 212 dpi |
 | Source APK | `TolinoStock.apk` (stock `de.telekom.epub`) |
-| Output APK | `TolinoLaunchpad_aligned.apk` (`com.tsswco.tolinolauncher`, version 16.2.2, versionCode 36) |
-| Repository | <https://github.com/xiiixviiixi/Tolino-Launchpad> (`main`, release `v16.2.2`) |
+| Output APK | `TolinoLaunchpad_aligned.apk` (`com.tsswco.tolinolauncher`, version 17.0.0, versionCode 37) |
+| Repository | <https://github.com/xiiixviiixi/Tolino-Launchpad> (`main`, release `v17.0.0`) |
 | UI reference | `docs/assets/screenshots/` |
 
 ## 1. Tools and environment
@@ -38,15 +38,15 @@ The script stops on the first failure:
 3. Tests the unsigned APK with `unzip -tq`.
 4. Calls `_sign.ps1` to create `TolinoLaunchpad_aligned.apk`.
 5. Checks for a `META-INF/*.RSA` entry and the `TOLINO_NAV` marker in `classes2.dex`.
-6. Force-stops, uninstalls, installs clean, and prints `DEPLOY_OK (data wiped, run _setup.sh)`.
+6. Force-stops, installs in place with `adb install -r`, confirms `lastUpdateTime` changed, and prints `DEPLOY_OK (update installed in place, app data kept)`. If the in-place install fails, it falls back to a clean install and prints `DEPLOY_OK (clean install; launch the app to restore data from SD backup)`.
 
-Then run:
+For a first install with no backup, run:
 
 ```bash
 bash _setup.sh
 ```
 
-`_setup.sh` starts the launcher and completes the language and WLAN-skip steps. A clean install wipes app data and login; log in again for cloud books.
+`_setup.sh` starts the launcher and completes the language and WLAN-skip steps. Updates keep app data. `AppDataKeeper` mirrors `shared_prefs`, `databases`, `files`, and `app_*` to `/sdcard/.tolino_launcher/backup` and restores it before start when private data is missing, so a clean install does not rerun setup or the book import. It also removes orphan cover/epub caches in `/sdcard/.tolino`. Logs use tag `TOLINO_KEEPER`.
 
 `_sign.ps1` performs:
 
@@ -60,7 +60,7 @@ Important details:
 
 - Signing is in place on `TolinoLaunchpad_aligned.apk`. `_deploy.sh` deletes any old aligned APK before signing.
 - Android 4.4.2 requires a v1 (JAR) signature. `--min-sdk-version 19` makes apksigner add v1 together with v2/v3.
-- `adb install -r` can keep old code on this device. Always use the clean uninstall and install path.
+- `adb install -r` works with the project key and keeps app data. If it fails or does not install new code, `_deploy.sh` falls back to a clean install; launch the app once to restore the SD backup.
 - The scripts contain the workspace path `X:/Documents/The Standard Software Company/Tolino/Launcher`; update the `cd`/`Set-Location` lines if the workspace moves.
 - `_fix_build.ps1` moves API 21+ resource dirs to `_res_v2_backup/` and prunes stale `res/values/public.xml` entries. `_fix_manifest.ps1` strips newer manifest attributes.
 
@@ -111,7 +111,7 @@ Important details:
   - Rows: File manager (`menu_activity_files_button`), Settings, My accounts, and Information & help. Stock Thalia shop, Skoobe, and browser rows are hidden (`visibility="gone"` + `0.0dp`).
   - The "Setup now" / "Log in now" action moved to My accounts via `initAccountLoginButton` and `LoginSetupClickListener`.
 - **Notes (`NotesPage`):** text notes, checklists, and a drawing view (`NoteDrawView`), stored in `notes.dat`. Inline editor saves text and checklist data; checklists convert to and from text.
-- **Apps (`AppsPage`):** grid of installed apps, excluding system apps, plus the built-in `BrowserActivity`. Launches apps through `AppsPage$Launcher`.
+- **Apps (`AppsPage`):** grid of installed apps, excluding system apps, plus the built-in `BrowserActivity`. Launches apps through `AppsPage$Launcher`. The page is built by `AppsCardView` (Java in `news_src/src/de/telekom/epub/ui/activities/`, called from `AppsPage.build`): header `Apps` (no subtitle), a `PAGE X / Y` pill, and a 2-column grid of 8 apps per page. Cards use `app_card_bg` (rounded 16dp, 1.5dp black border, offset black shadow, light gray fill), icon tiles use `app_icon_tile_bg`, names are 19sp bold and subtitles 14sp; swipe left/right or tap the pill to change page. Custom 128px icons in `res/drawable-nodpi/`: `ic_app_browser` (Browser), `ic_news_launchpad` (News), `ic_app_settings` (`com.android.settings`) and `ic_app_koreader` (any package whose name contains `koreader`).
 - **Files (`FilesPage`):** file manager for `/sdcard` and `/storage/sdcard1`; list and grid views; open, copy, move, delete, sort, and dismiss.
 - **Hide items:** `HomeHiddenHelper` stores hidden books, authors, and collections in SharedPreferences, filters home deliverables, and toggles hiding from library context menus.
 
@@ -140,7 +140,22 @@ Important details:
 - **Why same-process recovery:** killing the process and using `AlarmManager` caused Android to show `ResolverActivity` or the stock launcher while the app was dead. Do not revert to kill + alarm.
 - **Verified:** deliberate main-thread `RuntimeException`s (trigger removed) showed the same PID surviving one and repeated crashes, `HomeActivity` returning in under a second, no stock launcher/resolver started, the recovery dialog visible, and no crash after tapping OK. The specific stock "Please wait" / "Note" dialogs were not directly reproduced.
 
-### H. Legacy UI cleanup
+### H. News RSS module
+
+- Opens from the **News** cell in the Apps page (`AppsPage.drawerNews`), next to the built-in browser. Classes live in `tolino_src/smali_classes2/de/telekom/epub/ui/news/` and are built from `news_src/` Java by `bash news_src/build.sh` (`javac -encoding UTF-8`, `d8`, `baksmali`).
+- `NewsFeedActivity`: fixed pages (no scrolling): page 1 has 1 hero card + 2 compact cards with time, headline and a short summary; later pages show 6 cards per page (2 rows x 3 cards, `news_grid_card.xml`) with image, time, headline and summary. Category tabs (`ALL` plus World, Business, Technology, Science, Sport, Gaming, Today in History and custom categories) match the library tabs (`tab_button`: 17sp, 14dp/6dp padding, 6dp corners, 0.75dp border); the scroller has no side padding, only 20dp before the first tab and after the last. Launcher-style header with 10dp left padding: back icon `ic_notes_back`, `TextClock`, then illumination (`light_button_in_home_activity` via `LightButton`), Wi-Fi, battery, refresh `ic_refresh` (11dp padding, slightly smaller than the other icons) and settings `menu_settings` icons. Bottom page bar matches the library paging bar (`chevron_left_icon` / `chevron_right_icon` hidden when disabled, centered `X of Y`, 5dp side padding); swipe left/right on the page content changes the page (`dispatchTouchEvent`). Images use `RoundedImageView` (8dp corners); the `Kagi News` source name is hidden on cards and in the reader.
+- **Today in History** (`onthisday.xml`): the old pill label `History` is renamed to `TODAY IN HISTORY` (prefs alias `History` maps to it). `ALL` skips this feed. This category shows no images and uses a different page: a black-and-white timeline with `Events` left and `ON THIS DAY` right; each event has a dot and vertical line on the far left (`TimelineRail`), a bold year, a description with bold links (URLSpan removed, no underline) and italic HTML text, dashed dividers (`TimelineDivider`), larger text (year 23sp, event 17sp), and as many events per page as fit in the available height (rows are measured in `NewsFeedActivity` before splitting pages); same page bar.
+- `NewsReaderActivity`: launcher-style header like the feed (back icon `ic_notes_back`, clock, light, Wi-Fi, battery, and text size icon `ic_reader_font` instead of refresh/settings; tap cycles body and key takeaways font size saved in prefs), 16:9 lead image, headline and date, `KEY TAKEAWAYS` box, serif body with 1.45 line spacing, and left/right edge taps that scroll one page.
+- `FeedRepository`: 7 hard-coded Kagi News feeds (`https://news.kagi.com/{world,business,tech,science,sports,gaming,onthisday}.xml`), custom feeds and bookmarks in SharedPreferences `tolino_news`, feed XML cached in `cache/news` with offline fallback, background loading on one executor.
+- `FeedSettingsDialog` (`dialog_manage_feeds.xml`): add, edit (update) and delete custom feeds, assign them to an existing category or a new category, and `RESET TO DEFAULT KAGI FEEDS`. Defaults are always present.
+- `RssParser`: `XmlPullParser` RSS/Atom parsing, HTML stripping, first `<img>` / enclosure / `media:*` image extraction, `<li>` bullets or first sentences as takeaways, relative/absolute dates.
+- `ImageLoader`: `inSampleSize` downsampling, grayscale with +18% contrast and 16-level Bayer dithering, 4 MB memory cache and PNG disk cache in `cache/news`.
+- `Tls12SocketFactory`: enables TLS 1.2 and trusts the system roots plus a bundled ISRG Root X1 certificate (Let's Encrypt is not in the Android 4.4.2 trust store). `news.kagi.com` validates on the device; `kagiproxy.com` image hosts validate through the system GlobalSign root.
+- `EinkRefresh`: calls stock `ScreenHelper.refreshPartial(view, true, GLR16_FULL)` through reflection every 4 page turns in the feed and the reader. Logs `TOLINO_NEWS` (`eink refresh mode=GLR16_FULL`).
+- Cards without images show a solid black typographic placeholder (category label) instead of blank space.
+- Verification on device: all 7 feeds loaded (75 items), World category images dithered, pagination and full refresh, reader font/star/page turn, add/edit/delete/reset custom feeds; no `TOLINO_CRASH`/`TOLINO_GUARD`/`AndroidRuntime` errors.
+
+### I. Legacy UI cleanup
 
 Removed from the build and APK:
 
@@ -165,11 +180,11 @@ Stock views that stock code still binds are kept hidden. For example, `home_acti
 
 ## 5. Verification checklist
 
-- Build output must contain `Built apk into:`; `_deploy.sh` must print `DEPLOY_OK (data wiped, run _setup.sh)`.
-- Run `bash _setup.sh`, finish setup, and check the Home screen.
+- Build output must contain `Built apk into:`; `_deploy.sh` must print `DEPLOY_OK (update installed in place, app data kept)` (or the clean-install fallback message).
+- After an update, start the app and check that `HomeActivity` opens directly (no setup screen) and `TOLINO_KEEPER` logs the backup/cleanup. Run `bash _setup.sh` only for a first install with no backup.
 - Wake the screen before UI actions: `adb shell "dumpsys power | grep mScreenOn"`.
 - UI bounds: `adb shell uiautomator dump /sdcard/ui.xml; MSYS2_ARG_CONV_EXCL='*' adb pull /sdcard/ui.xml ui.xml`.
-- Logs: `adb logcat -d -s TOLINO_CRASH:E TOLINO_GUARD:E AndroidRuntime:E` — expect no new app crash.
+- Logs: `adb logcat -d -s TOLINO_CRASH:E TOLINO_GUARD:E AndroidRuntime:E` — expect no new app crash; `adb logcat -d -s TOLINO_KEEPER:V` shows restore, backup, and cache cleanup.
 - Check removed UI is gone from the APK: `unzip -l TolinoLaunchpad_aligned.apk | grep -E 'home_activity_bottom_area|layout-h700dp-desk/home_activity_top_area|layout-h850dp-desk/home_activity_top_area'` returns nothing.
 - Clean up local and device dumps, screenshots, and logs when done.
 

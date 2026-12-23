@@ -885,10 +885,7 @@
 
     move-result v0
     float-to-int v0, v0
-    .line 733
-    iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeActivity;->menuButton:Landroid/view/View;
-
-    invoke-static {v1, v0, v0, v0, v0}, Lde/telekom/epub/utils/Utils;->extendTouchArea(Landroid/view/View;IIII)V
+    # The stock menu button is gone. Do not extend its touch area into the header.
     .line 735
     iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeActivity;->searchButton:Landroid/view/View;
 
@@ -1893,6 +1890,13 @@
         }
     .end annotation
 
+    # Custom home layouts: skip the stock bento binder when another mode is active.
+    invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->onBooks(Landroid/app/Activity;Ljava/util/List;)Z
+    move-result v0
+    if-eqz v0, :homelayouts_stock
+    return-void
+    :homelayouts_stock
+
     .line 977
     invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/CustomLauncherHelper;->filterBooksForPage(Landroid/app/Activity;Ljava/util/List;)Ljava/util/List;
 
@@ -2038,13 +2042,6 @@
     iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeActivity;->buttonClickListener:Lde/telekom/epub/ui/activities/HomeActivity$ButtonClickListener;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 1011
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeActivity;->menuButton:Landroid/view/View;
-
-    iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeActivity;->buttonClickListener:Lde/telekom/epub/ui/activities/HomeActivity$ButtonClickListener;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1012
     iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeActivity;->searchButton:Landroid/view/View;

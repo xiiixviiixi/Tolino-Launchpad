@@ -134,10 +134,6 @@
     invoke-static {p1, v0}, Lde/telekom/epub/utils/wifi/PerformanceLoggerUtil;->logStart(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 190
-    const-class p1, Lde/telekom/epub/ui/activities/menu/MenuActivity;
-
-    invoke-direct {p0, p1}, Lde/telekom/epub/ui/activities/HomeActivity$ButtonClickListener;->startScreen(Ljava/lang/Class;)V
-
     goto :goto_1
 
     .line 191

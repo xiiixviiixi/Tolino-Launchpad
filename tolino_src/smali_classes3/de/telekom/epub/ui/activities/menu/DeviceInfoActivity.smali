@@ -1439,6 +1439,7 @@
     invoke-virtual {v0, v3}, Landroid/widget/Button;->setEnabled(Z)V
 
     :cond_1
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/LauncherUpdater;->installInfoButton(Landroid/app/Activity;)V
     return-void
 .end method
 

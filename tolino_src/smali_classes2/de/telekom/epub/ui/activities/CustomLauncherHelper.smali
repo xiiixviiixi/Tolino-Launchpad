@@ -56,6 +56,12 @@
     invoke-static {p0}, Lde/telekom/epub/ui/activities/CrashGuard;->install(Landroid/content/Context;)V
     invoke-static {p0}, Lde/telekom/epub/ui/activities/CrashGuard;->showRecoveryIfNeeded(Landroid/app/Activity;)V
 
+    # Keep the Manga folder present: check once per launcher start only.
+    invoke-static {}, Lde/telekom/epub/ui/manga/MangaBootstrap;->ensureRootAtStartup()V
+
+    # Preload the last opened book in the background so it opens fast.
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preloadLast(Landroid/content/Context;)V
+
     # Sync the bottom nav fill with the page that is actually showing.
     invoke-static {p0}, Lde/telekom/epub/ui/activities/CustomLauncherHelper;->syncNav(Landroid/app/Activity;)V
 
@@ -91,6 +97,10 @@
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     :hide_login_done
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->onResume(Landroid/app/Activity;)V
+
+    # Auto-detect GitHub release updates (at most once a day).
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/LauncherUpdater;->checkOnStart(Landroid/app/Activity;)V
     return-void
 .end method
 
@@ -1404,14 +1414,41 @@
     if-eqz v3, :done
     check-cast v2, Landroid/widget/Button;
 
-    # Logged in: keep the stock button (stock listener handles logout).
+    # Account state: v3 != 0 means logged in.
     invoke-static {}, Lde/telekom/epub/business/TokenManager;->getInstance()Lde/telekom/epub/business/TokenManager;
     move-result-object v3
     invoke-virtual {v3}, Lde/telekom/epub/business/TokenManager;->hasRefreshToken()Z
     move-result v3
-    if-nez v3, :done
 
-    # Stock label: "Setup now" while the app config is missing, else "Log in now".
+    # The button carries the label in the header; hide the stock text line.
+    const-string v5, "account_menu_activity_login_text"
+    const-string v4, "id"
+    invoke-virtual {v0, v5, v4, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v4
+    if-eqz v4, :hide_separator
+    invoke-virtual {p0, v4}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v4
+    if-eqz v4, :hide_separator
+    const/16 v5, 0x8
+    invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    :hide_separator
+    # Hide the separator line that belonged to the login area.
+    const-string v5, "account_activity_separator_line"
+    const-string v4, "id"
+    invoke-virtual {v0, v5, v4, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v4
+    if-eqz v4, :state
+    invoke-virtual {p0, v4}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v4
+    if-eqz v4, :state
+    const/16 v5, 0x8
+    invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    :state
+    if-nez v3, :logged_in
+
+    # Logged out: "Setup now" while the app config is missing, else "Log in now".
     invoke-static {}, Lde/telekom/epub/application/ApplicationEnviromentProperties;->getInstance()Lde/telekom/epub/application/ApplicationEnviromentProperties;
     move-result-object v3
     invoke-virtual {v3}, Lde/telekom/epub/application/ApplicationEnviromentProperties;->isConfigLoaded()Z
@@ -1438,26 +1475,28 @@
     # VISIBLE
     invoke-virtual {v2, v4}, Landroid/view/View;->setVisibility(I)V
 
-    # The button carries the label, the stock text line stays hidden.
-    const-string v5, "account_menu_activity_login_text"
-    const-string v3, "id"
-    invoke-virtual {v0, v5, v3, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-    move-result v3
-    if-eqz v3, :text_hidden
-    invoke-virtual {p0, v3}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-    move-result-object v3
-    if-eqz v3, :text_hidden
-    const/16 v4, 0x8
-    invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
-
-    :text_hidden
     new-instance v3, Lde/telekom/epub/ui/activities/CustomLauncherHelper$LoginSetupClickListener;
     invoke-direct {v3, p0}, Lde/telekom/epub/ui/activities/CustomLauncherHelper$LoginSetupClickListener;-><init>(Landroid/app/Activity;)V
     invoke-virtual {v2, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    goto :post_move
 
-    # Move the Setup now button into the launcher header, right side, just
-    # left of the header icons. The header is added by ChromePage after
-    # onResume, so post the move to the decor view.
+    :logged_in
+    # Logged in: set the stock "Logout" label; keep the stock logout click listener.
+    const-string v5, "home_activity_button_logout"
+    const-string v3, "string"
+    invoke-virtual {v0, v5, v3, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v3
+    if-eqz v3, :show_logout
+    invoke-virtual {p0, v3}, Landroid/app/Activity;->getString(I)Ljava/lang/String;
+    move-result-object v3
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    :show_logout
+    const/4 v3, 0x0
+    invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :post_move
+    # Move the button into the launcher header, right side, just left of the header icons.
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
     move-result-object v5
     if-eqz v5, :done

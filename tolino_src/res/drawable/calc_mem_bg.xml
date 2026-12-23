@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Memory and paging buttons: white fill, 2px black border; pressed = inverted black fill. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#ff000000" />
+            <stroke android:width="2px" android:color="#ff000000" />
+            <corners android:radius="8.0dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#ffffffff" />
+            <stroke android:width="2px" android:color="#ff000000" />
+            <corners android:radius="8.0dp" />
+        </shape>
+    </item>
+</selector>

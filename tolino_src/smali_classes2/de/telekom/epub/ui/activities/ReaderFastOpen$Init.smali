@@ -24,42 +24,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 2
-
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/ReaderFastOpen$Init;->activity:Lde/telekom/epub/ui/activities/ReadiumViewerActivity;
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
-
-    move-result v1
-
-    if-nez v1, :cond_return
-
-    invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    :cond_return
-    return-void
-
-    :cond_1
-    const-string v1, "initLcpService"
-
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->invokeNoArg(Ljava/lang/Object;Ljava/lang/String;)Z
-
-    const-string v1, "handleDeliverable"
-
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->invokeNoArg(Ljava/lang/Object;Ljava/lang/String;)Z
-
-    const-string v1, "initWebView"
-
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/ReaderFastOpen;->invokeNoArg(Ljava/lang/Object;Ljava/lang/String;)Z
+    .locals 0
 
     return-void
 .end method

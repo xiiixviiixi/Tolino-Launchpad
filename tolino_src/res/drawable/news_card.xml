@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Particle-style card: white fill, crisp 2dp black border, 12dp corners, hard 3dp offset shadow. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="3.0dp" android:top="3.0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#ff000000" />
+            <corners android:radius="12.0dp" />
+        </shape>
+    </item>
+    <item android:right="3.0dp" android:bottom="3.0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#ffffffff" />
+            <stroke android:width="2.0dp" android:color="#ff000000" />
+            <corners android:radius="12.0dp" />
+        </shape>
+    </item>
+</layer-list>
