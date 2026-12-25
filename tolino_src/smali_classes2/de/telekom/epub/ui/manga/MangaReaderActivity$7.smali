@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
     .registers 2
 
-    .line 344
+    .line 374
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,19 +38,19 @@
 .method public run()V
     .registers 3
 
-    .line 347
+    .line 377
     iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationVisible:Z
-    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$500(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
+    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->controlsVisible:Z
+    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$400(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
 
     move-result v1
 
     xor-int/lit8 v1, v1, 0x1
 
-    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->setIlluminationVisible(Z)V
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$600(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)V
+    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->setControlsVisible(Z)V
+    invoke-static {v0, v1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$500(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)V
 
-    .line 348
+    .line 378
     return-void
 .end method

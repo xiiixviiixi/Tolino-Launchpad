@@ -28,21 +28,21 @@
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)V
     .registers 5
 
-    .line 29
+    .line 31
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 30
+    .line 32
     iput-object p1, p0, Lde/telekom/epub/ui/activities/UserFonts$Entry;->family:Ljava/lang/String;
 
-    .line 31
+    .line 33
     iput-object p2, p0, Lde/telekom/epub/ui/activities/UserFonts$Entry;->display:Ljava/lang/String;
 
-    .line 32
+    .line 34
     iput-object p3, p0, Lde/telekom/epub/ui/activities/UserFonts$Entry;->path:Ljava/lang/String;
 
-    .line 33
+    .line 35
     iput-object p4, p0, Lde/telekom/epub/ui/activities/UserFonts$Entry;->file:Ljava/io/File;
 
-    .line 34
+    .line 36
     return-void
 .end method

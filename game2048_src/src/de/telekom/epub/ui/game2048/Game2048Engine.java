@@ -33,10 +33,6 @@ final class Game2048Engine {
         score = Math.max(0, savedScore);
     }
 
-    void restore(int[] saved, int savedScore) {
-        load(saved, savedScore);
-    }
-
     void spawn() {
         int empty = 0;
         for (int i = 0; i < CELLS; i++) {
@@ -56,8 +52,8 @@ final class Game2048Engine {
     }
 
     /** Applies one move. Returns true if the board changed and a tile spawned. */
-    boolean move(int dir) {
-        int[] before = board.clone();
+    boolean move(int dir, int[] beforeOut) {
+        System.arraycopy(board, 0, beforeOut, 0, CELLS);
         int gained = 0;
         int[] line = new int[SIZE];
         int[] out = new int[SIZE];
@@ -86,7 +82,7 @@ final class Game2048Engine {
             }
         }
 
-        boolean changed = !Arrays.equals(before, board);
+        boolean changed = !Arrays.equals(beforeOut, board);
         if (!changed) return false;
         score += gained;
         spawn();

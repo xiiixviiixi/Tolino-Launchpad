@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/anilist_qr_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/application_dialog_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_area_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="24px"
+        android:paddingRight="4px">
+
+        <TextView
+            android:layout_width="0px"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0"
+            android:text="CONNECT ANILIST"
+            android:textColor="#ff000000"
+            android:textSize="22px"
+            android:textStyle="bold"
+            android:singleLine="true" />
+
+        <com.shamanland.fonticon.FontIconView
+            android:id="@+id/anilist_qr_close"
+            android:layout_width="@dimen/application_dialog_headline_area_close_button_width"
+            android:layout_height="@dimen/application_dialog_headline_area_close_button_height"
+            android:text="@string/ic_close_large"
+            android:contentDescription="Close"
+            android:clickable="true"
+            android:focusable="true"
+            style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingLeft="24px"
+        android:paddingRight="24px"
+        android:paddingTop="4px"
+        android:paddingBottom="24px">
+
+        <TextView
+            android:id="@+id/anilist_qr_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.1"
+            android:textColor="#ff000000"
+            android:textSize="20px"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/anilist_qr_image"
+            android:layout_width="296px"
+            android:layout_height="296px"
+            android:layout_marginTop="12px"
+            android:background="#ffffffff"
+            android:scaleType="fitCenter"
+            android:contentDescription="QR code for the AniList login page"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/anilist_qr_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8px"
+            android:background="@drawable/manga_button_outline"
+            android:paddingLeft="10px"
+            android:paddingRight="10px"
+            android:paddingTop="10px"
+            android:paddingBottom="10px"
+            android:gravity="center"
+            android:textColor="#ff000000"
+            android:textSize="17px"
+            android:textStyle="bold"
+            android:textIsSelectable="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/anilist_qr_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.1"
+            android:textColor="#ff444444"
+            android:textSize="15px" />
+    </LinearLayout>
+</LinearLayout>

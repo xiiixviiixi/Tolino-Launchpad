@@ -1,14 +1,11 @@
 .class Lde/telekom/epub/ui/activities/HomeLayouts$1;
-.super Ljava/lang/Object;
+.super Landroid/util/LruCache;
 .source "HomeLayouts.java"
-
-# interfaces
-.implements Ljava/lang/Runnable;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/activities/HomeLayouts;->openAction(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/Runnable;
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lde/telekom/epub/ui/activities/HomeLayouts;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,45 +13,60 @@
     name = null
 .end annotation
 
-
-# instance fields
-.field final synthetic val$a:Landroid/app/Activity;
-
-.field final synthetic val$b:Lde/telekom/epub/business/beans/BeanDeliverable;
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Landroid/util/LruCache<",
+        "Ljava/lang/String;",
+        "Landroid/graphics/Bitmap;",
+        ">;"
+    }
+.end annotation
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(I)V
+    .registers 2
 
-    .line 142
-    iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$1;->val$a:Landroid/app/Activity;
-
-    iput-object p2, p0, Lde/telekom/epub/ui/activities/HomeLayouts$1;->val$b:Lde/telekom/epub/business/beans/BeanDeliverable;
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 48
+    invoke-direct {p0, p1}, Landroid/util/LruCache;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public run()V
+.method protected bridge synthetic sizeOf(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 144
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$1;->val$a:Landroid/app/Activity;
+    .line 48
+    check-cast p1, Ljava/lang/String;
 
-    iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$1;->val$b:Lde/telekom/epub/business/beans/BeanDeliverable;
+    check-cast p2, Landroid/graphics/Bitmap;
 
-    # invokes: Lde/telekom/epub/ui/activities/HomeLayouts;->openBook(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->access$000(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
+    invoke-virtual {p0, p1, p2}, Lde/telekom/epub/ui/activities/HomeLayouts$1;->sizeOf(Ljava/lang/String;Landroid/graphics/Bitmap;)I
 
-    .line 145
-    return-void
+    move-result p1
+
+    return p1
+.end method
+
+.method protected sizeOf(Ljava/lang/String;Landroid/graphics/Bitmap;)I
+    .registers 3
+
+    .line 51
+    if-nez p2, :cond_4
+
+    const/4 p1, 0x0
+
+    goto :goto_a
+
+    :cond_4
+    invoke-virtual {p2}, Landroid/graphics/Bitmap;->getByteCount()I
+
+    move-result p1
+
+    div-int/lit16 p1, p1, 0x400
+
+    :goto_a
+    return p1
 .end method

@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 86
+    .line 85
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessUi$3;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 89
+    .line 88
     iget-object p1, p0, Lde/telekom/epub/ui/chess/ChessUi$3;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 90
+    .line 89
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
     .registers 2
 
-    .line 1742
+    .line 1776
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$25;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,17 +38,17 @@
 .method public onClick(Landroid/view/View;)V
     .registers 5
 
-    .line 1744
+    .line 1778
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$25;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->closeFontDialog()V
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6900(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
-    .line 1745
+    .line 1779
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$25;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->main:Landroid/os/Handler;
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/os/Handler;
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/os/Handler;
 
     move-result-object p1
 
@@ -60,6 +60,6 @@
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1748
+    .line 1782
     return-void
 .end method

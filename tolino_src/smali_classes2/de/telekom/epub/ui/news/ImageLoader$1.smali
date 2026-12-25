@@ -27,7 +27,7 @@
 .method constructor <init>(I)V
     .registers 2
 
-    .line 33
+    .line 37
     invoke-direct {p0, p1}, Landroid/util/LruCache;-><init>(I)V
 
     return-void
@@ -38,7 +38,7 @@
 .method protected bridge synthetic sizeOf(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 33
+    .line 37
     check-cast p1, Ljava/lang/String;
 
     check-cast p2, Landroid/graphics/Bitmap;
@@ -53,7 +53,7 @@
 .method protected sizeOf(Ljava/lang/String;Landroid/graphics/Bitmap;)I
     .registers 3
 
-    .line 36
+    .line 40
     if-nez p2, :cond_4
 
     const/4 p1, 0x0

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/zlib_settings_root"
+    android:layout_width="280px"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="17px"
+        android:orientation="vertical"
+        android:background="@drawable/zlib_dropdown_card">
+
+        <TextView
+            android:id="@+id/zlib_settings_email"
+            android:layout_width="match_parent"
+            android:layout_height="96px"
+            android:paddingLeft="24px"
+            android:paddingRight="20px"
+            android:gravity="center_vertical"
+            android:singleLine="true"
+            android:ellipsize="middle"
+            android:textColor="#ff000000"
+            android:textSize="21px"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/zlib_settings_signout"
+            android:layout_width="match_parent"
+            android:layout_height="60px"
+            android:layout_marginLeft="18px"
+            android:layout_marginRight="18px"
+            android:layout_marginTop="2px"
+            android:layout_marginBottom="20px"
+            android:background="@drawable/zlib_signout_bg"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="Sign out"
+            android:textColor="#ffffffff"
+            android:textSize="20px"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <!-- Declared after the card so the pointer draws on top and hides the
+         card border where it joins the box. -->
+    <ImageView
+        android:id="@+id/zlib_settings_pointer"
+        android:layout_width="27px"
+        android:layout_height="19px"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="17px"
+        android:scaleType="fitXY"
+        android:src="@drawable/context_menu_position_indicator_top"
+        android:contentDescription="@null" />
+</RelativeLayout>

@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 88
+    .line 101
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcUi$3;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 91
+    .line 104
     iget-object p1, p0, Lde/telekom/epub/ui/calc/CalcUi$3;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 92
+    .line 105
     return-void
 .end method

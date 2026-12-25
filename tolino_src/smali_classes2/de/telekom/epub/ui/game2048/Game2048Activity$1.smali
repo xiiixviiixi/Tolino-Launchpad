@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/game2048/Game2048Activity;)V
     .registers 2
 
-    .line 74
+    .line 75
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity$1;->this$0:Lde/telekom/epub/ui/game2048/Game2048Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,12 +38,12 @@
 .method public run()V
     .registers 2
 
-    .line 77
+    .line 78
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity$1;->this$0:Lde/telekom/epub/ui/game2048/Game2048Activity;
 
     # invokes: Lde/telekom/epub/ui/game2048/Game2048Activity;->undoMove()V
     invoke-static {v0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->access$000(Lde/telekom/epub/ui/game2048/Game2048Activity;)V
 
-    .line 78
+    .line 79
     return-void
 .end method

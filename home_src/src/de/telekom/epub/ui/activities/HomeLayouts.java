@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
+import android.util.LruCache;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -26,6 +27,7 @@ import de.telekom.epub.ui.activities.menu.settings.AppearanceActivity;
 import de.telekom.epub.ui.utils.ReadProgressBadge;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -42,6 +44,13 @@ public final class HomeLayouts {
 
     private static List<BeanDeliverable> books;
     private static int appliedMode = -1;
+    private static final HashMap<String, Integer> ID_CACHE = new HashMap<String, Integer>();
+    private static final LruCache<String, Bitmap> COVER_CACHE = new LruCache<String, Bitmap>(4096) {
+        @Override
+        protected int sizeOf(String key, Bitmap value) {
+            return value == null ? 0 : value.getByteCount() / 1024;
+        }
+    };
 
     private HomeLayouts() {}
 
@@ -63,7 +72,18 @@ public final class HomeLayouts {
     }
 
     private static int res(Context c, String type, String name) {
-        return c.getResources().getIdentifier(name, type, c.getPackageName());
+        String key = type + ":" + name;
+        synchronized (ID_CACHE) {
+            Integer cached = ID_CACHE.get(key);
+            if (cached != null) return cached.intValue();
+        }
+        int id = c.getResources().getIdentifier(name, type, c.getPackageName());
+        if (id != 0) {
+            synchronized (ID_CACHE) {
+                ID_CACHE.put(key, Integer.valueOf(id));
+            }
+        }
+        return id;
     }
 
     private static View find(Context c, String name) {
@@ -97,14 +117,8 @@ public final class HomeLayouts {
     private static void recycle(View view) {
         if (view == null) return;
         if (view instanceof ImageView) {
-            Drawable d = ((ImageView) view).getDrawable();
+            // Covers are owned by COVER_CACHE and may be reused; do not recycle the bitmap.
             ((ImageView) view).setImageDrawable(null);
-            if (d instanceof BitmapDrawable) {
-                Bitmap b = ((BitmapDrawable) d).getBitmap();
-                if (b != null && !b.isRecycled()) {
-                    try { b.recycle(); } catch (Throwable t) { }
-                }
-            }
         }
         if (view instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) view;
@@ -120,7 +134,11 @@ public final class HomeLayouts {
             File dir = SDCardHelper.FILE_BITMAP_ORIGINAL;
             if (dir == null) return null;
             File file = new File(dir, name);
-            if (!file.exists()) return null;
+            long mtime = file.lastModified();
+            if (mtime <= 0L) return null;
+            String key = name + ":" + reqW + "x" + reqH + ":" + mtime;
+            Bitmap cached = COVER_CACHE.get(key);
+            if (cached != null && !cached.isRecycled()) return cached;
             BitmapFactory.Options bounds = new BitmapFactory.Options();
             bounds.inJustDecodeBounds = true;
             BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
@@ -132,7 +150,9 @@ public final class HomeLayouts {
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
             opts.inPreferredConfig = Bitmap.Config.RGB_565;
-            return BitmapFactory.decodeFile(file.getAbsolutePath(), opts);
+            Bitmap bmp = BitmapFactory.decodeFile(file.getAbsolutePath(), opts);
+            if (bmp != null) COVER_CACHE.put(key, bmp);
+            return bmp;
         } catch (Throwable t) {
             return null;
         }
@@ -172,18 +192,6 @@ public final class HomeLayouts {
             return Math.max(1, rem / 2);
         }
         return -1;
-    }
-
-    private static String etaText(BeanDeliverable b) {
-        if (b == null) return "";
-        int pages = b.getPageCount();
-        int cur = b.getCurrentDisplayedPageNumber();
-        if (pages > 1 && cur >= 0 && cur <= pages) {
-            int shown = cur > 0 ? cur : 1;
-            int mins = minsLeft(b);
-            return "Page " + shown + " of " + pages + " \u00b7 ~" + mins + " min left";
-        }
-        return "";
     }
 
     /** "42 of 340 pages read" when page data exists, else empty. */
@@ -446,22 +454,6 @@ public final class HomeLayouts {
         });
     }
 
-    private static void bindMini(final Activity a, View card, final Item it, boolean showAuthor) {
-        ImageView iv = (ImageView) v(card, "row_cover");
-        if (iv != null) iv.setImageBitmap(loadCover(it.book, 110, 160));
-        setTxt(card, "row_title", it.title);
-        if (showAuthor) {
-            setTxt(card, "row_author", it.author);
-        } else {
-            View au = v(card, "row_author");
-            if (au != null) au.setVisibility(View.GONE);
-        }
-        EinkBar bar = (EinkBar) v(card, "row_bar");
-        if (bar != null) bar.setProgress(it.pct);
-        setTxt(card, "row_pct", statusShort(it));
-        TapFlash.attach(card, openAction(a, it.book));
-    }
-
     // ---- layout 1: Editorial Hero ----
     private static void bindEditorial(final Activity a, View root) {
         List<Item> items = loadItems(5);
@@ -478,21 +470,7 @@ public final class HomeLayouts {
         setTxt(root, "streak_text", streak + (streak == 1 ? " day" : " days"));
         bindShelf(a, root, 1, 4, "home_item_shelf");
         // Hero cover box: 3:4 portrait (width = height * 3 / 4), no letterbox gaps.
-        final View heroBox = v(root, "hero_cover_box");
-        if (heroBox != null) {
-            heroBox.post(new Runnable() {
-                public void run() {
-                    int h = heroBox.getHeight();
-                    if (h <= 0) return;
-                    ViewGroup.LayoutParams lp = heroBox.getLayoutParams();
-                    if (!(lp instanceof LinearLayout.LayoutParams)) return;
-                    LinearLayout.LayoutParams llp = (LinearLayout.LayoutParams) lp;
-                    llp.weight = 0f;
-                    llp.width = Math.round(h * 3f / 4f);
-                    heroBox.setLayoutParams(llp);
-                }
-            });
-        }
+        fitHeroBox(v(root, "hero_cover_box"));
     }
 
     // ---- layout 2: Typographic List ----

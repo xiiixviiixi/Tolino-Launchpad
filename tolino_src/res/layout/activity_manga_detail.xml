@@ -44,6 +44,7 @@
             android:format24Hour="HH:mm" />
 
         <LinearLayout
+            android:id="@+id/manga_detail_status_icons"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
@@ -77,6 +78,61 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/head_battery_full"
                 android:contentDescription="Battery" />
+
+            <ImageView
+                android:id="@+id/manga_detail_menu"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:padding="10.0dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_header_menu"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Menu" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/manga_detail_select_actions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/manga_detail_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="50px"
+                android:background="@drawable/manga_button_outline"
+                android:paddingLeft="14px"
+                android:paddingRight="14px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="CANCEL"
+                android:textColor="#ff000000"
+                android:textSize="18px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/manga_detail_delete_selected"
+                android:layout_width="wrap_content"
+                android:layout_height="50px"
+                android:layout_marginLeft="8px"
+                android:background="@drawable/manga_button_black"
+                android:paddingLeft="14px"
+                android:paddingRight="14px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="DELETE"
+                android:textColor="#ffffffff"
+                android:textSize="18px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
         </LinearLayout>
     </RelativeLayout>
 
@@ -86,15 +142,17 @@
         android:layout_width="match_parent"
         android:layout_height="256px"
         android:orientation="horizontal"
-        android:paddingLeft="12px"
-        android:paddingRight="12px"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
         android:paddingTop="8px"
         android:paddingBottom="8px"
         android:background="#ffffffff">
 
         <FrameLayout
-            android:layout_width="180px"
+            android:id="@+id/manga_detail_cover_box"
+            android:layout_width="162px"
             android:layout_height="236px"
+            android:longClickable="true"
             android:background="@drawable/manga_row"
             android:paddingLeft="5px"
             android:paddingRight="8px"
@@ -120,13 +178,15 @@
         </FrameLayout>
 
         <LinearLayout
+            android:id="@+id/manga_detail_header_info"
             android:layout_width="0px"
             android:layout_height="match_parent"
             android:layout_weight="1.0"
             android:orientation="vertical"
             android:layout_marginLeft="12px"
             android:layout_marginRight="12px"
-            android:paddingTop="4px">
+            android:paddingTop="4px"
+            android:paddingBottom="4px">
 
             <TextView
                 android:id="@+id/manga_detail_name"
@@ -164,22 +224,106 @@
                 android:layout_marginTop="8px"
                 android:textColor="#ff444444"
                 android:textSize="17px" />
-        </LinearLayout>
 
-        <TextView
-            android:id="@+id/manga_detail_continue"
-            android:layout_width="132px"
-            android:layout_height="64px"
-            android:layout_gravity="center_vertical"
-            android:background="@drawable/manga_button_black"
-            android:gravity="center"
-            android:text="CONTINUE"
-            android:textColor="#ffffffff"
-            android:textSize="18px"
-            android:textStyle="bold"
-            android:clickable="true"
-            android:focusable="true" />
+            <FrameLayout
+                android:id="@+id/manga_detail_header_actions"
+                android:layout_width="match_parent"
+                android:layout_height="0px"
+                android:layout_weight="1.0">
+
+                <TextView
+                    android:id="@+id/manga_detail_continue"
+                    android:layout_width="132px"
+                    android:layout_height="64px"
+                    android:layout_gravity="left|bottom"
+                    android:background="@drawable/manga_button_black"
+                    android:gravity="center"
+                    android:text="CONTINUE"
+                    android:textColor="#ffffffff"
+                    android:textSize="18px"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </FrameLayout>
+        </LinearLayout>
     </LinearLayout>
+
+    <!-- Tabs: downloaded chapters / available online chapters -->
+    <LinearLayout
+        android:id="@+id/manga_detail_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_area_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
+        android:background="#ffffffff">
+
+        <FrameLayout
+            android:id="@+id/manga_detail_tab_downloaded"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginRight="8.0dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                android:id="@+id/manga_detail_tab_downloaded_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                style="@style/tab_button"
+                android:text="DOWNLOADED"
+                android:singleLine="true" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/manga_detail_tab_available"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:focusable="true">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                android:id="@+id/manga_detail_tab_available_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                style="@style/tab_button"
+                android:text="AVAILABLE"
+                android:singleLine="true" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="0px"
+            android:layout_height="1px"
+            android:layout_weight="1.0" />
+
+        <ImageView
+            android:id="@+id/manga_detail_sort"
+            android:layout_width="50px"
+            android:layout_height="50px"
+            android:background="@drawable/manga_button_outline"
+            android:padding="7px"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_manga_sort_asc"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Sort volumes low to high" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/manga_detail_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
+        android:paddingTop="4px"
+        android:paddingBottom="4px"
+        android:lineSpacingMultiplier="1.1"
+        android:textSize="17px"
+        android:textColor="#ff000000"
+        android:visibility="gone" />
 
     <!-- Paginated volume list (no scrolling) -->
     <LinearLayout
@@ -188,8 +332,8 @@
         android:layout_height="0px"
         android:layout_weight="1.0"
         android:orientation="vertical"
-        android:paddingLeft="12px"
-        android:paddingRight="12px"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
         android:paddingTop="8px"
         android:paddingBottom="4px"
         android:background="#ffffffff" />
@@ -199,8 +343,8 @@
         android:id="@+id/manga_detail_bar"
         android:layout_width="match_parent"
         android:layout_height="32.0dp"
-        android:paddingLeft="5.0dp"
-        android:paddingRight="5.0dp"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
         android:background="#ffffffff">
 
         <ImageView

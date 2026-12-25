@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 108
+    .line 164
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Ljava/io/File;Ljava/io/File;)I
     .registers 3
 
-    .line 110
+    .line 166
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object p1
@@ -60,7 +60,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 108
+    .line 164
     check-cast p1, Ljava/io/File;
 
     check-cast p2, Ljava/io/File;

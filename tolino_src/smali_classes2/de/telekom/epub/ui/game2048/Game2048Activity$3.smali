@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/game2048/Game2048Activity;)V
     .registers 2
 
-    .line 88
+    .line 89
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity$3;->this$0:Lde/telekom/epub/ui/game2048/Game2048Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,14 +38,14 @@
 .method public run()V
     .registers 3
 
-    .line 91
+    .line 92
     const-string v0, "TOLINO_2048"
 
     const-string v1, "keep playing"
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 92
+    .line 93
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity$3;->this$0:Lde/telekom/epub/ui/game2048/Game2048Activity;
 
     # getter for: Lde/telekom/epub/ui/game2048/Game2048Activity;->winOverlay:Landroid/view/View;
@@ -66,13 +66,13 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 93
+    .line 94
     :cond_1a
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity$3;->this$0:Lde/telekom/epub/ui/game2048/Game2048Activity;
 
     # invokes: Lde/telekom/epub/ui/game2048/Game2048Activity;->checkGameOver()V
     invoke-static {v0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->access$300(Lde/telekom/epub/ui/game2048/Game2048Activity;)V
 
-    .line 94
+    .line 95
     return-void
 .end method

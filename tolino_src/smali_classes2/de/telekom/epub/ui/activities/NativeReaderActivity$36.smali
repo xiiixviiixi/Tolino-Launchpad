@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2442
+    .line 2476
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$36;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$36;->val$item:Lde/telekom/epub/ui/activities/DictionaryDownloader$Item;
@@ -47,13 +47,13 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 2443
+    .line 2477
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$36;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$36;->val$item:Lde/telekom/epub/ui/activities/DictionaryDownloader$Item;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->startDictionaryDownload(Lde/telekom/epub/ui/activities/DictionaryDownloader$Item;)V
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Lde/telekom/epub/ui/activities/DictionaryDownloader$Item;)V
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Lde/telekom/epub/ui/activities/DictionaryDownloader$Item;)V
 
     return-void
 .end method

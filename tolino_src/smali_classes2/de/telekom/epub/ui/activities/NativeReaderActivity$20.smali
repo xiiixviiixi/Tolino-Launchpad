@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1487
+    .line 1521
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$20;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$20;->val$label:Landroid/widget/TextView;
@@ -47,14 +47,14 @@
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
     .registers 10
 
-    .line 1490
+    .line 1524
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$20;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iget-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$20;->val$label:Landroid/widget/TextView;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->applyFittedFontLabel(Landroid/widget/TextView;)V
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Landroid/widget/TextView;)V
+    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Landroid/widget/TextView;)V
 
-    .line 1491
+    .line 1525
     return-void
 .end method

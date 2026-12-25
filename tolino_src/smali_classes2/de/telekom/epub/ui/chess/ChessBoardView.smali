@@ -30,6 +30,10 @@
 
 .field private flipped:Z
 
+.field private hatchBitmap:Landroid/graphics/Bitmap;
+
+.field private hatchBitmapSize:I
+
 .field private final hatchPaint:Landroid/graphics/Paint;
 
 .field private listener:Lde/telekom/epub/ui/chess/ChessBoardView$OnSquareTapListener;
@@ -61,7 +65,7 @@
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 23
+    .line 24
     const/4 v0, 0x7
 
     new-array v0, v0, [Landroid/graphics/Path;
@@ -74,255 +78,261 @@
 .method public constructor <init>(Landroid/content/Context;)V
     .registers 3
 
-    .line 48
+    .line 51
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 25
+    .line 26
     const/16 p1, 0x40
 
     new-array v0, p1, [I
 
     iput-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->board:[I
 
-    .line 26
+    .line 27
     new-array v0, p1, [Z
 
     iput-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->targetDot:[Z
 
-    .line 27
+    .line 28
     new-array p1, p1, [Z
 
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->targetRing:[Z
 
-    .line 29
+    .line 30
     const/4 p1, -0x1
 
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selected:I
 
-    .line 30
+    .line 31
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
-    .line 31
+    .line 32
     const/4 v0, 0x1
 
     iput v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
-    .line 32
+    .line 33
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->boardSize:I
 
-    .line 33
+    .line 34
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
-    .line 34
+    .line 35
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
 
-    .line 36
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
-
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
-
     .line 37
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
-
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
-
-    .line 38
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
-
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->dotPaint:Landroid/graphics/Paint;
+    iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmapSize:I
 
     .line 39
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
 
     .line 40
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
 
     .line 41
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->dotPaint:Landroid/graphics/Paint;
 
     .line 42
     new-instance p1, Landroid/graphics/Paint;
 
-    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
+    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteFillPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     .line 43
     new-instance p1, Landroid/graphics/Paint;
 
-    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
+    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
 
     .line 44
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
 
     .line 45
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
 
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteFillPaint:Landroid/graphics/Paint;
+
+    .line 46
+    new-instance p1, Landroid/graphics/Paint;
+
+    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
+
+    .line 47
+    new-instance p1, Landroid/graphics/Paint;
+
+    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
+
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
+
+    .line 48
+    new-instance p1, Landroid/graphics/Paint;
+
+    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
+
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->blackPieceFillPaint:Landroid/graphics/Paint;
 
-    .line 49
+    .line 52
     invoke-direct {p0}, Lde/telekom/epub/ui/chess/ChessBoardView;->init()V
 
-    .line 50
+    .line 53
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .registers 3
 
-    .line 53
+    .line 56
     invoke-direct {p0, p1, p2}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    .line 25
+    .line 26
     const/16 p1, 0x40
 
     new-array p2, p1, [I
 
     iput-object p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->board:[I
 
-    .line 26
+    .line 27
     new-array p2, p1, [Z
 
     iput-object p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->targetDot:[Z
 
-    .line 27
+    .line 28
     new-array p1, p1, [Z
 
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->targetRing:[Z
 
-    .line 29
+    .line 30
     const/4 p1, -0x1
 
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selected:I
 
-    .line 30
+    .line 31
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
-    .line 31
+    .line 32
     const/4 p2, 0x1
 
     iput p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
-    .line 32
+    .line 33
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->boardSize:I
 
-    .line 33
+    .line 34
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
-    .line 34
+    .line 35
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
 
-    .line 36
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
-
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
-
     .line 37
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
-
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
-
-    .line 38
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
-
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->dotPaint:Landroid/graphics/Paint;
+    iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmapSize:I
 
     .line 39
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
 
     .line 40
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
 
     .line 41
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->dotPaint:Landroid/graphics/Paint;
 
     .line 42
     new-instance p1, Landroid/graphics/Paint;
 
-    invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
+    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteFillPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     .line 43
     new-instance p1, Landroid/graphics/Paint;
 
-    invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
+    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
 
     .line 44
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
 
     .line 45
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
 
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteFillPaint:Landroid/graphics/Paint;
+
+    .line 46
+    new-instance p1, Landroid/graphics/Paint;
+
+    invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
+
+    .line 47
+    new-instance p1, Landroid/graphics/Paint;
+
+    invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
+
+    iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
+
+    .line 48
+    new-instance p1, Landroid/graphics/Paint;
+
+    invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
+
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->blackPieceFillPaint:Landroid/graphics/Paint;
 
-    .line 54
+    .line 57
     invoke-direct {p0}, Lde/telekom/epub/ui/chess/ChessBoardView;->init()V
 
-    .line 55
+    .line 58
     return-void
 .end method
 
 .method private static addBase(Landroid/graphics/Path;)V
     .registers 6
 
-    .line 404
+    .line 437
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v1, 0x42a00000    # 80.0f
@@ -341,24 +351,24 @@
 
     invoke-virtual {p0, v0, v1, v1, v2}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 405
+    .line 438
     return-void
 .end method
 
 .method private drawHatch(Landroid/graphics/Canvas;III)V
     .registers 15
 
-    .line 252
+    .line 285
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 253
+    .line 286
     add-int v0, p2, p4
 
     add-int v1, p3, p4
 
     invoke-virtual {p1, p2, p3, v0, v1}, Landroid/graphics/Canvas;->clipRect(IIII)Z
 
-    .line 254
+    .line 287
     iget v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
     div-int/lit8 v0, v0, 0xd
@@ -369,13 +379,13 @@
 
     move-result v0
 
-    .line 255
+    .line 288
     neg-int v2, p4
 
     :goto_14
     if-ge v2, p4, :cond_25
 
-    .line 256
+    .line 289
     add-int v3, p2, v2
 
     int-to-float v5, v3
@@ -394,36 +404,36 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 255
+    .line 288
     add-int/2addr v2, v0
 
     goto :goto_14
 
-    .line 258
+    .line 291
     :cond_25
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 259
+    .line 292
     return-void
 .end method
 
 .method private drawPiece(Landroid/graphics/Canvas;IZFFF)V
     .registers 13
 
-    .line 262
+    .line 295
     invoke-static {p2}, Lde/telekom/epub/ui/chess/ChessBoardView;->getPiecePath(I)Landroid/graphics/Path;
 
     move-result-object p2
 
-    .line 263
+    .line 296
     const/high16 v0, 0x42c80000    # 100.0f
 
     div-float/2addr p6, v0
 
-    .line 264
+    .line 297
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 265
+    .line 298
     const/high16 v0, 0x42480000    # 50.0f
 
     mul-float v0, v0, p6
@@ -434,46 +444,46 @@
 
     invoke-virtual {p1, p4, p5}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 266
+    .line 299
     invoke-virtual {p1, p6, p6}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 267
+    .line 300
     if-eqz p3, :cond_1e
 
-    .line 268
+    .line 301
     iget-object p3, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteFillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, p3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     goto :goto_5e
 
-    .line 270
+    .line 303
     :cond_1e
     iget-object p3, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->blackPieceFillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, p3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 271
+    .line 304
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 272
+    .line 305
     invoke-virtual {p1, p2}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 273
+    .line 306
     const/high16 p3, 0x3f800000    # 1.0f
 
     invoke-static {p3, p6}, Ljava/lang/Math;->max(FF)F
 
     move-result p4
 
-    .line 274
+    .line 307
     iget-object p5, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
 
     div-float/2addr p3, p4
 
     invoke-virtual {p5, p3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 275
+    .line 308
     iget p3, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
     int-to-float p3, p3
@@ -490,7 +500,7 @@
 
     div-float/2addr p3, p4
 
-    .line 276
+    .line 309
     const/high16 p4, -0x3cea0000    # -150.0f
 
     :goto_44
@@ -500,7 +510,7 @@
 
     if-gez p5, :cond_5b
 
-    .line 277
+    .line 310
     const/high16 v2, 0x42dc0000    # 110.0f
 
     const/high16 p5, 0x42f00000    # 120.0f
@@ -517,32 +527,32 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 276
+    .line 309
     add-float/2addr p4, p3
 
     goto :goto_44
 
-    .line 279
+    .line 312
     :cond_5b
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 281
+    .line 314
     :goto_5e
     iget-object p3, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, p3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 282
+    .line 315
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 283
+    .line 316
     return-void
 .end method
 
 .method private static getPiecePath(I)Landroid/graphics/Path;
     .registers 17
 
-    .line 286
+    .line 319
     move/from16 v0, p0
 
     if-ltz v0, :cond_e
@@ -557,16 +567,16 @@
 
     if-eqz v1, :cond_e
 
-    .line 287
+    .line 320
     return-object v1
 
-    .line 289
+    .line 322
     :cond_e
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 290
+    .line 323
     const/4 v2, 0x1
 
     const/high16 v3, 0x42140000    # 37.0f
@@ -589,12 +599,12 @@
 
     if-ne v0, v2, :cond_53
 
-    .line 291
+    .line 324
     sget-object v2, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
     invoke-virtual {v1, v8, v7, v4, v2}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 292
+    .line 325
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v4, 0x42280000    # 42.0f
@@ -609,29 +619,29 @@
 
     invoke-virtual {v1, v2, v11, v11, v4}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 293
+    .line 326
     invoke-virtual {v1, v3, v6}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 294
+    .line 327
     const/high16 v2, 0x427c0000    # 63.0f
 
     invoke-virtual {v1, v2, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 295
+    .line 328
     invoke-virtual {v1, v5, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 296
+    .line 329
     invoke-virtual {v1, v9, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 297
+    .line 330
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 298
+    .line 331
     invoke-static {v1}, Lde/telekom/epub/ui/chess/ChessBoardView;->addBase(Landroid/graphics/Path;)V
 
     goto/16 :goto_27d
 
-    .line 299
+    .line 332
     :cond_53
     const/4 v2, 0x2
 
@@ -645,58 +655,58 @@
 
     if-ne v0, v2, :cond_ae
 
-    .line 300
+    .line 333
     const/high16 v2, 0x41d00000    # 26.0f
 
     const/high16 v4, 0x42b00000    # 88.0f
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 301
+    .line 334
     const/high16 v2, 0x42040000    # 33.0f
 
     invoke-virtual {v1, v2, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 302
+    .line 335
     const/high16 v2, 0x41b00000    # 22.0f
 
     const/high16 v4, 0x42540000    # 53.0f
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 303
+    .line 336
     invoke-virtual {v1, v15, v14}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 304
+    .line 337
     const/high16 v2, 0x41880000    # 17.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 305
+    .line 338
     const/high16 v2, 0x41d80000    # 27.0f
 
     invoke-virtual {v1, v9, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 306
+    .line 339
     const/high16 v2, 0x42200000    # 40.0f
 
     const/high16 v3, 0x41a00000    # 20.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 307
+    .line 340
     const/high16 v2, 0x41100000    # 9.0f
 
     invoke-virtual {v1, v14, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 308
+    .line 341
     const/high16 v2, 0x425c0000    # 55.0f
 
     const/high16 v3, 0x41a80000    # 21.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 309
+    .line 342
     const/high16 v3, 0x42880000    # 68.0f
 
     const/high16 v4, 0x41d00000    # 26.0f
@@ -713,20 +723,20 @@
 
     invoke-virtual/range {v2 .. v8}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 310
+    .line 343
     const/high16 v2, 0x42b00000    # 88.0f
 
     invoke-virtual {v1, v12, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 311
+    .line 344
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 312
+    .line 345
     invoke-static {v1}, Lde/telekom/epub/ui/chess/ChessBoardView;->addBase(Landroid/graphics/Path;)V
 
     goto/16 :goto_27d
 
-    .line 313
+    .line 346
     :cond_ae
     const/4 v2, 0x4
 
@@ -742,52 +752,52 @@
 
     if-ne v0, v2, :cond_112
 
-    .line 314
+    .line 347
     const/high16 v2, 0x41d00000    # 26.0f
 
     invoke-virtual {v1, v2, v7}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 315
+    .line 348
     invoke-virtual {v1, v2, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 316
+    .line 349
     invoke-virtual {v1, v14, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 317
+    .line 350
     invoke-virtual {v1, v14, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 318
+    .line 351
     invoke-virtual {v1, v4, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 319
+    .line 352
     invoke-virtual {v1, v4, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 320
+    .line 353
     const/high16 v2, 0x42600000    # 56.0f
 
     invoke-virtual {v1, v2, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 321
+    .line 354
     invoke-virtual {v1, v2, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 322
+    .line 355
     invoke-virtual {v1, v3, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 323
+    .line 356
     invoke-virtual {v1, v3, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 324
+    .line 357
     const/high16 v2, 0x42940000    # 74.0f
 
     invoke-virtual {v1, v2, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 325
+    .line 358
     invoke-virtual {v1, v2, v7}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 326
+    .line 359
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 327
+    .line 360
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v3, 0x41f80000    # 31.0f
@@ -804,42 +814,42 @@
 
     invoke-virtual {v1, v2, v7, v3, v4}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 328
+    .line 361
     const/high16 v2, 0x420c0000    # 35.0f
 
     invoke-virtual {v1, v2, v6}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 329
+    .line 362
     const/high16 v2, 0x42820000    # 65.0f
 
     invoke-virtual {v1, v2, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 330
+    .line 363
     invoke-virtual {v1, v5, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 331
+    .line 364
     invoke-virtual {v1, v9, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 332
+    .line 365
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 333
+    .line 366
     invoke-static {v1}, Lde/telekom/epub/ui/chess/ChessBoardView;->addBase(Landroid/graphics/Path;)V
 
     goto/16 :goto_27d
 
-    .line 334
+    .line 367
     :cond_112
     const/4 v2, 0x3
 
     if-ne v0, v2, :cond_16f
 
-    .line 335
+    .line 368
     const/high16 v2, 0x41300000    # 11.0f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 336
+    .line 369
     const/high16 v2, 0x42820000    # 65.0f
 
     const/high16 v4, 0x42400000    # 48.0f
@@ -848,37 +858,37 @@
 
     invoke-virtual {v1, v5, v9, v2, v4}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 337
+    .line 370
     invoke-virtual {v1, v3, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 338
+    .line 371
     invoke-virtual {v1, v14, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 339
+    .line 372
     const/high16 v2, 0x420c0000    # 35.0f
 
     const/high16 v3, 0x42400000    # 48.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 340
+    .line 373
     const/high16 v2, 0x42040000    # 33.0f
 
     const/high16 v3, 0x41300000    # 11.0f
 
     invoke-virtual {v1, v2, v9, v8, v3}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 341
+    .line 374
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 342
+    .line 375
     const/high16 v2, 0x41300000    # 11.0f
 
     sget-object v3, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
     invoke-virtual {v1, v8, v2, v11, v3}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 343
+    .line 376
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v3, 0x42840000    # 66.0f
@@ -893,37 +903,37 @@
 
     invoke-virtual {v1, v2, v11, v11, v3}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 344
+    .line 377
     const/high16 v2, 0x420c0000    # 35.0f
 
     const/high16 v3, 0x42840000    # 66.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 345
+    .line 378
     const/high16 v2, 0x42820000    # 65.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 346
+    .line 379
     const/high16 v2, 0x42920000    # 73.0f
 
     invoke-virtual {v1, v2, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 347
+    .line 380
     const/high16 v2, 0x41d80000    # 27.0f
 
     invoke-virtual {v1, v2, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 348
+    .line 381
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 349
+    .line 382
     invoke-static {v1}, Lde/telekom/epub/ui/chess/ChessBoardView;->addBase(Landroid/graphics/Path;)V
 
     goto/16 :goto_27d
 
-    .line 350
+    .line 383
     :cond_16f
     const/4 v2, 0x5
 
@@ -931,67 +941,67 @@
 
     if-ne v0, v2, :cond_1ff
 
-    .line 351
+    .line 384
     const/high16 v2, 0x41d80000    # 27.0f
 
     const/high16 v3, 0x42380000    # 46.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 352
+    .line 385
     const/high16 v2, 0x41980000    # 19.0f
 
     const/high16 v4, 0x41a00000    # 20.0f
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 353
+    .line 386
     const/high16 v2, 0x42000000    # 32.0f
 
     invoke-virtual {v1, v2, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 354
+    .line 387
     invoke-virtual {v1, v7, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 355
+    .line 388
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 356
+    .line 389
     const/high16 v3, 0x41200000    # 10.0f
 
     invoke-virtual {v1, v8, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 357
+    .line 390
     const/high16 v3, 0x42580000    # 54.0f
 
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 358
+    .line 391
     const/high16 v2, 0x42780000    # 62.0f
 
     invoke-virtual {v1, v2, v15}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 359
+    .line 392
     const/high16 v2, 0x42880000    # 68.0f
 
     invoke-virtual {v1, v2, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 360
+    .line 393
     const/high16 v2, 0x42a20000    # 81.0f
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 361
+    .line 394
     const/high16 v2, 0x42920000    # 73.0f
 
     const/high16 v4, 0x42380000    # 46.0f
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 362
+    .line 395
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 363
+    .line 396
     const/high16 v2, 0x41900000    # 18.0f
 
     sget-object v4, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
@@ -1000,28 +1010,28 @@
 
     invoke-virtual {v1, v6, v2, v11, v4}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 364
+    .line 397
     sget-object v2, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
     const/high16 v4, 0x41400000    # 12.0f
 
     invoke-virtual {v1, v7, v4, v11, v2}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 365
+    .line 398
     const/high16 v2, 0x41100000    # 9.0f
 
     sget-object v6, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
     invoke-virtual {v1, v8, v2, v11, v6}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 366
+    .line 399
     const/high16 v2, 0x42780000    # 62.0f
 
     sget-object v6, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
     invoke-virtual {v1, v2, v4, v11, v6}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 367
+    .line 400
     const/high16 v2, 0x41900000    # 18.0f
 
     sget-object v4, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
@@ -1030,7 +1040,7 @@
 
     invoke-virtual {v1, v6, v2, v11, v4}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 368
+    .line 401
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v4, 0x42380000    # 46.0f
@@ -1041,41 +1051,41 @@
 
     invoke-virtual {v1, v2, v11, v11, v4}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 369
+    .line 402
     const/high16 v2, 0x42000000    # 32.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 370
+    .line 403
     const/high16 v2, 0x42880000    # 68.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 371
+    .line 404
     const/high16 v2, 0x42960000    # 75.0f
 
     invoke-virtual {v1, v2, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 372
+    .line 405
     const/high16 v2, 0x41c80000    # 25.0f
 
     invoke-virtual {v1, v2, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 373
+    .line 406
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 374
+    .line 407
     invoke-static {v1}, Lde/telekom/epub/ui/chess/ChessBoardView;->addBase(Landroid/graphics/Path;)V
 
     goto/16 :goto_27d
 
-    .line 375
+    .line 408
     :cond_1ff
     const/4 v2, 0x6
 
     if-ne v0, v2, :cond_26b
 
-    .line 376
+    .line 409
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v11, 0x425c0000    # 55.0f
@@ -1094,7 +1104,7 @@
 
     invoke-virtual {v1, v2, v10, v10, v5}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 377
+    .line 410
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v5, 0x427c0000    # 63.0f
@@ -1109,77 +1119,77 @@
 
     invoke-virtual {v1, v2, v10, v10, v5}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 378
+    .line 411
     const/high16 v2, 0x42500000    # 52.0f
 
     invoke-virtual {v1, v9, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 379
+    .line 412
     invoke-virtual {v1, v12, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 380
+    .line 413
     const/high16 v5, 0x42200000    # 40.0f
 
     invoke-virtual {v1, v14, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 381
+    .line 414
     invoke-virtual {v1, v4, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 382
+    .line 415
     invoke-virtual {v1, v8, v7}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 383
+    .line 416
     const/high16 v4, 0x42600000    # 56.0f
 
     invoke-virtual {v1, v4, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 384
+    .line 417
     const/high16 v4, 0x42200000    # 40.0f
 
     invoke-virtual {v1, v3, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 385
+    .line 418
     const/high16 v3, 0x42980000    # 76.0f
 
     invoke-virtual {v1, v3, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 386
+    .line 419
     const/high16 v3, 0x42900000    # 72.0f
 
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 387
+    .line 420
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 388
+    .line 421
     const/high16 v3, 0x41f00000    # 30.0f
 
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 389
+    .line 422
     const/high16 v3, 0x428c0000    # 70.0f
 
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 390
+    .line 423
     const/high16 v2, 0x42980000    # 76.0f
 
     const/high16 v3, 0x42a60000    # 83.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 391
+    .line 424
     invoke-virtual {v1, v12, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 392
+    .line 425
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 393
+    .line 426
     invoke-static {v1}, Lde/telekom/epub/ui/chess/ChessBoardView;->addBase(Landroid/graphics/Path;)V
 
     goto :goto_27d
 
-    .line 395
+    .line 428
     :cond_26b
     new-instance v2, Landroid/graphics/RectF;
 
@@ -1197,7 +1207,7 @@
 
     invoke-virtual {v1, v2, v5, v3, v4}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 397
+    .line 430
     :goto_27d
     if-ltz v0, :cond_286
 
@@ -1207,10 +1217,10 @@
 
     if-ge v0, v3, :cond_286
 
-    .line 398
+    .line 431
     aput-object v1, v2, v0
 
-    .line 400
+    .line 433
     :cond_286
     return-object v1
 .end method
@@ -1218,249 +1228,393 @@
 .method private init()V
     .registers 8
 
-    .line 58
+    .line 61
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lde/telekom/epub/ui/chess/ChessBoardView;->setFocusable(Z)V
 
-    .line 59
+    .line 62
     invoke-virtual {p0, v0}, Lde/telekom/epub/ui/chess/ChessBoardView;->setClickable(Z)V
 
-    .line 60
+    .line 63
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 61
+    .line 64
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
 
     const/high16 v2, -0x1000000
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 62
+    .line 65
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 63
+    .line 66
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
 
     const/high16 v3, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 65
+    .line 68
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 66
+    .line 69
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 67
+    .line 70
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 68
+    .line 71
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->borderPaint:Landroid/graphics/Paint;
 
     const/high16 v4, 0x40000000    # 2.0f
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 70
+    .line 73
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->dotPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 71
+    .line 74
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->dotPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 72
+    .line 75
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->dotPaint:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 74
+    .line 77
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 75
+    .line 78
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 76
+    .line 79
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 77
+    .line 80
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     const/high16 v5, 0x40800000    # 4.0f
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 79
+    .line 82
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 80
+    .line 83
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 81
+    .line 84
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 82
+    .line 85
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
 
     const/high16 v5, 0x40a00000    # 5.0f
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 84
+    .line 87
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 85
+    .line 88
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
 
     const/4 v5, -0x1
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 86
+    .line 89
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
 
     sget-object v6, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 87
+    .line 90
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 89
+    .line 92
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteFillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 90
+    .line 93
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteFillPaint:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 92
+    .line 95
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 93
+    .line 96
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 94
+    .line 97
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
 
     const/high16 v4, 0x40600000    # 3.5f
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 95
+    .line 98
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 96
+    .line 99
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->whiteStrokePaint:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 98
+    .line 101
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 99
+    .line 102
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 100
+    .line 103
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 101
+    .line 104
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->pieceHatchPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 103
+    .line 106
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->blackPieceFillPaint:Landroid/graphics/Paint;
 
     const v1, -0x404041
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 104
+    .line 107
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->blackPieceFillPaint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 105
+    .line 108
+    return-void
+.end method
+
+.method private rebuildHatchBitmap()V
+    .registers 10
+
+    .line 171
+    iget v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->boardSize:I
+
+    if-gtz v0, :cond_5
+
+    return-void
+
+    .line 172
+    :cond_5
+    iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmap:Landroid/graphics/Bitmap;
+
+    if-eqz v1, :cond_e
+
+    iget v2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmapSize:I
+
+    if-ne v2, v0, :cond_e
+
+    return-void
+
+    .line 173
+    :cond_e
+    if-eqz v1, :cond_13
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
+
+    .line 175
+    :cond_13
+    const/4 v0, 0x0
+
+    :try_start_14
+    iget v1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->boardSize:I
+
+    sget-object v2, Landroid/graphics/Bitmap$Config;->RGB_565:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {v1, v1, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    .line 176
+    new-instance v2, Landroid/graphics/Canvas;
+
+    invoke-direct {v2, v1}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    .line 177
+    const/4 v3, -0x1
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Canvas;->drawColor(I)V
+
+    .line 178
+    const/4 v3, 0x0
+
+    :goto_26
+    const/16 v4, 0x8
+
+    if-ge v3, v4, :cond_4d
+
+    .line 179
+    const/4 v5, 0x0
+
+    :goto_2b
+    if-ge v5, v4, :cond_4a
+
+    .line 180
+    invoke-direct {p0, v3, v5}, Lde/telekom/epub/ui/chess/ChessBoardView;->squareAtDisplay(II)I
+
+    move-result v6
+
+    .line 181
+    div-int/lit8 v7, v6, 0x8
+
+    rem-int/lit8 v6, v6, 0x8
+
+    add-int/2addr v7, v6
+
+    const/4 v6, 0x1
+
+    and-int/2addr v7, v6
+
+    if-ne v7, v6, :cond_3b
+
+    goto :goto_3c
+
+    :cond_3b
+    const/4 v6, 0x0
+
+    .line 182
+    :goto_3c
+    if-eqz v6, :cond_47
+
+    .line 183
+    iget v6, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
+
+    mul-int v7, v5, v6
+
+    mul-int v8, v3, v6
+
+    invoke-direct {p0, v2, v7, v8, v6}, Lde/telekom/epub/ui/chess/ChessBoardView;->drawHatch(Landroid/graphics/Canvas;III)V
+
+    .line 179
+    :cond_47
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_2b
+
+    .line 178
+    :cond_4a
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_26
+
+    .line 187
+    :cond_4d
+    iput-object v1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmap:Landroid/graphics/Bitmap;
+
+    .line 188
+    iget v1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->boardSize:I
+
+    iput v1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmapSize:I
+    :try_end_53
+    .catchall {:try_start_14 .. :try_end_53} :catchall_54
+
+    .line 192
+    goto :goto_5a
+
+    .line 189
+    :catchall_54
+    move-exception v1
+
+    .line 190
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmap:Landroid/graphics/Bitmap;
+
+    .line 191
+    iput v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmapSize:I
+
+    .line 193
+    :goto_5a
     return-void
 .end method
 
 .method private squareAtDisplay(II)I
     .registers 4
 
-    .line 245
+    .line 278
     iget-boolean v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
     if-eqz v0, :cond_c
 
-    .line 246
+    .line 279
     rsub-int/lit8 p1, p1, 0x7
 
     mul-int/lit8 p1, p1, 0x8
@@ -1471,7 +1625,7 @@
 
     return p1
 
-    .line 248
+    .line 281
     :cond_c
     mul-int/lit8 p1, p1, 0x8
 
@@ -1482,53 +1636,111 @@
 
 
 # virtual methods
+.method protected onDetachedFromWindow()V
+    .registers 2
+
+    .line 442
+    invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
+
+    .line 443
+    iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmap:Landroid/graphics/Bitmap;
+
+    if-eqz v0, :cond_10
+
+    .line 444
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
+
+    .line 445
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmap:Landroid/graphics/Bitmap;
+
+    .line 446
+    const/4 v0, 0x0
+
+    iput v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmapSize:I
+
+    .line 448
+    :cond_10
+    return-void
+.end method
+
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 18
 
-    .line 168
+    .line 197
     move-object/from16 v7, p0
 
     move-object/from16 v8, p1
 
     invoke-super/range {p0 .. p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
-    .line 169
+    .line 198
     const/4 v0, -0x1
 
     invoke-virtual {v8, v0}, Landroid/graphics/Canvas;->drawColor(I)V
 
-    .line 170
+    .line 199
     iget v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->boardSize:I
 
     if-gtz v0, :cond_10
 
     return-void
 
-    .line 172
+    .line 201
     :cond_10
+    iget-object v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmap:Landroid/graphics/Bitmap;
+
     const/4 v9, 0x0
 
-    const/4 v0, 0x0
-
-    :goto_12
     const/4 v10, 0x1
 
     const/16 v11, 0x8
 
-    if-ge v0, v11, :cond_40
+    if-eqz v0, :cond_2b
 
-    .line 173
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2b
+
+    .line 202
+    iget-object v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchBitmap:Landroid/graphics/Bitmap;
+
+    iget v1, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
+
+    int-to-float v1, v1
+
+    iget v2, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
+
+    int-to-float v2, v2
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v8, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
+
+    goto :goto_57
+
+    .line 204
+    :cond_2b
+    const/4 v0, 0x0
+
+    :goto_2c
+    if-ge v0, v11, :cond_57
+
+    .line 205
     const/4 v1, 0x0
 
-    :goto_18
-    if-ge v1, v11, :cond_3d
+    :goto_2f
+    if-ge v1, v11, :cond_54
 
-    .line 174
+    .line 206
     invoke-direct {v7, v0, v1}, Lde/telekom/epub/ui/chess/ChessBoardView;->squareAtDisplay(II)I
 
     move-result v2
 
-    .line 175
+    .line 207
     div-int/lit8 v3, v2, 0x8
 
     rem-int/2addr v2, v11
@@ -1537,20 +1749,20 @@
 
     and-int/lit8 v2, v3, 0x1
 
-    if-ne v2, v10, :cond_28
+    if-ne v2, v10, :cond_3f
 
     const/4 v2, 0x1
 
-    goto :goto_29
+    goto :goto_40
 
-    :cond_28
+    :cond_3f
     const/4 v2, 0x0
 
-    .line 176
-    :goto_29
-    if-eqz v2, :cond_3a
+    .line 208
+    :goto_40
+    if-eqz v2, :cond_51
 
-    .line 177
+    .line 209
     iget v2, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
     iget v3, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
@@ -1559,81 +1771,82 @@
 
     add-int/2addr v2, v4
 
-    .line 178
+    .line 210
     iget v4, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
 
     mul-int v5, v0, v3
 
     add-int/2addr v4, v5
 
-    .line 179
+    .line 211
     invoke-direct {v7, v8, v2, v4, v3}, Lde/telekom/epub/ui/chess/ChessBoardView;->drawHatch(Landroid/graphics/Canvas;III)V
 
-    .line 173
-    :cond_3a
+    .line 205
+    :cond_51
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_18
+    goto :goto_2f
 
-    .line 172
-    :cond_3d
+    .line 204
+    :cond_54
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_12
+    goto :goto_2c
 
-    .line 184
-    :cond_40
+    .line 217
+    :cond_57
+    :goto_57
     const/4 v0, 0x0
 
-    :goto_41
+    :goto_58
     const/16 v12, 0x40
 
     const/high16 v13, 0x3f000000    # 0.5f
 
-    if-ge v0, v12, :cond_9e
+    if-ge v0, v12, :cond_b5
 
-    .line 185
+    .line 218
     iget-object v1, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->targetDot:[Z
 
     aget-boolean v1, v1, v0
 
-    if-nez v1, :cond_54
+    if-nez v1, :cond_6b
 
     iget-object v2, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->targetRing:[Z
 
     aget-boolean v2, v2, v0
 
-    if-nez v2, :cond_54
+    if-nez v2, :cond_6b
 
-    goto :goto_9b
+    goto :goto_b2
 
-    .line 188
-    :cond_54
+    .line 221
+    :cond_6b
     iget-boolean v2, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
-    if-eqz v2, :cond_61
+    if-eqz v2, :cond_78
 
-    .line 189
+    .line 222
     div-int/lit8 v2, v0, 0x8
 
     rsub-int/lit8 v2, v2, 0x7
 
-    .line 190
+    .line 223
     rem-int/lit8 v3, v0, 0x8
 
     rsub-int/lit8 v3, v3, 0x7
 
-    goto :goto_65
+    goto :goto_7c
 
-    .line 192
-    :cond_61
+    .line 225
+    :cond_78
     div-int/lit8 v2, v0, 0x8
 
-    .line 193
+    .line 226
     rem-int/lit8 v3, v0, 0x8
 
-    .line 195
-    :goto_65
+    .line 228
+    :goto_7c
     iget v4, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
     iget v5, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
@@ -1650,7 +1863,7 @@
 
     add-float/2addr v3, v4
 
-    .line 196
+    .line 229
     iget v4, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
 
     mul-int v2, v2, v5
@@ -1665,10 +1878,10 @@
 
     add-float/2addr v2, v4
 
-    .line 197
-    if-eqz v1, :cond_88
+    .line 230
+    if-eqz v1, :cond_9f
 
-    .line 198
+    .line 231
     int-to-float v1, v5
 
     const v4, 0x3e23d70a    # 0.16f
@@ -1679,15 +1892,15 @@
 
     invoke-virtual {v8, v3, v2, v1, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 200
-    :cond_88
+    .line 233
+    :cond_9f
     iget-object v1, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->targetRing:[Z
 
     aget-boolean v1, v1, v0
 
-    if-eqz v1, :cond_9b
+    if-eqz v1, :cond_b2
 
-    .line 201
+    .line 234
     iget v1, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
     int-to-float v1, v1
@@ -1700,57 +1913,57 @@
 
     invoke-virtual {v8, v3, v2, v1, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 184
-    :cond_9b
-    :goto_9b
+    .line 217
+    :cond_b2
+    :goto_b2
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_41
+    goto :goto_58
 
-    .line 205
-    :cond_9e
+    .line 238
+    :cond_b5
     const/4 v14, 0x0
 
-    :goto_9f
-    if-ge v14, v12, :cond_ef
+    :goto_b6
+    if-ge v14, v12, :cond_106
 
-    .line 206
+    .line 239
     iget-object v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->board:[I
 
     aget v0, v0, v14
 
-    .line 207
-    if-nez v0, :cond_a8
+    .line 240
+    if-nez v0, :cond_bf
 
-    goto :goto_ec
+    goto :goto_103
 
-    .line 210
-    :cond_a8
+    .line 243
+    :cond_bf
     iget-boolean v1, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
-    if-eqz v1, :cond_b5
+    if-eqz v1, :cond_cc
 
-    .line 211
+    .line 244
     div-int/lit8 v1, v14, 0x8
 
     rsub-int/lit8 v1, v1, 0x7
 
-    .line 212
+    .line 245
     rem-int/lit8 v2, v14, 0x8
 
     rsub-int/lit8 v2, v2, 0x7
 
-    goto :goto_b9
+    goto :goto_d0
 
-    .line 214
-    :cond_b5
+    .line 247
+    :cond_cc
     div-int/lit8 v1, v14, 0x8
 
-    .line 215
+    .line 248
     rem-int/lit8 v2, v14, 0x8
 
-    .line 217
-    :goto_b9
+    .line 250
+    :goto_d0
     iget v3, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
     iget v4, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
@@ -1767,7 +1980,7 @@
 
     add-float v5, v2, v3
 
-    .line 218
+    .line 251
     iget v2, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
 
     mul-int v1, v1, v4
@@ -1782,21 +1995,21 @@
 
     add-float v6, v1, v2
 
-    .line 219
+    .line 252
     invoke-static {v0}, Ljava/lang/Math;->abs(I)I
 
     move-result v2
 
-    if-lez v0, :cond_d9
+    if-lez v0, :cond_f0
 
     const/4 v3, 0x1
 
-    goto :goto_da
+    goto :goto_f1
 
-    :cond_d9
+    :cond_f0
     const/4 v3, 0x0
 
-    :goto_da
+    :goto_f1
     iget v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
     int-to-float v0, v0
@@ -1817,46 +2030,46 @@
 
     invoke-direct/range {v0 .. v6}, Lde/telekom/epub/ui/chess/ChessBoardView;->drawPiece(Landroid/graphics/Canvas;IZFFF)V
 
-    .line 205
-    :goto_ec
+    .line 238
+    :goto_103
     add-int/lit8 v14, v14, 0x1
 
-    goto :goto_9f
+    goto :goto_b6
 
-    .line 222
-    :cond_ef
+    .line 255
+    :cond_106
     iget v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->selected:I
 
-    if-ltz v0, :cond_13a
+    if-ltz v0, :cond_151
 
-    if-ge v0, v12, :cond_13a
+    if-ge v0, v12, :cond_151
 
-    .line 225
+    .line 258
     iget-boolean v1, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
-    if-eqz v1, :cond_101
+    if-eqz v1, :cond_118
 
-    .line 226
+    .line 259
     div-int/lit8 v1, v0, 0x8
 
     rsub-int/lit8 v1, v1, 0x7
 
-    .line 227
+    .line 260
     rem-int/2addr v0, v11
 
     rsub-int/lit8 v0, v0, 0x7
 
-    goto :goto_104
+    goto :goto_11b
 
-    .line 229
-    :cond_101
+    .line 262
+    :cond_118
     div-int/lit8 v1, v0, 0x8
 
-    .line 230
+    .line 263
     rem-int/2addr v0, v11
 
-    .line 232
-    :goto_104
+    .line 265
+    :goto_11b
     iget v2, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
     iget v3, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
@@ -1867,7 +2080,7 @@
 
     int-to-float v6, v2
 
-    .line 233
+    .line 266
     iget v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
 
     mul-int v1, v1, v3
@@ -1876,17 +2089,17 @@
 
     int-to-float v9, v0
 
-    .line 234
+    .line 267
     int-to-float v0, v3
 
     add-float v10, v6, v0
 
-    .line 235
+    .line 268
     int-to-float v0, v3
 
     add-float v11, v9, v0
 
-    .line 236
+    .line 269
     const/high16 v0, 0x40400000    # 3.0f
 
     add-float v1, v6, v0
@@ -1903,7 +2116,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 237
+    .line 270
     const/high16 v0, 0x40c00000    # 6.0f
 
     add-float v1, v6, v0
@@ -1920,8 +2133,8 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 240
-    :cond_13a
+    .line 273
+    :cond_151
     iget v0, v7, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
     int-to-float v1, v0
@@ -1964,65 +2177,65 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 242
+    .line 275
     return-void
 .end method
 
 .method protected onMeasure(II)V
     .registers 3
 
-    .line 141
+    .line 144
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result p1
 
-    .line 142
+    .line 145
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result p2
 
-    .line 143
+    .line 146
     invoke-static {p1, p2}, Ljava/lang/Math;->min(II)I
 
     move-result p1
 
-    .line 144
+    .line 147
     if-gtz p1, :cond_f
 
     const/4 p1, 0x1
 
-    .line 145
+    .line 148
     :cond_f
     invoke-virtual {p0, p1, p1}, Lde/telekom/epub/ui/chess/ChessBoardView;->setMeasuredDimension(II)V
 
-    .line 146
+    .line 149
     return-void
 .end method
 
 .method protected onSizeChanged(IIII)V
     .registers 7
 
-    .line 150
+    .line 153
     invoke-super {p0, p1, p2, p3, p4}, Landroid/view/View;->onSizeChanged(IIII)V
 
-    .line 151
+    .line 154
     invoke-static {p1, p2}, Ljava/lang/Math;->min(II)I
 
     move-result p3
 
-    .line 152
+    .line 155
     div-int/lit8 p3, p3, 0x8
 
     iput p3, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
-    .line 153
+    .line 156
     const/4 p4, 0x1
 
     if-ge p3, p4, :cond_10
 
     iput p4, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
-    .line 154
+    .line 157
     :cond_10
     iget p3, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
@@ -2030,7 +2243,7 @@
 
     iput v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->boardSize:I
 
-    .line 155
+    .line 158
     sub-int/2addr p1, v0
 
     const/4 v1, 0x2
@@ -2039,14 +2252,14 @@
 
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
-    .line 156
+    .line 159
     sub-int/2addr p2, v0
 
     div-int/2addr p2, v1
 
     iput p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->originY:I
 
-    .line 158
+    .line 161
     iget-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->hatchPaint:Landroid/graphics/Paint;
 
     int-to-float p2, p3
@@ -2063,7 +2276,7 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 159
+    .line 162
     iget-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     iget p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
@@ -2082,7 +2295,7 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 160
+    .line 163
     iget p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
 
     int-to-float p1, p1
@@ -2097,7 +2310,7 @@
 
     move-result p1
 
-    .line 161
+    .line 164
     iget-object p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->ringPaint:Landroid/graphics/Paint;
 
     new-instance p3, Landroid/graphics/DashPathEffect;
@@ -2120,7 +2333,7 @@
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setPathEffect(Landroid/graphics/PathEffect;)Landroid/graphics/PathEffect;
 
-    .line 162
+    .line 165
     iget-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectBlackPaint:Landroid/graphics/Paint;
 
     iget p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
@@ -2139,7 +2352,7 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 163
+    .line 166
     iget-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selectWhitePaint:Landroid/graphics/Paint;
 
     iget p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->cellSize:I
@@ -2158,40 +2371,43 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 164
+    .line 167
+    invoke-direct {p0}, Lde/telekom/epub/ui/chess/ChessBoardView;->rebuildHatchBitmap()V
+
+    .line 168
     return-void
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 8
 
-    .line 409
+    .line 452
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 410
+    .line 453
     const/4 v1, 0x1
 
     if-nez v0, :cond_8
 
     return v1
 
-    .line 411
+    .line 454
     :cond_8
     if-ne v0, v1, :cond_54
 
-    .line 412
+    .line 455
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
-    .line 413
+    .line 456
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result p1
 
-    .line 414
+    .line 457
     iget v2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->originX:I
 
     int-to-float v3, v2
@@ -2228,7 +2444,7 @@
 
     goto :goto_53
 
-    .line 418
+    .line 461
     :cond_30
     int-to-float v2, v2
 
@@ -2242,7 +2458,7 @@
 
     float-to-int v0, v0
 
-    .line 419
+    .line 462
     int-to-float v3, v3
 
     sub-float/2addr p1, v3
@@ -2253,7 +2469,7 @@
 
     float-to-int p1, p1
 
-    .line 420
+    .line 463
     if-ltz v0, :cond_52
 
     const/4 v2, 0x7
@@ -2266,34 +2482,34 @@
 
     goto :goto_52
 
-    .line 421
+    .line 464
     :cond_46
     invoke-direct {p0, p1, v0}, Lde/telekom/epub/ui/chess/ChessBoardView;->squareAtDisplay(II)I
 
     move-result p1
 
-    .line 422
+    .line 465
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->listener:Lde/telekom/epub/ui/chess/ChessBoardView$OnSquareTapListener;
 
     if-eqz v0, :cond_51
 
     invoke-interface {v0, p1}, Lde/telekom/epub/ui/chess/ChessBoardView$OnSquareTapListener;->onSquareTap(I)V
 
-    .line 423
+    .line 466
     :cond_51
     return v1
 
-    .line 420
+    .line 463
     :cond_52
     :goto_52
     return v1
 
-    .line 416
+    .line 459
     :cond_53
     :goto_53
     return v1
 
-    .line 425
+    .line 468
     :cond_54
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -2305,23 +2521,23 @@
 .method public setFlipped(Z)V
     .registers 2
 
-    .line 112
+    .line 115
     iput-boolean p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
-    .line 113
+    .line 116
     invoke-virtual {p0}, Lde/telekom/epub/ui/chess/ChessBoardView;->invalidate()V
 
-    .line 114
+    .line 117
     return-void
 .end method
 
 .method public setListener(Lde/telekom/epub/ui/chess/ChessBoardView$OnSquareTapListener;)V
     .registers 2
 
-    .line 108
+    .line 111
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->listener:Lde/telekom/epub/ui/chess/ChessBoardView$OnSquareTapListener;
 
-    .line 109
+    .line 112
     return-void
 .end method
 
@@ -2336,51 +2552,51 @@
         }
     .end annotation
 
-    .line 119
+    .line 122
     const/16 v0, 0x40
 
     const/4 v1, 0x0
 
     if-eqz p1, :cond_a
 
-    .line 120
+    .line 123
     iget-object v2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->board:[I
 
     invoke-static {p1, v1, v2, v1, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 122
+    .line 125
     :cond_a
     iput p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->selected:I
 
-    .line 123
+    .line 126
     iput-boolean p4, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->flipped:Z
 
-    .line 124
+    .line 127
     const/4 p1, 0x0
 
     :goto_f
     if-ge p1, v0, :cond_1c
 
-    .line 125
+    .line 128
     iget-object p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->targetDot:[Z
 
     aput-boolean v1, p2, p1
 
-    .line 126
+    .line 129
     iget-object p2, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->targetRing:[Z
 
     aput-boolean v1, p2, p1
 
-    .line 124
+    .line 127
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_f
 
-    .line 128
+    .line 131
     :cond_1c
     if-eqz p3, :cond_4e
 
-    .line 129
+    .line 132
     const/4 p1, 0x0
 
     :goto_1f
@@ -2390,14 +2606,14 @@
 
     if-ge p1, p2, :cond_4e
 
-    .line 130
+    .line 133
     invoke-interface {p3, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p2
 
     check-cast p2, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
-    .line 131
+    .line 134
     iget-boolean p4, p2, Lde/telekom/epub/ui/chess/ChessEngine$Move;->capture:Z
 
     const/4 v0, 0x1
@@ -2423,7 +2639,7 @@
     :goto_3b
     const/4 p4, 0x1
 
-    .line 132
+    .line 135
     :goto_3c
     if-eqz p4, :cond_45
 
@@ -2435,7 +2651,7 @@
 
     goto :goto_4b
 
-    .line 133
+    .line 136
     :cond_45
     iget-object p4, p0, Lde/telekom/epub/ui/chess/ChessBoardView;->targetDot:[Z
 
@@ -2443,16 +2659,16 @@
 
     aput-boolean v0, p4, p2
 
-    .line 129
+    .line 132
     :goto_4b
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_1f
 
-    .line 136
+    .line 139
     :cond_4e
     invoke-virtual {p0}, Lde/telekom/epub/ui/chess/ChessBoardView;->invalidate()V
 
-    .line 137
+    .line 140
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
     .registers 2
 
-    .line 1691
+    .line 1725
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$24;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
     .registers 4
 
-    .line 1693
+    .line 1727
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$24;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->typographyUpdating:Z
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
 
     move-result p1
 
@@ -50,27 +50,27 @@
 
     return-void
 
-    .line 1694
+    .line 1728
     :cond_9
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$24;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # setter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->embeddedStyleOn:Z
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6802(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)Z
+    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6902(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)Z
 
-    .line 1695
+    .line 1729
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$24;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     const-string v0, "embedded_style"
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->saveCustomizationBoolean(Ljava/lang/String;Z)V
-    invoke-static {p1, v0, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;Z)V
+    invoke-static {p1, v0, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;Z)V
 
-    .line 1696
+    .line 1730
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$24;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->applyCurrentStyle()V
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
-    .line 1697
+    .line 1731
     return-void
 .end method

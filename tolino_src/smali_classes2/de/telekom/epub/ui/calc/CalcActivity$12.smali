@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 531
+    .line 526
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$12;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/calc/CalcActivity$12;->val$e:Lde/telekom/epub/ui/calc/CalcStore$Entry;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 3
 
-    .line 534
+    .line 529
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$12;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     iget-object v1, p0, Lde/telekom/epub/ui/calc/CalcActivity$12;->val$e:Lde/telekom/epub/ui/calc/CalcStore$Entry;
@@ -55,6 +55,6 @@
     # invokes: Lde/telekom/epub/ui/calc/CalcActivity;->openHistoryEntry(Lde/telekom/epub/ui/calc/CalcStore$Entry;)V
     invoke-static {v0, v1}, Lde/telekom/epub/ui/calc/CalcActivity;->access$1300(Lde/telekom/epub/ui/calc/CalcActivity;Lde/telekom/epub/ui/calc/CalcStore$Entry;)V
 
-    .line 535
+    .line 530
     return-void
 .end method

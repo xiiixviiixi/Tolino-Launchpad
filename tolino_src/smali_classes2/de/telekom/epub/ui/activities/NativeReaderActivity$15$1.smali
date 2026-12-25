@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1265
+    .line 1299
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$15;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15$1;->val$translated:Ljava/lang/String;
@@ -47,13 +47,13 @@
 .method public run()V
     .registers 4
 
-    .line 1267
+    .line 1301
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$15;
 
     iget-object v0, v0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->destroyed:Z
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$1300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$1400(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
 
     move-result v0
 
@@ -68,7 +68,7 @@
     iget-object v1, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->popupSession:I
-    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
+    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
 
     move-result v1
 
@@ -79,7 +79,7 @@
     iget-object v0, v0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->popupBodyView:Landroid/widget/TextView;
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/widget/TextView;
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4700(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -87,7 +87,7 @@
 
     goto :goto_71
 
-    .line 1268
+    .line 1302
     :cond_23
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15$1;->val$translated:Ljava/lang/String;
 
@@ -99,7 +99,7 @@
 
     if-nez v0, :cond_52
 
-    .line 1269
+    .line 1303
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$15;
 
     iget-object v0, v0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
@@ -133,11 +133,11 @@
     move-result-object v1
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setPopupBody(Ljava/lang/String;)V
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
 
     goto :goto_70
 
-    .line 1271
+    .line 1305
     :cond_52
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$15;
 
@@ -166,13 +166,13 @@
     move-result-object v1
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setPopupBody(Ljava/lang/String;)V
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
 
-    .line 1273
+    .line 1307
     :goto_70
     return-void
 
-    .line 1267
+    .line 1301
     :cond_71
     :goto_71
     return-void

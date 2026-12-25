@@ -1,23 +1,34 @@
 package de.telekom.epub.ui.game2048;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
+import java.util.HashMap;
 
 /** Small E-Ink UI helpers: dynamic resources, crisp text, instant press inversion. */
 final class Game2048Ui {
+    private static final HashMap<String, Integer> RES_CACHE = new HashMap<String, Integer>();
+
     private Game2048Ui() {}
 
     static int res(Context context, String name, String type) {
-        try {
-            return context.getResources().getIdentifier(name, type, context.getPackageName());
-        } catch (Throwable t) {
-            return 0;
+        String key = type + "/" + name;
+        synchronized (RES_CACHE) {
+            Integer cached = RES_CACHE.get(key);
+            if (cached != null) return cached.intValue();
         }
+        int id = 0;
+        try {
+            id = context.getResources().getIdentifier(name, type, context.getPackageName());
+        } catch (Throwable t) {
+            id = 0;
+        }
+        synchronized (RES_CACHE) {
+            RES_CACHE.put(key, Integer.valueOf(id));
+        }
+        return id;
     }
 
     static int id(Context context, String name) {
@@ -71,53 +82,6 @@ final class Game2048Ui {
                 return false;
             }
         });
-    }
-
-    /** Icon button with inverted black square on touch down. */
-    static void bindIcon(final ImageView view, final Runnable action) {
-        if (view == null) return;
-        view.setClickable(true);
-        view.setFocusable(true);
-        final int pressedBg = res(view.getContext(), "game2048_icon_pressed_bg", "drawable");
-        if (action != null) {
-            view.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    action.run();
-                }
-            });
-        }
-        view.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View v, MotionEvent ev) {
-                int a = ev.getActionMasked();
-                if (a == MotionEvent.ACTION_DOWN) {
-                    setIconPressed(view, pressedBg, true);
-                    v.setPressed(true);
-                } else if (a == MotionEvent.ACTION_UP) {
-                    setIconPressed(view, pressedBg, false);
-                } else if (a == MotionEvent.ACTION_CANCEL) {
-                    setIconPressed(view, pressedBg, false);
-                    v.setPressed(false);
-                } else if (a == MotionEvent.ACTION_MOVE) {
-                    boolean in = inside(v, ev);
-                    setIconPressed(view, pressedBg, in);
-                    v.setPressed(in);
-                }
-                return false;
-            }
-        });
-    }
-
-    private static void setIconPressed(ImageView view, int pressedBg, boolean pressed) {
-        if (view == null) return;
-        if (pressed) {
-            view.setColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN);
-            if (pressedBg != 0) view.setBackgroundResource(pressedBg);
-        } else {
-            view.clearColorFilter();
-            view.setBackgroundColor(0x00000000);
-        }
     }
 
     private static boolean inside(View v, MotionEvent ev) {

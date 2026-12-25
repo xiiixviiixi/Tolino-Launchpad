@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 586
+    .line 564
     iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$7;->val$shelf:Landroid/widget/LinearLayout;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/HomeLayouts$7;->val$ctx:Landroid/content/Context;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 6
 
-    .line 588
+    .line 566
     const/4 v0, 0x0
 
     :goto_1
@@ -59,14 +59,14 @@
 
     if-ge v0, v1, :cond_55
 
-    .line 589
+    .line 567
     iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$7;->val$shelf:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 590
+    .line 568
     const-string v2, "row_cover_box"
 
     # invokes: Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -74,18 +74,18 @@
 
     move-result-object v2
 
-    .line 591
+    .line 569
     if-nez v2, :cond_18
 
     goto :goto_52
 
-    .line 592
+    .line 570
     :cond_18
     invoke-virtual {v2}, Landroid/view/View;->getHeight()I
 
     move-result v3
 
-    .line 593
+    .line 571
     if-gtz v3, :cond_30
 
     invoke-virtual {v1}, Landroid/view/View;->getHeight()I
@@ -107,30 +107,30 @@
 
     sub-int v3, v1, v3
 
-    .line 594
+    .line 572
     :cond_30
     if-gtz v3, :cond_33
 
     goto :goto_52
 
-    .line 595
+    .line 573
     :cond_33
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
-    .line 596
+    .line 574
     instance-of v4, v1, Landroid/widget/LinearLayout$LayoutParams;
 
     if-nez v4, :cond_3c
 
     goto :goto_52
 
-    .line 597
+    .line 575
     :cond_3c
     check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 598
+    .line 576
     int-to-float v3, v3
 
     const/high16 v4, 0x40400000    # 3.0f
@@ -147,21 +147,21 @@
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->width:I
 
-    .line 599
+    .line 577
     const/4 v3, 0x1
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 600
+    .line 578
     invoke-virtual {v2, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 588
+    .line 566
     :goto_52
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 602
+    .line 580
     :cond_55
     return-void
 .end method

@@ -4,6 +4,17 @@
 
 
 # static fields
+.field private static final DATE_FORMATS:Ljava/lang/ThreadLocal;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ThreadLocal<",
+            "[",
+            "Ljava/text/SimpleDateFormat;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final DATE_PATTERNS:[Ljava/lang/String;
 
 .field private static final IMG_PATTERN:Ljava/util/regex/Pattern;
@@ -39,9 +50,16 @@
     sput-object v0, Lde/telekom/epub/ui/news/RssParser;->DATE_PATTERNS:[Ljava/lang/String;
 
     .line 28
+    new-instance v0, Lde/telekom/epub/ui/news/RssParser$1;
+
+    invoke-direct {v0}, Lde/telekom/epub/ui/news/RssParser$1;-><init>()V
+
+    sput-object v0, Lde/telekom/epub/ui/news/RssParser;->DATE_FORMATS:Ljava/lang/ThreadLocal;
+
+    .line 44
     nop
 
-    .line 29
+    .line 45
     const-string v0, "(?is)<li[^>]*>(.*?)</li>"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -50,10 +68,10 @@
 
     sput-object v0, Lde/telekom/epub/ui/news/RssParser;->LI_PATTERN:Ljava/util/regex/Pattern;
 
-    .line 30
+    .line 46
     nop
 
-    .line 31
+    .line 47
     const-string v0, "(?is)<img[^>]+src\\s*=\\s*[\'\"]([^\'\"]+)[\'\"]"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -62,14 +80,14 @@
 
     sput-object v0, Lde/telekom/epub/ui/news/RssParser;->IMG_PATTERN:Ljava/util/regex/Pattern;
 
-    .line 30
+    .line 46
     return-void
 .end method
 
 .method private constructor <init>()V
     .registers 1
 
-    .line 33
+    .line 49
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -78,20 +96,20 @@
 .method private static absoluteUrl(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 213
+    .line 229
     const-string v0, ""
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 214
+    .line 230
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 215
+    .line 231
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -100,7 +118,7 @@
 
     return-object v0
 
-    .line 216
+    .line 232
     :cond_10
     const-string v1, "//"
 
@@ -130,7 +148,7 @@
 
     return-object p0
 
-    .line 217
+    .line 233
     :cond_2c
     const-string v1, "http://"
 
@@ -150,7 +168,7 @@
 
     goto :goto_56
 
-    .line 218
+    .line 234
     :cond_3d
     const-string v1, "data:"
 
@@ -162,7 +180,7 @@
 
     return-object v0
 
-    .line 220
+    .line 236
     :cond_46
     :try_start_46
     new-instance v1, Ljava/net/URI;
@@ -181,28 +199,37 @@
 
     return-object p0
 
-    .line 221
+    .line 237
     :catchall_54
     move-exception p0
 
-    .line 222
+    .line 238
     return-object v0
 
-    .line 217
+    .line 233
     :cond_56
     :goto_56
     return-object p0
 .end method
 
+.method static synthetic access$000()[Ljava/lang/String;
+    .registers 1
+
+    .line 17
+    sget-object v0, Lde/telekom/epub/ui/news/RssParser;->DATE_PATTERNS:[Ljava/lang/String;
+
+    return-object v0
+.end method
+
 .method private static assign(Lde/telekom/epub/ui/news/NewsItem;Ljava/lang/String;Ljava/lang/String;)V
     .registers 7
 
-    .line 141
+    .line 157
     if-nez p2, :cond_3
 
     return-void
 
-    .line 142
+    .line 158
     :cond_3
     const-string v0, "title"
 
@@ -212,12 +239,12 @@
 
     if-eqz v0, :cond_f
 
-    .line 143
+    .line 159
     iput-object p2, p0, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
 
     goto/16 :goto_a7
 
-    .line 144
+    .line 160
     :cond_f
     const-string v0, "link"
 
@@ -227,12 +254,12 @@
 
     if-eqz v0, :cond_2d
 
-    .line 145
+    .line 161
     invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 146
+    .line 162
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p2
@@ -249,7 +276,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsItem;->link:Ljava/lang/String;
 
-    .line 147
+    .line 163
     :cond_2b
     goto/16 :goto_a7
 
@@ -262,12 +289,12 @@
 
     if-eqz v0, :cond_39
 
-    .line 148
+    .line 164
     iput-object p2, p0, Lde/telekom/epub/ui/news/NewsItem;->descriptionHtml:Ljava/lang/String;
 
     goto/16 :goto_a7
 
-    .line 149
+    .line 165
     :cond_39
     const-string v0, "content:encoded"
 
@@ -287,7 +314,7 @@
 
     goto :goto_a5
 
-    .line 151
+    .line 167
     :cond_4a
     const-string v0, "content"
 
@@ -307,7 +334,7 @@
 
     goto :goto_9a
 
-    .line 153
+    .line 169
     :cond_5b
     const-string v0, "pubdate"
 
@@ -325,7 +352,7 @@
 
     if-nez v0, :cond_87
 
-    .line 154
+    .line 170
     const-string v0, "published"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -344,7 +371,7 @@
 
     goto :goto_87
 
-    .line 159
+    .line 175
     :cond_7c
     const-string v0, "source"
 
@@ -354,12 +381,12 @@
 
     if-eqz p1, :cond_a7
 
-    .line 160
+    .line 176
     iput-object p2, p0, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
     goto :goto_a7
 
-    .line 155
+    .line 171
     :cond_87
     :goto_87
     iget-wide v0, p0, Lde/telekom/epub/ui/news/NewsItem;->pubDate:J
@@ -370,23 +397,23 @@
 
     if-nez p1, :cond_a7
 
-    .line 156
+    .line 172
     invoke-static {p2}, Lde/telekom/epub/ui/news/RssParser;->parseDate(Ljava/lang/String;)J
 
     move-result-wide p1
 
-    .line 157
+    .line 173
     cmp-long v0, p1, v2
 
     if-lez v0, :cond_99
 
     iput-wide p1, p0, Lde/telekom/epub/ui/news/NewsItem;->pubDate:J
 
-    .line 158
+    .line 174
     :cond_99
     goto :goto_a7
 
-    .line 152
+    .line 168
     :cond_9a
     :goto_9a
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsItem;->contentHtml:Ljava/lang/String;
@@ -401,12 +428,12 @@
 
     goto :goto_a7
 
-    .line 150
+    .line 166
     :cond_a5
     :goto_a5
     iput-object p2, p0, Lde/telekom/epub/ui/news/NewsItem;->contentHtml:Ljava/lang/String;
 
-    .line 162
+    .line 178
     :cond_a7
     :goto_a7
     return-void
@@ -415,36 +442,36 @@
 .method private static attr(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 130
+    .line 146
     const/4 v0, 0x0
 
     invoke-interface {p0, v0, p1}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 131
+    .line 147
     if-eqz v1, :cond_8
 
     return-object v1
 
-    .line 132
+    .line 148
     :cond_8
     invoke-interface {p0}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeCount()I
 
     move-result v1
 
-    .line 133
+    .line 149
     const/4 v2, 0x0
 
     :goto_d
     if-ge v2, v1, :cond_23
 
-    .line 134
+    .line 150
     invoke-interface {p0, v2}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeName(I)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 135
+    .line 151
     if-eqz v3, :cond_20
 
     invoke-virtual {v3, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -459,13 +486,13 @@
 
     return-object p0
 
-    .line 133
+    .line 149
     :cond_20
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_d
 
-    .line 137
+    .line 153
     :cond_23
     return-object v0
 .end method
@@ -473,14 +500,14 @@
 .method private static clean(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 304
+    .line 320
     if-nez p0, :cond_5
 
     const-string p0, ""
 
     return-object p0
 
-    .line 305
+    .line 321
     :cond_5
     const/16 v0, 0xa
 
@@ -506,7 +533,7 @@
 
     move-result-object p0
 
-    .line 306
+    .line 322
     const/16 v0, 0x26
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(I)I
@@ -528,7 +555,7 @@
 
     move-result-object p0
 
-    .line 307
+    .line 323
     :cond_31
     const-string v0, "\\s+"
 
@@ -558,7 +585,7 @@
         }
     .end annotation
 
-    .line 264
+    .line 280
     invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -576,7 +603,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 265
+    .line 281
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -587,11 +614,11 @@
 
     return p0
 
-    .line 266
+    .line 282
     :cond_18
     goto :goto_4
 
-    .line 267
+    .line 283
     :cond_19
     const/4 p0, 0x0
 
@@ -612,12 +639,12 @@
         }
     .end annotation
 
-    .line 241
+    .line 257
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 242
+    .line 258
     const/16 v1, 0xc8
 
     const/4 v2, 0x3
@@ -630,7 +657,7 @@
 
     if-lez v3, :cond_4b
 
-    .line 244
+    .line 260
     :try_start_10
     sget-object v3, Lde/telekom/epub/ui/news/RssParser;->LI_PATTERN:Ljava/util/regex/Pattern;
 
@@ -638,7 +665,7 @@
 
     move-result-object p0
 
-    .line 245
+    .line 261
     :goto_16
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 
@@ -652,7 +679,7 @@
 
     if-ge v3, v2, :cond_4a
 
-    .line 246
+    .line 262
     const/4 v3, 0x1
 
     invoke-virtual {p0, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
@@ -671,12 +698,12 @@
 
     move-result-object v3
 
-    .line 247
+    .line 263
     invoke-static {v3, v1}, Lde/telekom/epub/ui/news/RssParser;->limit(Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 248
+    .line 264
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v4
@@ -695,18 +722,18 @@
     :try_end_48
     .catchall {:try_start_10 .. :try_end_48} :catchall_49
 
-    .line 249
+    .line 265
     :cond_48
     goto :goto_16
 
-    .line 250
+    .line 266
     :catchall_49
     move-exception p0
 
     :cond_4a
     nop
 
-    .line 252
+    .line 268
     :cond_4b
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
@@ -722,14 +749,14 @@
 
     if-lez p0, :cond_8b
 
-    .line 253
+    .line 269
     const/4 p0, 0x4
 
     invoke-static {p1, p0}, Lde/telekom/epub/ui/news/RssParser;->firstSentences(Ljava/lang/String;I)Ljava/util/ArrayList;
 
     move-result-object p0
 
-    .line 254
+    .line 270
     invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -747,7 +774,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 255
+    .line 271
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v3
@@ -756,13 +783,13 @@
 
     goto :goto_8b
 
-    .line 256
+    .line 272
     :cond_75
     invoke-static {p1, v1}, Lde/telekom/epub/ui/news/RssParser;->limit(Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 257
+    .line 273
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v3
@@ -779,11 +806,11 @@
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 258
+    .line 274
     :cond_8a
     goto :goto_62
 
-    .line 260
+    .line 276
     :cond_8b
     :goto_8b
     return-object v0
@@ -792,7 +819,7 @@
 .method private static finish(Lde/telekom/epub/ui/news/NewsItem;)Z
     .registers 7
 
-    .line 165
+    .line 181
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
 
     invoke-static {v0}, Lde/telekom/epub/ui/news/RssParser;->clean(Ljava/lang/String;)Ljava/lang/String;
@@ -801,7 +828,7 @@
 
     iput-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
 
-    .line 166
+    .line 182
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->link:Ljava/lang/String;
 
     const-string v1, ""
@@ -822,7 +849,7 @@
     :goto_16
     iput-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->link:Ljava/lang/String;
 
-    .line 167
+    .line 183
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -841,7 +868,7 @@
 
     goto/16 :goto_9e
 
-    .line 169
+    .line 185
     :cond_2a
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->descriptionHtml:Ljava/lang/String;
 
@@ -854,7 +881,7 @@
     :cond_30
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->descriptionHtml:Ljava/lang/String;
 
-    .line 170
+    .line 186
     :goto_32
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsItem;->contentHtml:Ljava/lang/String;
 
@@ -865,18 +892,18 @@
     :cond_37
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->contentHtml:Ljava/lang/String;
 
-    .line 171
+    .line 187
     :goto_39
     invoke-static {v0}, Lde/telekom/epub/ui/news/RssParser;->plainText(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 172
+    .line 188
     invoke-static {v1}, Lde/telekom/epub/ui/news/RssParser;->plainText(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 173
+    .line 189
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v4
@@ -887,26 +914,26 @@
 
     if-le v4, v5, :cond_50
 
-    .line 174
+    .line 190
     iput-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->html:Ljava/lang/String;
 
-    .line 175
+    .line 191
     iput-object v3, p0, Lde/telekom/epub/ui/news/NewsItem;->body:Ljava/lang/String;
 
     goto :goto_54
 
-    .line 177
+    .line 193
     :cond_50
     iput-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->html:Ljava/lang/String;
 
-    .line 178
+    .line 194
     iput-object v2, p0, Lde/telekom/epub/ui/news/NewsItem;->body:Ljava/lang/String;
 
-    .line 181
+    .line 197
     :goto_54
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
-    .line 182
+    .line 198
     if-eqz v4, :cond_5e
 
     invoke-virtual {v4}, Ljava/lang/String;->length()I
@@ -915,13 +942,13 @@
 
     if-nez v5, :cond_6c
 
-    .line 183
+    .line 199
     :cond_5e
     invoke-static {v0}, Lde/telekom/epub/ui/news/RssParser;->firstImage(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 184
+    .line 200
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -932,7 +959,7 @@
 
     move-result-object v4
 
-    .line 186
+    .line 202
     :cond_6c
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->link:Ljava/lang/String;
 
@@ -942,7 +969,7 @@
 
     iput-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
-    .line 188
+    .line 204
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
     invoke-static {v1}, Lde/telekom/epub/ui/news/RssParser;->clean(Ljava/lang/String;)Ljava/lang/String;
@@ -951,7 +978,7 @@
 
     iput-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
-    .line 189
+    .line 205
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -970,7 +997,7 @@
 
     iput-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
-    .line 191
+    .line 207
     :cond_8e
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -990,12 +1017,12 @@
 
     iput-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->takeaways:Ljava/util/ArrayList;
 
-    .line 192
+    .line 208
     const/4 p0, 0x1
 
     return p0
 
-    .line 167
+    .line 183
     :cond_9e
     :goto_9e
     const/4 p0, 0x0
@@ -1006,7 +1033,7 @@
 .method private static firstImage(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 196
+    .line 212
     const-string v0, ""
 
     if-eqz p0, :cond_24
@@ -1019,7 +1046,7 @@
 
     goto :goto_24
 
-    .line 198
+    .line 214
     :cond_b
     :try_start_b
     sget-object v1, Lde/telekom/epub/ui/news/RssParser;->IMG_PATTERN:Ljava/util/regex/Pattern;
@@ -1028,7 +1055,7 @@
 
     move-result-object p0
 
-    .line 199
+    .line 215
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v1
@@ -1049,17 +1076,17 @@
 
     return-object p0
 
-    .line 200
+    .line 216
     :catchall_21
     move-exception p0
 
     :cond_22
     nop
 
-    .line 201
+    .line 217
     return-object v0
 
-    .line 196
+    .line 212
     :cond_24
     :goto_24
     return-object v0
@@ -1078,12 +1105,12 @@
         }
     .end annotation
 
-    .line 271
+    .line 287
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 272
+    .line 288
     const/16 v1, 0xa
 
     const/16 v2, 0x20
@@ -1104,15 +1131,15 @@
 
     move-result-object p0
 
-    .line 273
+    .line 289
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v1
 
-    .line 274
+    .line 290
     nop
 
-    .line 275
+    .line 291
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -1130,12 +1157,12 @@
 
     if-ge v6, p1, :cond_65
 
-    .line 276
+    .line 292
     invoke-virtual {p0, v3}, Ljava/lang/String;->charAt(I)C
 
     move-result v6
 
-    .line 277
+    .line 293
     const/16 v7, 0x2e
 
     if-eq v6, v7, :cond_3b
@@ -1148,7 +1175,7 @@
 
     if-ne v6, v7, :cond_62
 
-    .line 278
+    .line 294
     :cond_3b
     add-int/lit8 v6, v3, 0x1
 
@@ -1175,13 +1202,13 @@
     :goto_4c
     const/4 v7, 0x1
 
-    .line 279
+    .line 295
     :goto_4d
     if-nez v7, :cond_50
 
     goto :goto_62
 
-    .line 280
+    .line 296
     :cond_50
     invoke-virtual {p0, v4, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
@@ -1191,27 +1218,27 @@
 
     move-result-object v7
 
-    .line 281
+    .line 297
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
     move-result v8
 
     if-lt v8, v5, :cond_62
 
-    .line 282
+    .line 298
     invoke-virtual {v0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 283
+    .line 299
     move v4, v6
 
-    .line 275
+    .line 291
     :cond_62
     :goto_62
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_21
 
-    .line 287
+    .line 303
     :cond_65
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
@@ -1221,7 +1248,7 @@
 
     if-ge v4, v1, :cond_7e
 
-    .line 288
+    .line 304
     invoke-virtual {p0, v4}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
@@ -1230,7 +1257,7 @@
 
     move-result-object p0
 
-    .line 289
+    .line 305
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result p1
@@ -1239,7 +1266,7 @@
 
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 291
+    .line 307
     :cond_7e
     return-object v0
 .end method
@@ -1247,7 +1274,7 @@
 .method private static isCapture(Ljava/lang/String;)Z
     .registers 2
 
-    .line 115
+    .line 131
     const-string v0, "title"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1256,7 +1283,7 @@
 
     if-nez v0, :cond_63
 
-    .line 116
+    .line 132
     const-string v0, "link"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1265,7 +1292,7 @@
 
     if-nez v0, :cond_63
 
-    .line 117
+    .line 133
     const-string v0, "description"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1274,7 +1301,7 @@
 
     if-nez v0, :cond_63
 
-    .line 118
+    .line 134
     const-string v0, "content:encoded"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1283,7 +1310,7 @@
 
     if-nez v0, :cond_63
 
-    .line 119
+    .line 135
     const-string v0, "encoded"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1292,7 +1319,7 @@
 
     if-nez v0, :cond_63
 
-    .line 120
+    .line 136
     const-string v0, "content"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1301,7 +1328,7 @@
 
     if-nez v0, :cond_63
 
-    .line 121
+    .line 137
     const-string v0, "summary"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1310,7 +1337,7 @@
 
     if-nez v0, :cond_63
 
-    .line 122
+    .line 138
     const-string v0, "pubdate"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1319,7 +1346,7 @@
 
     if-nez v0, :cond_63
 
-    .line 123
+    .line 139
     const-string v0, "dc:date"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1328,7 +1355,7 @@
 
     if-nez v0, :cond_63
 
-    .line 124
+    .line 140
     const-string v0, "published"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1337,7 +1364,7 @@
 
     if-nez v0, :cond_63
 
-    .line 125
+    .line 141
     const-string v0, "updated"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1346,7 +1373,7 @@
 
     if-nez v0, :cond_63
 
-    .line 126
+    .line 142
     const-string v0, "source"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1366,7 +1393,7 @@
     :goto_63
     const/4 p0, 0x1
 
-    .line 115
+    .line 131
     :goto_64
     return p0
 .end method
@@ -1374,20 +1401,20 @@
 .method private static limit(Ljava/lang/String;I)Ljava/lang/String;
     .registers 4
 
-    .line 295
+    .line 311
     if-nez p0, :cond_5
 
     const-string p0, ""
 
     return-object p0
 
-    .line 296
+    .line 312
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 297
+    .line 313
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -1396,7 +1423,7 @@
 
     return-object p0
 
-    .line 298
+    .line 314
     :cond_10
     add-int/lit8 v0, p1, -0x1
 
@@ -1406,7 +1433,7 @@
 
     move-result v1
 
-    .line 299
+    .line 315
     div-int/lit8 p1, p1, 0x2
 
     if-ge v1, p1, :cond_1d
@@ -1416,7 +1443,7 @@
     :cond_1d
     move v0, v1
 
-    .line 300
+    .line 316
     :goto_1e
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -1452,14 +1479,14 @@
 .method private static looksLikeImage(Ljava/lang/String;)Z
     .registers 3
 
-    .line 205
+    .line 221
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 206
+    .line 222
     :cond_4
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -1467,7 +1494,7 @@
 
     move-result-object p0
 
-    .line 207
+    .line 223
     const-string v1, ".jpg"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1492,7 +1519,7 @@
 
     if-nez v1, :cond_42
 
-    .line 208
+    .line 224
     const-string v1, ".webp"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1517,7 +1544,7 @@
 
     if-nez v1, :cond_42
 
-    .line 209
+    .line 225
     const-string v1, "image"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1529,7 +1556,7 @@
     :cond_42
     const/4 v0, 0x1
 
-    .line 207
+    .line 223
     :cond_43
     return v0
 .end method
@@ -1554,42 +1581,42 @@
         }
     .end annotation
 
-    .line 36
+    .line 52
     move-object/from16 v0, p1
 
     invoke-static {}, Landroid/util/Xml;->newPullParser()Lorg/xmlpull/v1/XmlPullParser;
 
     move-result-object v1
 
-    .line 37
+    .line 53
     const-string v2, "http://xmlpull.org/v1/doc/features.html#process-namespaces"
 
     const/4 v3, 0x0
 
     invoke-interface {v1, v2, v3}, Lorg/xmlpull/v1/XmlPullParser;->setFeature(Ljava/lang/String;Z)V
 
-    .line 38
+    .line 54
     const/4 v2, 0x0
 
     move-object/from16 v4, p0
 
     invoke-interface {v1, v4, v2}, Lorg/xmlpull/v1/XmlPullParser;->setInput(Ljava/io/InputStream;Ljava/lang/String;)V
 
-    .line 39
+    .line 55
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 40
+    .line 56
     nop
 
-    .line 41
+    .line 57
     nop
 
-    .line 42
+    .line 58
     nop
 
-    .line 43
+    .line 59
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->getEventType()I
 
     move-result v5
@@ -1600,13 +1627,13 @@
 
     move-object v8, v7
 
-    .line 44
+    .line 60
     :goto_21
     const/4 v9, 0x1
 
     if-eq v5, v9, :cond_1af
 
-    .line 45
+    .line 61
     const/4 v10, 0x2
 
     const-string v11, "entry"
@@ -1617,12 +1644,12 @@
 
     if-ne v5, v10, :cond_155
 
-    .line 46
+    .line 62
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
     move-result-object v5
 
-    .line 47
+    .line 63
     if-nez v5, :cond_35
 
     move-object v5, v13
@@ -1636,11 +1663,11 @@
 
     move-result-object v5
 
-    .line 48
+    .line 64
     :goto_3b
     if-nez v6, :cond_59
 
-    .line 49
+    .line 65
     invoke-virtual {v12, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v9
@@ -1653,18 +1680,18 @@
 
     if-eqz v5, :cond_154
 
-    .line 50
+    .line 66
     :cond_49
     new-instance v5, Lde/telekom/epub/ui/news/NewsItem;
 
     invoke-direct {v5}, Lde/telekom/epub/ui/news/NewsItem;-><init>()V
 
-    .line 51
+    .line 67
     iget-object v6, v0, Lde/telekom/epub/ui/news/Feed;->category:Ljava/lang/String;
 
     iput-object v6, v5, Lde/telekom/epub/ui/news/NewsItem;->category:Ljava/lang/String;
 
-    .line 52
+    .line 68
     iget-object v6, v0, Lde/telekom/epub/ui/news/Feed;->title:Ljava/lang/String;
 
     iput-object v6, v5, Lde/telekom/epub/ui/news/NewsItem;->feedTitle:Ljava/lang/String;
@@ -1673,7 +1700,7 @@
 
     goto/16 :goto_154
 
-    .line 54
+    .line 70
     :cond_59
     const-string v10, "enclosure"
 
@@ -1689,17 +1716,17 @@
 
     if-eqz v10, :cond_a2
 
-    .line 55
+    .line 71
     invoke-static {v1, v12}, Lde/telekom/epub/ui/news/RssParser;->attr(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 56
+    .line 72
     invoke-static {v1, v11}, Lde/telekom/epub/ui/news/RssParser;->attr(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 57
+    .line 73
     if-eqz v5, :cond_a0
 
     invoke-virtual {v5}, Ljava/lang/String;->length()I
@@ -1716,7 +1743,7 @@
 
     if-nez v10, :cond_a0
 
-    .line 58
+    .line 74
     if-nez v9, :cond_82
 
     goto :goto_88
@@ -1728,7 +1755,7 @@
 
     move-result-object v13
 
-    .line 59
+    .line 75
     :goto_88
     invoke-virtual {v13}, Ljava/lang/String;->length()I
 
@@ -1748,7 +1775,7 @@
 
     if-eqz v9, :cond_a0
 
-    .line 60
+    .line 76
     :cond_9a
     invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -1756,7 +1783,7 @@
 
     iput-object v5, v6, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
-    .line 63
+    .line 79
     :cond_a0
     goto/16 :goto_154
 
@@ -1779,7 +1806,7 @@
 
     goto :goto_f2
 
-    .line 77
+    .line 93
     :cond_b3
     const-string v9, "link"
 
@@ -1789,14 +1816,14 @@
 
     if-eqz v9, :cond_e2
 
-    .line 78
+    .line 94
     const-string v9, "href"
 
     invoke-static {v1, v9}, Lde/telekom/epub/ui/news/RssParser;->attr(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 79
+    .line 95
     if-eqz v9, :cond_d7
 
     invoke-virtual {v9}, Ljava/lang/String;->length()I
@@ -1813,28 +1840,28 @@
 
     if-nez v10, :cond_d7
 
-    .line 80
+    .line 96
     invoke-virtual {v9}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v9
 
     iput-object v9, v6, Lde/telekom/epub/ui/news/NewsItem;->link:Ljava/lang/String;
 
-    .line 82
+    .line 98
     :cond_d7
     if-nez v8, :cond_e0
 
-    .line 83
+    .line 99
     nop
 
-    .line 84
+    .line 100
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
     move-object v8, v5
 
-    .line 86
+    .line 102
     :cond_e0
     goto/16 :goto_154
 
@@ -1847,10 +1874,10 @@
 
     if-nez v8, :cond_e0
 
-    .line 87
+    .line 103
     nop
 
-    .line 88
+    .line 104
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -1859,14 +1886,14 @@
 
     goto :goto_154
 
-    .line 64
+    .line 80
     :cond_f2
     :goto_f2
     invoke-static {v1, v12}, Lde/telekom/epub/ui/news/RssParser;->attr(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v10
 
-    .line 65
+    .line 81
     if-eqz v10, :cond_153
 
     invoke-virtual {v10}, Ljava/lang/String;->length()I
@@ -1883,19 +1910,19 @@
 
     if-nez v12, :cond_153
 
-    .line 66
+    .line 82
     invoke-static {v1, v11}, Lde/telekom/epub/ui/news/RssParser;->attr(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v11
 
-    .line 67
+    .line 83
     const-string v12, "medium"
 
     invoke-static {v1, v12}, Lde/telekom/epub/ui/news/RssParser;->attr(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v12
 
-    .line 68
+    .line 84
     if-nez v11, :cond_114
 
     move-object v2, v13
@@ -1909,7 +1936,7 @@
 
     move-result-object v2
 
-    .line 69
+    .line 85
     :goto_11a
     if-nez v12, :cond_11d
 
@@ -1922,7 +1949,7 @@
 
     move-result-object v13
 
-    .line 70
+    .line 86
     :goto_123
     invoke-virtual {v15, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1930,21 +1957,21 @@
 
     if-nez v5, :cond_14a
 
-    .line 71
+    .line 87
     invoke-virtual {v2, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v5
 
     if-nez v5, :cond_14a
 
-    .line 72
+    .line 88
     invoke-virtual {v14, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
     if-nez v5, :cond_14a
 
-    .line 73
+    .line 89
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -1957,7 +1984,7 @@
 
     if-eqz v2, :cond_14a
 
-    .line 74
+    .line 90
     :cond_141
     invoke-static {v10}, Lde/telekom/epub/ui/news/RssParser;->looksLikeImage(Ljava/lang/String;)Z
 
@@ -1976,7 +2003,7 @@
     :goto_14a
     nop
 
-    .line 75
+    .line 91
     :goto_14b
     if-eqz v9, :cond_153
 
@@ -1986,11 +2013,11 @@
 
     iput-object v2, v6, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
-    .line 77
+    .line 93
     :cond_153
     nop
 
-    .line 90
+    .line 106
     :cond_154
     :goto_154
     goto :goto_1a8
@@ -2006,18 +2033,18 @@
 
     goto :goto_19d
 
-    .line 92
+    .line 108
     :cond_15c
     const/4 v2, 0x3
 
     if-ne v5, v2, :cond_1a8
 
-    .line 93
+    .line 109
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 94
+    .line 110
     if-nez v2, :cond_166
 
     goto :goto_16c
@@ -2029,11 +2056,11 @@
 
     move-result-object v13
 
-    .line 95
+    .line 111
     :goto_16c
     if-eqz v6, :cond_1a8
 
-    .line 96
+    .line 112
     if-eqz v7, :cond_182
 
     if-eqz v8, :cond_182
@@ -2044,22 +2071,22 @@
 
     if-eqz v2, :cond_182
 
-    .line 97
+    .line 113
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
     invoke-static {v6, v8, v2}, Lde/telekom/epub/ui/news/RssParser;->assign(Lde/telekom/epub/ui/news/NewsItem;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 98
+    .line 114
     nop
 
-    .line 99
+    .line 115
     const/4 v7, 0x0
 
     const/4 v8, 0x0
 
-    .line 101
+    .line 117
     :cond_182
     invoke-virtual {v12, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2073,7 +2100,7 @@
 
     if-eqz v2, :cond_1a8
 
-    .line 102
+    .line 118
     :cond_18e
     invoke-static {v6}, Lde/telekom/epub/ui/news/RssParser;->finish(Lde/telekom/epub/ui/news/NewsItem;)Z
 
@@ -2083,14 +2110,14 @@
 
     invoke-virtual {v4, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 103
+    .line 119
     :cond_197
     nop
 
-    .line 104
+    .line 120
     nop
 
-    .line 105
+    .line 121
     const/4 v6, 0x0
 
     const/4 v7, 0x0
@@ -2099,7 +2126,7 @@
 
     goto :goto_1a8
 
-    .line 91
+    .line 107
     :cond_19d
     :goto_19d
     if-eqz v6, :cond_1a8
@@ -2112,7 +2139,7 @@
 
     invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 109
+    .line 125
     :cond_1a8
     :goto_1a8
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->next()I
@@ -2123,28 +2150,28 @@
 
     goto/16 :goto_21
 
-    .line 111
+    .line 127
     :cond_1af
     return-object v4
 .end method
 
 .method static parseDate(Ljava/lang/String;)J
-    .registers 9
+    .registers 6
 
-    .line 338
+    .line 354
     const-wide/16 v0, 0x0
 
     if-nez p0, :cond_5
 
     return-wide v0
 
-    .line 339
+    .line 355
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 340
+    .line 356
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -2153,87 +2180,64 @@
 
     return-wide v0
 
-    .line 341
+    .line 357
     :cond_10
-    sget-object v2, Lde/telekom/epub/ui/news/RssParser;->DATE_PATTERNS:[Ljava/lang/String;
+    sget-object v2, Lde/telekom/epub/ui/news/RssParser;->DATE_FORMATS:Ljava/lang/ThreadLocal;
 
-    array-length v3, v2
+    invoke-virtual {v2}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
 
-    const/4 v4, 0x0
+    move-result-object v2
 
-    :goto_14
-    if-ge v4, v3, :cond_44
+    check-cast v2, [Ljava/text/SimpleDateFormat;
 
-    aget-object v5, v2, v4
+    .line 358
+    const/4 v3, 0x0
 
-    .line 343
-    :try_start_18
-    new-instance v6, Ljava/text/SimpleDateFormat;
+    :goto_19
+    array-length v4, v2
 
-    sget-object v7, Ljava/util/Locale;->US:Ljava/util/Locale;
+    if-ge v3, v4, :cond_2e
 
-    invoke-direct {v6, v5, v7}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+    .line 360
+    :try_start_1c
+    aget-object v4, v2, v3
 
-    .line 344
-    const/4 v7, 0x1
+    invoke-virtual {v4, p0}, Ljava/text/SimpleDateFormat;->parse(Ljava/lang/String;)Ljava/util/Date;
 
-    invoke-virtual {v6, v7}, Ljava/text/SimpleDateFormat;->setLenient(Z)V
+    move-result-object v4
 
-    .line 345
-    const-string v7, "yyyy"
+    .line 361
+    if-eqz v4, :cond_2a
 
-    invoke-virtual {v5, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_34
-
-    const-string v5, "UTC"
-
-    invoke-static {v5}, Ljava/util/TimeZone;->getTimeZone(Ljava/lang/String;)Ljava/util/TimeZone;
-
-    move-result-object v5
-
-    invoke-virtual {v6, v5}, Ljava/text/SimpleDateFormat;->setTimeZone(Ljava/util/TimeZone;)V
-
-    .line 346
-    :cond_34
-    invoke-virtual {v6, p0}, Ljava/text/SimpleDateFormat;->parse(Ljava/lang/String;)Ljava/util/Date;
-
-    move-result-object v5
-
-    .line 347
-    if-eqz v5, :cond_40
-
-    invoke-virtual {v5}, Ljava/util/Date;->getTime()J
+    invoke-virtual {v4}, Ljava/util/Date;->getTime()J
 
     move-result-wide v0
-    :try_end_3e
-    .catchall {:try_start_18 .. :try_end_3e} :catchall_3f
+    :try_end_28
+    .catchall {:try_start_1c .. :try_end_28} :catchall_29
 
     return-wide v0
 
-    .line 348
-    :catchall_3f
-    move-exception v5
+    .line 362
+    :catchall_29
+    move-exception v4
 
-    :cond_40
+    :cond_2a
     nop
 
-    .line 341
-    add-int/lit8 v4, v4, 0x1
+    .line 358
+    add-int/lit8 v3, v3, 0x1
 
-    goto :goto_14
+    goto :goto_19
 
-    .line 350
-    :cond_44
+    .line 364
+    :cond_2e
     return-wide v0
 .end method
 
 .method static plainText(Ljava/lang/String;)Ljava/lang/String;
     .registers 7
 
-    .line 312
+    .line 328
     const-string v0, "\n"
 
     const-string v1, " "
@@ -2244,11 +2248,11 @@
 
     return-object p0
 
-    .line 313
+    .line 329
     :cond_9
     nop
 
-    .line 315
+    .line 331
     :try_start_a
     const-string v2, "(?is)<(script|style)[^>]*>.*?</\\1>"
 
@@ -2256,28 +2260,28 @@
 
     move-result-object p0
 
-    .line 316
+    .line 332
     const-string v2, "(?i)<br\\s*/?>"
 
     invoke-virtual {p0, v2, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 317
+    .line 333
     const-string v2, "(?i)</(p|div|h[1-6]|li|tr|blockquote)>"
 
     invoke-virtual {p0, v2, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 318
+    .line 334
     const-string v0, "(?is)<[^>]+>"
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 319
+    .line 335
     const/16 v0, 0x26
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(I)I
@@ -2288,7 +2292,7 @@
 
     if-ltz v0, :cond_36
 
-    .line 321
+    .line 337
     :try_start_2a
     invoke-static {p0}, Landroid/text/Html;->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;
 
@@ -2300,7 +2304,7 @@
     :try_end_32
     .catchall {:try_start_2a .. :try_end_32} :catchall_33
 
-    .line 322
+    .line 338
     :goto_32
     goto :goto_36
 
@@ -2309,7 +2313,7 @@
 
     goto :goto_32
 
-    .line 324
+    .line 340
     :catchall_35
     move-exception v0
 
@@ -2317,7 +2321,7 @@
     :goto_36
     nop
 
-    .line 325
+    .line 341
     const/16 v0, 0xa0
 
     const/16 v2, 0x20
@@ -2326,19 +2330,19 @@
 
     move-result-object p0
 
-    .line 326
+    .line 342
     const-string v0, "\\r?\\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 327
+    .line 343
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 328
+    .line 344
     array-length v2, p0
 
     const/4 v3, 0x0
@@ -2348,7 +2352,7 @@
 
     aget-object v4, p0, v3
 
-    .line 329
+    .line 345
     const-string v5, "[ \\t\\x0B\\f\\r]+"
 
     invoke-virtual {v4, v5, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -2359,7 +2363,7 @@
 
     move-result-object v4
 
-    .line 330
+    .line 346
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -2368,7 +2372,7 @@
 
     goto :goto_6f
 
-    .line 331
+    .line 347
     :cond_61
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
@@ -2380,17 +2384,17 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 332
+    .line 348
     :cond_6c
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 328
+    .line 344
     :goto_6f
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_4c
 
-    .line 334
+    .line 350
     :cond_72
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -2406,7 +2410,7 @@
 .method private static sourceFromLink(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 228
+    .line 244
     :try_start_0
     new-instance v0, Ljava/net/URI;
 
@@ -2416,7 +2420,7 @@
 
     move-result-object p0
 
-    .line 229
+    .line 245
     if-eqz p0, :cond_3a
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -2425,14 +2429,14 @@
 
     if-lez v0, :cond_3a
 
-    .line 230
+    .line 246
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 231
+    .line 247
     const-string v0, "www."
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -2447,7 +2451,7 @@
 
     move-result-object p0
 
-    .line 232
+    .line 248
     :cond_24
     const-string v0, "kagi.com"
 
@@ -2467,11 +2471,11 @@
 
     goto :goto_36
 
-    .line 233
+    .line 249
     :cond_35
     return-object p0
 
-    .line 232
+    .line 248
     :cond_36
     :goto_36
     const-string p0, "Kagi News"
@@ -2480,14 +2484,14 @@
 
     return-object p0
 
-    .line 235
+    .line 251
     :catchall_39
     move-exception p0
 
     :cond_3a
     nop
 
-    .line 236
+    .line 252
     if-eqz p1, :cond_4c
 
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -2506,7 +2510,7 @@
 
     return-object p0
 
-    .line 237
+    .line 253
     :cond_4c
     const-string p0, "News"
 

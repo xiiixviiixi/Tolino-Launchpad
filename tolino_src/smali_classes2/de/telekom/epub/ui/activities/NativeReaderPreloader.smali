@@ -249,7 +249,7 @@
 
     move-result-wide v8
     :try_end_1d
-    .catchall {:try_start_d .. :try_end_1d} :catchall_155
+    .catchall {:try_start_d .. :try_end_1d} :catchall_157
 
     sub-long v8, v5, v8
 
@@ -270,7 +270,7 @@
     invoke-virtual {v0, v8, v9}, Ljava/lang/Object;->wait(J)V
     :try_end_2b
     .catch Ljava/lang/InterruptedException; {:try_start_26 .. :try_end_2b} :catch_2c
-    .catchall {:try_start_26 .. :try_end_2b} :catchall_155
+    .catchall {:try_start_26 .. :try_end_2b} :catchall_157
 
     goto :goto_2d
 
@@ -292,7 +292,9 @@
 
     const/4 v5, 0x2
 
-    if-nez v0, :cond_8a
+    const/4 v6, 0x0
+
+    if-nez v0, :cond_8d
 
     sget-object v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->key:Ljava/lang/String;
 
@@ -300,15 +302,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_8a
+    if-eqz v0, :cond_8d
 
     sget v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->state:I
 
-    if-ne v0, v5, :cond_8a
+    if-ne v0, v5, :cond_8d
 
     sget-object v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->engine:Lde/telekom/epub/ui/activities/NativeEpubEngine;
 
-    if-eqz v0, :cond_8a
+    if-eqz v0, :cond_8d
 
     .line 270
     sput-boolean v7, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->busy:Z
@@ -338,15 +340,18 @@
 
     iput v1, v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->gamma:I
 
-    .line 276
+    .line 278
     sget-object v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preRgba:[B
 
     iput-object v1, v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->preRgba:[B
 
-    .line 277
+    .line 279
+    sput-object v6, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preRgba:[B
+
+    .line 280
     iput-boolean v7, v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->preloaded:Z
 
-    .line 278
+    .line 281
     const-string v1, "TOLINO_NATIVE"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -385,46 +390,44 @@
 
     invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 279
+    .line 282
     monitor-exit v4
 
     return-object v0
 
-    .line 281
-    :cond_8a
+    .line 284
+    :cond_8d
     sput-boolean v7, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->busy:Z
 
-    .line 282
+    .line 285
     sput v7, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->state:I
 
-    .line 283
+    .line 286
     sput-object v3, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->key:Ljava/lang/String;
 
-    .line 284
+    .line 287
     const/4 v0, 0x0
 
     sput v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->pages:I
 
-    .line 285
-    const/4 v6, -0x1
-
-    sput v6, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->prePage0:I
-
-    .line 286
-    const/4 v7, 0x0
-
-    sput-object v7, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preRgba:[B
-
-    .line 287
-    sput-object v7, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->lastError:Ljava/lang/String;
-
     .line 288
-    monitor-exit v4
-    :try_end_9c
-    .catchall {:try_start_2f .. :try_end_9c} :catchall_155
+    const/4 v7, -0x1
+
+    sput v7, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->prePage0:I
+
+    .line 289
+    sput-object v6, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preRgba:[B
 
     .line 290
-    :try_start_9c
+    sput-object v6, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->lastError:Ljava/lang/String;
+
+    .line 291
+    monitor-exit v4
+    :try_end_9e
+    .catchall {:try_start_2f .. :try_end_9e} :catchall_157
+
+    .line 293
+    :try_start_9e
     iget v4, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->w:I
 
     iget v8, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->h:I
@@ -433,15 +436,15 @@
 
     move-result-object v4
 
-    .line 291
+    .line 294
     invoke-static {v2}, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->readGamma(Landroid/content/Context;)I
 
     move-result v2
 
-    .line 292
+    .line 295
     invoke-virtual {v4, v2}, Lde/telekom/epub/ui/activities/NativeEpubEngine;->setGamma(I)Z
 
-    .line 293
+    .line 296
     iget v11, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->w:I
 
     iget v12, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->h:I
@@ -460,21 +463,21 @@
 
     iget v0, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->bottom:I
 
-    iget-object v7, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->align:Ljava/lang/String;
+    iget-object v6, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->align:Ljava/lang/String;
 
-    iget-boolean v6, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->hyphOn:Z
+    iget-boolean v7, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->hyphOn:Z
 
     iget-object v5, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->hyphLang:Ljava/lang/String;
 
     move/from16 v26, v2
 
     iget v2, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->indentPct:I
-    :try_end_c7
-    .catchall {:try_start_9c .. :try_end_c7} :catchall_12c
+    :try_end_c9
+    .catchall {:try_start_9e .. :try_end_c9} :catchall_12e
 
     move-object/from16 v27, v3
 
-    :try_start_c9
+    :try_start_cb
     iget v3, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->paraPct:I
 
     iget-boolean v1, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;->embeddedStyle:Z
@@ -491,9 +494,9 @@
 
     move/from16 v19, v0
 
-    move-object/from16 v20, v7
+    move-object/from16 v20, v6
 
-    move/from16 v21, v6
+    move/from16 v21, v7
 
     move-object/from16 v22, v5
 
@@ -507,107 +510,107 @@
 
     move-result v0
 
-    .line 296
-    if-lez v0, :cond_11e
+    .line 299
+    if-lez v0, :cond_120
 
-    .line 297
+    .line 300
     sget-object v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
-    :try_end_ed
-    .catchall {:try_start_c9 .. :try_end_ed} :catchall_128
-
-    .line 298
-    :try_start_ed
-    sget-object v2, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->key:Ljava/lang/String;
     :try_end_ef
-    .catchall {:try_start_ed .. :try_end_ef} :catchall_119
+    .catchall {:try_start_cb .. :try_end_ef} :catchall_12a
+
+    .line 301
+    :try_start_ef
+    sget-object v2, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->key:Ljava/lang/String;
+    :try_end_f1
+    .catchall {:try_start_ef .. :try_end_f1} :catchall_11b
 
     move-object/from16 v3, v27
 
-    :try_start_f1
+    :try_start_f3
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_ff
+    if-eqz v2, :cond_101
 
-    .line 299
+    .line 302
     sput v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->pages:I
 
-    .line 300
+    .line 303
     const/4 v2, 0x2
 
     sput v2, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->state:I
 
-    .line 301
+    .line 304
     invoke-virtual {v1}, Ljava/lang/Object;->notifyAll()V
 
-    .line 303
-    :cond_ff
+    .line 306
+    :cond_101
     monitor-exit v1
-    :try_end_100
-    .catchall {:try_start_f1 .. :try_end_100} :catchall_117
+    :try_end_102
+    .catchall {:try_start_f3 .. :try_end_102} :catchall_119
 
-    .line 304
-    :try_start_100
+    .line 307
+    :try_start_102
     new-instance v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;
 
     invoke-direct {v1}, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;-><init>()V
 
-    .line 305
+    .line 308
     iput-object v4, v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->engine:Lde/telekom/epub/ui/activities/NativeEpubEngine;
 
-    .line 306
+    .line 309
     iput v0, v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->pages:I
 
-    .line 307
+    .line 310
     const/4 v0, -0x1
 
     iput v0, v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->prePage0:I
 
-    .line 308
+    .line 311
     move/from16 v0, v26
 
     iput v0, v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->gamma:I
 
-    .line 309
+    .line 312
     const/4 v0, 0x0
 
     iput-object v0, v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->preRgba:[B
 
-    .line 310
+    .line 313
     const/4 v0, 0x0
 
     iput-boolean v0, v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader$Result;->preloaded:Z
-    :try_end_116
-    .catchall {:try_start_100 .. :try_end_116} :catchall_12c
+    :try_end_118
+    .catchall {:try_start_102 .. :try_end_118} :catchall_12e
 
-    .line 311
+    .line 314
     return-object v1
 
-    .line 303
-    :catchall_117
+    .line 306
+    :catchall_119
     move-exception v0
 
-    goto :goto_11c
+    goto :goto_11e
 
-    :catchall_119
+    :catchall_11b
     move-exception v0
 
     move-object/from16 v3, v27
 
-    :goto_11c
-    :try_start_11c
+    :goto_11e
+    :try_start_11e
     monitor-exit v1
-    :try_end_11d
-    .catchall {:try_start_11c .. :try_end_11d} :catchall_117
+    :try_end_11f
+    .catchall {:try_start_11e .. :try_end_11f} :catchall_119
 
-    :try_start_11d
+    :try_start_11f
     throw v0
 
-    .line 296
-    :cond_11e
+    .line 299
+    :cond_120
     move-object/from16 v3, v27
 
     new-instance v0, Ljava/lang/RuntimeException;
@@ -617,101 +620,101 @@
     invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_128
-    .catchall {:try_start_11d .. :try_end_128} :catchall_12c
+    :try_end_12a
+    .catchall {:try_start_11f .. :try_end_12a} :catchall_12e
 
-    .line 312
-    :catchall_128
+    .line 315
+    :catchall_12a
     move-exception v0
 
     move-object/from16 v3, v27
 
-    goto :goto_12d
+    goto :goto_12f
 
-    :catchall_12c
+    :catchall_12e
     move-exception v0
 
-    .line 313
-    :goto_12d
+    .line 316
+    :goto_12f
     sget-object v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 314
-    :try_start_130
+    .line 317
+    :try_start_132
     sget-object v2, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->key:Ljava/lang/String;
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_144
+    if-eqz v2, :cond_146
 
-    .line 315
+    .line 318
     invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
     sput-object v2, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->lastError:Ljava/lang/String;
 
-    .line 316
+    .line 319
     const/4 v2, 0x3
 
     sput v2, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->state:I
 
-    .line 317
+    .line 320
     invoke-virtual {v1}, Ljava/lang/Object;->notifyAll()V
 
-    .line 319
-    :cond_144
+    .line 322
+    :cond_146
     monitor-exit v1
-    :try_end_145
-    .catchall {:try_start_130 .. :try_end_145} :catchall_152
+    :try_end_147
+    .catchall {:try_start_132 .. :try_end_147} :catchall_154
 
-    .line 320
+    .line 323
     instance-of v1, v0, Ljava/lang/RuntimeException;
 
-    if-eqz v1, :cond_14c
+    if-eqz v1, :cond_14e
 
     check-cast v0, Ljava/lang/RuntimeException;
 
     throw v0
 
-    .line 321
-    :cond_14c
+    .line 324
+    :cond_14e
     new-instance v1, Ljava/lang/RuntimeException;
 
     invoke-direct {v1, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
 
     throw v1
 
-    .line 319
-    :catchall_152
+    .line 322
+    :catchall_154
     move-exception v0
 
-    :try_start_153
+    :try_start_155
     monitor-exit v1
-    :try_end_154
-    .catchall {:try_start_153 .. :try_end_154} :catchall_152
+    :try_end_156
+    .catchall {:try_start_155 .. :try_end_156} :catchall_154
 
     throw v0
 
-    .line 288
-    :catchall_155
+    .line 291
+    :catchall_157
     move-exception v0
 
-    :try_start_156
+    :try_start_158
     monitor-exit v4
-    :try_end_157
-    .catchall {:try_start_156 .. :try_end_157} :catchall_155
+    :try_end_159
+    .catchall {:try_start_158 .. :try_end_159} :catchall_157
 
-    goto :goto_159
+    goto :goto_15b
 
-    :goto_158
+    :goto_15a
     throw v0
 
-    :goto_159
-    goto :goto_158
+    :goto_15b
+    goto :goto_15a
 .end method
 
 .method private static ensureEngine(Landroid/content/Context;II)Lde/telekom/epub/ui/activities/NativeEpubEngine;
@@ -1004,22 +1007,22 @@
 .end method
 
 .method static noteOpenedPage(Ljava/lang/String;Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;II[B)V
-    .registers 6
+    .registers 5
 
-    .line 327
-    if-eqz p0, :cond_1c
+    .line 330
+    if-eqz p0, :cond_1d
 
     if-nez p1, :cond_5
 
-    goto :goto_1c
+    goto :goto_1d
 
-    .line 328
+    .line 331
     :cond_5
-    sget-object v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->LOCK:Ljava/lang/Object;
+    sget-object p4, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->LOCK:Ljava/lang/Object;
 
-    monitor-enter v0
+    monitor-enter p4
 
-    .line 329
+    .line 332
     :try_start_8
     invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->makeKey(Ljava/lang/String;Lde/telekom/epub/ui/activities/NativeReaderActivity$Style;)Ljava/lang/String;
 
@@ -1027,39 +1030,41 @@
 
     sput-object p0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->key:Ljava/lang/String;
 
-    .line 330
+    .line 333
     sput p2, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->pages:I
 
-    .line 331
+    .line 334
     sput p3, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->prePage0:I
 
-    .line 332
-    sput-object p4, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preRgba:[B
+    .line 338
+    const/4 p0, 0x0
 
-    .line 333
+    sput-object p0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->preRgba:[B
+
+    .line 339
     const/4 p0, 0x2
 
     sput p0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->state:I
 
-    .line 334
-    monitor-exit v0
+    .line 340
+    monitor-exit p4
 
-    .line 335
+    .line 341
     return-void
 
-    .line 334
-    :catchall_19
+    .line 340
+    :catchall_1a
     move-exception p0
 
-    monitor-exit v0
-    :try_end_1b
-    .catchall {:try_start_8 .. :try_end_1b} :catchall_19
+    monitor-exit p4
+    :try_end_1c
+    .catchall {:try_start_8 .. :try_end_1c} :catchall_1a
 
     throw p0
 
-    .line 327
-    :cond_1c
-    :goto_1c
+    .line 330
+    :cond_1d
+    :goto_1d
     return-void
 .end method
 
@@ -1723,24 +1728,24 @@
 .method static release()V
     .registers 2
 
-    .line 338
+    .line 344
     sget-object v0, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 339
+    .line 345
     const/4 v1, 0x0
 
     :try_start_4
     sput-boolean v1, Lde/telekom/epub/ui/activities/NativeReaderPreloader;->busy:Z
 
-    .line 340
+    .line 346
     monitor-exit v0
 
-    .line 341
+    .line 347
     return-void
 
-    .line 340
+    .line 346
     :catchall_8
     move-exception v1
 

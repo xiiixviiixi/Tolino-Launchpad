@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 95
+    .line 108
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$view:Landroid/widget/ImageView;
 
     iput p2, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$pressedBg:I
@@ -47,35 +47,35 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 6
 
-    .line 98
+    .line 111
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 99
+    .line 112
     const/4 v1, 0x1
 
     const/4 v2, 0x0
 
     if-nez v0, :cond_13
 
-    .line 100
+    .line 113
     iget-object p2, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$view:Landroid/widget/ImageView;
 
     iget v0, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$pressedBg:I
 
     invoke-static {p2, v0, v1}, Lde/telekom/epub/ui/calc/CalcUi;->setIconPressed(Landroid/widget/ImageView;IZ)V
 
-    .line 101
+    .line 114
     invoke-virtual {p1, v1}, Landroid/view/View;->setPressed(Z)V
 
     goto :goto_3c
 
-    .line 102
+    .line 115
     :cond_13
     if-ne v0, v1, :cond_1d
 
-    .line 105
+    .line 118
     iget-object p1, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$view:Landroid/widget/ImageView;
 
     iget p2, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$pressedBg:I
@@ -84,46 +84,46 @@
 
     goto :goto_3c
 
-    .line 106
+    .line 119
     :cond_1d
     const/4 v1, 0x3
 
     if-ne v0, v1, :cond_2b
 
-    .line 107
+    .line 120
     iget-object p2, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$view:Landroid/widget/ImageView;
 
     iget v0, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$pressedBg:I
 
     invoke-static {p2, v0, v2}, Lde/telekom/epub/ui/calc/CalcUi;->setIconPressed(Landroid/widget/ImageView;IZ)V
 
-    .line 108
+    .line 121
     invoke-virtual {p1, v2}, Landroid/view/View;->setPressed(Z)V
 
     goto :goto_3c
 
-    .line 109
+    .line 122
     :cond_2b
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_3c
 
-    .line 110
+    .line 123
     invoke-static {p1, p2}, Lde/telekom/epub/ui/calc/CalcUi;->inside(Landroid/view/View;Landroid/view/MotionEvent;)Z
 
     move-result p2
 
-    .line 111
+    .line 124
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$view:Landroid/widget/ImageView;
 
     iget v1, p0, Lde/telekom/epub/ui/calc/CalcUi$4;->val$pressedBg:I
 
     invoke-static {v0, v1, p2}, Lde/telekom/epub/ui/calc/CalcUi;->setIconPressed(Landroid/widget/ImageView;IZ)V
 
-    .line 112
+    .line 125
     invoke-virtual {p1, p2}, Landroid/view/View;->setPressed(Z)V
 
-    .line 114
+    .line 127
     :cond_3c
     :goto_3c
     return v2

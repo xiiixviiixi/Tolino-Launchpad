@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/news/NewsFeedActivity$1;)V
     .registers 2
 
-    .line 147
+    .line 144
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$1$1;->this$1:Lde/telekom/epub/ui/news/NewsFeedActivity$1;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 2
 
-    .line 150
+    .line 147
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$1$1;->this$1:Lde/telekom/epub/ui/news/NewsFeedActivity$1;
 
     iget-object v0, v0, Lde/telekom/epub/ui/news/NewsFeedActivity$1;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
@@ -65,7 +65,7 @@
 
     if-nez v0, :cond_26
 
-    .line 151
+    .line 148
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$1$1;->this$1:Lde/telekom/epub/ui/news/NewsFeedActivity$1;
 
     iget-object v0, v0, Lde/telekom/epub/ui/news/NewsFeedActivity$1;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
@@ -73,7 +73,7 @@
     # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->renderTimeline()V
     invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$300(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
-    .line 152
+    .line 149
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$1$1;->this$1:Lde/telekom/epub/ui/news/NewsFeedActivity$1;
 
     iget-object v0, v0, Lde/telekom/epub/ui/news/NewsFeedActivity$1;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
@@ -81,7 +81,7 @@
     # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->updatePager()V
     invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$400(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
-    .line 154
+    .line 151
     :cond_26
     return-void
 .end method

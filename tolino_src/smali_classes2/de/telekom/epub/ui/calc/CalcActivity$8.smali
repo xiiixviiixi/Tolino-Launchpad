@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/calc/CalcActivity;)V
     .registers 2
 
-    .line 214
+    .line 222
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 217
+    .line 225
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # getter for: Lde/telekom/epub/ui/calc/CalcActivity;->historyMode:Z
@@ -50,7 +50,7 @@
 
     return-void
 
-    .line 218
+    .line 226
     :cond_9
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
@@ -59,7 +59,7 @@
 
     move-result v0
 
-    .line 219
+    .line 227
     iget-object v1, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # getter for: Lde/telekom/epub/ui/calc/CalcActivity;->histPage:I
@@ -73,14 +73,14 @@
 
     return-void
 
-    .line 220
+    .line 228
     :cond_1a
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # operator++ for: Lde/telekom/epub/ui/calc/CalcActivity;->histPage:I
     invoke-static {v0}, Lde/telekom/epub/ui/calc/CalcActivity;->access$708(Lde/telekom/epub/ui/calc/CalcActivity;)I
 
-    .line 221
+    .line 229
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     const/4 v1, 0x0
@@ -88,19 +88,19 @@
     # setter for: Lde/telekom/epub/ui/calc/CalcActivity;->confirmClear:Z
     invoke-static {v0, v1}, Lde/telekom/epub/ui/calc/CalcActivity;->access$402(Lde/telekom/epub/ui/calc/CalcActivity;Z)Z
 
-    .line 222
+    .line 230
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # invokes: Lde/telekom/epub/ui/calc/CalcActivity;->updateClearButton()V
     invoke-static {v0}, Lde/telekom/epub/ui/calc/CalcActivity;->access$500(Lde/telekom/epub/ui/calc/CalcActivity;)V
 
-    .line 223
+    .line 231
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$8;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # invokes: Lde/telekom/epub/ui/calc/CalcActivity;->renderHistory()V
     invoke-static {v0}, Lde/telekom/epub/ui/calc/CalcActivity;->access$800(Lde/telekom/epub/ui/calc/CalcActivity;)V
 
-    .line 224
+    .line 232
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -132,6 +132,6 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 225
+    .line 233
     return-void
 .end method

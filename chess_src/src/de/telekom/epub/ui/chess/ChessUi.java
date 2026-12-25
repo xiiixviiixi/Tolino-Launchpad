@@ -3,7 +3,6 @@ package de.telekom.epub.ui.chess;
 import android.content.Context;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -127,10 +126,5 @@ final class ChessUi {
         float x = ev.getX();
         float y = ev.getY();
         return x >= 0f && y >= 0f && x <= v.getWidth() && y <= v.getHeight();
-    }
-
-    static void setTextSizeSp(TextView tv, float sp) {
-        if (tv == null) return;
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
     }
 }

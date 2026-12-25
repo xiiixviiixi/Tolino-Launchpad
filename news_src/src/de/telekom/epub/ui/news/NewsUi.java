@@ -6,18 +6,45 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Locale;
 
 /** Small UI helpers: dynamic resource lookup, dp conversion, relative time. */
 final class NewsUi {
+    private static final HashMap<String, Integer> RES_CACHE = new HashMap<String, Integer>();
+    private static final ThreadLocal<SimpleDateFormat> SHORT_DATE =
+            new ThreadLocal<SimpleDateFormat>() {
+                @Override
+                protected SimpleDateFormat initialValue() {
+                    return new SimpleDateFormat("MMM d", Locale.US);
+                }
+            };
+    private static final ThreadLocal<SimpleDateFormat> LONG_DATE =
+            new ThreadLocal<SimpleDateFormat>() {
+                @Override
+                protected SimpleDateFormat initialValue() {
+                    return new SimpleDateFormat("MMM d, yyyy", Locale.US);
+                }
+            };
+
     private NewsUi() {}
 
     static int res(Context context, String name, String type) {
-        try {
-            return context.getResources().getIdentifier(name, type, context.getPackageName());
-        } catch (Throwable t) {
-            return 0;
+        String key = type + "/" + name;
+        synchronized (RES_CACHE) {
+            Integer cached = RES_CACHE.get(key);
+            if (cached != null) return cached.intValue();
         }
+        int id = 0;
+        try {
+            id = context.getResources().getIdentifier(name, type, context.getPackageName());
+        } catch (Throwable t) {
+            id = 0;
+        }
+        synchronized (RES_CACHE) {
+            RES_CACHE.put(key, Integer.valueOf(id));
+        }
+        return id;
     }
 
     static int id(Context context, String name) {
@@ -64,7 +91,7 @@ final class NewsUi {
         long d = hr / 24L;
         if (d < 7L) return d + "d ago";
         try {
-            return new SimpleDateFormat("MMM d", Locale.US).format(new Date(time));
+            return SHORT_DATE.get().format(new Date(time));
         } catch (Throwable t) {
             return d + "d ago";
         }
@@ -73,7 +100,7 @@ final class NewsUi {
     static String absoluteDate(long time) {
         if (time <= 0L) return "";
         try {
-            return new SimpleDateFormat("MMM d, yyyy", Locale.US).format(new Date(time));
+            return LONG_DATE.get().format(new Date(time));
         } catch (Throwable t) {
             return "";
         }

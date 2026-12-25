@@ -28,7 +28,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 48
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,7 +37,7 @@
 .method synthetic constructor <init>(Lde/telekom/epub/ui/activities/HomeLayouts$1;)V
     .registers 2
 
-    .line 48
+    .line 57
     invoke-direct {p0}, Lde/telekom/epub/ui/activities/HomeLayouts$Item;-><init>()V
 
     return-void

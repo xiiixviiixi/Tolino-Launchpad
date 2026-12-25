@@ -544,10 +544,40 @@ public final class LauncherUpdater {
         }
     }
 
-    private static void launchVerifiedInstaller(Activity activity, File apk, String version) {
+    private static void launchVerifiedInstaller(final Activity activity, final File apk,
+            final String version) {
         try {
             apk.setReadable(true, false);
-            AppDataKeeper.flush(activity.getApplicationContext());
+            final Context app = activity.getApplicationContext();
+            Thread thread = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        AppDataKeeper.flush(app);
+                    } catch (Throwable t) {
+                        Log.w(TAG, "backup flush failed: " + t);
+                    }
+                    MAIN.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            openInstaller(activity, apk, version);
+                        }
+                    });
+                }
+            }, "LauncherUpdater-flush");
+            thread.setDaemon(true);
+            thread.start();
+        } catch (Throwable t) {
+            Log.w(TAG, "installer launch failed: " + t);
+            showSimpleDialog(activity,
+                    text(activity, "launcher_update_failed_title", "Update failed"),
+                    text(activity, "launcher_update_installer_missing",
+                            "The package installer was not found.") + "\n\n" + t);
+        }
+    }
+
+    private static void openInstaller(Activity activity, File apk, String version) {
+        try {
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(Uri.fromFile(apk),
                     "application/vnd.android.package-archive");

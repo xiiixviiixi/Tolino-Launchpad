@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
     .registers 2
 
-    .line 3280
+    .line 3314
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$46;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,25 +38,25 @@
 .method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
     .registers 4
 
-    .line 3281
+    .line 3315
     return-void
 .end method
 
 .method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
     .registers 2
 
-    .line 3282
+    .line 3316
     return-void
 .end method
 
 .method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
     .registers 3
 
-    .line 3284
+    .line 3318
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$46;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->customizeUpdating:Z
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8400(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
 
     move-result v0
 
@@ -64,7 +64,7 @@
 
     return-void
 
-    .line 3285
+    .line 3319
     :cond_9
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$46;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
@@ -73,8 +73,8 @@
     move-result p1
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setContrastIndex(I)V
-    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8500(Lde/telekom/epub/ui/activities/NativeReaderActivity;I)V
+    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8600(Lde/telekom/epub/ui/activities/NativeReaderActivity;I)V
 
-    .line 3286
+    .line 3320
     return-void
 .end method

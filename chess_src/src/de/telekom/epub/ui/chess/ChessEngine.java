@@ -107,11 +107,6 @@ public final class ChessEngine {
         return stack.size();
     }
 
-    public Move getLastMove() {
-        if (stack.isEmpty()) return null;
-        return stack.get(stack.size() - 1).move;
-    }
-
     public boolean isFiftyMoveDraw() {
         return halfMove >= 100;
     }

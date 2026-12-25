@@ -25,6 +25,22 @@ public final class RssParser {
             "yyyy-MM-dd'T'HH:mm:ss.SSSZ",
             "yyyy-MM-dd HH:mm:ss Z"
     };
+    private static final ThreadLocal<SimpleDateFormat[]> DATE_FORMATS =
+            new ThreadLocal<SimpleDateFormat[]>() {
+                @Override
+                protected SimpleDateFormat[] initialValue() {
+                    SimpleDateFormat[] out = new SimpleDateFormat[DATE_PATTERNS.length];
+                    for (int i = 0; i < DATE_PATTERNS.length; i++) {
+                        SimpleDateFormat f = new SimpleDateFormat(DATE_PATTERNS[i], Locale.US);
+                        f.setLenient(true);
+                        if (DATE_PATTERNS[i].startsWith("yyyy")) {
+                            f.setTimeZone(TimeZone.getTimeZone("UTC"));
+                        }
+                        out[i] = f;
+                    }
+                    return out;
+                }
+            };
     private static final Pattern LI_PATTERN =
             Pattern.compile("(?is)<li[^>]*>(.*?)</li>");
     private static final Pattern IMG_PATTERN =
@@ -338,12 +354,10 @@ public final class RssParser {
         if (value == null) return 0L;
         String s = value.trim();
         if (s.length() == 0) return 0L;
-        for (String pattern : DATE_PATTERNS) {
+        SimpleDateFormat[] formats = DATE_FORMATS.get();
+        for (int i = 0; i < formats.length; i++) {
             try {
-                SimpleDateFormat f = new SimpleDateFormat(pattern, Locale.US);
-                f.setLenient(true);
-                if (pattern.startsWith("yyyy")) f.setTimeZone(TimeZone.getTimeZone("UTC"));
-                Date d = f.parse(s);
+                Date d = formats[i].parse(s);
                 if (d != null) return d.getTime();
             } catch (Throwable ignored) {}
         }

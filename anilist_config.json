@@ -1,0 +1,6 @@
+{
+  "client_id": "61448",
+  "token": "",
+  "viewer": "",
+  "_note": "Public AniList Client ID 61448. The AniList app Redirect URL must be https://anilist.co/api/v2/oauth/pin. Never put the client secret in this file or the app. For USB import, put a token in token once and tap CHECK AGAIN; it moves to private app storage."
+}

@@ -3,7 +3,7 @@
 # Updates in place so app data (setup, login, library) is kept. If an in-place
 # install is not possible, falls back to a clean install; the app restores its
 # private data from /sdcard/.tolino_launcher/backup on the next start.
-cd "X:/Documents/The Standard Software Company/Tolino/Launcher" || exit 1
+cd "$(dirname "$0")" || exit 1
 export MSYS2_ARG_CONV_EXCL='*'
 
 echo "=== 1. BUILD ==="

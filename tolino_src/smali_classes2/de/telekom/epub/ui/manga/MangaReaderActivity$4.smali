@@ -1,11 +1,14 @@
 .class Lde/telekom/epub/ui/manga/MangaReaderActivity$4;
-.super Landroid/content/BroadcastReceiver;
+.super Ljava/lang/Object;
 .source "MangaReaderActivity.java"
+
+# interfaces
+.implements Landroid/view/View$OnTouchListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->registerStatus()V
+    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->onCreate(Landroid/os/Bundle;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -22,25 +25,26 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
     .registers 2
 
-    .line 231
+    .line 220
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$4;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 3
 
-    .line 234
+    .line 223
     iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$4;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->updateStatusIcons()V
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$200(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
+    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->handleTouch(Landroid/view/MotionEvent;)Z
+    invoke-static {p1, p2}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$200(Lde/telekom/epub/ui/manga/MangaReaderActivity;Landroid/view/MotionEvent;)Z
 
-    .line 235
-    return-void
+    move-result p1
+
+    return p1
 .end method

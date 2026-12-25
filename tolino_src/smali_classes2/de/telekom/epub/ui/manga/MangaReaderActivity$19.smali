@@ -3,12 +3,12 @@
 .source "MangaReaderActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->requestStripPage(I)V
+    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->setupHeaderDivider()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,26 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-.field final synthetic val$epoch:I
-
-.field final synthetic val$page:I
-
 
 # direct methods
-.method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;II)V
-    .registers 4
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
+    .registers 2
 
-    .line 844
+    .line 659
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    iput p2, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->val$page:I
-
-    iput p3, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->val$epoch:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,44 +35,35 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .registers 10
 
-    .line 847
-    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    .line 663
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->archive:Lde/telekom/epub/ui/manga/MangaPages$Archive;
-    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$2800(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Lde/telekom/epub/ui/manga/MangaPages$Archive;
+    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->controlsVisible:Z
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$400(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
 
-    move-result-object v0
+    move-result p1
 
-    iget v1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->val$page:I
+    if-nez p1, :cond_10
 
-    iget-object v2, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->targetW:I
-    invoke-static {v2}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$2900(Lde/telekom/epub/ui/manga/MangaReaderActivity;)I
+    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationVisible:Z
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$600(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
 
-    move-result v2
+    move-result p1
 
-    invoke-static {v0, v1, v2}, Lde/telekom/epub/ui/manga/MangaPages;->loadPage(Lde/telekom/epub/ui/manga/MangaPages$Archive;II)Landroid/graphics/Bitmap;
+    if-eqz p1, :cond_15
 
-    move-result-object v0
+    :cond_10
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    .line 848
-    iget-object v1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$19;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->updateHeaderDivider()V
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$2800(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->main:Landroid/os/Handler;
-    invoke-static {v1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$3800(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Landroid/os/Handler;
-
-    move-result-object v1
-
-    new-instance v2, Lde/telekom/epub/ui/manga/MangaReaderActivity$19$1;
-
-    invoke-direct {v2, p0, v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity$19$1;-><init>(Lde/telekom/epub/ui/manga/MangaReaderActivity$19;Landroid/graphics/Bitmap;)V
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 877
+    .line 664
+    :cond_15
     return-void
 .end method

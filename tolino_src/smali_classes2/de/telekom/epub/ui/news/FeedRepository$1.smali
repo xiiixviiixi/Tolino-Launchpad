@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 237
+    .line 204
     iput-object p1, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$app:Landroid/content/Context;
 
     iput-object p2, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$category:Ljava/lang/String;
@@ -49,36 +49,129 @@
 
 # virtual methods
 .method public run()V
-    .registers 12
+    .registers 18
 
-    .line 240
-    new-instance v0, Ljava/util/ArrayList;
+    .line 207
+    move-object/from16 v7, p0
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    new-instance v8, Ljava/util/ArrayList;
 
-    .line 241
+    invoke-direct {v8}, Ljava/util/ArrayList;-><init>()V
+
+    .line 208
     nop
 
-    .line 242
+    .line 209
     nop
 
-    .line 243
-    iget-object v1, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$app:Landroid/content/Context;
+    .line 210
+    iget-object v0, v7, Lde/telekom/epub/ui/news/FeedRepository$1;->val$app:Landroid/content/Context;
 
     # invokes: Lde/telekom/epub/ui/news/FeedRepository;->isOnline(Landroid/content/Context;)Z
-    invoke-static {v1}, Lde/telekom/epub/ui/news/FeedRepository;->access$000(Landroid/content/Context;)Z
+    invoke-static {v0}, Lde/telekom/epub/ui/news/FeedRepository;->access$000(Landroid/content/Context;)Z
 
-    move-result v1
+    move-result v9
 
-    .line 244
-    iget-object v2, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$app:Landroid/content/Context;
+    .line 211
+    iget-object v0, v7, Lde/telekom/epub/ui/news/FeedRepository$1;->val$app:Landroid/content/Context;
 
-    invoke-static {v2}, Lde/telekom/epub/ui/news/FeedRepository;->allFeeds(Landroid/content/Context;)Ljava/util/ArrayList;
+    invoke-static {v0}, Lde/telekom/epub/ui/news/FeedRepository;->allFeeds(Landroid/content/Context;)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    .line 212
+    iget-object v1, v7, Lde/telekom/epub/ui/news/FeedRepository$1;->val$category:Ljava/lang/String;
+
+    invoke-static {v1}, Lde/telekom/epub/ui/news/FeedRepository;->normalizeCategory(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 213
+    new-instance v10, Ljava/util/ArrayList;
+
+    invoke-direct {v10}, Ljava/util/ArrayList;-><init>()V
+
+    .line 214
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_24
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_54
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 245
-    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    check-cast v2, Lde/telekom/epub/ui/news/Feed;
+
+    .line 215
+    iget-object v3, v2, Lde/telekom/epub/ui/news/Feed;->category:Ljava/lang/String;
+
+    invoke-static {v3}, Lde/telekom/epub/ui/news/FeedRepository;->normalizeCategory(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 216
+    const-string v4, "ALL"
+
+    iget-object v5, v7, Lde/telekom/epub/ui/news/FeedRepository$1;->val$category:Ljava/lang/String;
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_49
+
+    .line 218
+    const-string v4, "Today in History"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_50
+
+    goto :goto_24
+
+    .line 219
+    :cond_49
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_50
+
+    .line 220
+    goto :goto_24
+
+    .line 222
+    :cond_50
+    invoke-virtual {v10, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 223
+    goto :goto_24
+
+    .line 224
+    :cond_54
+    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const-string v11, "TOLINO_NEWS"
+
+    const/4 v1, 0x1
+
+    const/4 v12, 0x0
+
+    if-gt v0, v1, :cond_b8
+
+    .line 225
+    invoke-virtual {v10}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
@@ -86,276 +179,371 @@
 
     const/4 v4, 0x0
 
-    const/4 v5, 0x0
-
-    :goto_1a
+    :goto_64
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v6
+    move-result v0
 
-    const-string v7, "TOLINO_NEWS"
-
-    if-eqz v6, :cond_94
+    if-eqz v0, :cond_b6
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v6
+    move-result-object v0
 
-    check-cast v6, Lde/telekom/epub/ui/news/Feed;
+    move-object v5, v0
 
-    .line 246
-    iget-object v8, v6, Lde/telekom/epub/ui/news/Feed;->category:Ljava/lang/String;
+    check-cast v5, Lde/telekom/epub/ui/news/Feed;
 
-    invoke-static {v8}, Lde/telekom/epub/ui/news/FeedRepository;->normalizeCategory(Ljava/lang/String;)Ljava/lang/String;
+    .line 226
+    new-array v0, v1, [Z
 
-    move-result-object v8
+    aput-boolean v12, v0, v12
 
-    .line 247
-    const-string v9, "ALL"
-
-    iget-object v10, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$category:Ljava/lang/String;
-
-    invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_41
-
-    .line 249
-    const-string v9, "Today in History"
-
-    invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_4e
-
-    goto :goto_1a
-
-    .line 250
-    :cond_41
-    iget-object v9, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$category:Ljava/lang/String;
-
-    invoke-static {v9}, Lde/telekom/epub/ui/news/FeedRepository;->normalizeCategory(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v8
-
-    if-nez v8, :cond_4e
-
-    .line 251
-    goto :goto_1a
-
-    .line 253
-    :cond_4e
-    const/4 v8, 0x1
-
-    new-array v8, v8, [Z
-
-    aput-boolean v3, v8, v3
-
-    .line 255
-    :try_start_53
-    iget-object v9, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$app:Landroid/content/Context;
+    .line 228
+    :try_start_75
+    iget-object v6, v7, Lde/telekom/epub/ui/news/FeedRepository$1;->val$app:Landroid/content/Context;
 
     # invokes: Lde/telekom/epub/ui/news/FeedRepository;->loadFeed(Landroid/content/Context;Lde/telekom/epub/ui/news/Feed;Z[Z)Ljava/util/ArrayList;
-    invoke-static {v9, v6, v1, v8}, Lde/telekom/epub/ui/news/FeedRepository;->access$100(Landroid/content/Context;Lde/telekom/epub/ui/news/Feed;Z[Z)Ljava/util/ArrayList;
+    invoke-static {v6, v5, v9, v0}, Lde/telekom/epub/ui/news/FeedRepository;->access$100(Landroid/content/Context;Lde/telekom/epub/ui/news/Feed;Z[Z)Ljava/util/ArrayList;
 
-    move-result-object v9
+    move-result-object v6
 
-    .line 256
-    if-eqz v9, :cond_6b
+    .line 229
+    if-eqz v6, :cond_8d
 
-    invoke-virtual {v9}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v6}, Ljava/util/ArrayList;->size()I
 
     move-result v10
 
-    if-lez v10, :cond_6b
+    if-lez v10, :cond_8d
 
-    .line 257
-    invoke-virtual {v0, v9}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+    .line 230
+    invoke-virtual {v8, v6}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
-    .line 258
-    aget-boolean v6, v8, v3
-    :try_end_66
-    .catchall {:try_start_53 .. :try_end_66} :catchall_6e
+    .line 231
+    aget-boolean v0, v0, v12
+    :try_end_88
+    .catchall {:try_start_75 .. :try_end_88} :catchall_90
 
-    if-eqz v6, :cond_6d
+    if-eqz v0, :cond_8f
 
-    add-int/lit8 v5, v5, 0x1
-
-    goto :goto_6d
-
-    .line 260
-    :cond_6b
     add-int/lit8 v4, v4, 0x1
 
-    .line 265
-    :cond_6d
-    :goto_6d
-    goto :goto_93
+    goto :goto_8f
 
-    .line 262
-    :catchall_6e
-    move-exception v8
+    .line 233
+    :cond_8d
+    add-int/lit8 v3, v3, 0x1
 
-    .line 263
-    add-int/lit8 v4, v4, 0x1
+    .line 238
+    :cond_8f
+    :goto_8f
+    goto :goto_b5
 
-    .line 264
-    new-instance v9, Ljava/lang/StringBuilder;
+    .line 235
+    :catchall_90
+    move-exception v0
 
-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+    .line 236
+    add-int/lit8 v3, v3, 0x1
+
+    .line 237
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v10, "feed failed "
 
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    iget-object v6, v6, Lde/telekom/epub/ui/news/Feed;->url:Ljava/lang/String;
-
-    invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v6
 
-    const-string v9, ": "
+    iget-object v5, v5, Lde/telekom/epub/ui/news/Feed;->url:Ljava/lang/String;
 
-    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    const-string v6, ": "
 
-    move-result-object v6
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v5
 
-    move-result-object v6
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-static {v7, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    move-result-object v0
 
-    .line 266
-    :goto_93
-    goto :goto_1a
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 267
-    :cond_94
-    new-instance v1, Lde/telekom/epub/ui/news/FeedRepository$1$1;
+    move-result-object v0
 
-    invoke-direct {v1, p0}, Lde/telekom/epub/ui/news/FeedRepository$1$1;-><init>(Lde/telekom/epub/ui/news/FeedRepository$1;)V
+    invoke-static {v11, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-static {v0, v1}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+    .line 239
+    :goto_b5
+    goto :goto_64
 
-    .line 275
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+    :cond_b6
+    goto/16 :goto_126
+
+    .line 242
+    :cond_b8
+    nop
+
+    .line 243
+    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    new-array v13, v0, [Z
+
+    .line 244
+    new-instance v14, Ljava/util/ArrayList;
+
+    .line 245
+    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    invoke-direct {v14, v0}, Ljava/util/ArrayList;-><init>(I)V
+
+    .line 246
+    const/4 v0, 0x0
+
+    :goto_c9
+    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
 
     move-result v1
 
-    if-nez v1, :cond_aa
+    if-ge v0, v1, :cond_f2
 
-    .line 276
-    if-lez v4, :cond_a7
+    .line 247
+    invoke-virtual {v10, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    .line 277
-    const-string v1, "Could not load news. Check Wi-Fi and tap the refresh icon."
+    move-result-object v1
 
-    goto :goto_a9
+    move-object v3, v1
 
-    .line 278
-    :cond_a7
-    const-string v1, "No articles found."
+    check-cast v3, Lde/telekom/epub/ui/news/Feed;
 
-    :goto_a9
-    goto :goto_ab
+    .line 248
+    nop
 
-    .line 280
-    :cond_aa
+    .line 249
+    # getter for: Lde/telekom/epub/ui/news/FeedRepository;->FETCH:Ljava/util/concurrent/ExecutorService;
+    invoke-static {}, Lde/telekom/epub/ui/news/FeedRepository;->access$200()Ljava/util/concurrent/ExecutorService;
+
+    move-result-object v15
+
+    new-instance v6, Lde/telekom/epub/ui/news/FeedRepository$1$1;
+
+    move-object v1, v6
+
+    move-object/from16 v2, p0
+
+    move v4, v9
+
+    move-object v5, v13
+
+    move-object v12, v6
+
+    move v6, v0
+
+    invoke-direct/range {v1 .. v6}, Lde/telekom/epub/ui/news/FeedRepository$1$1;-><init>(Lde/telekom/epub/ui/news/FeedRepository$1;Lde/telekom/epub/ui/news/Feed;Z[ZI)V
+
+    invoke-interface {v15, v12}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+
+    move-result-object v1
+
+    invoke-virtual {v14, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 246
+    add-int/lit8 v0, v0, 0x1
+
+    const/4 v12, 0x0
+
+    goto :goto_c9
+
+    .line 264
+    :cond_f2
     const/4 v1, 0x0
 
-    .line 282
-    :goto_ab
+    const/4 v12, 0x0
+
+    const/16 v16, 0x0
+
+    :goto_f6
+    invoke-virtual {v14}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-ge v12, v0, :cond_123
+
+    .line 266
+    :try_start_fc
+    invoke-virtual {v14, v12}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/concurrent/Future;
+
+    invoke-interface {v0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/ArrayList;
+
+    .line 267
+    if-eqz v0, :cond_11a
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    if-lez v2, :cond_11a
+
+    .line 268
+    invoke-virtual {v8, v0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
+    .line 269
+    aget-boolean v0, v13, v12
+    :try_end_115
+    .catchall {:try_start_fc .. :try_end_115} :catchall_11d
+
+    if-eqz v0, :cond_11c
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_11c
+
+    .line 271
+    :cond_11a
+    add-int/lit8 v16, v16, 0x1
+
+    .line 275
+    :cond_11c
+    :goto_11c
+    goto :goto_120
+
+    .line 273
+    :catchall_11d
+    move-exception v0
+
+    .line 274
+    add-int/lit8 v16, v16, 0x1
+
+    .line 264
+    :goto_120
+    add-int/lit8 v12, v12, 0x1
+
+    goto :goto_f6
+
+    :cond_123
+    move v4, v1
+
+    move/from16 v3, v16
+
+    .line 278
+    :goto_126
+    new-instance v0, Lde/telekom/epub/ui/news/FeedRepository$1$2;
+
+    invoke-direct {v0, v7}, Lde/telekom/epub/ui/news/FeedRepository$1$2;-><init>(Lde/telekom/epub/ui/news/FeedRepository$1;)V
+
+    invoke-static {v8, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+
+    .line 286
+    invoke-virtual {v8}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-nez v0, :cond_13c
+
+    .line 287
+    if-lez v3, :cond_139
+
+    .line 288
+    const-string v0, "Could not load news. Check Wi-Fi and tap the refresh icon."
+
+    goto :goto_13b
+
+    .line 289
+    :cond_139
+    const-string v0, "No articles found."
+
+    :goto_13b
+    goto :goto_13d
+
+    .line 291
+    :cond_13c
+    const/4 v0, 0x0
+
+    .line 293
+    :goto_13d
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "load "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-object v2, v7, Lde/telekom/epub/ui/news/FeedRepository$1;->val$category:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " items="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v8}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " failed="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " cached="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    .line 295
+    if-eqz v0, :cond_186
+
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "load "
+    const-string v3, " error="
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    iget-object v3, p0, Lde/telekom/epub/ui/news/FeedRepository$1;->val$category:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, " items="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-    move-result v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, " failed="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, " cached="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    .line 284
-    if-eqz v1, :cond_f4
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, " error="
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    goto :goto_f6
-
-    :cond_f4
-    const-string v3, ""
-
-    :goto_f6
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -363,21 +551,35 @@
 
     move-result-object v2
 
-    .line 282
-    invoke-static {v7, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    goto :goto_188
 
-    .line 285
+    :cond_186
+    const-string v2, ""
+
+    :goto_188
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 293
+    invoke-static {v11, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 296
     # getter for: Lde/telekom/epub/ui/news/FeedRepository;->MAIN:Landroid/os/Handler;
-    invoke-static {}, Lde/telekom/epub/ui/news/FeedRepository;->access$200()Landroid/os/Handler;
+    invoke-static {}, Lde/telekom/epub/ui/news/FeedRepository;->access$300()Landroid/os/Handler;
 
-    move-result-object v2
+    move-result-object v1
 
-    new-instance v3, Lde/telekom/epub/ui/news/FeedRepository$1$2;
+    new-instance v2, Lde/telekom/epub/ui/news/FeedRepository$1$3;
 
-    invoke-direct {v3, p0, v0, v1}, Lde/telekom/epub/ui/news/FeedRepository$1$2;-><init>(Lde/telekom/epub/ui/news/FeedRepository$1;Ljava/util/ArrayList;Ljava/lang/String;)V
+    invoke-direct {v2, v7, v8, v0}, Lde/telekom/epub/ui/news/FeedRepository$1$3;-><init>(Lde/telekom/epub/ui/news/FeedRepository$1;Ljava/util/ArrayList;Ljava/lang/String;)V
 
-    invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 291
+    .line 302
     return-void
 .end method

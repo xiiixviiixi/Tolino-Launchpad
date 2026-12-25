@@ -10,5 +10,6 @@ public final class MangaBootstrap {
     public static void ensureRootAtStartup() {
         if (checkedAtStartup) return;
         checkedAtStartup = MangaStore.ensureRoot();
+        AniListStore.pruneDiscoverCache();
     }
 }

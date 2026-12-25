@@ -589,6 +589,9 @@
     # "Setup now" / "Log in now" button, moved here from the menu page header.
     invoke-static {p0}, Lde/telekom/epub/ui/activities/CustomLauncherHelper;->initAccountLoginButton(Landroid/app/Activity;)V
 
+    # Hardcover row and settings button on My accounts.
+    invoke-static {p0}, Lde/telekom/epub/ui/hardcover/HardcoverAccount;->wire(Landroid/app/Activity;)V
+
     return-void
 .end method
 

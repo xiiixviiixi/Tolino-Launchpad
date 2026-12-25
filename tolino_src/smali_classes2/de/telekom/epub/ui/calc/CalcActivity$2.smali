@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/calc/CalcActivity;)V
     .registers 2
 
-    .line 120
+    .line 128
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$2;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .registers 2
 
-    .line 123
+    .line 131
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$2;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     invoke-virtual {v0}, Lde/telekom/epub/ui/calc/CalcActivity;->finish()V
 
-    .line 124
+    .line 132
     return-void
 .end method

@@ -22,7 +22,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/calc/CalcActivity;)V
     .registers 2
 
-    .line 266
+    .line 274
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$9;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -35,12 +35,12 @@
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .registers 3
 
-    .line 269
+    .line 277
     iget-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$9;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # invokes: Lde/telekom/epub/ui/calc/CalcActivity;->updateStatusIcons()V
     invoke-static {p1}, Lde/telekom/epub/ui/calc/CalcActivity;->access$1000(Lde/telekom/epub/ui/calc/CalcActivity;)V
 
-    .line 270
+    .line 278
     return-void
 .end method

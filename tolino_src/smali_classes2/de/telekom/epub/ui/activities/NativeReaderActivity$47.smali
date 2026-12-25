@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
     .registers 2
 
-    .line 3294
+    .line 3328
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$47;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
     .registers 3
 
-    .line 3296
+    .line 3330
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$47;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->customizeUpdating:Z
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8400(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
 
     move-result p1
 
@@ -50,13 +50,13 @@
 
     return-void
 
-    .line 3297
+    .line 3331
     :cond_9
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$47;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setRefreshEnabled(Z)V
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8600(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
+    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
 
-    .line 3298
+    .line 3332
     return-void
 .end method

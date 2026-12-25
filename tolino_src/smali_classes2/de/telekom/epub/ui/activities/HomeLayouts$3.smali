@@ -3,12 +3,12 @@
 .source "HomeLayouts.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/activities/HomeLayouts;->bindEmpty(Landroid/app/Activity;Landroid/view/View;)V
+    value = Lde/telekom/epub/ui/activities/HomeLayouts;->bindSettingsRow(Landroid/app/Activity;Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,7 +18,7 @@
 
 
 # instance fields
-.field final synthetic val$a:Landroid/app/Activity;
+.field final synthetic val$activity:Landroid/app/Activity;
 
 
 # direct methods
@@ -30,8 +30,8 @@
         }
     .end annotation
 
-    .line 348
-    iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$3;->val$a:Landroid/app/Activity;
+    .line 288
+    iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$3;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,15 +40,40 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onClick(Landroid/view/View;)V
+    .registers 5
 
-    .line 349
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$3;->val$a:Landroid/app/Activity;
+    .line 291
+    :try_start_0
+    iget-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$3;->val$activity:Landroid/app/Activity;
 
-    const/4 v1, 0x1
+    new-instance v0, Landroid/content/Intent;
 
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/CustomLauncherHelper;->showPage(Landroid/app/Activity;I)V
+    iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$3;->val$activity:Landroid/app/Activity;
 
+    const-class v2, Lde/telekom/epub/ui/activities/menu/settings/AppearanceActivity;
+
+    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p1, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :try_end_e
+    .catchall {:try_start_0 .. :try_end_e} :catchall_f
+
+    .line 294
+    goto :goto_17
+
+    .line 292
+    :catchall_f
+    move-exception p1
+
+    .line 293
+    const-string v0, "TOLINO_LAYOUT"
+
+    const-string v1, "appearance failed"
+
+    invoke-static {v0, v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 295
+    :goto_17
     return-void
 .end method

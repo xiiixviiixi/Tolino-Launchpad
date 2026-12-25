@@ -69,14 +69,14 @@
         }
     .end annotation
 
-    .line 320
+    .line 325
     new-instance v0, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;
 
     const/4 v1, 0x0
 
     invoke-direct {v0, v1}, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;-><init>(Lde/telekom/epub/ui/activities/AppsCardView$1;)V
 
-    .line 321
+    .line 326
     const-string v1, ""
 
     if-nez p1, :cond_b
@@ -86,7 +86,7 @@
     :cond_b
     iput-object p1, v0, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;->label:Ljava/lang/CharSequence;
 
-    .line 322
+    .line 327
     if-nez p2, :cond_10
 
     move-object p2, v1
@@ -94,16 +94,16 @@
     :cond_10
     iput-object p2, v0, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;->subtitle:Ljava/lang/String;
 
-    .line 323
+    .line 328
     iput-object p3, v0, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 324
+    .line 329
     iput-object p4, v0, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;->intent:Landroid/content/Intent;
 
-    .line 325
+    .line 330
     invoke-virtual {p0, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 326
+    .line 331
     return-void
 .end method
 
@@ -386,17 +386,17 @@
 .method private static card(Landroid/content/Context;Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;)Landroid/view/View;
     .registers 13
 
-    .line 329
+    .line 334
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 330
+    .line 335
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 331
+    .line 336
     const/high16 v2, 0x43020000    # 130.0f
 
     invoke-static {p0, v2}, Lde/telekom/epub/ui/activities/AppsCardView;->dp(Landroid/content/Context;F)I
@@ -405,7 +405,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    .line 332
+    .line 337
     const-string v2, "app_card_bg"
 
     const-string v3, "drawable"
@@ -414,12 +414,12 @@
 
     move-result v2
 
-    .line 333
+    .line 338
     if-eqz v2, :cond_1f
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
 
-    .line 334
+    .line 339
     :cond_1f
     const/high16 v2, 0x41400000    # 12.0f
 
@@ -433,7 +433,7 @@
 
     move-result v6
 
-    .line 335
+    .line 340
     const/high16 v7, 0x41600000    # 14.0f
 
     invoke-static {p0, v7}, Lde/telekom/epub/ui/activities/AppsCardView;->dp(Landroid/content/Context;F)I
@@ -444,50 +444,50 @@
 
     move-result v5
 
-    .line 334
+    .line 339
     invoke-virtual {v0, v4, v6, v8, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 336
+    .line 341
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 337
+    .line 342
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 
-    .line 338
+    .line 343
     new-instance v4, Lde/telekom/epub/ui/activities/AppsCardView$4;
 
     invoke-direct {v4, p1}, Lde/telekom/epub/ui/activities/AppsCardView$4;-><init>(Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;)V
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 347
+    .line 352
     new-instance v4, Landroid/widget/ImageView;
 
     invoke-direct {v4, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 348
+    .line 353
     iget-object v5, p1, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;->icon:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 349
+    .line 354
     sget-object v5, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 350
+    .line 355
     const-string v5, "app_icon_tile_bg"
 
     invoke-static {p0, v5, v3}, Lde/telekom/epub/ui/activities/AppsCardView;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v3
 
-    .line 351
+    .line 356
     if-eqz v3, :cond_60
 
     invoke-virtual {v4, v3}, Landroid/widget/ImageView;->setBackgroundResource(I)V
 
-    .line 352
+    .line 357
     :cond_60
     const/high16 v3, 0x41000000    # 8.0f
 
@@ -495,10 +495,10 @@
 
     move-result v3
 
-    .line 353
+    .line 358
     invoke-virtual {v4, v3, v3, v3, v3}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    .line 354
+    .line 359
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x42400000    # 48.0f
@@ -515,34 +515,34 @@
 
     invoke-virtual {v0, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 356
+    .line 361
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 357
+    .line 362
     iget-object v4, p1, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;->label:Ljava/lang/CharSequence;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 358
+    .line 363
     const/high16 v4, 0x41980000    # 19.0f
 
     const/4 v5, 0x2
 
     invoke-virtual {v3, v5, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 359
+    .line 364
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 360
+    .line 365
     const/high16 v4, -0x1000000
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 361
+    .line 366
     invoke-virtual {v3}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v6
@@ -551,15 +551,15 @@
 
     invoke-virtual {v6, v8}, Landroid/text/TextPaint;->setAntiAlias(Z)V
 
-    .line 362
+    .line 367
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 363
+    .line 368
     sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 364
+    .line 369
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v9, -0x1
@@ -568,53 +568,53 @@
 
     invoke-direct {v6, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 367
+    .line 372
     invoke-static {p0, v2}, Lde/telekom/epub/ui/activities/AppsCardView;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
     iput v2, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 368
+    .line 373
     invoke-virtual {v0, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 370
+    .line 375
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 371
+    .line 376
     iget-object p1, p1, Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;->subtitle:Ljava/lang/String;
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 372
+    .line 377
     invoke-virtual {v2, v5, v7}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 373
+    .line 378
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 374
+    .line 379
     invoke-virtual {v2}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object p1
 
     invoke-virtual {p1, v8}, Landroid/text/TextPaint;->setAntiAlias(Z)V
 
-    .line 375
+    .line 380
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 376
+    .line 381
     sget-object p1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 377
+    .line 382
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p1, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 380
+    .line 385
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/AppsCardView;->dp(Landroid/content/Context;F)I
@@ -623,10 +623,10 @@
 
     iput p0, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 381
+    .line 386
     invoke-virtual {v0, v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 382
+    .line 387
     return-object v0
 .end method
 
@@ -810,268 +810,295 @@
     invoke-static {p1, v3, v4, v2, v1}, Lde/telekom/epub/ui/activities/AppsCardView;->addEntry(Ljava/util/ArrayList;Ljava/lang/CharSequence;Ljava/lang/String;Landroid/graphics/drawable/Drawable;Landroid/content/Intent;)V
 
     .line 275
+    new-instance v1, Landroid/content/Intent;
+
+    invoke-direct {v1}, Landroid/content/Intent;-><init>()V
+
+    .line 276
+    const-string v2, "de.telekom.epub.ui.zlib.ZlibActivity"
+
+    invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 277
+    nop
+
+    .line 278
+    const-string v2, "ic_app_zlib"
+
+    invoke-static {p0, v2}, Lde/telekom/epub/ui/activities/AppsCardView;->loadDrawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    .line 277
+    const-string v3, "Z-Library"
+
+    const-string v4, "Book Downloads"
+
+    invoke-static {p1, v3, v4, v2, v1}, Lde/telekom/epub/ui/activities/AppsCardView;->addEntry(Ljava/util/ArrayList;Ljava/lang/CharSequence;Ljava/lang/String;Landroid/graphics/drawable/Drawable;Landroid/content/Intent;)V
+
+    .line 280
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v1
 
-    .line 276
+    .line 281
     new-instance v2, Landroid/content/Intent;
 
     const-string v3, "android.intent.action.MAIN"
 
     invoke-direct {v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 277
+    .line 282
     const-string v4, "android.intent.category.LAUNCHER"
 
     invoke-virtual {v2, v4}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 278
+    .line 283
     nop
 
-    .line 280
+    .line 285
     const/4 v5, 0x0
 
     const/4 v6, 0x0
 
-    :try_start_a7
+    :try_start_bf
     invoke-virtual {v1, v2, v5}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
 
     move-result-object v2
-    :try_end_ab
-    .catchall {:try_start_a7 .. :try_end_ab} :catchall_ac
+    :try_end_c3
+    .catchall {:try_start_bf .. :try_end_c3} :catchall_c4
 
-    .line 281
-    goto :goto_ae
+    .line 286
+    goto :goto_c6
 
-    :catchall_ac
+    :catchall_c4
     move-exception v2
 
     move-object v2, v6
 
-    .line 282
-    :goto_ae
-    if-nez v2, :cond_b1
+    .line 287
+    :goto_c6
+    if-nez v2, :cond_c9
 
     return-void
 
-    .line 284
-    :cond_b1
+    .line 289
+    :cond_c9
     nop
 
-    :goto_b2
+    :goto_ca
     invoke-interface {v2}, Ljava/util/List;->size()I
 
     move-result v7
 
-    if-ge v5, v7, :cond_150
+    if-ge v5, v7, :cond_168
 
-    .line 285
+    .line 290
     invoke-interface {v2, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v7
 
     check-cast v7, Landroid/content/pm/ResolveInfo;
 
-    .line 286
-    if-nez v7, :cond_c2
+    .line 291
+    if-nez v7, :cond_da
 
     move-object v8, v6
 
-    goto :goto_c4
+    goto :goto_dc
 
-    :cond_c2
+    :cond_da
     iget-object v8, v7, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    .line 287
-    :goto_c4
-    if-eqz v8, :cond_14c
+    .line 292
+    :goto_dc
+    if-eqz v8, :cond_164
 
     iget-object v9, v8, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
-    if-nez v9, :cond_cc
+    if-nez v9, :cond_e4
 
-    goto/16 :goto_14c
+    goto/16 :goto_164
 
-    .line 288
-    :cond_cc
+    .line 293
+    :cond_e4
     iget-object v9, v8, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
-    .line 289
+    .line 294
     invoke-virtual {v9, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-nez v10, :cond_14c
+    if-nez v10, :cond_164
 
-    .line 290
+    .line 295
     const-string v10, "de.telekom.epub"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-nez v10, :cond_14c
+    if-nez v10, :cond_164
 
-    .line 291
+    .line 296
     const-string v10, "tolino.crashreporter"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-nez v10, :cond_14c
+    if-nez v10, :cond_164
 
-    .line 292
+    .line 297
     const-string v10, "com.ntx.msg"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-nez v10, :cond_14c
+    if-nez v10, :cond_164
 
-    .line 293
+    .line 298
     const-string v10, "ntx.PowerEnhance"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-nez v10, :cond_14c
+    if-nez v10, :cond_164
 
-    .line 294
+    .line 299
     const-string v10, "git.shin.rakuyomi_bridge.headless"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_fd
+    if-eqz v10, :cond_115
 
-    .line 295
-    goto :goto_14c
+    .line 300
+    goto :goto_164
 
-    .line 297
-    :cond_fd
+    .line 302
+    :cond_115
     invoke-virtual {v7, v1}, Landroid/content/pm/ResolveInfo;->loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
-    .line 298
+    .line 303
     invoke-virtual {v7, v1}, Landroid/content/pm/ResolveInfo;->loadIcon(Landroid/content/pm/PackageManager;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v7
 
-    .line 299
+    .line 304
     nop
 
-    .line 300
+    .line 305
     sget-object v11, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {v9, v11}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v11
 
-    .line 301
+    .line 306
     const-string v12, "com.android.settings"
 
     invoke-virtual {v9, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v12
 
-    if-eqz v12, :cond_121
+    if-eqz v12, :cond_139
 
-    .line 302
+    .line 307
     const-string v11, "ic_app_settings"
 
     invoke-static {p0, v11}, Lde/telekom/epub/ui/activities/AppsCardView;->loadDrawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v11
 
-    .line 303
-    if-eqz v11, :cond_11d
+    .line 308
+    if-eqz v11, :cond_135
 
     move-object v7, v11
 
-    .line 304
-    :cond_11d
+    .line 309
+    :cond_135
     nop
 
-    .line 305
+    .line 310
     const-string v11, "System & Wi-Fi"
 
-    goto :goto_137
+    goto :goto_14f
 
-    :cond_121
+    :cond_139
     const-string v12, "koreader"
 
     invoke-virtual {v11, v12}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v11
 
-    if-eqz v11, :cond_135
+    if-eqz v11, :cond_14d
 
-    .line 306
+    .line 311
     const-string v11, "ic_app_koreader"
 
     invoke-static {p0, v11}, Lde/telekom/epub/ui/activities/AppsCardView;->loadDrawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v11
 
-    .line 307
-    if-eqz v11, :cond_132
+    .line 312
+    if-eqz v11, :cond_14a
 
     move-object v7, v11
 
-    .line 308
-    :cond_132
+    .line 313
+    :cond_14a
     const-string v11, "E-Book Reader"
 
-    goto :goto_137
-
-    .line 305
-    :cond_135
-    const-string v11, "Installed App"
+    goto :goto_14f
 
     .line 310
-    :goto_137
+    :cond_14d
+    const-string v11, "Installed App"
+
+    .line 315
+    :goto_14f
     new-instance v12, Landroid/content/Intent;
 
     invoke-direct {v12, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 311
+    .line 316
     invoke-virtual {v12, v4}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 312
+    .line 317
     iget-object v8, v8, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
 
     invoke-virtual {v12, v9, v8}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 313
+    .line 318
     const/high16 v8, 0x10200000
 
     invoke-virtual {v12, v8}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 314
+    .line 319
     invoke-static {p1, v10, v11, v7, v12}, Lde/telekom/epub/ui/activities/AppsCardView;->addEntry(Ljava/util/ArrayList;Ljava/lang/CharSequence;Ljava/lang/String;Landroid/graphics/drawable/Drawable;Landroid/content/Intent;)V
 
-    .line 284
-    :cond_14c
-    :goto_14c
+    .line 289
+    :cond_164
+    :goto_164
     add-int/lit8 v5, v5, 0x1
 
-    goto/16 :goto_b2
+    goto/16 :goto_ca
 
-    .line 316
-    :cond_150
+    .line 321
+    :cond_168
     return-void
 .end method
 
 .method private static dp(Landroid/content/Context;F)I
     .registers 2
 
-    .line 404
+    .line 409
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -1094,21 +1121,21 @@
 .method private static loadDrawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
     .registers 3
 
-    .line 386
+    .line 391
     const-string v0, "drawable"
 
     invoke-static {p0, p1, v0}, Lde/telekom/epub/ui/activities/AppsCardView;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 
-    .line 387
+    .line 392
     const/4 v0, 0x0
 
     if-nez p1, :cond_a
 
     return-object v0
 
-    .line 389
+    .line 394
     :cond_a
     :try_start_a
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -1123,18 +1150,18 @@
 
     return-object p0
 
-    .line 390
+    .line 395
     :catchall_13
     move-exception p0
 
-    .line 391
+    .line 396
     return-object v0
 .end method
 
 .method private static res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
     .registers 4
 
-    .line 397
+    .line 402
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1152,11 +1179,11 @@
 
     return p0
 
-    .line 398
+    .line 403
     :catchall_d
     move-exception p0
 
-    .line 399
+    .line 404
     const/4 p0, 0x0
 
     return p0

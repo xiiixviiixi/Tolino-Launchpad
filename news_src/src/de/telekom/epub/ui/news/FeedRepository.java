@@ -19,8 +19,10 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -34,7 +36,6 @@ public final class FeedRepository {
     public static final String CATEGORY_ALL = "ALL";
     public static final String CATEGORY_TODAY = "Today in History";
     private static final String KEY_FEEDS = "custom_feeds";
-    private static final String KEY_BOOKMARKS = "bookmarks";
     private static final String KEY_FONT = "reader_font";
 
     private static final String[] DEFAULT_CATEGORY = {
@@ -56,6 +57,7 @@ public final class FeedRepository {
     };
 
     private static final ExecutorService EXEC = Executors.newSingleThreadExecutor();
+    private static final ExecutorService FETCH = Executors.newFixedThreadPool(3);
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private FeedRepository() {}
@@ -107,8 +109,9 @@ public final class FeedRepository {
     public static ArrayList<String> categories(Context context) {
         LinkedHashSet<String> set = new LinkedHashSet<String>();
         for (String c : DEFAULT_CATEGORY) set.add(c);
-        for (Feed f : customFeeds(context)) {
-            String cat = canonicalCategory(context, f.category);
+        ArrayList<Feed> custom = customFeeds(context);
+        for (Feed f : custom) {
+            String cat = canonicalCategory(f.category, custom);
             if (cat.length() > 0) set.add(cat);
         }
         return new ArrayList<String>(set);
@@ -127,14 +130,20 @@ public final class FeedRepository {
 
     /** Maps a typed category to an existing category when it matches, ignoring case. */
     public static String canonicalCategory(Context context, String input) {
+        return canonicalCategory(input, customFeeds(context));
+    }
+
+    private static String canonicalCategory(String input, List<Feed> custom) {
         String cat = normalizeCategory(input);
         if (cat.length() == 0) return "";
         if (CATEGORY_TODAY.equals(cat)) return CATEGORY_TODAY;
         for (String c : DEFAULT_CATEGORY) {
             if (c.equalsIgnoreCase(cat)) return c;
         }
-        for (Feed f : customFeeds(context)) {
-            if (normalizeCategory(f.category).equalsIgnoreCase(cat)) return f.category;
+        if (custom != null) {
+            for (Feed f : custom) {
+                if (normalizeCategory(f.category).equalsIgnoreCase(cat)) return f.category;
+            }
         }
         return cat;
     }
@@ -179,48 +188,6 @@ public final class FeedRepository {
         prefs(context).edit().remove(KEY_FEEDS).apply();
     }
 
-    public static boolean isBookmarked(Context context, String link) {
-        if (link == null || link.length() == 0) return false;
-        try {
-            String json = prefs(context).getString(KEY_BOOKMARKS, null);
-            if (json == null || json.length() == 0) return false;
-            JSONArray arr = new JSONArray(json);
-            for (int i = 0; i < arr.length(); i++) {
-                if (link.equals(arr.optString(i, ""))) return true;
-            }
-        } catch (Throwable ignored) {}
-        return false;
-    }
-
-    public static boolean toggleBookmark(Context context, String link) {
-        if (link == null || link.length() == 0) return false;
-        ArrayList<String> list = new ArrayList<String>();
-        try {
-            String json = prefs(context).getString(KEY_BOOKMARKS, null);
-            if (json != null && json.length() > 0) {
-                JSONArray arr = new JSONArray(json);
-                for (int i = 0; i < arr.length(); i++) {
-                    String s = arr.optString(i, "");
-                    if (s.length() > 0) list.add(s);
-                }
-            }
-        } catch (Throwable ignored) {}
-        boolean now;
-        if (list.contains(link)) {
-            list.remove(link);
-            now = false;
-        } else {
-            list.add(link);
-            now = true;
-        }
-        try {
-            JSONArray arr = new JSONArray();
-            for (String s : list) arr.put(s);
-            prefs(context).edit().putString(KEY_BOOKMARKS, arr.toString()).apply();
-        } catch (Throwable ignored) {}
-        return now;
-    }
-
     public static int fontIndex(Context context) {
         return prefs(context).getInt(KEY_FONT, 1);
     }
@@ -242,26 +209,70 @@ public final class FeedRepository {
                 int fromCacheCount = 0;
                 boolean online = isOnline(app);
                 List<Feed> feeds = allFeeds(app);
+                String wanted = normalizeCategory(category);
+                ArrayList<Feed> selected = new ArrayList<Feed>();
                 for (Feed f : feeds) {
                     String feedCat = normalizeCategory(f.category);
                     if (CATEGORY_ALL.equals(category)) {
                         // Today in History has its own timeline page and is not part of ALL.
                         if (CATEGORY_TODAY.equals(feedCat)) continue;
-                    } else if (!feedCat.equalsIgnoreCase(normalizeCategory(category))) {
+                    } else if (!feedCat.equalsIgnoreCase(wanted)) {
                         continue;
                     }
-                    boolean[] usedCache = new boolean[]{false};
-                    try {
-                        ArrayList<NewsItem> part = loadFeed(app, f, online, usedCache);
-                        if (part != null && part.size() > 0) {
-                            items.addAll(part);
-                            if (usedCache[0]) fromCacheCount++;
-                        } else {
+                    selected.add(f);
+                }
+                if (selected.size() <= 1) {
+                    for (Feed f : selected) {
+                        boolean[] usedCache = new boolean[]{false};
+                        try {
+                            ArrayList<NewsItem> part = loadFeed(app, f, online, usedCache);
+                            if (part != null && part.size() > 0) {
+                                items.addAll(part);
+                                if (usedCache[0]) fromCacheCount++;
+                            } else {
+                                failed++;
+                            }
+                        } catch (Throwable t) {
+                            failed++;
+                            Log.w(TAG, "feed failed " + f.url + ": " + t);
+                        }
+                    }
+                } else {
+                    // Fetch feeds in parallel (bounded pool); results keep the feed order.
+                    final boolean onlineNow = online;
+                    final boolean[] usedCaches = new boolean[selected.size()];
+                    ArrayList<Future<ArrayList<NewsItem>>> tasks =
+                            new ArrayList<Future<ArrayList<NewsItem>>>(selected.size());
+                    for (int i = 0; i < selected.size(); i++) {
+                        final Feed f = selected.get(i);
+                        final int idx = i;
+                        tasks.add(FETCH.submit(new Callable<ArrayList<NewsItem>>() {
+                            @Override
+                            public ArrayList<NewsItem> call() {
+                                boolean[] used = new boolean[]{false};
+                                try {
+                                    ArrayList<NewsItem> part = loadFeed(app, f, onlineNow, used);
+                                    usedCaches[idx] = used[0];
+                                    return part;
+                                } catch (Throwable t) {
+                                    Log.w(TAG, "feed failed " + f.url + ": " + t);
+                                    return null;
+                                }
+                            }
+                        }));
+                    }
+                    for (int i = 0; i < tasks.size(); i++) {
+                        try {
+                            ArrayList<NewsItem> part = tasks.get(i).get();
+                            if (part != null && part.size() > 0) {
+                                items.addAll(part);
+                                if (usedCaches[i]) fromCacheCount++;
+                            } else {
+                                failed++;
+                            }
+                        } catch (Throwable t) {
                             failed++;
                         }
-                    } catch (Throwable t) {
-                        failed++;
-                        Log.w(TAG, "feed failed " + f.url + ": " + t);
                     }
                 }
                 Collections.sort(items, new Comparator<NewsItem>() {

@@ -3,12 +3,12 @@
 .source "MangaActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaActivity;->bindCard(Landroid/view/View;Lde/telekom/epub/ui/manga/MangaStore$Series;)V
+    value = Lde/telekom/epub/ui/manga/MangaActivity;->onCreate(Landroid/os/Bundle;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,34 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lde/telekom/epub/ui/manga/MangaActivity;
 
-.field final synthetic val$cover:Landroid/widget/ImageView;
-
-.field final synthetic val$ctx:Landroid/content/Context;
-
-.field final synthetic val$ph:Landroid/widget/TextView;
-
-.field final synthetic val$s:Lde/telekom/epub/ui/manga/MangaStore$Series;
-
 
 # direct methods
-.method constructor <init>(Lde/telekom/epub/ui/manga/MangaActivity;Landroid/content/Context;Lde/telekom/epub/ui/manga/MangaStore$Series;Landroid/widget/ImageView;Landroid/widget/TextView;)V
-    .registers 6
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lde/telekom/epub/ui/manga/MangaActivity;)V
+    .registers 2
 
-    .line 404
+    .line 222
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
-
-    iput-object p2, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$ctx:Landroid/content/Context;
-
-    iput-object p3, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$s:Lde/telekom/epub/ui/manga/MangaStore$Series;
-
-    iput-object p4, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$cover:Landroid/widget/ImageView;
-
-    iput-object p5, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$ph:Landroid/widget/TextView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -56,55 +35,17 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public onClick(Landroid/view/View;)V
+    .registers 3
 
-    .line 407
-    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$ctx:Landroid/content/Context;
+    .line 225
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
 
-    iget-object v1, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$s:Lde/telekom/epub/ui/manga/MangaStore$Series;
+    const/4 v0, 0x1
 
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/manga/MangaStore;->ensureCover(Landroid/content/Context;Lde/telekom/epub/ui/manga/MangaStore$Series;)Z
+    # invokes: Lde/telekom/epub/ui/manga/MangaActivity;->turn(I)V
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/MangaActivity;->access$200(Lde/telekom/epub/ui/manga/MangaActivity;I)V
 
-    move-result v0
-
-    if-eqz v0, :cond_13
-
-    .line 408
-    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$ctx:Landroid/content/Context;
-
-    iget-object v1, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->val$s:Lde/telekom/epub/ui/manga/MangaStore$Series;
-
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/manga/MangaStore;->decodeCover(Landroid/content/Context;Lde/telekom/epub/ui/manga/MangaStore$Series;)Landroid/graphics/Bitmap;
-
-    move-result-object v0
-
-    goto :goto_14
-
-    :cond_13
-    const/4 v0, 0x0
-
-    .line 409
-    :goto_14
-    if-nez v0, :cond_17
-
-    return-void
-
-    .line 410
-    :cond_17
-    iget-object v1, p0, Lde/telekom/epub/ui/manga/MangaActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
-
-    # getter for: Lde/telekom/epub/ui/manga/MangaActivity;->handler:Landroid/os/Handler;
-    invoke-static {v1}, Lde/telekom/epub/ui/manga/MangaActivity;->access$1100(Lde/telekom/epub/ui/manga/MangaActivity;)Landroid/os/Handler;
-
-    move-result-object v1
-
-    new-instance v2, Lde/telekom/epub/ui/manga/MangaActivity$9$1;
-
-    invoke-direct {v2, p0, v0}, Lde/telekom/epub/ui/manga/MangaActivity$9$1;-><init>(Lde/telekom/epub/ui/manga/MangaActivity$9;Landroid/graphics/Bitmap;)V
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 422
+    .line 226
     return-void
 .end method

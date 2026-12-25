@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2101
+    .line 2135
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$30;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$30;->val$stockListener:Landroid/view/View$OnClickListener;
@@ -47,29 +47,29 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 2103
+    .line 2137
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$30;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->clearUserFontPref()V
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
-    .line 2104
+    .line 2138
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$30;->val$stockListener:Landroid/view/View$OnClickListener;
 
     if-eqz v0, :cond_c
 
     invoke-interface {v0, p1}, Landroid/view/View$OnClickListener;->onClick(Landroid/view/View;)V
 
-    .line 2105
+    .line 2139
     :cond_c
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$30;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->findFontDialog()Landroid/app/Dialog;
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/app/Dialog;
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/app/Dialog;
 
     move-result-object p1
 
-    .line 2106
+    .line 2140
     if-eqz p1, :cond_1f
 
     invoke-virtual {p1}, Landroid/app/Dialog;->isShowing()Z
@@ -78,7 +78,7 @@
 
     if-eqz v0, :cond_1f
 
-    .line 2107
+    .line 2141
     :try_start_1a
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
     :try_end_1d
@@ -89,7 +89,7 @@
     :catchall_1e
     move-exception p1
 
-    .line 2109
+    .line 2143
     :cond_1f
     :goto_1f
     return-void

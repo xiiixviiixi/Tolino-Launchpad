@@ -199,6 +199,11 @@ public final class MangaReaderView extends View {
         return value;
     }
 
+    /** True when the view is scrolled to the end of the current content. */
+    boolean isAtBottom() {
+        return offsetY >= maxScroll();
+    }
+
     /** Moves the content up by dy pixels (positive dy scrolls down). Returns true when it moved. */
     boolean scrollBy(int dy) {
         int max = maxScroll();

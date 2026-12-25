@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 338
+    .line 343
     iput-object p1, p0, Lde/telekom/epub/ui/activities/AppsCardView$4;->val$entry:Lde/telekom/epub/ui/activities/AppsCardView$AppEntry;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 342
+    .line 347
     :try_start_0
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -59,13 +59,13 @@
 
     goto :goto_d
 
-    .line 343
+    .line 348
     :catchall_c
     move-exception p1
 
     :goto_d
     nop
 
-    .line 344
+    .line 349
     return-void
 .end method

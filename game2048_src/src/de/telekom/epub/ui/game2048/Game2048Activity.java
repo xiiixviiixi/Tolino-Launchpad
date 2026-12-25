@@ -37,6 +37,7 @@ public final class Game2048Activity extends Activity {
     private boolean beatBest = false;
     private int moveCount = 0;
     private int[] prevBoard = new int[Game2048Engine.CELLS];
+    private int[] moveBefore = new int[Game2048Engine.CELLS];
     private int prevScore = 0;
     private boolean hasPrev = false;
     private boolean gameOver = false;
@@ -223,11 +224,12 @@ public final class Game2048Activity extends Activity {
 
     private void handleSwipe(int dir) {
         if (isOverlayVisible(winOverlay) || isOverlayVisible(overOverlay)) return;
-        int[] before = engine.board.clone();
         int beforeScore = engine.score;
-        if (!engine.move(dir)) return;
+        if (!engine.move(dir, moveBefore)) return;
 
-        prevBoard = before;
+        int[] oldPrev = prevBoard;
+        prevBoard = moveBefore;
+        moveBefore = oldPrev;
         prevScore = beforeScore;
         hasPrev = true;
         moveCount++;
@@ -273,8 +275,10 @@ public final class Game2048Activity extends Activity {
 
     private void undoMove() {
         if (!hasPrev) return;
-        engine.restore(prevBoard, prevScore);
-        prevBoard = new int[Game2048Engine.CELLS];
+        engine.load(prevBoard, prevScore);
+        int[] oldPrev = prevBoard;
+        prevBoard = moveBefore;
+        moveBefore = oldPrev;
         prevScore = 0;
         hasPrev = false;
         gameOver = false;

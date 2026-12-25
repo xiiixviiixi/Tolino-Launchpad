@@ -24,6 +24,9 @@ import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,10 +40,10 @@ import java.util.concurrent.Executors;
  * In-launcher manga reader. Full-screen page view that fits pages to the
  * screen width (times the zoom) and scrolls tall pages without animation.
  * Tap zones: top 10% scrolls up, bottom 10% scrolls down; in the middle 80%
- * the left 10% turns to the previous page, the right 10% turns to the next
- * page and the center toggles the top bar. Swipe up or down also scrolls.
- * Pulling down from the top band shows the header on every page and never
- * scrolls the page. The header has back, clock, Wi-Fi, battery, illumination
+ * the left 10% turns to the previous page and the right 10% turns to the next
+ * page. Swipe up or down also scrolls. Pulling down from the top 10% band
+ * shows the header on every page and never scrolls the page. A simple tap
+ * never opens the header, like the book reader. The header has back, clock, Wi-Fi, battery, illumination
  * and controls. The illumination button opens a panel copied from the book
  * reader light settings: illumination toggle, brightness, dark mode and
  * contrast. The controls button opens a dropdown panel under the header:
@@ -62,6 +65,7 @@ public final class MangaReaderActivity extends Activity {
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final ExecutorService downloadWorker = Executors.newSingleThreadExecutor();
     private final LruCache<Integer, Bitmap> cache = new LruCache<Integer, Bitmap>(2);
 
     private final HashMap<Integer, Bitmap> stripPages = new HashMap<Integer, Bitmap>();
@@ -78,6 +82,8 @@ public final class MangaReaderActivity extends Activity {
     private ImageView batteryIcon;
     private BroadcastReceiver statusReceiver;
     private TextView statusView;
+    private TextView pagePill;
+    private TextView nextDownloadButton;
     private View controlsPanel;
     private View controlsButton;
     private View illuminationPanel;
@@ -120,12 +126,31 @@ public final class MangaReaderActivity extends Activity {
 
     private boolean swipeScroll = true;
     private int scrollPercent = 80;
-    private boolean continuous = false;
+    private boolean continuous = true;
+    private File nextLocalFile;
+    private MangaNextChapter.OnlineNext nextOnline;
+    private boolean onlineNextLoading = false;
+    private boolean onlineNextChecked = false;
+    private boolean onlineNextFailed = false;
+    private boolean pendingDownloadAfterResolve = false;
+    private int onlineNextGen = 0;
+    private boolean chapterSwitching = false;
+    private boolean downloadingNext = false;
+    private int downloadGen = 0;
+    private volatile String activeNextJobId = null;
+    private volatile boolean bridgeStartedByReader = false;
+    private int nextDownloadPct = -1;
+    private String nextDownloadError = null;
+    private boolean nextDownloadVisible = false;
+    private boolean nextDownloadEnabled = true;
+    private String nextDownloadLabel = "";
+    private int openGen = 0;
     private int zoomPercent = 100;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AniListStore.init(getApplicationContext());
         int layout = MangaUi.res(this, "activity_manga_reader", "layout");
         if (layout == 0) {
             Log.e(TAG, "activity_manga_reader layout missing");
@@ -141,6 +166,7 @@ public final class MangaReaderActivity extends Activity {
         wifiIcon = (ImageView) findViewById(MangaUi.id(this, "manga_reader_wifi"));
         batteryIcon = (ImageView) findViewById(MangaUi.id(this, "manga_reader_battery"));
         statusView = (TextView) findViewById(MangaUi.id(this, "manga_reader_status"));
+        pagePill = (TextView) findViewById(MangaUi.id(this, "manga_reader_page_pill"));
         controlsPanel = findViewById(MangaUi.id(this, "manga_reader_controls_panel"));
         controlsButton = findViewById(MangaUi.id(this, "manga_reader_controls"));
         illuminationPanel = findViewById(MangaUi.id(this, "manga_reader_illumination_panel"));
@@ -160,6 +186,15 @@ public final class MangaReaderActivity extends Activity {
         zoomBar = (SeekBar) findViewById(MangaUi.id(this, "manga_reader_zoom_seekbar"));
         scrollValue = (TextView) findViewById(MangaUi.id(this, "manga_reader_scroll_value"));
         zoomValue = (TextView) findViewById(MangaUi.id(this, "manga_reader_zoom_value"));
+        nextDownloadButton = (TextView) findViewById(MangaUi.id(this, "manga_reader_next_download"));
+        if (nextDownloadButton != null) {
+            nextDownloadButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    onDownloadNextClick();
+                }
+            });
+        }
 
         loadPrefs();
         bindControls();
@@ -224,6 +259,7 @@ public final class MangaReaderActivity extends Activity {
             statusReceiver = null;
         }
         if (file != null && total > 0) MangaStore.savePage(this, file, current + 1);
+        MangaSleepCover.onMangaRead(getApplicationContext());
     }
 
     private void registerStatus() {
@@ -306,7 +342,7 @@ public final class MangaReaderActivity extends Activity {
         SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
         swipeScroll = p.getBoolean(KEY_SWIPE, true);
         scrollPercent = clampInt(p.getInt(KEY_SCROLL_PERCENT, 80), 10, 100);
-        continuous = p.getBoolean(KEY_CONTINUOUS, false);
+        continuous = p.getBoolean(KEY_CONTINUOUS, true);
         zoomPercent = clampInt(p.getInt(KEY_ZOOM, 100), 50, 100);
         darkMode = p.getBoolean(KEY_DARK_MODE, false);
         contrastIndex = clampInt(p.getInt(KEY_CONTRAST, 15), 0, 56);
@@ -800,6 +836,7 @@ public final class MangaReaderActivity extends Activity {
             setCurrentPage(top, false);
         }
         syncContinuous(top, bottom);
+        updateNextDownloadButton();
     }
 
     private void syncContinuous(int top, int bottom) {
@@ -925,6 +962,7 @@ public final class MangaReaderActivity extends Activity {
                         total = pages;
                         cache.put(Integer.valueOf(page0), bmp);
                         display(page0, bmp, true);
+                        resetNextChapterState();
                         prefetch(page0 + 1);
                     }
                 });
@@ -1011,8 +1049,6 @@ public final class MangaReaderActivity extends Activity {
                 if (!continuous) turn(-1);
             } else if (fx > 1f - TURN_BAND) {
                 if (!continuous) turn(1);
-            } else {
-                setBarVisible(true);
             }
         }
     }
@@ -1034,6 +1070,11 @@ public final class MangaReaderActivity extends Activity {
         if (pageView == null) return;
         boolean moved = pageView.scrollBy(dy);
         Log.i(TAG, "reader scroll " + (dy < 0 ? "up" : "down") + " moved=" + moved);
+        if (continuous && dy > 0 && isAtChapterEnd()) {
+            handleChapterEnd();
+            return;
+        }
+        updateNextDownloadButton();
     }
 
     private void setBarVisible(boolean visible) {
@@ -1045,9 +1086,13 @@ public final class MangaReaderActivity extends Activity {
     }
 
     private void turn(int delta) {
-        if (total <= 0 || continuous) return;
+        if (total <= 0 || continuous || chapterSwitching) return;
         int target = current + delta;
-        if (target < 0 || target >= total) return;
+        if (target >= total) {
+            if (delta > 0) handleChapterEnd();
+            return;
+        }
+        if (target < 0) return;
         Bitmap cached = cache.get(Integer.valueOf(target));
         if (cached != null && !cached.isRecycled()) {
             display(target, cached, false);
@@ -1058,12 +1103,14 @@ public final class MangaReaderActivity extends Activity {
     }
 
     private void loadPage(final int page0) {
-        if (archive == null) return;
+        final MangaPages.Archive a = archive;
+        if (a == null) return;
         final int request = ++gen;
         worker.execute(new Runnable() {
             @Override
             public void run() {
-                final Bitmap bmp = MangaPages.loadPage(archive, page0, targetW);
+                if (destroyed || request != gen) return;
+                final Bitmap bmp = MangaPages.loadPage(a, page0, targetW);
                 main.post(new Runnable() {
                     @Override
                     public void run() {
@@ -1086,14 +1133,25 @@ public final class MangaReaderActivity extends Activity {
 
     private void prefetch(final int page0) {
         if (continuous) return;
-        if (archive == null || page0 < 0 || page0 >= total) return;
+        final MangaPages.Archive a = archive;
+        if (a == null || page0 < 0 || page0 >= total) return;
         if (cache.get(Integer.valueOf(page0)) != null) return;
-        if (prefetching == page0) return;
+        if (prefetching >= 0) return;
         prefetching = page0;
+        final int request = gen;
         worker.execute(new Runnable() {
             @Override
             public void run() {
-                final Bitmap bmp = MangaPages.loadPage(archive, page0, targetW);
+                if (destroyed || continuous || request != gen) {
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (prefetching == page0) prefetching = -1;
+                        }
+                    });
+                    return;
+                }
+                final Bitmap bmp = MangaPages.loadPage(a, page0, targetW);
                 main.post(new Runnable() {
                     @Override
                     public void run() {
@@ -1144,13 +1202,574 @@ public final class MangaReaderActivity extends Activity {
         syncContinuous(page0, page0);
     }
 
+    private void updatePagePill() {
+        if (pagePill == null) return;
+        if (total > 0) {
+            pagePill.setText((current + 1) + "/" + total);
+        } else {
+            pagePill.setText("1/1");
+        }
+    }
+
     private void setCurrentPage(int page0, boolean first) {
         current = page0;
+        updatePagePill();
         MangaStore.savePage(this, file, page0 + 1);
+        if (first) MangaSleepCover.onMangaRead(getApplicationContext());
         turns++;
         boolean refresh = first || (turns % REFRESH_EVERY_TURNS == 0);
         if (refresh) EinkRefresh.fullRefresh(rootView, true);
-        Log.i(TAG, "reader page=" + (page0 + 1) + "/" + total + " refresh=" + refresh);
+        Log.d(TAG, "reader page=" + (page0 + 1) + "/" + total + " refresh=" + refresh);
+        updateNextDownloadButton();
+    }
+
+    private void clearNextChapterState() {
+        onlineNextGen++;
+        nextLocalFile = null;
+        nextOnline = null;
+        onlineNextLoading = false;
+        onlineNextChecked = false;
+        onlineNextFailed = false;
+        pendingDownloadAfterResolve = false;
+        nextDownloadPct = -1;
+        nextDownloadError = null;
+        updateNextDownloadButton();
+    }
+
+    private void resetNextChapterState() {
+        onlineNextGen++;
+        nextLocalFile = MangaStore.nextChapterFile(file);
+        nextOnline = null;
+        onlineNextLoading = false;
+        onlineNextChecked = false;
+        onlineNextFailed = false;
+        pendingDownloadAfterResolve = false;
+        nextDownloadPct = -1;
+        nextDownloadError = null;
+        updateNextDownloadButton();
+        resolveOnlineNextIfPossible();
+    }
+
+    private boolean resolveOnlineNextIfPossible() {
+        if (destroyed || chapterSwitching || file == null || onlineNextLoading) return false;
+        final File currentFile = file;
+        if (MangaStore.readLibraryInfo(currentFile.getParentFile()) == null) {
+            onlineNextChecked = true;
+            onlineNextFailed = false;
+            updateNextDownloadButton();
+            return false;
+        }
+        if (!MangaOnline.isNetworkConnected(this)) {
+            onlineNextChecked = true;
+            onlineNextFailed = true;
+            updateNextDownloadButton();
+            return false;
+        }
+        final int gen = ++onlineNextGen;
+        onlineNextLoading = true;
+        onlineNextChecked = false;
+        onlineNextFailed = false;
+        updateNextDownloadButton();
+        downloadWorker.execute(new Runnable() {
+            @Override
+            public void run() {
+                MangaNextChapter.OnlineNext found = null;
+                boolean lookupOk = false;
+                try {
+                    if (ensureRakuBridge(20000L) && !destroyed && gen == onlineNextGen) {
+                        MangaNextChapter.Lookup lookup = MangaNextChapter.lookupOnlineNext(
+                                getApplicationContext(), currentFile);
+                        found = lookup.next;
+                        lookupOk = lookup.ok;
+                    }
+                } catch (Throwable t) {
+                    Log.w(TAG, "next online resolve failed: " + t);
+                }
+                final MangaNextChapter.OnlineNext result = found;
+                final boolean ok = lookupOk;
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (destroyed || gen != onlineNextGen || file == null
+                                || !file.getAbsolutePath().equals(currentFile.getAbsolutePath())) return;
+                        onlineNextLoading = false;
+                        onlineNextChecked = true;
+                        if (result != null) {
+                            File matching = MangaStore.findChapter(result.mangaTitle, result.chapterTitle);
+                            if (matching != null && matching.isFile()) {
+                                nextLocalFile = matching;
+                                nextOnline = null;
+                                onlineNextFailed = false;
+                            } else if (nextLocalFile != null && nextLocalFile.isFile()
+                                    && MangaNextChapter.matchesOnlineChapter(nextLocalFile, result)) {
+                                nextOnline = null;
+                                onlineNextFailed = false;
+                            } else {
+                                // Do not skip a missing episode to a later downloaded chapter.
+                                nextLocalFile = null;
+                                nextOnline = result;
+                                onlineNextFailed = false;
+                            }
+                        } else {
+                            nextOnline = null;
+                            onlineNextFailed = !ok;
+                        }
+                        if (result == null && !ok) Log.w(TAG, "next online lookup unavailable");
+                        updateNextDownloadButton();
+                        if (nextOnline != null && pendingDownloadAfterResolve) {
+                            pendingDownloadAfterResolve = false;
+                            startNextDownload();
+                        } else if (nextOnline == null) {
+                            pendingDownloadAfterResolve = false;
+                        }
+                    }
+                });
+            }
+        });
+        return true;
+    }
+
+    private boolean ensureRakuBridge(long timeoutMs) {
+        if (RakuClient.ping()) return true;
+        if (destroyed) return false;
+        final Context app = getApplicationContext();
+        if (!RakuBridge.isInstalled(app)) return false;
+        if (!bridgeStartedByReader) {
+            main.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (!destroyed) {
+                        RakuBridge.start(app);
+                        bridgeStartedByReader = true;
+                    }
+                }
+            });
+        }
+        long deadline = System.currentTimeMillis() + timeoutMs;
+        boolean alive = false;
+        while (!destroyed && !alive && System.currentTimeMillis() < deadline) {
+            try {
+                Thread.sleep(450L);
+            } catch (Throwable ignored) {
+            }
+            if (destroyed) return false;
+            alive = RakuClient.ping();
+        }
+        return alive || (!destroyed && RakuClient.ping());
+    }
+
+    private void handleChapterEnd() {
+        if (destroyed || chapterSwitching || downloadingNext) return;
+        if (nextLocalFile != null && nextLocalFile.isFile()) {
+            switchToChapter(nextLocalFile, true);
+            return;
+        }
+        if (nextLocalFile != null) {
+            nextLocalFile = null;
+            nextOnline = null;
+            onlineNextChecked = false;
+            onlineNextFailed = false;
+        }
+        if (!onlineNextChecked && !onlineNextLoading) {
+            resolveOnlineNextIfPossible();
+        }
+        updateNextDownloadButton();
+    }
+
+    private boolean isAtChapterEnd() {
+        if (total <= 0 || archive == null) return false;
+        if (continuous) {
+            if (pageView == null) return false;
+            return pageView.isAtBottom() && lastDesiredBottom >= total - 1;
+        }
+        return current >= total - 1;
+    }
+
+    private void updateNextDownloadButton() {
+        if (nextDownloadButton == null) return;
+        if (chapterSwitching) {
+            applyNextDownloadState(false, "DOWNLOAD NEXT EPISODE", true);
+            return;
+        }
+        boolean hasLocal = nextLocalFile != null && nextLocalFile.isFile();
+        boolean atEnd = isAtChapterEnd();
+        boolean show = false;
+        boolean enabled = true;
+        String label = "DOWNLOAD NEXT EPISODE";
+        if (downloadingNext) {
+            show = true;
+            enabled = false;
+            label = nextDownloadPct >= 0
+                    ? ("DOWNLOADING " + nextDownloadPct + "%")
+                    : "DOWNLOADING NEXT EPISODE...";
+        } else if (!hasLocal && atEnd) {
+            if (nextOnline != null) {
+                show = true;
+                enabled = true;
+                label = nextDownloadError != null
+                        ? "RETRY DOWNLOAD NEXT EPISODE" : "DOWNLOAD NEXT EPISODE";
+            } else if (onlineNextLoading) {
+                show = true;
+                enabled = false;
+                label = "CHECKING NEXT EPISODE...";
+            } else if (onlineNextFailed) {
+                show = true;
+                enabled = true;
+                label = nextDownloadError != null
+                        ? "RETRY DOWNLOAD NEXT EPISODE" : "DOWNLOAD NEXT EPISODE";
+            }
+        }
+        applyNextDownloadState(show, label, enabled);
+    }
+
+    private void applyNextDownloadState(boolean show, String label, boolean enabled) {
+        if (nextDownloadButton == null) return;
+        String safeLabel = label == null ? "" : label;
+        boolean changed = show != nextDownloadVisible
+                || (show && (enabled != nextDownloadEnabled || !safeLabel.equals(nextDownloadLabel)));
+        nextDownloadVisible = show;
+        nextDownloadEnabled = enabled;
+        nextDownloadLabel = safeLabel;
+        if (!changed) return;
+        if (show) {
+            nextDownloadButton.setText(safeLabel);
+            nextDownloadButton.setEnabled(enabled);
+            nextDownloadButton.setClickable(enabled);
+            nextDownloadButton.setTextColor(enabled ? 0xFFFFFFFF : 0xFFBBBBBB);
+            nextDownloadButton.setVisibility(View.VISIBLE);
+        } else {
+            nextDownloadButton.setVisibility(View.GONE);
+        }
+        if (rootView != null) EinkRefresh.fullRefresh(rootView, false);
+    }
+
+    private void onDownloadNextClick() {
+        if (destroyed || chapterSwitching || downloadingNext) return;
+        if (nextLocalFile != null && nextLocalFile.isFile()) {
+            switchToChapter(nextLocalFile, true);
+            return;
+        }
+        if (nextOnline == null) {
+            pendingDownloadAfterResolve = true;
+            nextDownloadError = null;
+            if (!resolveOnlineNextIfPossible()) {
+                if (!onlineNextLoading) {
+                    pendingDownloadAfterResolve = false;
+                    onlineNextFailed = true;
+                    nextDownloadError = "Next episode unavailable";
+                    updateNextDownloadButton();
+                }
+            }
+            return;
+        }
+        startNextDownload();
+    }
+
+    private void startNextDownload() {
+        if (destroyed || chapterSwitching || downloadingNext || nextOnline == null) return;
+        final MangaNextChapter.OnlineNext target = nextOnline;
+        downloadingNext = true;
+        nextDownloadPct = -1;
+        nextDownloadError = null;
+        final int gen = ++downloadGen;
+        updateNextDownloadButton();
+        final Context app = getApplicationContext();
+        downloadWorker.execute(new Runnable() {
+            @Override
+            public void run() {
+                runNextDownload(app, target, gen);
+            }
+        });
+    }
+
+    private void postNextDownloadPct(final int gen, final int pct) {
+        main.post(new Runnable() {
+            @Override
+            public void run() {
+                if (destroyed || gen != downloadGen || !downloadingNext) return;
+                if (pct == nextDownloadPct) return;
+                nextDownloadPct = pct;
+                updateNextDownloadButton();
+            }
+        });
+    }
+
+    private void runNextDownload(Context app, MangaNextChapter.OnlineNext target, int gen) {
+        String path = null;
+        String err = null;
+        String jobId = null;
+        try {
+            if (!ensureRakuBridge(30000L)) {
+                err = "Online engine unavailable";
+            } else {
+                String dir = RakuClient.downloadDir();
+                path = RakuClient.chapterPath(dir, target.sourceId, target.mangaId, target.chapterId);
+                if (path == null || !(new File(path).isFile())) {
+                    RakuClient.Resp r = RakuClient.createDownloadJob(
+                            target.sourceId, target.mangaId, target.chapterId);
+                    if (!r.ok()) {
+                        err = "Could not start download: " + r.message();
+                    } else {
+                        jobId = parseJobId(r.body);
+                        if (jobId == null || jobId.length() == 0) {
+                            err = "Could not start download";
+                        } else {
+                            activeNextJobId = jobId;
+                            long deadline = System.currentTimeMillis() + 240000L;
+                            int misses = 0;
+                            while (!destroyed && gen == downloadGen
+                                    && System.currentTimeMillis() < deadline) {
+                                RakuClient.Resp jr = RakuClient.job(jobId);
+                                if (!jr.ok()) {
+                                    String p = RakuClient.chapterPath(dir, target.sourceId,
+                                            target.mangaId, target.chapterId);
+                                    if (p != null) {
+                                        path = p;
+                                        err = null;
+                                        break;
+                                    }
+                                    misses++;
+                                    if (misses >= 3) {
+                                        err = jr.message();
+                                        break;
+                                    }
+                                    try {
+                                        Thread.sleep(400L);
+                                    } catch (Throwable ignored) {
+                                    }
+                                    continue;
+                                }
+                                misses = 0;
+                                JSONObject jo = jr.obj();
+                                if (jo == null) {
+                                    err = "Invalid download reply";
+                                    break;
+                                }
+                                String type = jo.optString("type", "");
+                                if ("COMPLETED".equals(type)) {
+                                    JSONArray data = jo.optJSONArray("data");
+                                    if (data != null && data.length() > 0 && !data.isNull(0)) {
+                                        path = data.optString(0, "");
+                                    }
+                                    if (path == null || path.length() == 0) {
+                                        path = RakuClient.chapterPath(dir, target.sourceId,
+                                                target.mangaId, target.chapterId);
+                                    }
+                                    if (path == null || path.length() == 0) {
+                                        err = "No file path returned";
+                                    }
+                                    break;
+                                }
+                                if ("ERROR".equals(type)) {
+                                    JSONObject ed = jo.optJSONObject("data");
+                                    String m = ed != null ? RakuClient.str(ed, "message", "") : "";
+                                    err = m.length() > 0 ? m : "Download failed";
+                                    break;
+                                }
+                                if ("PENDING".equals(type)) {
+                                    JSONObject pd = jo.optJSONObject("data");
+                                    if (pd != null && "DOWNLOADING".equals(pd.optString("type", ""))) {
+                                        int processed = pd.optInt("processed", 0);
+                                        int total = pd.optInt("total", 0);
+                                        int pct = total > 0
+                                                ? Math.max(0, Math.min(100, processed * 100 / total))
+                                                : -1;
+                                        postNextDownloadPct(gen, pct);
+                                    }
+                                }
+                                try {
+                                    Thread.sleep(600L);
+                                } catch (Throwable ignored) {
+                                }
+                            }
+                            activeNextJobId = null;
+                            if (destroyed || gen != downloadGen) {
+                                RakuClient.cancelJob(jobId);
+                                return;
+                            }
+                            if (err == null && (path == null || path.length() == 0
+                                    || !(new File(path).isFile()))) {
+                                err = "Download failed";
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            err = t.getMessage() == null ? t.toString() : t.getMessage();
+        } finally {
+            if (jobId != null && jobId.equals(activeNextJobId)) activeNextJobId = null;
+        }
+        if (destroyed || gen != downloadGen) return;
+        if (path == null || path.length() == 0 || !(new File(path).isFile())) {
+            final String fail = err == null ? "Download failed" : err;
+            Log.w(TAG, "next episode download failed: " + fail);
+            main.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (destroyed || gen != downloadGen) return;
+                    downloadingNext = false;
+                    nextDownloadPct = -1;
+                    nextDownloadError = fail;
+                    updateNextDownloadButton();
+                }
+            });
+            return;
+        }
+        File dest = null;
+        try {
+            MangaStore.linkOnlineChapter(app,
+                    MangaStore.chapterTarget(target.mangaTitle, target.chapterTitle, path),
+                    new File(path));
+            dest = MangaStore.importChapter(new File(path), target.mangaTitle, target.chapterTitle);
+            if (dest != null) {
+                AniListSync.rememberChapterNumber(dest, target.chapterNumber);
+                MangaStore.saveLibraryEntry(app, target.mangaTitle, target.sourceId,
+                        target.mangaId, null);
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "next episode import failed: " + t);
+        }
+        final File imported = dest;
+        main.post(new Runnable() {
+            @Override
+            public void run() {
+                if (destroyed || gen != downloadGen) return;
+                if (imported != null && imported.isFile()) {
+                    downloadingNext = false;
+                    nextDownloadPct = -1;
+                    nextDownloadError = null;
+                    switchToChapter(imported, true);
+                } else {
+                    downloadingNext = false;
+                    nextDownloadPct = -1;
+                    nextDownloadError = "Could not save the next episode";
+                    updateNextDownloadButton();
+                }
+            }
+        });
+        try {
+            RakuClient.updateLastRead(target.sourceId, target.mangaId, target.chapterId);
+            RakuClient.markChapterRead(target.sourceId, target.mangaId, target.chapterId, true);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static String parseJobId(String body) {
+        try {
+            JSONArray arr = new JSONArray("[" + body + "]");
+            String id = arr.optString(0, "");
+            if (id == null) return null;
+            id = id.trim();
+            if (id.startsWith("\"") && id.endsWith("\"") && id.length() >= 2) {
+                id = id.substring(1, id.length() - 1);
+            }
+            return id;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private void switchToChapter(final File nextFile, final boolean fromEnd) {
+        if (destroyed || chapterSwitching || nextFile == null || !nextFile.isFile()) return;
+        final File oldFile = file;
+        final MangaPages.Archive oldArchive = archive;
+        final int oldTotal = total;
+        chapterSwitching = true;
+        gen++;
+        stripEpoch++;
+        stripPending.clear();
+        prefetching = -1;
+        if (fromEnd && oldFile != null && oldTotal > 0) {
+            MangaStore.savePage(this, oldFile, oldTotal);
+        }
+        final int request = ++openGen;
+        clearNextChapterState();
+        if (pageView != null) {
+            if (continuous) {
+                pageView.clearStrip();
+            } else {
+                pageView.setPage(null);
+            }
+        }
+        for (Bitmap b : stripPages.values()) {
+            if (b != null && !b.isRecycled()) b.recycle();
+        }
+        stripPages.clear();
+        recycleCacheRemaining();
+        archive = null;
+        total = 0;
+        current = 0;
+        lastDesiredTop = -1;
+        lastDesiredBottom = -1;
+        if (statusView != null) statusView.setVisibility(View.GONE);
+        final Context app = getApplicationContext();
+        final boolean finishOld = fromEnd && oldFile != null && oldTotal > 0;
+        worker.execute(new Runnable() {
+            @Override
+            public void run() {
+                if (oldArchive != null) {
+                    try {
+                        oldArchive.close();
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (finishOld) {
+                    try {
+                        AniListSync.onChapterCompleted(app, oldFile);
+                        MangaStore.handleAutoDelete(app, oldFile);
+                    } catch (Throwable t) {
+                        Log.w(TAG, "chapter completion failed: " + t);
+                    }
+                }
+                if (destroyed || request != openGen) return;
+                final MangaPages.Archive opened = MangaPages.open(nextFile);
+                if (opened == null) {
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (destroyed || request != openGen) return;
+                            chapterSwitching = false;
+                            showStatus("Cannot open next chapter.\n\n" + nextFile.getName());
+                        }
+                    });
+                    return;
+                }
+                final int pages = opened.pageCount();
+                final Bitmap bmp = pages > 0 ? MangaPages.loadPage(opened, 0, targetW) : null;
+                if (bmp == null) {
+                    opened.close();
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (destroyed || request != openGen) return;
+                            chapterSwitching = false;
+                            showStatus("Cannot read the next chapter.\n\n" + nextFile.getName());
+                        }
+                    });
+                    return;
+                }
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (destroyed || request != openGen) {
+                            if (!bmp.isRecycled()) bmp.recycle();
+                            opened.close();
+                            return;
+                        }
+                        file = nextFile;
+                        archive = opened;
+                        total = pages;
+                        current = 0;
+                        cache.put(Integer.valueOf(0), bmp);
+                        display(0, bmp, true);
+                        prefetch(1);
+                        chapterSwitching = false;
+                        resetNextChapterState();
+                    }
+                });
+            }
+        });
     }
 
     private void showStatus(String message) {
@@ -1164,6 +1783,8 @@ public final class MangaReaderActivity extends Activity {
     @Override
     protected void onDestroy() {
         destroyed = true;
+        downloadGen++;
+        onlineNextGen++;
         gen++;
         stripEpoch++;
         stripPending.clear();
@@ -1174,14 +1795,50 @@ public final class MangaReaderActivity extends Activity {
         cache.evictAll();
         final MangaPages.Archive a = archive;
         archive = null;
-        if (a != null) {
-            worker.execute(new Runnable() {
+        final boolean completed = isFinishing() && file != null && total > 0 && current >= total - 1;
+        final File completedFile = file;
+        pendingDownloadAfterResolve = false;
+        final String cancelJobId = activeNextJobId;
+        activeNextJobId = null;
+        final boolean stopBridge = bridgeStartedByReader;
+        if (cancelJobId != null) {
+            Thread cancelThread = new Thread(new Runnable() {
                 @Override
                 public void run() {
-                    a.close();
+                    try {
+                        RakuClient.cancelJob(cancelJobId);
+                    } catch (Throwable ignored) {
+                    }
+                    if (stopBridge) {
+                        try {
+                            RakuBridge.stop(getApplicationContext());
+                        } catch (Throwable ignored) {
+                        }
+                    }
                 }
-            });
+            }, "MangaNextCancel");
+            cancelThread.setDaemon(true);
+            cancelThread.start();
+        } else if (stopBridge) {
+            try {
+                RakuBridge.stop(getApplicationContext());
+            } catch (Throwable ignored) {
+            }
         }
+        downloadWorker.shutdownNow();
+        final Context app = getApplicationContext();
+        worker.execute(new Runnable() {
+            @Override
+            public void run() {
+                if (a != null) {
+                    try { a.close(); } catch (Throwable ignored) {}
+                }
+                if (completed) {
+                    AniListSync.onChapterCompleted(app, completedFile);
+                    MangaStore.handleAutoDelete(app, completedFile);
+                }
+            }
+        });
         worker.shutdown();
         super.onDestroy();
     }

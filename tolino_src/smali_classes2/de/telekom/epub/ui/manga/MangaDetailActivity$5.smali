@@ -1,11 +1,14 @@
 .class Lde/telekom/epub/ui/manga/MangaDetailActivity$5;
-.super Landroid/content/BroadcastReceiver;
+.super Ljava/lang/Object;
 .source "MangaDetailActivity.java"
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaDetailActivity;->registerStatus()V
+    value = Lde/telekom/epub/ui/manga/MangaDetailActivity;->onCreate(Landroid/os/Bundle;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -22,25 +25,27 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaDetailActivity;)V
     .registers 2
 
-    .line 148
+    .line 221
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaDetailActivity$5;->this$0:Lde/telekom/epub/ui/manga/MangaDetailActivity;
 
-    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+.method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 151
+    .line 224
     iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaDetailActivity$5;->this$0:Lde/telekom/epub/ui/manga/MangaDetailActivity;
 
-    # invokes: Lde/telekom/epub/ui/manga/MangaDetailActivity;->updateStatusIcons()V
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaDetailActivity;->access$200(Lde/telekom/epub/ui/manga/MangaDetailActivity;)V
+    const/4 v0, 0x1
 
-    .line 152
+    # invokes: Lde/telekom/epub/ui/manga/MangaDetailActivity;->setTab(I)V
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/MangaDetailActivity;->access$300(Lde/telekom/epub/ui/manga/MangaDetailActivity;I)V
+
+    .line 225
     return-void
 .end method

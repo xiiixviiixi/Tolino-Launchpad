@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->setIlluminationVisible(Z)V
+    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->setControlsVisible(Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
     .registers 2
 
-    .line 526
+    .line 537
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$17;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .registers 2
 
-    .line 529
+    .line 540
     iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$17;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationVisible:Z
-    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$500(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
+    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->controlsVisible:Z
+    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$400(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
 
     move-result v0
 
@@ -51,9 +51,9 @@
     iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$17;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->updateHeaderDivider()V
-    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$2700(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
+    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$2800(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
 
-    .line 530
+    .line 541
     :cond_d
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1842
+    .line 1876
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$26;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$26;->val$switcher:Landroid/view/ViewGroup;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 1845
+    .line 1879
     :try_start_0
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$26;->val$switcher:Landroid/view/ViewGroup;
 
@@ -55,37 +55,37 @@
 
     if-eqz v0, :cond_b
 
-    .line 1846
+    .line 1880
     check-cast p1, Landroid/widget/ViewSwitcher;
 
     invoke-virtual {p1}, Landroid/widget/ViewSwitcher;->showNext()V
 
-    .line 1848
+    .line 1882
     :cond_b
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$26;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     const/4 v0, 0x1
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->applyFontSelectHeight(Z)V
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7100(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7200(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
     :try_end_11
     .catchall {:try_start_0 .. :try_end_11} :catchall_12
 
-    .line 1851
+    .line 1885
     goto :goto_1a
 
-    .line 1849
+    .line 1883
     :catchall_12
     move-exception p1
 
-    .line 1850
+    .line 1884
     const-string v0, "TOLINO_NATIVE"
 
     const-string v1, "open font page failed"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1852
+    .line 1886
     :goto_1a
     return-void
 .end method

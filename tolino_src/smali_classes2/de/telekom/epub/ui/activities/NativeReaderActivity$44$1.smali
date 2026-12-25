@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity$44;)V
     .registers 2
 
-    .line 3104
+    .line 3138
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$44$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$44;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,13 +38,13 @@
 .method public run()V
     .registers 2
 
-    .line 3105
+    .line 3139
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$44$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$44;
 
     iget-object v0, v0, Lde/telekom/epub/ui/activities/NativeReaderActivity$44;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->injectCustomization()V
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
     return-void
 .end method

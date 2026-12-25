@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 648
+    .line 626
     iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$9;->val$box:Landroid/view/View;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/HomeLayouts$9;->val$card:Landroid/view/View;
@@ -51,14 +51,14 @@
 .method public run()V
     .registers 4
 
-    .line 650
+    .line 628
     iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$9;->val$box:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getHeight()I
 
     move-result v0
 
-    .line 651
+    .line 629
     if-gtz v0, :cond_1b
 
     iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$9;->val$card:Landroid/view/View;
@@ -82,13 +82,13 @@
 
     sub-int/2addr v0, v1
 
-    .line 652
+    .line 630
     :cond_1b
     if-gtz v0, :cond_1e
 
     return-void
 
-    .line 653
+    .line 631
     :cond_1e
     iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$9;->val$box:Landroid/view/View;
 
@@ -96,12 +96,12 @@
 
     move-result-object v1
 
-    .line 654
+    .line 632
     if-nez v1, :cond_27
 
     return-void
 
-    .line 655
+    .line 633
     :cond_27
     int-to-float v0, v0
 
@@ -117,20 +117,20 @@
 
     move-result v0
 
-    .line 656
+    .line 634
     iget v2, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
 
     if-eq v2, v0, :cond_3e
 
-    .line 657
+    .line 635
     iput v0, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 658
+    .line 636
     iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$9;->val$box:Landroid/view/View;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 660
+    .line 638
     :cond_3e
     return-void
 .end method

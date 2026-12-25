@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/chess/ChessGameActivity;)V
     .registers 2
 
-    .line 90
+    .line 98
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$1;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,12 +38,12 @@
 .method public onSquareTap(I)V
     .registers 3
 
-    .line 93
+    .line 101
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$1;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     # invokes: Lde/telekom/epub/ui/chess/ChessGameActivity;->handleTap(I)V
     invoke-static {v0, p1}, Lde/telekom/epub/ui/chess/ChessGameActivity;->access$000(Lde/telekom/epub/ui/chess/ChessGameActivity;I)V
 
-    .line 94
+    .line 102
     return-void
 .end method

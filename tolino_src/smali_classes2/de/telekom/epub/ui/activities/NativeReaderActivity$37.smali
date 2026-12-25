@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 2482
+    .line 2516
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->val$gen:I
@@ -55,21 +55,21 @@
 .method public onDone(ZLjava/lang/String;)V
     .registers 5
 
-    .line 2492
+    .line 2526
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     const/4 v1, 0x0
 
     # setter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->dictDownloadBusy:Z
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7802(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)Z
+    invoke-static {v0, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7902(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)Z
 
-    .line 2493
+    .line 2527
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->val$gen:I
 
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->popupSession:I
-    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
+    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
 
     move-result v1
 
@@ -77,18 +77,18 @@
 
     return-void
 
-    .line 2494
+    .line 2528
     :cond_11
     if-eqz p1, :cond_19
 
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->showDictionariesPopup()V
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
     goto :goto_31
 
-    .line 2495
+    .line 2529
     :cond_19
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
@@ -111,9 +111,9 @@
     move-result-object p2
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setPopupBody(Ljava/lang/String;)V
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
 
-    .line 2496
+    .line 2530
     :goto_31
     return-void
 .end method
@@ -121,13 +121,13 @@
 .method public onProgress(I)V
     .registers 5
 
-    .line 2484
+    .line 2518
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->val$gen:I
 
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->popupSession:I
-    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
+    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
 
     move-result v1
 
@@ -135,7 +135,7 @@
 
     return-void
 
-    .line 2485
+    .line 2519
     :cond_b
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->val$lastPct:[I
 
@@ -147,11 +147,11 @@
 
     return-void
 
-    .line 2486
+    .line 2520
     :cond_13
     aput p1, v0, v1
 
-    .line 2487
+    .line 2521
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -180,7 +180,7 @@
 
     move-result-object v0
 
-    .line 2488
+    .line 2522
     if-ltz p1, :cond_51
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -211,13 +211,13 @@
 
     move-result-object v0
 
-    .line 2489
+    .line 2523
     :cond_51
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$37;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setPopupBody(Ljava/lang/String;)V
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
 
-    .line 2490
+    .line 2524
     return-void
 .end method

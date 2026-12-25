@@ -27,9 +27,20 @@ public final class Game2048BoardView extends View {
     private final RectF tileRect = new RectF();
     private final RectF shadowRect = new RectF();
     private final RectF ringRect = new RectF();
+    private final RectF workRect = new RectF();
+    private final RectF outerShadowRect = new RectF();
+    private final RectF outerRect = new RectF();
+    private final RectF outerStrokeRect = new RectF();
+    private final Paint.FontMetrics textMetrics = new Paint.FontMetrics();
+    private static final String[] POWER_TEXT = new String[32];
+    static {
+        for (int i = 0; i < POWER_TEXT.length; i++) POWER_TEXT[i] = String.valueOf(1 << i);
+    }
 
     private final int[] board = new int[Game2048Engine.CELLS];
     private float tileRadius;
+    private float dashCell = -1f;
+    private DashPathEffect dashEffect;
 
     public Game2048BoardView(Context context) {
         super(context);
@@ -111,19 +122,19 @@ public final class Game2048BoardView extends View {
         float boardSize = size - outerShadow;
         float outerRadius = boardSize * 0.035f;
         fillPaint.setColor(INK);
-        canvas.drawRoundRect(new RectF(outerShadow, outerShadow,
-                boardSize + outerShadow, boardSize + outerShadow),
-                outerRadius, outerRadius, fillPaint);
+        outerShadowRect.set(outerShadow, outerShadow,
+                boardSize + outerShadow, boardSize + outerShadow);
+        canvas.drawRoundRect(outerShadowRect, outerRadius, outerRadius, fillPaint);
         fillPaint.setColor(PAPER);
-        canvas.drawRoundRect(new RectF(0f, 0f, boardSize, boardSize),
-                outerRadius, outerRadius, fillPaint);
+        outerRect.set(0f, 0f, boardSize, boardSize);
+        canvas.drawRoundRect(outerRect, outerRadius, outerRadius, fillPaint);
         strokePaint.setColor(INK);
         strokePaint.setStrokeWidth(outerBorder);
         strokePaint.setPathEffect(null);
         float halfOuter = outerBorder / 2f;
-        canvas.drawRoundRect(new RectF(halfOuter, halfOuter,
-                boardSize - halfOuter, boardSize - halfOuter),
-                outerRadius, outerRadius, strokePaint);
+        outerStrokeRect.set(halfOuter, halfOuter,
+                boardSize - halfOuter, boardSize - halfOuter);
+        canvas.drawRoundRect(outerStrokeRect, outerRadius, outerRadius, strokePaint);
 
         // 4x4 grid of separate rounded tiles with even gaps.
         float padding = boardSize * 0.022f;
@@ -152,11 +163,16 @@ public final class Game2048BoardView extends View {
             fillPaint.setColor(PAPER);
             canvas.drawRoundRect(rect, tileRadius, tileRadius, fillPaint);
             dashPaint.setStrokeWidth(Math.max(1.4f, cell * 0.012f));
-            float dash = Math.max(5f, cell * 0.045f);
-            dashPaint.setPathEffect(new DashPathEffect(new float[]{dash, dash * 0.85f}, 0f));
+            if (dashEffect == null || dashCell != cell) {
+                float dash = Math.max(5f, cell * 0.045f);
+                dashEffect = new DashPathEffect(new float[]{dash, dash * 0.85f}, 0f);
+                dashCell = cell;
+                dashPaint.setPathEffect(dashEffect);
+            }
             float inset = dashPaint.getStrokeWidth() / 2f;
-            canvas.drawRoundRect(new RectF(rect.left + inset, rect.top + inset,
-                    rect.right - inset, rect.bottom - inset),
+            workRect.set(rect.left + inset, rect.top + inset,
+                    rect.right - inset, rect.bottom - inset);
+            canvas.drawRoundRect(workRect,
                     Math.max(1f, tileRadius - inset), Math.max(1f, tileRadius - inset), dashPaint);
             return;
         }
@@ -181,9 +197,9 @@ public final class Game2048BoardView extends View {
             strokePaint.setColor(INK);
             strokePaint.setStrokeWidth(innerWidth);
             strokePaint.setPathEffect(null);
-            canvas.drawRoundRect(new RectF(rect.left + inset, rect.top + inset,
-                    rect.right - inset, rect.bottom - inset),
-                    innerRadius, innerRadius, strokePaint);
+            workRect.set(rect.left + inset, rect.top + inset,
+                    rect.right - inset, rect.bottom - inset);
+            canvas.drawRoundRect(workRect, innerRadius, innerRadius, strokePaint);
             drawValue(canvas, rect, cell, value, INK, innerInset);
             return;
         }
@@ -229,13 +245,14 @@ public final class Game2048BoardView extends View {
     private void drawStrokedRounded(Canvas canvas, RectF rect, float border) {
         float half = border / 2f;
         float radius = Math.max(1f, tileRadius - half);
-        canvas.drawRoundRect(new RectF(rect.left + half, rect.top + half,
-                rect.right - half, rect.bottom - half), radius, radius, strokePaint);
+        workRect.set(rect.left + half, rect.top + half,
+                rect.right - half, rect.bottom - half);
+        canvas.drawRoundRect(workRect, radius, radius, strokePaint);
     }
 
     private void drawValue(Canvas canvas, RectF rect, float cell, int value,
             int color, float extraInset) {
-        String text = String.valueOf(value);
+        String text = tileText(value);
         textPaint.setColor(color);
 
         float maxWidth = Math.max(8f, cell * 0.74f - extraInset * 2f);
@@ -247,10 +264,18 @@ public final class Game2048BoardView extends View {
             if (size < 8f) size = 8f;
             textPaint.setTextSize(size);
         }
-        Paint.FontMetrics fm = textPaint.getFontMetrics();
+        textPaint.getFontMetrics(textMetrics);
         float centerX = rect.centerX();
         float centerY = rect.centerY();
-        float baseline = centerY - (fm.ascent + fm.descent) / 2f;
+        float baseline = centerY - (textMetrics.ascent + textMetrics.descent) / 2f;
         canvas.drawText(text, centerX, baseline, textPaint);
+    }
+
+    private static String tileText(int value) {
+        if (value > 0 && (value & (value - 1)) == 0) {
+            int exp = Integer.numberOfTrailingZeros(value);
+            if (exp < POWER_TEXT.length) return POWER_TEXT[exp];
+        }
+        return String.valueOf(value);
     }
 }

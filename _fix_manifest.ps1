@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Continue'
-Set-Location "x:\Documents\The Standard Software Company\Tolino\Launcher"
+Set-Location (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
 $mf = "tolino_src\AndroidManifest.xml"
 Copy-Item $mf "_res_v2_backup\AndroidManifest.full.bak" -Force

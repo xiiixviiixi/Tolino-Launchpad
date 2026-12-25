@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 73
+    .line 79
     iput-object p1, p0, Lde/telekom/epub/ui/news/ImageLoader$2$1;->this$0:Lde/telekom/epub/ui/news/ImageLoader$2;
 
     iput-object p2, p0, Lde/telekom/epub/ui/news/ImageLoader$2$1;->val$out:Landroid/graphics/Bitmap;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 3
 
-    .line 76
+    .line 82
     iget-object v0, p0, Lde/telekom/epub/ui/news/ImageLoader$2$1;->this$0:Lde/telekom/epub/ui/news/ImageLoader$2;
 
     iget-object v0, v0, Lde/telekom/epub/ui/news/ImageLoader$2;->val$view:Landroid/widget/ImageView;
@@ -56,7 +56,7 @@
 
     move-result-object v0
 
-    .line 77
+    .line 83
     iget-object v1, p0, Lde/telekom/epub/ui/news/ImageLoader$2$1;->this$0:Lde/telekom/epub/ui/news/ImageLoader$2;
 
     iget-object v1, v1, Lde/telekom/epub/ui/news/ImageLoader$2;->val$key:Ljava/lang/String;
@@ -75,7 +75,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 78
+    .line 84
     :cond_1b
     return-void
 .end method

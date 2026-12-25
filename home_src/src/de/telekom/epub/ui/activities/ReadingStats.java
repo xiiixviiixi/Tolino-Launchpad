@@ -14,10 +14,18 @@ public final class ReadingStats {
     private static final String SESSION = "session_start";
     private static final long MAX_SESSION_MS = 4L * 3600L * 1000L;
 
+    private static final ThreadLocal<SimpleDateFormat> DAY_FORMAT =
+            new ThreadLocal<SimpleDateFormat>() {
+                @Override
+                protected SimpleDateFormat initialValue() {
+                    return new SimpleDateFormat("yyyyMMdd", Locale.US);
+                }
+            };
+
     private ReadingStats() {}
 
     private static String dayKey(long millis) {
-        return "d_" + new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date(millis));
+        return "d_" + DAY_FORMAT.get().format(new Date(millis));
     }
 
     public static void beginSession(Context context) {

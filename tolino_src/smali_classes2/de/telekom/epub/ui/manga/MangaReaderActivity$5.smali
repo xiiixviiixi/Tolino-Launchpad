@@ -1,14 +1,11 @@
 .class Lde/telekom/epub/ui/manga/MangaReaderActivity$5;
-.super Ljava/lang/Object;
+.super Landroid/content/BroadcastReceiver;
 .source "MangaReaderActivity.java"
-
-# interfaces
-.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->bindClick(ILjava/lang/Runnable;)V
+    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->registerStatus()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,38 +17,30 @@
 # instance fields
 .field final synthetic this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-.field final synthetic val$action:Ljava/lang/Runnable;
-
 
 # direct methods
-.method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;Ljava/lang/Runnable;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
+    .registers 2
 
-    .line 329
+    .line 267
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$5;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    iput-object p2, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$5;->val$action:Ljava/lang/Runnable;
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 2
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .registers 3
 
-    .line 332
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$5;->val$action:Ljava/lang/Runnable;
+    .line 270
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$5;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->updateStatusIcons()V
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$300(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
 
-    .line 333
+    .line 271
     return-void
 .end method

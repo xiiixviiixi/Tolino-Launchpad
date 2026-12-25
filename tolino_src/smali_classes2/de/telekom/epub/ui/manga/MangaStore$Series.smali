@@ -21,7 +21,11 @@
 
 .field final id:Ljava/lang/String;
 
+.field lastOpened:J
+
 .field lastVolumeIndex:I
+
+.field library:Z
 
 .field readPages:I
 
@@ -44,41 +48,49 @@
 
 # direct methods
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;Z)V
-    .registers 5
+    .registers 7
 
-    .line 78
+    .line 97
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 60
+    .line 77
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->volumes:Ljava/util/ArrayList;
 
-    .line 61
+    .line 78
     const-string v0, "CBZ"
 
     iput-object v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->format:Ljava/lang/String;
 
-    .line 64
+    .line 81
     const/4 v0, 0x0
 
     iput v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->status:I
 
-    .line 65
+    .line 82
     iput v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->lastVolumeIndex:I
 
-    .line 79
+    .line 83
+    const-wide/16 v1, 0x0
+
+    iput-wide v1, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->lastOpened:J
+
+    .line 84
+    iput-boolean v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->library:Z
+
+    .line 98
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->id:Ljava/lang/String;
 
-    .line 80
+    .line 99
     iput-object p2, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->title:Ljava/lang/String;
 
-    .line 81
+    .line 100
     iput-boolean p3, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->folder:Z
 
-    .line 82
+    .line 101
     return-void
 .end method
 
@@ -87,7 +99,7 @@
 .method percent()I
     .registers 8
 
-    .line 68
+    .line 87
     iget v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->totalPages:I
 
     const/4 v1, 0x0
@@ -96,7 +108,7 @@
 
     if-lez v0, :cond_1a
 
-    .line 69
+    .line 88
     iget v3, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->readPages:I
 
     int-to-long v3, v3
@@ -111,7 +123,7 @@
 
     long-to-int v0, v3
 
-    .line 70
+    .line 89
     if-gez v0, :cond_14
 
     goto :goto_15
@@ -119,7 +131,7 @@
     :cond_14
     move v1, v0
 
-    .line 71
+    .line 90
     :goto_15
     if-le v1, v2, :cond_18
 
@@ -128,11 +140,11 @@
     :cond_18
     move v2, v1
 
-    .line 72
+    .line 91
     :goto_19
     return v2
 
-    .line 74
+    .line 93
     :cond_1a
     iget v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->status:I
 
@@ -142,7 +154,7 @@
 
     return v2
 
-    .line 75
+    .line 94
     :cond_20
     return v1
 .end method
@@ -150,7 +162,7 @@
 .method volumeNumber()I
     .registers 4
 
-    .line 85
+    .line 104
     iget v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->status:I
 
     const/4 v1, 0x1
@@ -159,7 +171,7 @@
 
     return v1
 
-    .line 86
+    .line 105
     :cond_6
     iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaStore$Series;->volumes:Ljava/util/ArrayList;
 

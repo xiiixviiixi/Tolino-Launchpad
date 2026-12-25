@@ -21,7 +21,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 99
+    .line 101
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,7 +30,7 @@
 .method synthetic constructor <init>(Lde/telekom/epub/keeper/AppDataKeeper$1;)V
     .registers 2
 
-    .line 99
+    .line 101
     invoke-direct {p0}, Lde/telekom/epub/keeper/AppDataKeeper$Lifecycle;-><init>()V
 
     return-void
@@ -41,56 +41,56 @@
 .method public onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V
     .registers 3
 
-    .line 102
+    .line 104
     return-void
 .end method
 
 .method public onActivityDestroyed(Landroid/app/Activity;)V
     .registers 2
 
-    .line 128
+    .line 130
     return-void
 .end method
 
 .method public onActivityPaused(Landroid/app/Activity;)V
     .registers 2
 
-    .line 114
+    .line 116
     # invokes: Lde/telekom/epub/keeper/AppDataKeeper;->requestBackup()V
     invoke-static {}, Lde/telekom/epub/keeper/AppDataKeeper;->access$200()V
 
-    .line 115
+    .line 117
     return-void
 .end method
 
 .method public onActivityResumed(Landroid/app/Activity;)V
     .registers 2
 
-    .line 110
+    .line 112
     return-void
 .end method
 
 .method public onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V
     .registers 3
 
-    .line 124
+    .line 126
     return-void
 .end method
 
 .method public onActivityStarted(Landroid/app/Activity;)V
     .registers 2
 
-    .line 106
+    .line 108
     return-void
 .end method
 
 .method public onActivityStopped(Landroid/app/Activity;)V
     .registers 2
 
-    .line 119
+    .line 121
     # invokes: Lde/telekom/epub/keeper/AppDataKeeper;->requestBackup()V
     invoke-static {}, Lde/telekom/epub/keeper/AppDataKeeper;->access$200()V
 
-    .line 120
+    .line 122
     return-void
 .end method

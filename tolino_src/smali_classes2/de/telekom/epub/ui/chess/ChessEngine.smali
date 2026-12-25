@@ -6,8 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;,
-        Lde/telekom/epub/ui/chess/ChessEngine$Move;
+        Lde/telekom/epub/ui/chess/ChessEngine$Move;,
+        Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;
     }
 .end annotation
 
@@ -212,7 +212,7 @@
         }
     .end annotation
 
-    .line 359
+    .line 354
     const/4 v0, 0x3
 
     const/4 v1, 0x2
@@ -225,37 +225,37 @@
 
     move-result-object v0
 
-    .line 360
+    .line 355
     const/4 v1, 0x0
 
     :goto_9
     if-ge v1, v3, :cond_1e
 
-    .line 361
+    .line 356
     new-instance v2, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {v2, p1, p2}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 362
+    .line 357
     aget v4, v0, v1
 
     iput v4, v2, Lde/telekom/epub/ui/chess/ChessEngine$Move;->promo:I
 
-    .line 363
+    .line 358
     iput-boolean p3, v2, Lde/telekom/epub/ui/chess/ChessEngine$Move;->capture:Z
 
-    .line 364
+    .line 359
     iput-boolean p4, v2, Lde/telekom/epub/ui/chess/ChessEngine$Move;->enPassant:Z
 
-    .line 365
+    .line 360
     invoke-virtual {p5, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 360
+    .line 355
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_9
 
-    .line 367
+    .line 362
     :cond_1e
     return-void
 .end method
@@ -263,29 +263,29 @@
 .method private apply(Lde/telekom/epub/ui/chess/ChessEngine$Move;)V
     .registers 14
 
-    .line 220
+    .line 215
     iget v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->side:I
 
-    .line 221
+    .line 216
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     iget v2, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
 
     aget v1, v1, v2
 
-    .line 222
+    .line 217
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v2
 
-    .line 223
+    .line 218
     iget-object v3, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     iget v4, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->to:I
 
     aget v3, v3, v4
 
-    .line 224
+    .line 219
     const/4 v4, 0x1
 
     const/4 v5, 0x0
@@ -307,7 +307,7 @@
     :goto_1d
     const/4 v3, 0x1
 
-    .line 225
+    .line 220
     :goto_1e
     if-ne v2, v4, :cond_22
 
@@ -318,7 +318,7 @@
     :cond_22
     const/4 v2, 0x0
 
-    .line 227
+    .line 222
     :goto_23
     iget-object v6, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
@@ -326,12 +326,12 @@
 
     aput v5, v6, v7
 
-    .line 228
+    .line 223
     iget-boolean v6, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->enPassant:Z
 
     if-eqz v6, :cond_40
 
-    .line 229
+    .line 224
     if-ne v0, v4, :cond_31
 
     const/4 v6, -0x8
@@ -341,13 +341,13 @@
     :cond_31
     const/16 v6, 0x8
 
-    .line 230
+    .line 225
     :goto_33
     iget v7, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->to:I
 
     sub-int/2addr v7, v6
 
-    .line 231
+    .line 226
     if-ltz v7, :cond_40
 
     const/16 v6, 0x40
@@ -358,13 +358,13 @@
 
     aput v5, v6, v7
 
-    .line 233
+    .line 228
     :cond_40
     iget v6, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->promo:I
 
     if-eqz v6, :cond_4f
 
-    .line 234
+    .line 229
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     iget v6, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->to:I
@@ -377,7 +377,7 @@
 
     goto :goto_55
 
-    .line 236
+    .line 231
     :cond_4f
     iget-object v6, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
@@ -385,7 +385,7 @@
 
     aput v1, v6, v7
 
-    .line 239
+    .line 234
     :goto_55
     iget-boolean v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->castleKing:Z
 
@@ -401,67 +401,67 @@
 
     if-eqz v1, :cond_73
 
-    .line 240
+    .line 235
     if-ne v0, v4, :cond_6b
 
-    .line 241
+    .line 236
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aput v5, v1, v8
 
-    .line 242
+    .line 237
     const/16 v6, 0x3d
 
     aput v10, v1, v6
 
     goto :goto_89
 
-    .line 244
+    .line 239
     :cond_6b
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aput v5, v1, v9
 
-    .line 245
+    .line 240
     const/4 v11, 0x5
 
     aput v6, v1, v11
 
     goto :goto_89
 
-    .line 247
+    .line 242
     :cond_73
     iget-boolean v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->castleQueen:Z
 
     if-eqz v1, :cond_89
 
-    .line 248
+    .line 243
     if-ne v0, v4, :cond_82
 
-    .line 249
+    .line 244
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aput v5, v1, v7
 
-    .line 250
+    .line 245
     const/16 v6, 0x3b
 
     aput v10, v1, v6
 
     goto :goto_89
 
-    .line 252
+    .line 247
     :cond_82
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aput v5, v1, v5
 
-    .line 253
+    .line 248
     const/4 v11, 0x3
 
     aput v6, v1, v11
 
-    .line 257
+    .line 252
     :cond_89
     :goto_89
     iget v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
@@ -474,14 +474,14 @@
 
     if-ne v1, v6, :cond_97
 
-    .line 258
+    .line 253
     :cond_93
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wk:Z
 
-    .line 259
+    .line 254
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wq:Z
 
-    .line 261
+    .line 256
     :cond_97
     iget v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
 
@@ -494,7 +494,7 @@
     :cond_9f
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wk:Z
 
-    .line 262
+    .line 257
     :cond_a1
     iget v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
 
@@ -507,7 +507,7 @@
     :cond_a9
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wq:Z
 
-    .line 263
+    .line 258
     :cond_ab
     iget v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
 
@@ -517,14 +517,14 @@
 
     if-ne v1, v10, :cond_b7
 
-    .line 264
+    .line 259
     :cond_b3
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bk:Z
 
-    .line 265
+    .line 260
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bq:Z
 
-    .line 267
+    .line 262
     :cond_b7
     iget v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
 
@@ -537,7 +537,7 @@
     :cond_bf
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bk:Z
 
-    .line 268
+    .line 263
     :cond_c1
     iget v1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
 
@@ -550,7 +550,7 @@
     :cond_c9
     iput-boolean v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bq:Z
 
-    .line 270
+    .line 265
     :cond_cb
     const/4 v1, -0x1
 
@@ -570,7 +570,7 @@
 
     if-ne v6, v7, :cond_e5
 
-    .line 271
+    .line 266
     iget v6, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->from:I
 
     iget p1, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->to:I
@@ -583,11 +583,11 @@
 
     goto :goto_e7
 
-    .line 273
+    .line 268
     :cond_e5
     iput v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->ep:I
 
-    .line 276
+    .line 271
     :goto_e7
     if-nez v2, :cond_f2
 
@@ -595,7 +595,7 @@
 
     goto :goto_f2
 
-    .line 277
+    .line 272
     :cond_ec
     iget p1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->halfMove:I
 
@@ -605,12 +605,12 @@
 
     goto :goto_f4
 
-    .line 276
+    .line 271
     :cond_f2
     :goto_f2
     iput v5, p0, Lde/telekom/epub/ui/chess/ChessEngine;->halfMove:I
 
-    .line 279
+    .line 274
     :goto_f4
     if-ne v0, v1, :cond_fb
 
@@ -620,13 +620,13 @@
 
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->fullMove:I
 
-    .line 280
+    .line 275
     :cond_fb
     neg-int p1, v0
 
     iput p1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->side:I
 
-    .line 281
+    .line 276
     return-void
 .end method
 
@@ -641,7 +641,7 @@
         }
     .end annotation
 
-    .line 422
+    .line 417
     const/4 v0, -0x1
 
     const/4 v1, -0x1
@@ -655,27 +655,27 @@
 
     if-gt v1, v4, :cond_42
 
-    .line 423
+    .line 418
     const/4 v5, -0x1
 
     :goto_8
     if-gt v5, v4, :cond_3f
 
-    .line 424
+    .line 419
     if-nez v1, :cond_f
 
     if-nez v5, :cond_f
 
     goto :goto_3c
 
-    .line 425
+    .line 420
     :cond_f
     add-int v6, p2, v1
 
-    .line 426
+    .line 421
     add-int v7, p3, v5
 
-    .line 427
+    .line 422
     if-ltz v6, :cond_3c
 
     if-gt v6, v3, :cond_3c
@@ -686,18 +686,18 @@
 
     goto :goto_3c
 
-    .line 428
+    .line 423
     :cond_1c
     mul-int/lit8 v6, v6, 0x8
 
     add-int/2addr v6, v7
 
-    .line 429
+    .line 424
     iget-object v7, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v7, v7, v6
 
-    .line 430
+    .line 425
     if-eqz v7, :cond_2d
 
     if-lez v7, :cond_29
@@ -714,13 +714,13 @@
 
     goto :goto_3c
 
-    .line 431
+    .line 426
     :cond_2d
     new-instance v8, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {v8, p1, v6}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 432
+    .line 427
     if-eqz v7, :cond_36
 
     const/4 v6, 0x1
@@ -733,23 +733,23 @@
     :goto_37
     iput-boolean v6, v8, Lde/telekom/epub/ui/chess/ChessEngine$Move;->capture:Z
 
-    .line 433
+    .line 428
     invoke-virtual {p5, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 423
+    .line 418
     :cond_3c
     :goto_3c
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_8
 
-    .line 422
+    .line 417
     :cond_3f
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 436
+    .line 431
     :cond_42
     const/4 p2, 0x4
 
@@ -759,7 +759,7 @@
 
     if-ne p1, p3, :cond_b8
 
-    .line 437
+    .line 432
     iget-boolean p1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wk:Z
 
     if-eqz p1, :cond_7d
@@ -784,7 +784,7 @@
 
     if-nez p1, :cond_7d
 
-    .line 438
+    .line 433
     invoke-direct {p0, p3, v0}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
@@ -797,25 +797,25 @@
 
     if-nez p1, :cond_7d
 
-    .line 439
+    .line 434
     invoke-direct {p0, v1, v0}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
 
     if-nez p1, :cond_7d
 
-    .line 440
+    .line 435
     new-instance p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {p1, p3, v1}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 441
+    .line 436
     iput-boolean v4, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->castleKing:Z
 
-    .line 442
+    .line 437
     invoke-virtual {p5, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 444
+    .line 439
     :cond_7d
     iget-boolean p1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wq:Z
 
@@ -847,14 +847,14 @@
 
     if-nez p1, :cond_121
 
-    .line 445
+    .line 440
     invoke-direct {p0, p3, v0}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
 
     if-nez p1, :cond_121
 
-    .line 446
+    .line 441
     invoke-direct {p0, p4, v0}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
@@ -867,27 +867,27 @@
 
     if-nez p1, :cond_121
 
-    .line 447
+    .line 442
     new-instance p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {p1, p3, p2}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 448
+    .line 443
     iput-boolean v4, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->castleQueen:Z
 
-    .line 449
+    .line 444
     invoke-virtual {p5, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 450
+    .line 445
     goto :goto_121
 
-    .line 451
+    .line 446
     :cond_b8
     if-ne p4, v0, :cond_121
 
     if-ne p1, p2, :cond_121
 
-    .line 452
+    .line 447
     iget-boolean p1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bk:Z
 
     const/4 p3, -0x4
@@ -912,7 +912,7 @@
 
     if-nez p1, :cond_ed
 
-    .line 453
+    .line 448
     invoke-direct {p0, p2, v4}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
@@ -925,25 +925,25 @@
 
     if-nez p1, :cond_ed
 
-    .line 454
+    .line 449
     invoke-direct {p0, v0, v4}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
 
     if-nez p1, :cond_ed
 
-    .line 455
+    .line 450
     new-instance p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {p1, p2, v0}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 456
+    .line 451
     iput-boolean v4, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->castleKing:Z
 
-    .line 457
+    .line 452
     invoke-virtual {p5, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 459
+    .line 454
     :cond_ed
     iget-boolean p1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bq:Z
 
@@ -971,14 +971,14 @@
 
     if-nez p1, :cond_121
 
-    .line 460
+    .line 455
     invoke-direct {p0, p2, v4}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
 
     if-nez p1, :cond_121
 
-    .line 461
+    .line 456
     invoke-direct {p0, p4, v4}, Lde/telekom/epub/ui/chess/ChessEngine;->isSquareAttacked(II)Z
 
     move-result p1
@@ -991,18 +991,18 @@
 
     if-nez p1, :cond_121
 
-    .line 462
+    .line 457
     new-instance p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {p1, p2, p3}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 463
+    .line 458
     iput-boolean v4, p1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->castleQueen:Z
 
-    .line 464
+    .line 459
     invoke-virtual {p5, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 467
+    .line 462
     :cond_121
     :goto_121
     return-void
@@ -1019,19 +1019,19 @@
         }
     .end annotation
 
-    .line 370
+    .line 365
     const/16 v0, 0x8
 
     new-array v1, v0, [I
 
     fill-array-data v1, :array_44
 
-    .line 371
+    .line 366
     new-array v2, v0, [I
 
     fill-array-data v2, :array_58
 
-    .line 372
+    .line 367
     const/4 v3, 0x0
 
     const/4 v4, 0x0
@@ -1039,17 +1039,17 @@
     :goto_e
     if-ge v4, v0, :cond_43
 
-    .line 373
+    .line 368
     aget v5, v1, v4
 
     add-int/2addr v5, p2
 
-    .line 374
+    .line 369
     aget v6, v2, v4
 
     add-int/2addr v6, p3
 
-    .line 375
+    .line 370
     if-ltz v5, :cond_40
 
     const/4 v7, 0x7
@@ -1062,18 +1062,18 @@
 
     goto :goto_40
 
-    .line 376
+    .line 371
     :cond_20
     mul-int/lit8 v5, v5, 0x8
 
     add-int/2addr v5, v6
 
-    .line 377
+    .line 372
     iget-object v6, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v6, v6, v5
 
-    .line 378
+    .line 373
     const/4 v7, 0x1
 
     if-eqz v6, :cond_32
@@ -1092,13 +1092,13 @@
 
     goto :goto_40
 
-    .line 379
+    .line 374
     :cond_32
     new-instance v8, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {v8, p1, v5}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 380
+    .line 375
     if-eqz v6, :cond_3a
 
     goto :goto_3b
@@ -1109,17 +1109,17 @@
     :goto_3b
     iput-boolean v7, v8, Lde/telekom/epub/ui/chess/ChessEngine$Move;->capture:Z
 
-    .line 381
+    .line 376
     invoke-virtual {p5, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 372
+    .line 367
     :cond_40
     :goto_40
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_e
 
-    .line 383
+    .line 378
     :cond_43
     return-void
 
@@ -1159,7 +1159,7 @@
         }
     .end annotation
 
-    .line 309
+    .line 304
     move-object/from16 v6, p0
 
     move/from16 v7, p1
@@ -1183,7 +1183,7 @@
 
     const/16 v11, 0x8
 
-    .line 310
+    .line 305
     :goto_12
     if-ne v8, v10, :cond_16
 
@@ -1194,7 +1194,7 @@
     :cond_16
     const/4 v0, 0x1
 
-    .line 311
+    .line 306
     :goto_17
     const/4 v13, 0x7
 
@@ -1207,31 +1207,31 @@
     :cond_1c
     const/4 v14, 0x7
 
-    .line 312
+    .line 307
     :goto_1d
     add-int v15, v7, v11
 
-    .line 313
+    .line 308
     if-ltz v15, :cond_f9
 
     const/16 v5, 0x40
 
     if-ge v15, v5, :cond_f9
 
-    .line 314
+    .line 309
     div-int/lit8 v4, v15, 0x8
 
-    .line 315
+    .line 310
     iget-object v1, v6, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v1, v1, v15
 
     if-nez v1, :cond_61
 
-    .line 316
+    .line 311
     if-ne v4, v14, :cond_40
 
-    .line 317
+    .line 312
     const/4 v3, 0x0
 
     const/16 v16, 0x0
@@ -1252,7 +1252,7 @@
 
     goto :goto_62
 
-    .line 319
+    .line 314
     :cond_40
     move v12, v4
 
@@ -1260,15 +1260,15 @@
 
     invoke-direct {v1, v7, v15}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 320
+    .line 315
     invoke-virtual {v9, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 321
+    .line 316
     mul-int/lit8 v1, v11, 0x2
 
     add-int/2addr v1, v7
 
-    .line 322
+    .line 317
     move/from16 v2, p2
 
     if-ne v2, v0, :cond_62
@@ -1279,24 +1279,24 @@
 
     if-nez v0, :cond_62
 
-    .line 323
+    .line 318
     new-instance v0, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {v0, v7, v1}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 324
+    .line 319
     iput-boolean v10, v0, Lde/telekom/epub/ui/chess/ChessEngine$Move;->doublePawn:Z
 
-    .line 325
+    .line 320
     invoke-virtual {v9, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_62
 
-    .line 315
+    .line 310
     :cond_61
     move v12, v4
 
-    .line 329
+    .line 324
     :cond_62
     :goto_62
     const/4 v5, -0x1
@@ -1305,7 +1305,7 @@
 
     move-result-object v16
 
-    .line 330
+    .line 325
     const/4 v4, 0x0
 
     :goto_68
@@ -1313,12 +1313,12 @@
 
     if-ge v4, v0, :cond_f9
 
-    .line 331
+    .line 326
     aget v0, v16, v4
 
     add-int v1, p3, v0
 
-    .line 332
+    .line 327
     if-ltz v1, :cond_ed
 
     if-le v1, v13, :cond_7b
@@ -1331,11 +1331,11 @@
 
     goto/16 :goto_f3
 
-    .line 333
+    .line 328
     :cond_7b
     add-int v2, v15, v0
 
-    .line 334
+    .line 329
     if-ltz v2, :cond_e6
 
     const/16 v3, 0x40
@@ -1350,13 +1350,13 @@
 
     goto/16 :goto_f3
 
-    .line 335
+    .line 330
     :cond_8b
     iget-object v0, v6, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v1, v0, v2
 
-    .line 336
+    .line 331
     if-eqz v1, :cond_c0
 
     if-lez v1, :cond_95
@@ -1371,10 +1371,10 @@
     :goto_96
     if-eq v3, v8, :cond_c0
 
-    .line 337
+    .line 332
     if-ne v12, v14, :cond_af
 
-    .line 338
+    .line 333
     const/4 v3, 0x1
 
     const/16 v17, 0x0
@@ -1397,7 +1397,7 @@
 
     goto :goto_f3
 
-    .line 340
+    .line 335
     :cond_af
     move/from16 v18, v4
 
@@ -1409,16 +1409,16 @@
 
     invoke-direct {v0, v7, v2}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 341
+    .line 336
     iput-boolean v10, v0, Lde/telekom/epub/ui/chess/ChessEngine$Move;->capture:Z
 
-    .line 342
+    .line 337
     invoke-virtual {v9, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 343
+    .line 338
     goto :goto_f3
 
-    .line 336
+    .line 331
     :cond_c0
     move/from16 v18, v4
 
@@ -1426,17 +1426,17 @@
 
     const/16 v17, -0x1
 
-    .line 344
+    .line 339
     if-nez v1, :cond_f3
 
     iget v1, v6, Lde/telekom/epub/ui/chess/ChessEngine;->ep:I
 
     if-ne v2, v1, :cond_f3
 
-    .line 345
+    .line 340
     sub-int v1, v2, v11
 
-    .line 346
+    .line 341
     if-ltz v1, :cond_f3
 
     if-ge v1, v13, :cond_f3
@@ -1449,23 +1449,23 @@
 
     if-ne v0, v1, :cond_f3
 
-    .line 347
+    .line 342
     new-instance v0, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {v0, v7, v2}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 348
+    .line 343
     iput-boolean v10, v0, Lde/telekom/epub/ui/chess/ChessEngine$Move;->capture:Z
 
-    .line 349
+    .line 344
     iput-boolean v10, v0, Lde/telekom/epub/ui/chess/ChessEngine$Move;->enPassant:Z
 
-    .line 350
+    .line 345
     invoke-virtual {v9, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_f3
 
-    .line 334
+    .line 329
     :cond_e6
     move/from16 v18, v4
 
@@ -1475,7 +1475,7 @@
 
     goto :goto_f3
 
-    .line 332
+    .line 327
     :cond_ed
     move/from16 v18, v4
 
@@ -1483,7 +1483,7 @@
 
     const/16 v17, -0x1
 
-    .line 330
+    .line 325
     :cond_f3
     :goto_f3
     add-int/lit8 v4, v18, 0x1
@@ -1494,7 +1494,7 @@
 
     goto/16 :goto_68
 
-    .line 355
+    .line 350
     :cond_f9
     return-void
 .end method
@@ -1510,7 +1510,7 @@
         }
     .end annotation
 
-    .line 284
+    .line 279
     const/4 v0, 0x0
 
     :goto_1
@@ -1518,17 +1518,17 @@
 
     if-ge v0, v1, :cond_68
 
-    .line 285
+    .line 280
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v1, v1, v0
 
-    .line 286
+    .line 281
     if-nez v1, :cond_d
 
     goto/16 :goto_65
 
-    .line 287
+    .line 282
     :cond_d
     const/4 v2, 0x1
 
@@ -1541,28 +1541,28 @@
     :cond_12
     const/4 v3, -0x1
 
-    .line 288
+    .line 283
     :goto_13
     if-eq v3, p1, :cond_17
 
     goto/16 :goto_65
 
-    .line 289
+    .line 284
     :cond_17
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v1
 
-    .line 290
+    .line 285
     div-int/lit8 v3, v0, 0x8
 
-    .line 291
+    .line 286
     rem-int/lit8 v4, v0, 0x8
 
-    .line 292
+    .line 287
     if-ne v1, v2, :cond_29
 
-    .line 293
+    .line 288
     move-object v1, p0
 
     move v2, v0
@@ -1575,13 +1575,13 @@
 
     goto :goto_65
 
-    .line 294
+    .line 289
     :cond_29
     const/4 v2, 0x2
 
     if-ne v1, v2, :cond_34
 
-    .line 295
+    .line 290
     move-object v1, p0
 
     move v2, v0
@@ -1594,13 +1594,13 @@
 
     goto :goto_65
 
-    .line 296
+    .line 291
     :cond_34
     const/4 v2, 0x3
 
     if-ne v1, v2, :cond_41
 
-    .line 297
+    .line 292
     const/4 v7, 0x1
 
     const/4 v8, 0x0
@@ -1617,13 +1617,13 @@
 
     goto :goto_65
 
-    .line 298
+    .line 293
     :cond_41
     const/4 v2, 0x4
 
     if-ne v1, v2, :cond_4e
 
-    .line 299
+    .line 294
     const/4 v7, 0x0
 
     const/4 v8, 0x1
@@ -1640,13 +1640,13 @@
 
     goto :goto_65
 
-    .line 300
+    .line 295
     :cond_4e
     const/4 v2, 0x5
 
     if-ne v1, v2, :cond_5b
 
-    .line 301
+    .line 296
     const/4 v7, 0x1
 
     const/4 v8, 0x1
@@ -1663,13 +1663,13 @@
 
     goto :goto_65
 
-    .line 302
+    .line 297
     :cond_5b
     const/4 v2, 0x6
 
     if-ne v1, v2, :cond_65
 
-    .line 303
+    .line 298
     move-object v1, p0
 
     move v2, v0
@@ -1680,14 +1680,14 @@
 
     invoke-direct/range {v1 .. v6}, Lde/telekom/epub/ui/chess/ChessEngine;->generateKing(IIIILjava/util/ArrayList;)V
 
-    .line 284
+    .line 279
     :cond_65
     :goto_65
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 306
+    .line 301
     :cond_68
     return-void
 .end method
@@ -1703,7 +1703,7 @@
         }
     .end annotation
 
-    .line 389
+    .line 384
     const/16 v0, 0x8
 
     const/4 v1, 0x0
@@ -1716,46 +1716,46 @@
 
     if-eqz p7, :cond_14
 
-    .line 390
+    .line 385
     new-array p6, v0, [I
 
     fill-array-data p6, :array_68
 
-    .line 391
+    .line 386
     new-array p7, v0, [I
 
     fill-array-data p7, :array_7c
 
     goto :goto_27
 
-    .line 392
+    .line 387
     :cond_14
     if-eqz p6, :cond_1f
 
-    .line 393
+    .line 388
     filled-new-array {v2, v2, v3, v3}, [I
 
     move-result-object p6
 
-    .line 394
+    .line 389
     filled-new-array {v2, v3, v2, v3}, [I
 
     move-result-object p7
 
     goto :goto_27
 
-    .line 396
+    .line 391
     :cond_1f
     filled-new-array {v2, v3, v1, v1}, [I
 
     move-result-object p6
 
-    .line 397
+    .line 392
     filled-new-array {v1, v1, v2, v3}, [I
 
     move-result-object p7
 
-    .line 399
+    .line 394
     :goto_27
     nop
 
@@ -1764,17 +1764,17 @@
 
     if-ge v1, v4, :cond_66
 
-    .line 400
+    .line 395
     aget v4, p6, v1
 
     add-int/2addr v4, p2
 
-    .line 401
+    .line 396
     aget v5, p7, v1
 
     add-int/2addr v5, p3
 
-    .line 402
+    .line 397
     :goto_31
     if-ltz v4, :cond_63
 
@@ -1784,40 +1784,40 @@
 
     if-ge v5, v0, :cond_63
 
-    .line 403
+    .line 398
     mul-int/lit8 v6, v4, 0x8
 
     add-int/2addr v6, v5
 
-    .line 404
+    .line 399
     iget-object v7, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v7, v7, v6
 
-    .line 405
+    .line 400
     if-nez v7, :cond_51
 
-    .line 406
+    .line 401
     new-instance v7, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {v7, p1, v6}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
     invoke-virtual {p5, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 415
+    .line 410
     aget v6, p6, v1
 
     add-int/2addr v4, v6
 
-    .line 416
+    .line 411
     aget v6, p7, v1
 
     add-int/2addr v5, v6
 
-    .line 417
+    .line 412
     goto :goto_31
 
-    .line 408
+    .line 403
     :cond_51
     if-lez v7, :cond_55
 
@@ -1831,27 +1831,27 @@
     :goto_56
     if-eq v4, p4, :cond_63
 
-    .line 409
+    .line 404
     new-instance v4, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     invoke-direct {v4, p1, v6}, Lde/telekom/epub/ui/chess/ChessEngine$Move;-><init>(II)V
 
-    .line 410
+    .line 405
     iput-boolean v3, v4, Lde/telekom/epub/ui/chess/ChessEngine$Move;->capture:Z
 
-    .line 411
+    .line 406
     invoke-virtual {p5, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 412
+    .line 407
     nop
 
-    .line 399
+    .line 394
     :cond_63
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_28
 
-    .line 419
+    .line 414
     :cond_66
     return-void
 
@@ -1885,15 +1885,15 @@
 .method private isSquareAttacked(II)Z
     .registers 15
 
-    .line 470
+    .line 465
     div-int/lit8 v0, p1, 0x8
 
-    .line 471
+    .line 466
     const/16 v1, 0x8
 
     rem-int/2addr p1, v1
 
-    .line 473
+    .line 468
     const/4 v2, -0x1
 
     const/4 v3, 0x1
@@ -1910,14 +1910,14 @@
     :goto_c
     add-int/2addr v4, v0
 
-    .line 474
+    .line 469
     const/4 v5, 0x7
 
     if-ltz v4, :cond_30
 
     if-ge v4, v1, :cond_30
 
-    .line 475
+    .line 470
     if-lez p1, :cond_21
 
     iget-object v6, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
@@ -1936,7 +1936,7 @@
 
     return v3
 
-    .line 476
+    .line 471
     :cond_21
     if-ge p1, v5, :cond_30
 
@@ -1956,18 +1956,18 @@
 
     return v3
 
-    .line 479
+    .line 474
     :cond_30
     new-array v4, v1, [I
 
     fill-array-data v4, :array_f2
 
-    .line 480
+    .line 475
     new-array v6, v1, [I
 
     fill-array-data v6, :array_106
 
-    .line 481
+    .line 476
     const/4 v7, 0x0
 
     const/4 v8, 0x0
@@ -1975,17 +1975,17 @@
     :goto_3c
     if-ge v8, v1, :cond_5c
 
-    .line 482
+    .line 477
     aget v9, v4, v8
 
     add-int/2addr v9, v0
 
-    .line 483
+    .line 478
     aget v10, v6, v8
 
     add-int/2addr v10, p1
 
-    .line 484
+    .line 479
     if-ltz v9, :cond_59
 
     if-gt v9, v5, :cond_59
@@ -1996,7 +1996,7 @@
 
     goto :goto_59
 
-    .line 485
+    .line 480
     :cond_4d
     iget-object v11, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
@@ -2012,41 +2012,41 @@
 
     return v3
 
-    .line 481
+    .line 476
     :cond_59
     :goto_59
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_3c
 
-    .line 488
+    .line 483
     :cond_5c
     const/4 v4, -0x1
 
     :goto_5d
     if-gt v4, v3, :cond_86
 
-    .line 489
+    .line 484
     const/4 v6, -0x1
 
     :goto_60
     if-gt v6, v3, :cond_83
 
-    .line 490
+    .line 485
     if-nez v4, :cond_67
 
     if-nez v6, :cond_67
 
     goto :goto_80
 
-    .line 491
+    .line 486
     :cond_67
     add-int v8, v0, v4
 
-    .line 492
+    .line 487
     add-int v9, p1, v6
 
-    .line 493
+    .line 488
     if-ltz v8, :cond_80
 
     if-gt v8, v5, :cond_80
@@ -2057,7 +2057,7 @@
 
     goto :goto_80
 
-    .line 494
+    .line 489
     :cond_74
     iget-object v10, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
@@ -2073,31 +2073,31 @@
 
     return v3
 
-    .line 489
+    .line 484
     :cond_80
     :goto_80
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_60
 
-    .line 488
+    .line 483
     :cond_83
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_5d
 
-    .line 498
+    .line 493
     :cond_86
     filled-new-array {v2, v3, v7, v7}, [I
 
     move-result-object v4
 
-    .line 499
+    .line 494
     filled-new-array {v7, v7, v2, v3}, [I
 
     move-result-object v5
 
-    .line 500
+    .line 495
     const/4 v6, 0x0
 
     :goto_8f
@@ -2105,17 +2105,17 @@
 
     if-ge v6, v8, :cond_bc
 
-    .line 501
+    .line 496
     aget v8, v4, v6
 
     add-int/2addr v8, v0
 
-    .line 502
+    .line 497
     aget v9, v5, v6
 
     add-int/2addr v9, p1
 
-    .line 503
+    .line 498
     :goto_98
     if-ltz v8, :cond_b9
 
@@ -2125,7 +2125,7 @@
 
     if-ge v9, v1, :cond_b9
 
-    .line 504
+    .line 499
     iget-object v10, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     mul-int/lit8 v11, v8, 0x8
@@ -2134,10 +2134,10 @@
 
     aget v10, v10, v11
 
-    .line 505
+    .line 500
     if-eqz v10, :cond_b2
 
-    .line 506
+    .line 501
     mul-int/lit8 v8, p2, 0x4
 
     if-eq v10, v8, :cond_b1
@@ -2149,54 +2149,54 @@
     :cond_b1
     return v3
 
-    .line 509
+    .line 504
     :cond_b2
     aget v10, v4, v6
 
     add-int/2addr v8, v10
 
-    .line 510
+    .line 505
     aget v10, v5, v6
 
     add-int/2addr v9, v10
 
-    .line 511
+    .line 506
     goto :goto_98
 
-    .line 500
+    .line 495
     :cond_b9
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_8f
 
-    .line 514
+    .line 509
     :cond_bc
     filled-new-array {v2, v2, v3, v3}, [I
 
     move-result-object v4
 
-    .line 515
+    .line 510
     filled-new-array {v2, v3, v2, v3}, [I
 
     move-result-object v2
 
-    .line 516
+    .line 511
     const/4 v5, 0x0
 
     :goto_c5
     if-ge v5, v8, :cond_f1
 
-    .line 517
+    .line 512
     aget v6, v4, v5
 
     add-int/2addr v6, v0
 
-    .line 518
+    .line 513
     aget v9, v2, v5
 
     add-int/2addr v9, p1
 
-    .line 519
+    .line 514
     :goto_cd
     if-ltz v6, :cond_ee
 
@@ -2206,7 +2206,7 @@
 
     if-ge v9, v1, :cond_ee
 
-    .line 520
+    .line 515
     iget-object v10, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     mul-int/lit8 v11, v6, 0x8
@@ -2215,10 +2215,10 @@
 
     aget v10, v10, v11
 
-    .line 521
+    .line 516
     if-eqz v10, :cond_e7
 
-    .line 522
+    .line 517
     mul-int/lit8 v6, p2, 0x3
 
     if-eq v10, v6, :cond_e6
@@ -2230,27 +2230,27 @@
     :cond_e6
     return v3
 
-    .line 525
+    .line 520
     :cond_e7
     aget v10, v4, v5
 
     add-int/2addr v6, v10
 
-    .line 526
+    .line 521
     aget v10, v2, v5
 
     add-int/2addr v9, v10
 
-    .line 527
+    .line 522
     goto :goto_cd
 
-    .line 516
+    .line 511
     :cond_ee
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_c5
 
-    .line 529
+    .line 524
     :cond_f1
     return v7
 
@@ -2282,39 +2282,39 @@
 .method public static pieceValue(I)I
     .registers 1
 
-    .line 146
+    .line 141
     packed-switch p0, :pswitch_data_14
 
-    .line 158
+    .line 153
     const/4 p0, 0x0
 
     return p0
 
-    .line 156
+    .line 151
     :pswitch_5
     const/16 p0, 0x384
 
     return p0
 
-    .line 154
+    .line 149
     :pswitch_8
     const/16 p0, 0x1f4
 
     return p0
 
-    .line 152
+    .line 147
     :pswitch_b
     const/16 p0, 0x14a
 
     return p0
 
-    .line 150
+    .line 145
     :pswitch_e
     const/16 p0, 0x140
 
     return p0
 
-    .line 148
+    .line 143
     :pswitch_11
     const/16 p0, 0x64
 
@@ -2337,43 +2337,6 @@
 
     .line 99
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
-
-    return-object v0
-.end method
-
-.method public getLastMove()Lde/telekom/epub/ui/chess/ChessEngine$Move;
-    .registers 3
-
-    .line 111
-    iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->stack:Ljava/util/ArrayList;
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_a
-
-    const/4 v0, 0x0
-
-    return-object v0
-
-    .line 112
-    :cond_a
-    iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->stack:Ljava/util/ArrayList;
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-    move-result v1
-
-    add-int/lit8 v1, v1, -0x1
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;
-
-    iget-object v0, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->move:Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
     return-object v0
 .end method
@@ -2403,7 +2366,7 @@
 .method public isCheck()Z
     .registers 2
 
-    .line 163
+    .line 158
     iget v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->side:I
 
     invoke-virtual {p0, v0}, Lde/telekom/epub/ui/chess/ChessEngine;->isInCheck(I)Z
@@ -2416,7 +2379,7 @@
 .method public isFiftyMoveDraw()Z
     .registers 3
 
-    .line 116
+    .line 111
     iget v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->halfMove:I
 
     const/16 v1, 0x64
@@ -2437,10 +2400,10 @@
 .method public isInCheck(I)Z
     .registers 6
 
-    .line 167
+    .line 162
     nop
 
-    .line 168
+    .line 163
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_6
@@ -2452,7 +2415,7 @@
     :cond_6
     const/4 v0, -0x6
 
-    .line 169
+    .line 164
     :goto_7
     const/4 v1, 0x0
 
@@ -2463,20 +2426,20 @@
 
     if-ge v2, v3, :cond_18
 
-    .line 170
+    .line 165
     iget-object v3, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v3, v3, v2
 
     if-ne v3, v0, :cond_15
 
-    .line 171
+    .line 166
     nop
 
-    .line 172
+    .line 167
     goto :goto_19
 
-    .line 169
+    .line 164
     :cond_15
     add-int/lit8 v2, v2, 0x1
 
@@ -2485,13 +2448,13 @@
     :cond_18
     const/4 v2, -0x1
 
-    .line 175
+    .line 170
     :goto_19
     if-gez v2, :cond_1c
 
     return v1
 
-    .line 176
+    .line 171
     :cond_1c
     neg-int p1, p1
 
@@ -2505,10 +2468,10 @@
 .method public isInsufficientMaterial()Z
     .registers 7
 
-    .line 120
+    .line 115
     nop
 
-    .line 121
+    .line 116
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -2522,30 +2485,30 @@
 
     if-ge v1, v3, :cond_27
 
-    .line 122
+    .line 117
     iget-object v3, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v3, v3, v1
 
-    .line 123
+    .line 118
     if-nez v3, :cond_10
 
     goto :goto_23
 
-    .line 124
+    .line 119
     :cond_10
     invoke-static {v3}, Ljava/lang/Math;->abs(I)I
 
     move-result v3
 
-    .line 125
+    .line 120
     const/4 v5, 0x6
 
     if-ne v3, v5, :cond_18
 
     goto :goto_23
 
-    .line 126
+    .line 121
     :cond_18
     if-eq v3, v4, :cond_26
 
@@ -2559,22 +2522,22 @@
 
     goto :goto_26
 
-    .line 127
+    .line 122
     :cond_21
     add-int/lit8 v2, v2, 0x1
 
-    .line 121
+    .line 116
     :goto_23
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_4
 
-    .line 126
+    .line 121
     :cond_26
     :goto_26
     return v0
 
-    .line 129
+    .line 124
     :cond_27
     if-gt v2, v4, :cond_2a
 
@@ -2595,25 +2558,25 @@
         }
     .end annotation
 
-    .line 180
+    .line 175
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 181
+    .line 176
     iget v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->side:I
 
     invoke-direct {p0, v1, v0}, Lde/telekom/epub/ui/chess/ChessEngine;->generatePseudo(ILjava/util/ArrayList;)V
 
-    .line 182
+    .line 177
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 183
+    .line 178
     iget v2, p0, Lde/telekom/epub/ui/chess/ChessEngine;->side:I
 
-    .line 184
+    .line 179
     const/4 v3, 0x0
 
     :goto_12
@@ -2623,38 +2586,38 @@
 
     if-ge v3, v4, :cond_32
 
-    .line 185
+    .line 180
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
-    .line 186
+    .line 181
     invoke-virtual {p0, v4}, Lde/telekom/epub/ui/chess/ChessEngine;->makeMove(Lde/telekom/epub/ui/chess/ChessEngine$Move;)V
 
-    .line 187
+    .line 182
     invoke-virtual {p0, v2}, Lde/telekom/epub/ui/chess/ChessEngine;->isInCheck(I)Z
 
     move-result v5
 
-    .line 188
+    .line 183
     xor-int/lit8 v5, v5, 0x1
 
     invoke-virtual {p0}, Lde/telekom/epub/ui/chess/ChessEngine;->unmakeMove()V
 
-    .line 189
+    .line 184
     if-eqz v5, :cond_2f
 
     invoke-virtual {v1, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 184
+    .line 179
     :cond_2f
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_12
 
-    .line 191
+    .line 186
     :cond_32
     return-object v1
 .end method
@@ -2662,7 +2625,7 @@
 .method public makeMove(Lde/telekom/epub/ui/chess/ChessEngine$Move;)V
     .registers 4
 
-    .line 195
+    .line 190
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->stack:Ljava/util/ArrayList;
 
     new-instance v1, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;
@@ -2671,20 +2634,20 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 196
+    .line 191
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/chess/ChessEngine;->apply(Lde/telekom/epub/ui/chess/ChessEngine$Move;)V
 
-    .line 197
+    .line 192
     return-void
 .end method
 
 .method public materialScore()I
     .registers 5
 
-    .line 134
+    .line 129
     nop
 
-    .line 135
+    .line 130
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -2694,17 +2657,17 @@
 
     if-ge v0, v2, :cond_1e
 
-    .line 136
+    .line 131
     iget-object v2, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
 
     aget v2, v2, v0
 
-    .line 137
+    .line 132
     if-nez v2, :cond_e
 
     goto :goto_1b
 
-    .line 138
+    .line 133
     :cond_e
     invoke-static {v2}, Ljava/lang/Math;->abs(I)I
 
@@ -2714,24 +2677,24 @@
 
     move-result v3
 
-    .line 139
+    .line 134
     if-lez v2, :cond_1a
 
     add-int/2addr v1, v3
 
     goto :goto_1b
 
-    .line 140
+    .line 135
     :cond_1a
     sub-int/2addr v1, v3
 
-    .line 135
+    .line 130
     :goto_1b
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3
 
-    .line 142
+    .line 137
     :cond_1e
     return v1
 .end method
@@ -2857,7 +2820,7 @@
 .method public undo()Z
     .registers 2
 
-    .line 214
+    .line 209
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->stack:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -2870,11 +2833,11 @@
 
     return v0
 
-    .line 215
+    .line 210
     :cond_a
     invoke-virtual {p0}, Lde/telekom/epub/ui/chess/ChessEngine;->unmakeMove()V
 
-    .line 216
+    .line 211
     const/4 v0, 0x1
 
     return v0
@@ -2883,7 +2846,7 @@
 .method public unmakeMove()V
     .registers 6
 
-    .line 200
+    .line 195
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->stack:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -2894,7 +2857,7 @@
 
     return-void
 
-    .line 201
+    .line 196
     :cond_9
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->stack:Ljava/util/ArrayList;
 
@@ -2910,7 +2873,7 @@
 
     check-cast v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;
 
-    .line 202
+    .line 197
     iget-object v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->board:[I
 
     iget-object v2, p0, Lde/telekom/epub/ui/chess/ChessEngine;->board:[I
@@ -2921,46 +2884,46 @@
 
     invoke-static {v1, v4, v2, v4, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 203
+    .line 198
     iget v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->side:I
 
     iput v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->side:I
 
-    .line 204
+    .line 199
     iget-boolean v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->wk:Z
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wk:Z
 
-    .line 205
+    .line 200
     iget-boolean v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->wq:Z
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->wq:Z
 
-    .line 206
+    .line 201
     iget-boolean v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->bk:Z
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bk:Z
 
-    .line 207
+    .line 202
     iget-boolean v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->bq:Z
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->bq:Z
 
-    .line 208
+    .line 203
     iget v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->ep:I
 
     iput v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->ep:I
 
-    .line 209
+    .line 204
     iget v1, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->halfMove:I
 
     iput v1, p0, Lde/telekom/epub/ui/chess/ChessEngine;->halfMove:I
 
-    .line 210
+    .line 205
     iget v0, v0, Lde/telekom/epub/ui/chess/ChessEngine$Snapshot;->fullMove:I
 
     iput v0, p0, Lde/telekom/epub/ui/chess/ChessEngine;->fullMove:I
 
-    .line 211
+    .line 206
     return-void
 .end method

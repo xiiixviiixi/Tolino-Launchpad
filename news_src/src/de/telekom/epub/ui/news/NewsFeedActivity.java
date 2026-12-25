@@ -68,6 +68,10 @@ public final class NewsFeedActivity extends Activity {
     private int timelineCacheW;
     private int timelineCacheH;
     private int timelineCacheCount;
+    private CharSequence[] timelineTextCache;
+    private int[] timelineHeightCache;
+    private int timelineHeightW;
+    private final int[] touchLoc = new int[2];
     private boolean timelinePendingLayout;
     private int loadGen = 0;
     private int turns = 0;
@@ -100,13 +104,6 @@ public final class NewsFeedActivity extends Activity {
     private TextView compact2Meta;
     private TextView compact2Headline;
     private TextView compact2Summary;
-
-    private View compact3Card;
-    private ImageView compact3Image;
-    private TextView compact3Placeholder;
-    private TextView compact3Meta;
-    private TextView compact3Headline;
-    private TextView compact3Summary;
 
     private final ArrayList<GridCard> gridCards = new ArrayList<GridCard>();
 
@@ -188,13 +185,6 @@ public final class NewsFeedActivity extends Activity {
         compact2Headline = (TextView) findViewById(NewsUi.id(this, "news_compact2_headline"));
         compact2Summary = (TextView) findViewById(NewsUi.id(this, "news_compact2_summary"));
 
-        compact3Card = findViewById(NewsUi.id(this, "news_compact3_card"));
-        compact3Image = (ImageView) findViewById(NewsUi.id(this, "news_compact3_image"));
-        compact3Placeholder = (TextView) findViewById(NewsUi.id(this, "news_compact3_placeholder"));
-        compact3Meta = (TextView) findViewById(NewsUi.id(this, "news_compact3_meta"));
-        compact3Headline = (TextView) findViewById(NewsUi.id(this, "news_compact3_headline"));
-        compact3Summary = (TextView) findViewById(NewsUi.id(this, "news_compact3_summary"));
-
         buildGrid();
 
         wifiIcon = (ImageView) findViewById(NewsUi.id(this, "news_wifi"));
@@ -268,15 +258,6 @@ public final class NewsFeedActivity extends Activity {
                 }
             });
         }
-        if (compact3Card != null) {
-            compact3Card.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    openCompact(2);
-                }
-            });
-        }
-
         categories.clear();
         categories.addAll(FeedRepository.categories(this));
         rebuildPills();
@@ -378,7 +359,7 @@ public final class NewsFeedActivity extends Activity {
         final int gen = ++loadGen;
         loading = true;
         items = new ArrayList<NewsItem>();
-        timelineStartsCache = null;
+        resetTimelineCaches();
         timelinePendingLayout = false;
         page = 0;
         if (pageView != null) pageView.setVisibility(View.GONE);
@@ -393,7 +374,7 @@ public final class NewsFeedActivity extends Activity {
                 if (gen != loadGen) return;
                 loading = false;
                 items = result != null ? result : new ArrayList<NewsItem>();
-                timelineStartsCache = null;
+                resetTimelineCaches();
                 timelinePendingLayout = false;
                 page = 0;
                 if (items.isEmpty()) {
@@ -480,8 +461,6 @@ public final class NewsFeedActivity extends Activity {
                     compact1Headline, compact1Summary, c1);
             bindCompact(compact2Card, compact2Image, compact2Placeholder, compact2Meta,
                     compact2Headline, compact2Summary, c2);
-            bindCompact(compact3Card, compact3Image, compact3Placeholder, compact3Meta,
-                    compact3Headline, compact3Summary, null);
         } else {
             // Later pages: 2 rows x 3 cards, 6 news per page.
             if (pageView != null) pageView.setVisibility(View.GONE);
@@ -610,11 +589,23 @@ public final class NewsFeedActivity extends Activity {
     }
 
     /** Splits the timeline into pages with as many full rows as fit in the available height. */
+    private void resetTimelineCaches() {
+        timelineStartsCache = null;
+        timelineTextCache = null;
+        timelineHeightCache = null;
+        timelineHeightW = 0;
+    }
+
     private int[] computeTimelinePageStarts(int width, int height) {
         int n = items.size();
         int dividerH = NewsUi.dp(this, 2f) + NewsUi.dp(this, 10f);
         int widthSpec = View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY);
         int heightSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        if (timelineHeightCache == null || timelineHeightCache.length != n
+                || timelineHeightW != width) {
+            timelineHeightCache = new int[n];
+            timelineHeightW = width;
+        }
         int[] tmp = new int[n];
         int pages = 0;
         int i = 0;
@@ -623,9 +614,13 @@ public final class NewsFeedActivity extends Activity {
             int used = 0;
             int count = 0;
             while (i < n) {
-                View row = timelineRow(items.get(i));
-                row.measure(widthSpec, heightSpec);
-                int rh = row.getMeasuredHeight();
+                int rh = timelineHeightCache[i];
+                if (rh <= 0) {
+                    View row = timelineRow(i);
+                    row.measure(widthSpec, heightSpec);
+                    rh = row.getMeasuredHeight();
+                    timelineHeightCache[i] = rh;
+                }
                 int extra = (count == 0 ? 0 : dividerH) + rh;
                 if (count > 0 && used + extra > height) break;
                 used += extra;
@@ -668,7 +663,7 @@ public final class NewsFeedActivity extends Activity {
         int start = starts[page];
         int end = page + 1 < starts.length ? starts[page + 1] : n;
         for (int i = start; i < end; i++) {
-            timelineRows.addView(timelineRow(items.get(i)));
+            timelineRows.addView(timelineRow(i));
             if (i + 1 < end) {
                 View divider = new TimelineDivider(this);
                 LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
@@ -681,7 +676,8 @@ public final class NewsFeedActivity extends Activity {
         timelineRows.requestLayout();
     }
 
-    private View timelineRow(NewsItem item) {
+    private View timelineRow(int index) {
+        NewsItem item = items.get(index);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setBaselineAligned(false);
@@ -702,7 +698,7 @@ public final class NewsFeedActivity extends Activity {
                 NewsUi.dp(this, 70f), ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView desc = new TextView(this);
-        desc.setText(timelineText(item));
+        desc.setText(timelineTextAt(index));
         desc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f);
         desc.setTextColor(0xFF000000);
         desc.setLinkTextColor(0xFF000000);
@@ -724,6 +720,18 @@ public final class NewsFeedActivity extends Activity {
             }
         });
         return row;
+    }
+
+    private CharSequence timelineTextAt(int index) {
+        if (timelineTextCache == null || timelineTextCache.length != items.size()) {
+            timelineTextCache = new CharSequence[items.size()];
+        }
+        CharSequence cached = timelineTextCache[index];
+        if (cached == null) {
+            cached = timelineText(items.get(index));
+            timelineTextCache[index] = cached;
+        }
+        return cached;
     }
 
     private static String timelineYear(String title) {
@@ -949,10 +957,9 @@ public final class NewsFeedActivity extends Activity {
 
     private boolean isTouchInContent(float rawX, float rawY) {
         if (contentArea == null || contentArea.getVisibility() != View.VISIBLE) return false;
-        int[] loc = new int[2];
-        contentArea.getLocationOnScreen(loc);
-        return rawX >= loc[0] && rawX <= loc[0] + contentArea.getWidth()
-                && rawY >= loc[1] && rawY <= loc[1] + contentArea.getHeight();
+        contentArea.getLocationOnScreen(touchLoc);
+        return rawX >= touchLoc[0] && rawX <= touchLoc[0] + contentArea.getWidth()
+                && rawY >= touchLoc[1] && rawY <= touchLoc[1] + contentArea.getHeight();
     }
 
     @Override
@@ -1053,8 +1060,4 @@ public final class NewsFeedActivity extends Activity {
         if (res != 0) view.setImageResource(res);
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-    }
 }

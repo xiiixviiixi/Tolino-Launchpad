@@ -54,7 +54,7 @@
 .method static isValidBoard([I)Z
     .registers 5
 
-    .line 160
+    .line 156
     const/4 v0, 0x0
 
     if-eqz p0, :cond_1a
@@ -67,14 +67,14 @@
 
     goto :goto_1a
 
-    .line 161
+    .line 157
     :cond_9
     const/4 v1, 0x0
 
     :goto_a
     if-ge v1, v2, :cond_18
 
-    .line 162
+    .line 158
     aget v3, p0, v1
 
     invoke-static {v3}, Lde/telekom/epub/ui/game2048/Game2048Engine;->isValidTile(I)Z
@@ -85,19 +85,19 @@
 
     return v0
 
-    .line 161
+    .line 157
     :cond_15
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_a
 
-    .line 164
+    .line 160
     :cond_18
     const/4 p0, 0x1
 
     return p0
 
-    .line 160
+    .line 156
     :cond_1a
     :goto_1a
     return v0
@@ -106,14 +106,14 @@
 .method static isValidTile(I)Z
     .registers 4
 
-    .line 154
+    .line 150
     const/4 v0, 0x1
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 155
+    .line 151
     :cond_4
     const/4 v1, 0x0
 
@@ -125,7 +125,7 @@
 
     goto :goto_14
 
-    .line 156
+    .line 152
     :cond_c
     add-int/lit8 v2, p0, -0x1
 
@@ -141,7 +141,7 @@
     :goto_13
     return v0
 
-    .line 155
+    .line 151
     :cond_14
     :goto_14
     return v1
@@ -150,12 +150,12 @@
 .method private setValueAt(IIII)V
     .registers 5
 
-    .line 113
+    .line 109
     packed-switch p1, :pswitch_data_2a
 
     goto :goto_28
 
-    .line 115
+    .line 111
     :pswitch_4
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -165,10 +165,10 @@
 
     aput p4, p1, p2
 
-    .line 116
+    .line 112
     goto :goto_28
 
-    .line 124
+    .line 120
     :pswitch_c
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -180,10 +180,10 @@
 
     aput p4, p1, p3
 
-    .line 125
+    .line 121
     goto :goto_28
 
-    .line 118
+    .line 114
     :pswitch_16
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -195,10 +195,10 @@
 
     aput p4, p1, p2
 
-    .line 119
+    .line 115
     goto :goto_28
 
-    .line 121
+    .line 117
     :pswitch_20
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -208,10 +208,10 @@
 
     aput p4, p1, p3
 
-    .line 122
+    .line 118
     nop
 
-    .line 129
+    .line 125
     :goto_28
     return-void
 
@@ -229,15 +229,15 @@
 .method private valueAt(III)I
     .registers 4
 
-    .line 98
+    .line 94
     packed-switch p1, :pswitch_data_2a
 
-    .line 108
+    .line 104
     const/4 p1, 0x0
 
     return p1
 
-    .line 100
+    .line 96
     :pswitch_5
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -249,7 +249,7 @@
 
     return p1
 
-    .line 106
+    .line 102
     :pswitch_d
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -263,7 +263,7 @@
 
     return p1
 
-    .line 102
+    .line 98
     :pswitch_17
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -277,7 +277,7 @@
 
     return p1
 
-    .line 104
+    .line 100
     :pswitch_21
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
@@ -305,7 +305,7 @@
 .method canMove()Z
     .registers 10
 
-    .line 132
+    .line 128
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -317,7 +317,7 @@
 
     if-ge v1, v2, :cond_11
 
-    .line 133
+    .line 129
     iget-object v2, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
     aget v2, v2, v1
@@ -326,13 +326,13 @@
 
     return v3
 
-    .line 132
+    .line 128
     :cond_e
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 135
+    .line 131
     :cond_11
     const/4 v1, 0x0
 
@@ -341,13 +341,13 @@
 
     if-ge v1, v2, :cond_3b
 
-    .line 136
+    .line 132
     const/4 v4, 0x0
 
     :goto_16
     if-ge v4, v2, :cond_38
 
-    .line 137
+    .line 133
     iget-object v5, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
     mul-int/lit8 v6, v1, 0x4
@@ -356,7 +356,7 @@
 
     aget v7, v5, v6
 
-    .line 138
+    .line 134
     add-int/lit8 v8, v4, 0x1
 
     if-ge v8, v2, :cond_2a
@@ -369,7 +369,7 @@
 
     return v3
 
-    .line 139
+    .line 135
     :cond_2a
     add-int/lit8 v6, v1, 0x1
 
@@ -385,19 +385,19 @@
 
     return v3
 
-    .line 136
+    .line 132
     :cond_36
     move v4, v8
 
     goto :goto_16
 
-    .line 135
+    .line 131
     :cond_38
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_12
 
-    .line 142
+    .line 138
     :cond_3b
     return v0
 .end method
@@ -455,10 +455,10 @@
 .method maxTile()I
     .registers 4
 
-    .line 146
+    .line 142
     nop
 
-    .line 147
+    .line 143
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -468,7 +468,7 @@
 
     if-ge v0, v2, :cond_11
 
-    .line 148
+    .line 144
     iget-object v2, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
     aget v2, v2, v0
@@ -477,191 +477,189 @@
 
     move v1, v2
 
-    .line 147
+    .line 143
     :cond_e
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3
 
-    .line 150
+    .line 146
     :cond_11
     return v1
 .end method
 
-.method move(I)Z
+.method move(I[I)Z
     .registers 16
 
-    .line 60
+    .line 56
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
-    invoke-virtual {v0}, [I->clone()Ljava/lang/Object;
+    const/16 v1, 0x10
 
-    move-result-object v0
+    const/4 v2, 0x0
 
-    check-cast v0, [I
+    invoke-static {v0, v2, p2, v2, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 61
+    .line 57
     nop
 
+    .line 58
+    const/4 v0, 0x4
+
+    new-array v1, v0, [I
+
+    .line 59
+    new-array v3, v0, [I
+
+    .line 60
+    new-array v4, v0, [Z
+
     .line 62
-    const/4 v1, 0x4
-
-    new-array v2, v1, [I
-
-    .line 63
-    new-array v3, v1, [I
-
-    .line 64
-    new-array v4, v1, [Z
-
-    .line 66
     const/4 v5, 0x0
 
     const/4 v6, 0x0
 
-    const/4 v7, 0x0
+    :goto_12
+    const/4 v7, 0x1
 
-    :goto_13
-    const/4 v8, 0x1
+    if-ge v5, v0, :cond_5b
 
-    if-ge v6, v1, :cond_5c
-
-    .line 67
-    const/4 v9, 0x0
-
-    :goto_17
-    if-ge v9, v1, :cond_22
-
-    .line 68
-    invoke-direct {p0, p1, v6, v9}, Lde/telekom/epub/ui/game2048/Game2048Engine;->valueAt(III)I
-
-    move-result v10
-
-    aput v10, v2, v9
-
-    .line 67
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_17
-
-    .line 70
-    :cond_22
-    invoke-static {v3, v5}, Ljava/util/Arrays;->fill([II)V
-
-    .line 71
-    invoke-static {v4, v5}, Ljava/util/Arrays;->fill([ZZ)V
-
-    .line 72
-    nop
-
-    .line 73
-    const/4 v9, 0x0
-
-    const/4 v10, 0x0
-
-    :goto_2b
-    if-ge v9, v1, :cond_4e
-
-    .line 74
-    aget v11, v2, v9
-
-    .line 75
-    if-nez v11, :cond_32
-
-    goto :goto_4b
-
-    .line 76
-    :cond_32
-    if-lez v10, :cond_46
-
-    add-int/lit8 v12, v10, -0x1
-
-    aget v13, v3, v12
-
-    if-ne v13, v11, :cond_46
-
-    aget-boolean v13, v4, v12
-
-    if-nez v13, :cond_46
-
-    .line 77
-    mul-int/lit8 v11, v11, 0x2
-
-    aput v11, v3, v12
-
-    .line 78
-    aput-boolean v8, v4, v12
-
-    .line 79
-    add-int/2addr v7, v11
-
-    goto :goto_4b
-
-    .line 81
-    :cond_46
-    add-int/lit8 v12, v10, 0x1
-
-    aput v11, v3, v10
-
-    move v10, v12
-
-    .line 73
-    :goto_4b
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_2b
-
-    .line 84
-    :cond_4e
+    .line 63
     const/4 v8, 0x0
 
-    :goto_4f
-    if-ge v8, v1, :cond_59
+    :goto_16
+    if-ge v8, v0, :cond_21
 
-    .line 85
-    aget v9, v3, v8
+    .line 64
+    invoke-direct {p0, p1, v5, v8}, Lde/telekom/epub/ui/game2048/Game2048Engine;->valueAt(III)I
 
-    invoke-direct {p0, p1, v6, v8, v9}, Lde/telekom/epub/ui/game2048/Game2048Engine;->setValueAt(IIII)V
+    move-result v9
 
-    .line 84
+    aput v9, v1, v8
+
+    .line 63
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_4f
+    goto :goto_16
 
     .line 66
-    :cond_59
-    add-int/lit8 v6, v6, 0x1
+    :cond_21
+    invoke-static {v3, v2}, Ljava/util/Arrays;->fill([II)V
 
-    goto :goto_13
+    .line 67
+    invoke-static {v4, v2}, Ljava/util/Arrays;->fill([ZZ)V
 
-    .line 89
-    :cond_5c
+    .line 68
+    nop
+
+    .line 69
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    :goto_2a
+    if-ge v8, v0, :cond_4d
+
+    .line 70
+    aget v10, v1, v8
+
+    .line 71
+    if-nez v10, :cond_31
+
+    goto :goto_4a
+
+    .line 72
+    :cond_31
+    if-lez v9, :cond_45
+
+    add-int/lit8 v11, v9, -0x1
+
+    aget v12, v3, v11
+
+    if-ne v12, v10, :cond_45
+
+    aget-boolean v12, v4, v11
+
+    if-nez v12, :cond_45
+
+    .line 73
+    mul-int/lit8 v10, v10, 0x2
+
+    aput v10, v3, v11
+
+    .line 74
+    aput-boolean v7, v4, v11
+
+    .line 75
+    add-int/2addr v6, v10
+
+    goto :goto_4a
+
+    .line 77
+    :cond_45
+    add-int/lit8 v11, v9, 0x1
+
+    aput v10, v3, v9
+
+    move v9, v11
+
+    .line 69
+    :goto_4a
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_2a
+
+    .line 80
+    :cond_4d
+    const/4 v7, 0x0
+
+    :goto_4e
+    if-ge v7, v0, :cond_58
+
+    .line 81
+    aget v8, v3, v7
+
+    invoke-direct {p0, p1, v5, v7, v8}, Lde/telekom/epub/ui/game2048/Game2048Engine;->setValueAt(IIII)V
+
+    .line 80
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_4e
+
+    .line 62
+    :cond_58
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_12
+
+    .line 85
+    :cond_5b
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
-    invoke-static {v0, p1}, Ljava/util/Arrays;->equals([I[I)Z
+    invoke-static {p2, p1}, Ljava/util/Arrays;->equals([I[I)Z
 
     move-result p1
 
-    .line 90
-    xor-int/2addr p1, v8
+    .line 86
+    xor-int/2addr p1, v7
 
-    if-nez p1, :cond_66
+    if-nez p1, :cond_65
 
-    return v5
+    return v2
 
-    .line 91
-    :cond_66
+    .line 87
+    :cond_65
     iget p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->score:I
 
-    add-int/2addr p1, v7
+    add-int/2addr p1, v6
 
     iput p1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->score:I
 
-    .line 92
+    .line 88
     invoke-virtual {p0}, Lde/telekom/epub/ui/game2048/Game2048Engine;->spawn()V
 
-    .line 93
-    return v8
+    .line 89
+    return v7
 .end method
 
 .method reset()V
@@ -687,23 +685,13 @@
     return-void
 .end method
 
-.method restore([II)V
-    .registers 3
-
-    .line 37
-    invoke-virtual {p0, p1, p2}, Lde/telekom/epub/ui/game2048/Game2048Engine;->load([II)V
-
-    .line 38
-    return-void
-.end method
-
 .method spawn()V
     .registers 7
 
-    .line 41
+    .line 37
     nop
 
-    .line 42
+    .line 38
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -715,7 +703,7 @@
 
     if-ge v1, v3, :cond_13
 
-    .line 43
+    .line 39
     iget-object v3, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
     aget v3, v3, v1
@@ -724,19 +712,19 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    .line 42
+    .line 38
     :cond_10
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_4
 
-    .line 45
+    .line 41
     :cond_13
     if-nez v2, :cond_16
 
     return-void
 
-    .line 46
+    .line 42
     :cond_16
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->random:Ljava/util/Random;
 
@@ -744,7 +732,7 @@
 
     move-result v1
 
-    .line 47
+    .line 43
     iget-object v2, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->random:Ljava/util/Random;
 
     const/16 v4, 0xa
@@ -762,14 +750,14 @@
     :cond_28
     const/4 v2, 0x2
 
-    .line 48
+    .line 44
     :goto_29
     nop
 
     :goto_2a
     if-ge v0, v3, :cond_3d
 
-    .line 49
+    .line 45
     iget-object v4, p0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
 
     aget v5, v4, v0
@@ -778,27 +766,27 @@
 
     goto :goto_3a
 
-    .line 50
+    .line 46
     :cond_33
     if-nez v1, :cond_38
 
-    .line 51
+    .line 47
     aput v2, v4, v0
 
-    .line 52
+    .line 48
     return-void
 
-    .line 54
+    .line 50
     :cond_38
     add-int/lit8 v1, v1, -0x1
 
-    .line 48
+    .line 44
     :goto_3a
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2a
 
-    .line 56
+    .line 52
     :cond_3d
     return-void
 .end method

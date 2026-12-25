@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/chess/ChessGameActivity;)V
     .registers 2
 
-    .line 117
+    .line 125
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$5;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,19 +38,19 @@
 .method public run()V
     .registers 3
 
-    .line 120
+    .line 128
     const-string v0, "TOLINO_CHESS"
 
     const-string v1, "play again"
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 121
+    .line 129
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$5;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     # invokes: Lde/telekom/epub/ui/chess/ChessGameActivity;->startNewGame()V
     invoke-static {v0}, Lde/telekom/epub/ui/chess/ChessGameActivity;->access$200(Lde/telekom/epub/ui/chess/ChessGameActivity;)V
 
-    .line 122
+    .line 130
     return-void
 .end method

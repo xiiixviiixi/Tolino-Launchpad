@@ -32,10 +32,10 @@
 .method constructor <init>(ZFFI)V
     .registers 7
 
-    .line 3419
+    .line 3453
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 3416
+    .line 3450
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -44,33 +44,33 @@
 
     iput-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
 
-    .line 3417
+    .line 3451
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->rect:Landroid/graphics/RectF;
 
-    .line 3420
+    .line 3454
     iput-boolean p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->filled:Z
 
-    .line 3421
+    .line 3455
     iput p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->radius:F
 
-    .line 3422
+    .line 3456
     iput p3, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->strokeWidth:F
 
-    .line 3423
+    .line 3457
     iput p4, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->borderColor:I
 
-    .line 3424
+    .line 3458
     return-void
 .end method
 
 .method private pressed()Z
     .registers 7
 
-    .line 3427
+    .line 3461
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->getState()[I
 
     move-result-object v0
@@ -99,7 +99,7 @@
 
     goto :goto_7
 
-    .line 3428
+    .line 3462
     :cond_15
     return v2
 .end method
@@ -109,7 +109,7 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .registers 7
 
-    .line 3432
+    .line 3466
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->rect:Landroid/graphics/RectF;
 
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->getBounds()Landroid/graphics/Rect;
@@ -118,24 +118,24 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/RectF;->set(Landroid/graphics/Rect;)V
 
-    .line 3433
+    .line 3467
     invoke-direct {p0}, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->pressed()Z
 
     move-result v0
 
-    .line 3434
+    .line 3468
     iget v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->strokeWidth:F
 
     const/high16 v2, 0x40000000    # 2.0f
 
     div-float/2addr v1, v2
 
-    .line 3435
+    .line 3469
     iget-object v2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->rect:Landroid/graphics/RectF;
 
     invoke-virtual {v2, v1, v1}, Landroid/graphics/RectF;->inset(FF)V
 
-    .line 3436
+    .line 3470
     iget-boolean v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->filled:Z
 
     const/4 v2, -0x1
@@ -154,7 +154,7 @@
     :cond_23
     const/high16 v2, -0x1000000
 
-    .line 3437
+    .line 3471
     :cond_25
     :goto_25
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
@@ -163,12 +163,12 @@
 
     invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 3438
+    .line 3472
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3439
+    .line 3473
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->rect:Landroid/graphics/RectF;
 
     iget v2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->radius:F
@@ -177,21 +177,21 @@
 
     invoke-virtual {p1, v1, v2, v2, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 3440
+    .line 3474
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 3441
+    .line 3475
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
 
     iget v2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->strokeWidth:F
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 3442
+    .line 3476
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
 
     if-eqz v0, :cond_4d
@@ -204,7 +204,7 @@
     :goto_4f
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3443
+    .line 3477
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->rect:Landroid/graphics/RectF;
 
     iget v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->radius:F
@@ -213,14 +213,14 @@
 
     invoke-virtual {p1, v0, v1, v1, v2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 3444
+    .line 3478
     return-void
 .end method
 
 .method public getOpacity()I
     .registers 2
 
-    .line 3450
+    .line 3484
     const/4 v0, -0x3
 
     return v0
@@ -229,7 +229,7 @@
 .method public isStateful()Z
     .registers 2
 
-    .line 3446
+    .line 3480
     const/4 v0, 0x1
 
     return v0
@@ -238,7 +238,7 @@
 .method protected onStateChange([I)Z
     .registers 2
 
-    .line 3447
+    .line 3481
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->invalidateSelf()V
 
     const/4 p1, 0x1
@@ -249,7 +249,7 @@
 .method public setAlpha(I)V
     .registers 3
 
-    .line 3448
+    .line 3482
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -260,7 +260,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .registers 3
 
-    .line 3449
+    .line 3483
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$ActionButtonBg;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

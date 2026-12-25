@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
     .registers 2
 
-    .line 2382
+    .line 2416
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$35;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 2383
+    .line 2417
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$35;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->showDownloadDictionariesPopup()V
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7700(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
     return-void
 .end method

@@ -3,11 +3,15 @@ package de.telekom.epub.ui.chess;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Active chess game: status, player rows, board, Undo/New Game/Flip, game over modal. */
 public final class ChessGameActivity extends Activity {
@@ -42,6 +46,10 @@ public final class ChessGameActivity extends Activity {
     private boolean savedResult = false;
     private boolean cpuThinking = false;
     private Runnable pendingCpu;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final ExecutorService cpuExecutor = Executors.newSingleThreadExecutor();
+    private int cpuGeneration = 0;
+    private boolean destroyed = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -149,15 +157,20 @@ public final class ChessGameActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
+        destroyed = true;
+        cpuGeneration++;
         cpuThinking = false;
         if (pendingCpu != null && boardView != null) {
             boardView.removeCallbacks(pendingCpu);
         }
         pendingCpu = null;
+        mainHandler.removeCallbacksAndMessages(null);
+        cpuExecutor.shutdownNow();
+        super.onDestroy();
     }
 
     private void startNewGame() {
+        cpuGeneration++;
         engine.reset();
         gameOver = false;
         savedResult = false;
@@ -268,7 +281,7 @@ public final class ChessGameActivity extends Activity {
             undoButton.setEnabled(canUndo);
         }
         if (newGameButton != null) newGameButton.setEnabled(!cpuThinking);
-        if (flipButton != null) flipButton.setEnabled(true);
+        if (flipButton != null) flipButton.setEnabled(!cpuThinking);
     }
 
     private void handleTap(int sq) {
@@ -349,28 +362,47 @@ public final class ChessGameActivity extends Activity {
         if (engine.getSide() == playerColor) return;
         cpuThinking = true;
         updateButtons();
+        final int generation = ++cpuGeneration;
         pendingCpu = new Runnable() {
             @Override
             public void run() {
                 pendingCpu = null;
-                if (isFinishing() || gameOver || !cpuThinking) return;
+                if (destroyed || isFinishing() || generation != cpuGeneration
+                        || gameOver || !cpuThinking) return;
                 if (engine.getSide() == playerColor) {
                     cpuThinking = false;
                     updateButtons();
                     return;
                 }
-                long t0 = System.currentTimeMillis();
-                ChessEngine.Move m = ChessAi.choose(engine, difficulty);
-                long ms = System.currentTimeMillis() - t0;
-                cpuThinking = false;
-                if (m == null) {
-                    Log.w(TAG, "cpu no move");
-                    checkGameOver();
-                    return;
+                try {
+                    cpuExecutor.execute(new Runnable() {
+                        @Override
+                        public void run() {
+                            long t0 = System.currentTimeMillis();
+                            final ChessEngine.Move m = ChessAi.choose(engine, difficulty);
+                            final long ms = System.currentTimeMillis() - t0;
+                            mainHandler.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    if (destroyed || isFinishing() || generation != cpuGeneration
+                                            || gameOver || !cpuThinking) return;
+                                    cpuThinking = false;
+                                    if (m == null) {
+                                        Log.w(TAG, "cpu no move");
+                                        checkGameOver();
+                                        return;
+                                    }
+                                    Log.i(TAG, "cpu " + difficulty + " " + sqName(m.from) + "-" + sqName(m.to)
+                                            + " ms=" + ms);
+                                    applyMove(m);
+                                }
+                            });
+                        }
+                    });
+                } catch (Throwable t) {
+                    cpuThinking = false;
+                    updateButtons();
                 }
-                Log.i(TAG, "cpu " + difficulty + " " + sqName(m.from) + "-" + sqName(m.to)
-                        + " ms=" + ms);
-                applyMove(m);
             }
         };
         boardView.postDelayed(pendingCpu, 100);

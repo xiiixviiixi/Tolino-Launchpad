@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/calc/CalcActivity;)V
     .registers 2
 
-    .line 141
+    .line 149
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$5;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 144
+    .line 152
     iget-object v0, p0, Lde/telekom/epub/ui/calc/CalcActivity$5;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # getter for: Lde/telekom/epub/ui/calc/CalcActivity;->historyMode:Z
@@ -55,7 +55,7 @@
     # invokes: Lde/telekom/epub/ui/calc/CalcActivity;->setMode(Z)V
     invoke-static {v0, v1}, Lde/telekom/epub/ui/calc/CalcActivity;->access$300(Lde/telekom/epub/ui/calc/CalcActivity;Z)V
 
-    .line 145
+    .line 153
     :cond_e
     return-void
 .end method

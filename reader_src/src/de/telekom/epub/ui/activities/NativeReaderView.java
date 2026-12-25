@@ -84,10 +84,6 @@ final class NativeReaderView extends View {
         invalidate();
     }
 
-    Bitmap getPageBitmap() {
-        return page;
-    }
-
     void setSelection(List<int[]> boxes) {
         selectionBoxes.clear();
         if (boxes != null) selectionBoxes.addAll(boxes);

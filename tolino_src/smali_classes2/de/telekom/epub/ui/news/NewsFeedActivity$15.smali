@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/news/NewsFeedActivity;->renderTimeline()V
+    value = Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRow(I)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,26 @@
 # instance fields
 .field final synthetic this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
 
+.field final synthetic val$rail:Lde/telekom/epub/ui/news/TimelineRail;
+
+.field final synthetic val$rowView:Landroid/view/View;
+
 
 # direct methods
-.method constructor <init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
-    .registers 2
+.method constructor <init>(Lde/telekom/epub/ui/news/NewsFeedActivity;Landroid/view/View;Lde/telekom/epub/ui/news/TimelineRail;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 650
+    .line 711
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    iput-object p2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->val$rowView:Landroid/view/View;
+
+    iput-object p3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->val$rail:Lde/telekom/epub/ui/news/TimelineRail;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,88 +49,40 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 4
 
-    .line 653
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+    .line 714
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->val$rowView:Landroid/view/View;
 
-    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePendingLayout:Z
-    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$000(Lde/telekom/epub/ui/news/NewsFeedActivity;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_44
-
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
-
-    # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->isTimeline()Z
-    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$100(Lde/telekom/epub/ui/news/NewsFeedActivity;)Z
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
 
     move-result v0
 
-    if-eqz v0, :cond_44
+    .line 715
+    iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->val$rail:Lde/telekom/epub/ui/news/TimelineRail;
 
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+    invoke-virtual {v1}, Lde/telekom/epub/ui/news/TimelineRail;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
-    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$200(Lde/telekom/epub/ui/news/NewsFeedActivity;)Ljava/util/ArrayList;
+    move-result-object v1
 
-    move-result-object v0
+    .line 716
+    if-lez v0, :cond_1b
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+    if-eqz v1, :cond_1b
 
-    move-result v0
+    iget v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    if-nez v0, :cond_44
+    if-eq v2, v0, :cond_1b
 
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+    .line 717
+    iput v0, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 654
-    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
-    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$500(Lde/telekom/epub/ui/news/NewsFeedActivity;)Landroid/widget/LinearLayout;
+    .line 718
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->val$rail:Lde/telekom/epub/ui/news/TimelineRail;
 
-    move-result-object v0
+    invoke-virtual {v0, v1}, Lde/telekom/epub/ui/news/TimelineRail;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getWidth()I
-
-    move-result v0
-
-    if-lez v0, :cond_44
-
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
-
-    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
-    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$500(Lde/telekom/epub/ui/news/NewsFeedActivity;)Landroid/widget/LinearLayout;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getHeight()I
-
-    move-result v0
-
-    if-lez v0, :cond_44
-
-    .line 655
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
-
-    const/4 v1, 0x0
-
-    # setter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePendingLayout:Z
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$002(Lde/telekom/epub/ui/news/NewsFeedActivity;Z)Z
-
-    .line 656
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
-
-    # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->renderTimeline()V
-    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$300(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
-
-    .line 657
-    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$15;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
-
-    # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->updatePager()V
-    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$400(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
-
-    .line 659
-    :cond_44
+    .line 720
+    :cond_1b
     return-void
 .end method

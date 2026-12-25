@@ -273,7 +273,10 @@ final class NativeReaderPreloader {
                 r.pages = pages;
                 r.prePage0 = prePage0;
                 r.gamma = preGamma;
+                // Hand the page buffer to the caller and drop the static reference
+                // so it does not stay in memory after it is used.
                 r.preRgba = preRgba;
+                preRgba = null;
                 r.preloaded = true;
                 Log.i(TAG, "acquire reused preload pages=" + pages + " page=" + (prePage0 + 1));
                 return r;
@@ -329,7 +332,10 @@ final class NativeReaderPreloader {
             key = makeKey(path, s);
             pages = pageCount;
             prePage0 = page0;
-            preRgba = rgba;
+            // Do not keep the page pixel buffer alive; the reader already
+            // converted it to a bitmap. A later open re-renders into the
+            // shared engine, which is still warm for this book.
+            preRgba = null;
             state = STATE_READY;
         }
     }

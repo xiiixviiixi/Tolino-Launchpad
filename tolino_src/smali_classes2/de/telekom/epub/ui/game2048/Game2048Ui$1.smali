@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 52
+    .line 63
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Ui$1;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 55
+    .line 66
     invoke-virtual {p1}, Landroid/view/View;->isEnabled()Z
 
     move-result p1
@@ -54,7 +54,7 @@
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 56
+    .line 67
     :cond_b
     return-void
 .end method

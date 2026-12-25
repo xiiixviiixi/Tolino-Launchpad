@@ -12,6 +12,28 @@
 
 
 # static fields
+.field private static final COVER_CACHE:Landroid/util/LruCache;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/util/LruCache<",
+            "Ljava/lang/String;",
+            "Landroid/graphics/Bitmap;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final ID_CACHE:Ljava/util/HashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashMap<",
+            "Ljava/lang/String;",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final KEY_MODE:Ljava/lang/String; = "home_layout_mode"
 
 .field private static final LAYOUT_NAMES:[Ljava/lang/String;
@@ -37,7 +59,7 @@
 .method static constructor <clinit>()V
     .registers 7
 
-    .line 39
+    .line 41
     const-string v0, "classic"
 
     const-string v1, "editorial"
@@ -58,10 +80,26 @@
 
     sput-object v0, Lde/telekom/epub/ui/activities/HomeLayouts;->LAYOUT_NAMES:[Ljava/lang/String;
 
-    .line 44
+    .line 46
     const/4 v0, -0x1
 
     sput v0, Lde/telekom/epub/ui/activities/HomeLayouts;->appliedMode:I
+
+    .line 47
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sput-object v0, Lde/telekom/epub/ui/activities/HomeLayouts;->ID_CACHE:Ljava/util/HashMap;
+
+    .line 48
+    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$1;
+
+    const/16 v1, 0x1000
+
+    invoke-direct {v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts$1;-><init>(I)V
+
+    sput-object v0, Lde/telekom/epub/ui/activities/HomeLayouts;->COVER_CACHE:Landroid/util/LruCache;
 
     return-void
 .end method
@@ -69,7 +107,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 46
+    .line 55
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -78,7 +116,7 @@
 .method static synthetic access$000(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
     .registers 2
 
-    .line 35
+    .line 37
     invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->openBook(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
 
     return-void
@@ -87,7 +125,7 @@
 .method static synthetic access$200(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
     .registers 2
 
-    .line 35
+    .line 37
     invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p0
@@ -98,7 +136,7 @@
 .method static synthetic access$300(Landroid/content/Context;F)F
     .registers 2
 
-    .line 35
+    .line 37
     invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->dp(Landroid/content/Context;F)F
 
     move-result p0
@@ -109,14 +147,14 @@
 .method private static bindEditorial(Landroid/app/Activity;Landroid/view/View;)V
     .registers 6
 
-    .line 467
+    .line 459
     const/4 v0, 0x5
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->loadItems(I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 468
+    .line 460
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -125,7 +163,7 @@
 
     return-void
 
-    .line 469
+    .line 461
     :cond_c
     const/4 v1, 0x0
 
@@ -137,14 +175,14 @@
 
     invoke-static {p0, p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindHero(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
 
-    .line 471
+    .line 463
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->todaySeconds(Landroid/content/Context;)I
 
     move-result v0
 
     div-int/lit8 v0, v0, 0x3c
 
-    .line 472
+    .line 464
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -179,7 +217,7 @@
 
     invoke-static {p1, v3, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 473
+    .line 465
     const-string v1, "today_bar"
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -188,10 +226,10 @@
 
     check-cast v1, Lde/telekom/epub/ui/activities/EinkBar;
 
-    .line 474
+    .line 466
     if-eqz v1, :cond_56
 
-    .line 475
+    .line 467
     const/16 v3, 0x64
 
     mul-int/lit8 v0, v0, 0x64
@@ -204,13 +242,13 @@
 
     invoke-virtual {v1, v0}, Lde/telekom/epub/ui/activities/EinkBar;->setProgress(I)V
 
-    .line 477
+    .line 469
     :cond_56
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->streakDays(Landroid/content/Context;)I
 
     move-result v0
 
-    .line 478
+    .line 470
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -243,67 +281,58 @@
 
     invoke-static {p1, v1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 479
+    .line 471
     const/4 v0, 0x4
 
     const-string v1, "home_item_shelf"
 
     invoke-static {p0, p1, v2, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindShelf(Landroid/app/Activity;Landroid/view/View;IILjava/lang/String;)V
 
-    .line 481
+    .line 473
     const-string p0, "hero_cover_box"
 
     invoke-static {p1, p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p0
 
-    .line 482
-    if-eqz p0, :cond_8e
+    invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->fitHeroBox(Landroid/view/View;)V
 
-    .line 483
-    new-instance p1, Lde/telekom/epub/ui/activities/HomeLayouts$6;
-
-    invoke-direct {p1, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$6;-><init>(Landroid/view/View;)V
-
-    invoke-virtual {p0, p1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
-
-    .line 496
-    :cond_8e
+    .line 474
     return-void
 .end method
 
 .method private static bindEmpty(Landroid/app/Activity;Landroid/view/View;)V
     .registers 3
 
-    .line 347
+    .line 355
     const-string v0, "empty_button"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p1
 
-    .line 348
-    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$3;
+    .line 356
+    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$4;
 
-    invoke-direct {v0, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$3;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v0, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$4;-><init>(Landroid/app/Activity;)V
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 351
+    .line 359
     return-void
 .end method
 
 .method private static bindFocus(Landroid/app/Activity;Landroid/view/View;)V
     .registers 11
 
-    .line 532
+    .line 510
     const/4 v0, 0x4
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->loadItems(I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 533
+    .line 511
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -312,7 +341,7 @@
 
     return-void
 
-    .line 534
+    .line 512
     :cond_c
     const/4 v1, 0x0
 
@@ -324,7 +353,7 @@
 
     invoke-static {p0, p1, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindHero(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
 
-    .line 535
+    .line 513
     const-string v2, "hero_cover_box"
 
     invoke-static {p1, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -333,19 +362,19 @@
 
     invoke-static {v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->fitHeroBox(Landroid/view/View;)V
 
-    .line 537
+    .line 515
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->todaySeconds(Landroid/content/Context;)I
 
     move-result v2
 
     div-int/lit8 v2, v2, 0x3c
 
-    .line 538
+    .line 516
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->streakDays(Landroid/content/Context;)I
 
     move-result v3
 
-    .line 539
+    .line 517
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -360,7 +389,7 @@
 
     move-result-object v4
 
-    .line 540
+    .line 518
     const/4 v5, 0x1
 
     if-ne v3, v5, :cond_3e
@@ -397,12 +426,12 @@
 
     move-result-object v2
 
-    .line 539
+    .line 517
     const-string v3, "focus_telemetry"
 
     invoke-static {p1, v3, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 543
+    .line 521
     const-string v2, "queue_container"
 
     invoke-static {p1, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -411,43 +440,43 @@
 
     check-cast p1, Landroid/widget/LinearLayout;
 
-    .line 544
+    .line 522
     if-nez p1, :cond_68
 
     return-void
 
-    .line 545
+    .line 523
     :cond_68
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 546
+    .line 524
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v2
 
     if-gt v2, v5, :cond_93
 
-    .line 547
+    .line 525
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 548
+    .line 526
     const-string v2, "Nothing queued yet"
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 549
+    .line 527
     const/high16 v2, -0x1000000
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 550
+    .line 528
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 551
+    .line 529
     const/high16 v2, 0x41200000    # 10.0f
 
     invoke-static {p0, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->dp(Landroid/content/Context;F)F
@@ -456,16 +485,16 @@
 
     float-to-int p0, p0
 
-    .line 552
+    .line 530
     invoke-virtual {v0, v1, p0, v1, p0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 553
+    .line 531
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 554
+    .line 532
     return-void
 
-    .line 556
+    .line 534
     :cond_93
     const-string v2, "layout"
 
@@ -475,7 +504,7 @@
 
     move-result v2
 
-    .line 557
+    .line 535
     const/4 v3, 0x1
 
     :goto_9c
@@ -485,14 +514,14 @@
 
     if-ge v3, v4, :cond_100
 
-    .line 558
+    .line 536
     invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, Lde/telekom/epub/ui/activities/HomeLayouts$Item;
 
-    .line 559
+    .line 537
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v6
@@ -501,7 +530,7 @@
 
     move-result-object v6
 
-    .line 560
+    .line 538
     new-array v7, v5, [Ljava/lang/Object;
 
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -520,21 +549,21 @@
 
     invoke-static {v6, v8, v7}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 561
+    .line 539
     const-string v7, "row_title"
 
     iget-object v8, v4, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->title:Ljava/lang/String;
 
     invoke-static {v6, v7, v8}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 562
+    .line 540
     const-string v7, "row_author"
 
     iget-object v8, v4, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->author:Ljava/lang/String;
 
     invoke-static {v6, v7, v8}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 563
+    .line 541
     const-string v7, "row_pct"
 
     invoke-static {v4}, Lde/telekom/epub/ui/activities/HomeLayouts;->statusShort(Lde/telekom/epub/ui/activities/HomeLayouts$Item;)Ljava/lang/String;
@@ -543,7 +572,7 @@
 
     invoke-static {v6, v7, v8}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 564
+    .line 542
     const-string v7, "row_bar"
 
     invoke-static {v6, v7}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -552,14 +581,14 @@
 
     check-cast v7, Lde/telekom/epub/ui/activities/EinkBar;
 
-    .line 565
+    .line 543
     if-eqz v7, :cond_e9
 
     iget v8, v4, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->pct:I
 
     invoke-virtual {v7, v8}, Lde/telekom/epub/ui/activities/EinkBar;->setProgress(I)V
 
-    .line 566
+    .line 544
     :cond_e9
     iget-object v4, v4, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
@@ -569,7 +598,7 @@
 
     invoke-static {v6, v4}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 567
+    .line 545
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x1
@@ -580,12 +609,12 @@
 
     invoke-virtual {p1, v6, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 557
+    .line 535
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_9c
 
-    .line 570
+    .line 548
     :cond_100
     return-void
 .end method
@@ -593,21 +622,21 @@
 .method private static bindHero(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
     .registers 8
 
-    .line 354
+    .line 362
     const-string v0, "hero_title"
 
     iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->title:Ljava/lang/String;
 
     invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 355
+    .line 363
     const-string v0, "hero_author"
 
     iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->author:Ljava/lang/String;
 
     invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 356
+    .line 364
     const-string v0, "hero_bar"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -616,14 +645,14 @@
 
     check-cast v0, Lde/telekom/epub/ui/activities/EinkBar;
 
-    .line 357
+    .line 365
     if-eqz v0, :cond_1d
 
     iget v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->pct:I
 
     invoke-virtual {v0, v1}, Lde/telekom/epub/ui/activities/EinkBar;->setProgress(I)V
 
-    .line 358
+    .line 366
     :cond_1d
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -649,21 +678,21 @@
 
     invoke-static {p1, v2, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 359
+    .line 367
     iget-object v0, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->pagesReadText(Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 360
+    .line 368
     iget-object v2, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
     invoke-static {v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->pagesLeftText(Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 361
+    .line 369
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -720,12 +749,12 @@
 
     invoke-static {p1, v1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 362
+    .line 370
     const-string v0, "hero_meta"
 
     invoke-static {p1, v0, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 363
+    .line 371
     const-string v0, "hero_cover"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -734,7 +763,7 @@
 
     check-cast v0, Landroid/widget/ImageView;
 
-    .line 364
+    .line 372
     if-eqz v0, :cond_97
 
     iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
@@ -749,7 +778,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 365
+    .line 373
     :cond_97
     iget-object p2, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
@@ -757,14 +786,14 @@
 
     move-result-object p0
 
-    .line 366
+    .line 374
     const-string p2, "hero_tap"
 
     invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p2
 
-    .line 367
+    .line 375
     if-nez p2, :cond_ab
 
     const-string p2, "hero_block"
@@ -773,13 +802,13 @@
 
     move-result-object p2
 
-    .line 368
+    .line 376
     :cond_ab
     if-eqz p2, :cond_b0
 
     invoke-static {p2, p0}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 369
+    .line 377
     :cond_b0
     const-string p2, "hero_resume"
 
@@ -787,12 +816,12 @@
 
     move-result-object p1
 
-    .line 370
+    .line 378
     if-eqz p1, :cond_bb
 
     invoke-static {p1, p0}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 371
+    .line 379
     :cond_bb
     return-void
 .end method
@@ -800,14 +829,14 @@
 .method private static bindList(Landroid/app/Activity;Landroid/view/View;)V
     .registers 11
 
-    .line 500
+    .line 478
     const/4 v0, 0x7
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->loadItems(I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 501
+    .line 479
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -816,7 +845,7 @@
 
     return-void
 
-    .line 502
+    .line 480
     :cond_c
     const/4 v1, 0x0
 
@@ -828,7 +857,7 @@
 
     invoke-static {p0, p1, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindHero(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
 
-    .line 503
+    .line 481
     const-string v2, "list_container"
 
     invoke-static {p1, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -837,16 +866,16 @@
 
     check-cast p1, Landroid/widget/LinearLayout;
 
-    .line 504
+    .line 482
     if-nez p1, :cond_21
 
     return-void
 
-    .line 505
+    .line 483
     :cond_21
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 506
+    .line 484
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v2
@@ -855,27 +884,27 @@
 
     if-gt v2, v3, :cond_4d
 
-    .line 507
+    .line 485
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 508
+    .line 486
     const-string v1, "Nothing queued yet"
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 509
+    .line 487
     const/high16 v1, -0x1000000
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 510
+    .line 488
     const/high16 v1, 0x41500000    # 13.0f
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 511
+    .line 489
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->dp(Landroid/content/Context;F)F
@@ -884,16 +913,16 @@
 
     float-to-int p0, p0
 
-    .line 512
+    .line 490
     invoke-virtual {v0, p0, p0, p0, p0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 513
+    .line 491
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 514
+    .line 492
     return-void
 
-    .line 516
+    .line 494
     :cond_4d
     const-string v2, "layout"
 
@@ -903,7 +932,7 @@
 
     move-result v2
 
-    .line 517
+    .line 495
     const/4 v4, 0x1
 
     :goto_56
@@ -913,14 +942,14 @@
 
     if-ge v4, v5, :cond_aa
 
-    .line 518
+    .line 496
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v5
 
     check-cast v5, Lde/telekom/epub/ui/activities/HomeLayouts$Item;
 
-    .line 519
+    .line 497
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v6
@@ -929,7 +958,7 @@
 
     move-result-object v6
 
-    .line 520
+    .line 498
     new-array v7, v3, [Ljava/lang/Object;
 
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -948,21 +977,21 @@
 
     invoke-static {v6, v8, v7}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 521
+    .line 499
     const-string v7, "row_title"
 
     iget-object v8, v5, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->title:Ljava/lang/String;
 
     invoke-static {v6, v7, v8}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 522
+    .line 500
     const-string v7, "row_author"
 
     iget-object v8, v5, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->author:Ljava/lang/String;
 
     invoke-static {v6, v7, v8}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 523
+    .line 501
     const-string v7, "row_pct"
 
     invoke-static {v5}, Lde/telekom/epub/ui/activities/HomeLayouts;->statusShort(Lde/telekom/epub/ui/activities/HomeLayouts$Item;)Ljava/lang/String;
@@ -971,7 +1000,7 @@
 
     invoke-static {v6, v7, v8}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 524
+    .line 502
     iget-object v5, v5, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
     invoke-static {p0, v5}, Lde/telekom/epub/ui/activities/HomeLayouts;->openAction(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/Runnable;
@@ -980,7 +1009,7 @@
 
     invoke-static {v6, v5}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 525
+    .line 503
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x1
@@ -991,128 +1020,27 @@
 
     invoke-virtual {p1, v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 517
+    .line 495
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_56
 
-    .line 528
+    .line 506
     :cond_aa
-    return-void
-.end method
-
-.method private static bindMini(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;Z)V
-    .registers 8
-
-    .line 450
-    const-string v0, "row_cover"
-
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/widget/ImageView;
-
-    .line 451
-    if-eqz v0, :cond_17
-
-    iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
-
-    const/16 v2, 0x6e
-
-    const/16 v3, 0xa0
-
-    invoke-static {v1, v2, v3}, Lde/telekom/epub/ui/activities/HomeLayouts;->loadCover(Lde/telekom/epub/business/beans/BeanDeliverable;II)Landroid/graphics/Bitmap;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-
-    .line 452
-    :cond_17
-    const-string v0, "row_title"
-
-    iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->title:Ljava/lang/String;
-
-    invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 453
-    const-string v0, "row_author"
-
-    if-eqz p3, :cond_28
-
-    .line 454
-    iget-object p3, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->author:Ljava/lang/String;
-
-    invoke-static {p1, v0, p3}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
-
-    goto :goto_33
-
-    .line 456
-    :cond_28
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object p3
-
-    .line 457
-    if-eqz p3, :cond_33
-
-    const/16 v0, 0x8
-
-    invoke-virtual {p3, v0}, Landroid/view/View;->setVisibility(I)V
-
-    .line 459
-    :cond_33
-    :goto_33
-    const-string p3, "row_bar"
-
-    invoke-static {p1, p3}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object p3
-
-    check-cast p3, Lde/telekom/epub/ui/activities/EinkBar;
-
-    .line 460
-    if-eqz p3, :cond_42
-
-    iget v0, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->pct:I
-
-    invoke-virtual {p3, v0}, Lde/telekom/epub/ui/activities/EinkBar;->setProgress(I)V
-
-    .line 461
-    :cond_42
-    const-string p3, "row_pct"
-
-    invoke-static {p2}, Lde/telekom/epub/ui/activities/HomeLayouts;->statusShort(Lde/telekom/epub/ui/activities/HomeLayouts$Item;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {p1, p3, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 462
-    iget-object p2, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
-
-    invoke-static {p0, p2}, Lde/telekom/epub/ui/activities/HomeLayouts;->openAction(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/Runnable;
-
-    move-result-object p0
-
-    invoke-static {p1, p0}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
-
-    .line 463
     return-void
 .end method
 
 .method private static bindQuote(Landroid/app/Activity;Landroid/view/View;)V
     .registers 6
 
-    .line 574
+    .line 552
     const/4 v0, 0x4
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->loadItems(I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 575
+    .line 553
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -1121,7 +1049,7 @@
 
     return-void
 
-    .line 576
+    .line 554
     :cond_c
     const-string v1, "home_quote_text"
 
@@ -1129,24 +1057,24 @@
 
     move-result-object v1
 
-    .line 577
+    .line 555
     const-string v2, "home_quote_source"
 
     invoke-static {p0, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 578
+    .line 556
     const-string v3, "quote_text"
 
     invoke-static {p1, v3, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 579
+    .line 557
     const-string v1, "quote_source"
 
     invoke-static {p1, v1, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 580
+    .line 558
     const/4 v1, 0x0
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1157,7 +1085,7 @@
 
     invoke-static {p0, p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindHero(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
 
-    .line 581
+    .line 559
     const-string v0, "hero_cover_box"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1166,14 +1094,14 @@
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->fitHeroBox(Landroid/view/View;)V
 
-    .line 582
+    .line 560
     const/4 v0, 0x1
 
     const/4 v1, 0x3
 
     invoke-static {p0, p1, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindShelf(Landroid/app/Activity;Landroid/view/View;II)V
 
-    .line 583
+    .line 561
     const-string v0, "shelf_container"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1182,20 +1110,20 @@
 
     check-cast p1, Landroid/widget/LinearLayout;
 
-    .line 584
+    .line 562
     nop
 
-    .line 585
+    .line 563
     if-eqz p1, :cond_4d
 
-    .line 586
+    .line 564
     new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$7;
 
     invoke-direct {v0, p1, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$7;-><init>(Landroid/widget/LinearLayout;Landroid/content/Context;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
-    .line 605
+    .line 583
     :cond_4d
     return-void
 .end method
@@ -1203,44 +1131,44 @@
 .method public static bindSettingsRow(Landroid/app/Activity;Ljava/lang/String;)V
     .registers 3
 
-    .line 278
+    .line 286
     invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->find(Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p1
 
-    .line 279
+    .line 287
     if-nez p1, :cond_7
 
     return-void
 
-    .line 280
+    .line 288
     :cond_7
-    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$2;
+    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$3;
 
-    invoke-direct {v0, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$2;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v0, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$3;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 289
+    .line 297
     return-void
 .end method
 
 .method private static bindShelf(Landroid/app/Activity;Landroid/view/View;II)V
     .registers 5
 
-    .line 374
+    .line 382
     const-string v0, "home_item_cover"
 
     invoke-static {p0, p1, p2, p3, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindShelf(Landroid/app/Activity;Landroid/view/View;IILjava/lang/String;)V
 
-    .line 375
+    .line 383
     return-void
 .end method
 
 .method private static bindShelf(Landroid/app/Activity;Landroid/view/View;IILjava/lang/String;)V
     .registers 12
 
-    .line 378
+    .line 386
     const-string v0, "shelf_container"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1249,16 +1177,16 @@
 
     check-cast p1, Landroid/widget/LinearLayout;
 
-    .line 379
+    .line 387
     if-nez p1, :cond_b
 
     return-void
 
-    .line 380
+    .line 388
     :cond_b
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 381
+    .line 389
     add-int v0, p2, p3
 
     add-int/lit8 v0, v0, 0x1
@@ -1267,12 +1195,12 @@
 
     move-result-object v0
 
-    .line 382
+    .line 390
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 383
+    .line 391
     nop
 
     :goto_1c
@@ -1300,7 +1228,7 @@
 
     goto :goto_1c
 
-    .line 384
+    .line 392
     :cond_34
     invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
 
@@ -1308,33 +1236,33 @@
 
     if-eqz p2, :cond_52
 
-    .line 385
+    .line 393
     new-instance p2, Landroid/widget/TextView;
 
     invoke-direct {p2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 386
+    .line 394
     const-string p0, "No recent books yet"
 
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 387
+    .line 395
     const/high16 p0, -0x1000000
 
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 388
+    .line 396
     const/high16 p0, 0x41500000    # 13.0f
 
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 389
+    .line 397
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 390
+    .line 398
     return-void
 
-    .line 392
+    .line 400
     :cond_52
     const-string p2, "layout"
 
@@ -1342,14 +1270,14 @@
 
     move-result p2
 
-    .line 393
+    .line 401
     const-string p3, "home_item_shelf"
 
     invoke-virtual {p3, p4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    .line 394
+    .line 402
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p4
@@ -1367,7 +1295,7 @@
 
     check-cast v0, Lde/telekom/epub/ui/activities/HomeLayouts$Item;
 
-    .line 395
+    .line 403
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v1
@@ -1378,7 +1306,7 @@
 
     move-result-object v1
 
-    .line 396
+    .line 404
     const-string v3, "row_cover"
 
     invoke-static {v1, v3}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1387,7 +1315,7 @@
 
     check-cast v3, Landroid/widget/ImageView;
 
-    .line 397
+    .line 405
     if-eqz v3, :cond_8e
 
     iget-object v4, v0, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
@@ -1402,7 +1330,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 398
+    .line 406
     :cond_8e
     const-string v3, "row_title"
 
@@ -1410,10 +1338,10 @@
 
     invoke-static {v1, v3, v4}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 399
+    .line 407
     if-eqz p3, :cond_9f
 
-    .line 400
+    .line 408
     const-string v3, "row_author"
 
     iget-object v4, v0, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->author:Ljava/lang/String;
@@ -1422,7 +1350,7 @@
 
     goto :goto_a8
 
-    .line 402
+    .line 410
     :cond_9f
     const-string v3, "row_pct"
 
@@ -1432,7 +1360,7 @@
 
     invoke-static {v1, v3, v4}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 404
+    .line 412
     :goto_a8
     iget-object v0, v0, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
@@ -1442,10 +1370,10 @@
 
     invoke-static {v1, v0}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 405
+    .line 413
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 406
+    .line 414
     if-eqz p3, :cond_b7
 
     const/4 v3, -0x2
@@ -1460,7 +1388,7 @@
 
     invoke-direct {v0, v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 407
+    .line 415
     const/high16 v3, 0x40800000    # 4.0f
 
     invoke-static {p0, v3}, Lde/telekom/epub/ui/activities/HomeLayouts;->dp(Landroid/content/Context;F)F
@@ -1477,24 +1405,24 @@
 
     invoke-virtual {v0, v4, v2, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 408
+    .line 416
     invoke-virtual {p1, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 409
+    .line 417
     goto :goto_62
 
-    .line 410
+    .line 418
     :cond_d0
     if-eqz p3, :cond_da
 
-    .line 412
-    new-instance p0, Lde/telekom/epub/ui/activities/HomeLayouts$4;
+    .line 420
+    new-instance p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;
 
-    invoke-direct {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts$4;-><init>(Landroid/widget/LinearLayout;)V
+    invoke-direct {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts$5;-><init>(Landroid/widget/LinearLayout;)V
 
     invoke-virtual {p1, p0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
-    .line 430
+    .line 438
     :cond_da
     return-void
 .end method
@@ -1502,7 +1430,7 @@
 .method private static bindStatCard(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
     .registers 7
 
-    .line 632
+    .line 610
     const-string v0, "row_cover"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1511,7 +1439,7 @@
 
     check-cast v0, Landroid/widget/ImageView;
 
-    .line 633
+    .line 611
     if-eqz v0, :cond_17
 
     iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
@@ -1526,7 +1454,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 634
+    .line 612
     :cond_17
     const-string v0, "row_title"
 
@@ -1534,14 +1462,14 @@
 
     invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 635
+    .line 613
     const-string v0, "row_author"
 
     iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->author:Ljava/lang/String;
 
     invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 636
+    .line 614
     const-string v0, "row_bar"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1550,14 +1478,14 @@
 
     check-cast v0, Lde/telekom/epub/ui/activities/EinkBar;
 
-    .line 637
+    .line 615
     if-eqz v0, :cond_34
 
     iget v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->pct:I
 
     invoke-virtual {v0, v1}, Lde/telekom/epub/ui/activities/EinkBar;->setProgress(I)V
 
-    .line 638
+    .line 616
     :cond_34
     const-string v0, "row_pct"
 
@@ -1567,24 +1495,24 @@
 
     invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 639
+    .line 617
     iget-object v0, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->pagesReadText(Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 640
+    .line 618
     iget-object v1, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
     invoke-static {v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->minsLeft(Lde/telekom/epub/business/beans/BeanDeliverable;)I
 
     move-result v1
 
-    .line 641
+    .line 619
     nop
 
-    .line 642
+    .line 620
     if-lez v1, :cond_77
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -1631,13 +1559,13 @@
 
     move-result-object v0
 
-    .line 643
+    .line 621
     :cond_77
     const-string v1, "row_meta"
 
     invoke-static {p1, v1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 644
+    .line 622
     iget-object p2, p2, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
     invoke-static {p0, p2}, Lde/telekom/epub/ui/activities/HomeLayouts;->openAction(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/Runnable;
@@ -1646,27 +1574,27 @@
 
     invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/TapFlash;->attach(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 645
+    .line 623
     const-string p2, "row_cover_box"
 
     invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p2
 
-    .line 646
+    .line 624
     nop
 
-    .line 647
+    .line 625
     if-eqz p2, :cond_96
 
-    .line 648
+    .line 626
     new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$9;
 
     invoke-direct {v0, p2, p1, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$9;-><init>(Landroid/view/View;Landroid/view/View;Landroid/content/Context;)V
 
     invoke-virtual {p2, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 663
+    .line 641
     :cond_96
     return-void
 .end method
@@ -1674,12 +1602,12 @@
 .method private static bindStats(Landroid/app/Activity;Landroid/view/View;)V
     .registers 16
 
-    .line 667
+    .line 645
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->weekSeconds(Landroid/content/Context;)[I
 
     move-result-object v0
 
-    .line 668
+    .line 646
     const-string v1, "chart"
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1688,12 +1616,12 @@
 
     check-cast v1, Lde/telekom/epub/ui/activities/EinkChart;
 
-    .line 669
+    .line 647
     if-eqz v1, :cond_11
 
     invoke-virtual {v1, v0}, Lde/telekom/epub/ui/activities/EinkChart;->setValues([I)V
 
-    .line 670
+    .line 648
     :cond_11
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1725,7 +1653,7 @@
 
     invoke-static {p1, v1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 671
+    .line 649
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1766,7 +1694,7 @@
 
     invoke-static {p1, v1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 672
+    .line 650
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->streakDays(Landroid/content/Context;)I
 
     move-result v0
@@ -1779,7 +1707,7 @@
 
     invoke-static {p1, v1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 673
+    .line 651
     sget-object v0, Lde/telekom/epub/ui/activities/HomeLayouts;->books:Ljava/util/List;
 
     const/4 v1, 0x0
@@ -1804,7 +1732,7 @@
 
     invoke-static {p1, v2, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 675
+    .line 653
     const-string v0, "grid_container"
 
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -1813,23 +1741,23 @@
 
     check-cast p1, Landroid/widget/LinearLayout;
 
-    .line 676
+    .line 654
     if-nez p1, :cond_87
 
     return-void
 
-    .line 677
+    .line 655
     :cond_87
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 678
+    .line 656
     const/4 v0, 0x4
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->loadItems(I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 679
+    .line 657
     const-string v2, "layout"
 
     const-string v3, "home_item_stat"
@@ -1838,7 +1766,7 @@
 
     move-result v2
 
-    .line 680
+    .line 658
     const/4 v3, 0x0
 
     :goto_98
@@ -1846,15 +1774,15 @@
 
     if-ge v3, v4, :cond_10e
 
-    .line 681
+    .line 659
     new-instance v5, Landroid/widget/LinearLayout;
 
     invoke-direct {v5, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 682
+    .line 660
     invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 683
+    .line 661
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x1
@@ -1863,7 +1791,7 @@
 
     invoke-direct {v6, v7, v1, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 685
+    .line 663
     const/high16 v9, 0x40800000    # 4.0f
 
     if-nez v3, :cond_b1
@@ -1896,26 +1824,26 @@
     :goto_bf
     invoke-virtual {v6, v1, v10, v1, v11}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 686
+    .line 664
     invoke-virtual {p1, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 687
+    .line 665
     const/4 v6, 0x0
 
     :goto_c6
     if-ge v6, v4, :cond_10b
 
-    .line 688
+    .line 666
     mul-int/lit8 v10, v3, 0x2
 
     add-int/2addr v10, v6
 
-    .line 689
+    .line 667
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v11, v1, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 691
+    .line 669
     if-nez v6, :cond_d4
 
     const/4 v12, 0x0
@@ -1946,14 +1874,14 @@
     :goto_e2
     invoke-virtual {v11, v12, v1, v13, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 692
+    .line 670
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v12
 
     if-ge v10, v12, :cond_100
 
-    .line 693
+    .line 671
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v12
@@ -1962,7 +1890,7 @@
 
     move-result-object v12
 
-    .line 694
+    .line 672
     invoke-interface {v0, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v10
@@ -1971,13 +1899,13 @@
 
     invoke-static {p0, v12, v10}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindStatCard(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
 
-    .line 695
+    .line 673
     invoke-virtual {v5, v12, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 696
+    .line 674
     goto :goto_108
 
-    .line 697
+    .line 675
     :cond_100
     new-instance v10, Landroid/view/View;
 
@@ -1985,19 +1913,19 @@
 
     invoke-virtual {v5, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 687
+    .line 665
     :goto_108
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_c6
 
-    .line 680
+    .line 658
     :cond_10b
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_98
 
-    .line 701
+    .line 679
     :cond_10e
     return-void
 .end method
@@ -2005,14 +1933,14 @@
 .method private static bindZen(Landroid/app/Activity;Landroid/view/View;)V
     .registers 7
 
-    .line 614
+    .line 592
     const/4 v0, 0x1
 
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->loadItems(I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 615
+    .line 593
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -2021,7 +1949,7 @@
 
     return-void
 
-    .line 616
+    .line 594
     :cond_c
     const/4 v1, 0x0
 
@@ -2031,17 +1959,17 @@
 
     check-cast v0, Lde/telekom/epub/ui/activities/HomeLayouts$Item;
 
-    .line 617
+    .line 595
     invoke-static {p0, p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindHero(Landroid/app/Activity;Landroid/view/View;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
 
-    .line 618
+    .line 596
     iget-object v1, v0, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
     invoke-static {v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->minsLeft(Lde/telekom/epub/business/beans/BeanDeliverable;)I
 
     move-result v1
 
-    .line 619
+    .line 597
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2102,24 +2030,24 @@
 
     invoke-static {p1, v2, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 621
+    .line 599
     const-string v1, "hero_tap"
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p1
 
-    .line 622
+    .line 600
     if-eqz p1, :cond_68
 
-    .line 623
+    .line 601
     new-instance v1, Lde/telekom/epub/ui/activities/HomeLayouts$8;
 
     invoke-direct {v1, p0, v0}, Lde/telekom/epub/ui/activities/HomeLayouts$8;-><init>(Landroid/app/Activity;Lde/telekom/epub/ui/activities/HomeLayouts$Item;)V
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 629
+    .line 607
     :cond_68
     return-void
 .end method
@@ -2127,12 +2055,12 @@
 .method private static clearHost(Landroid/view/ViewGroup;)V
     .registers 3
 
-    .line 92
+    .line 112
     if-nez p0, :cond_3
 
     return-void
 
-    .line 93
+    .line 113
     :cond_3
     const/4 v0, 0x0
 
@@ -2153,21 +2081,21 @@
 
     goto :goto_4
 
-    .line 94
+    .line 114
     :cond_14
     invoke-virtual {p0}, Landroid/view/ViewGroup;->removeAllViews()V
 
-    .line 95
+    .line 115
     return-void
 .end method
 
 .method private static dp(Landroid/content/Context;F)F
     .registers 3
 
-    .line 82
+    .line 102
     nop
 
-    .line 83
+    .line 103
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -2176,7 +2104,7 @@
 
     move-result-object p0
 
-    .line 82
+    .line 102
     const/4 v0, 0x1
 
     invoke-static {v0, p1, p0}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
@@ -2186,113 +2114,17 @@
     return p0
 .end method
 
-.method private static etaText(Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/String;
-    .registers 5
-
-    .line 178
-    const-string v0, ""
-
-    if-nez p0, :cond_5
-
-    return-object v0
-
-    .line 179
-    :cond_5
-    invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getPageCount()I
-
-    move-result v1
-
-    .line 180
-    invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getCurrentDisplayedPageNumber()I
-
-    move-result v2
-
-    .line 181
-    const/4 v3, 0x1
-
-    if-le v1, v3, :cond_4a
-
-    if-ltz v2, :cond_4a
-
-    if-gt v2, v1, :cond_4a
-
-    .line 182
-    if-lez v2, :cond_17
-
-    goto :goto_18
-
-    :cond_17
-    const/4 v2, 0x1
-
-    .line 183
-    :goto_18
-    invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->minsLeft(Lde/telekom/epub/business/beans/BeanDeliverable;)I
-
-    move-result p0
-
-    .line 184
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "Page "
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v2, " of "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, " \u00b7 ~"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    const-string v0, " min left"
-
-    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    .line 186
-    :cond_4a
-    return-object v0
-.end method
-
 .method private static find(Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
     .registers 3
 
-    .line 70
+    .line 90
     const-string v0, "id"
 
     invoke-static {p0, v0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 
-    .line 71
+    .line 91
     if-eqz p1, :cond_14
 
     instance-of v0, p0, Landroid/app/Activity;
@@ -2301,7 +2133,7 @@
 
     goto :goto_14
 
-    .line 72
+    .line 92
     :cond_d
     check-cast p0, Landroid/app/Activity;
 
@@ -2311,7 +2143,7 @@
 
     return-object p0
 
-    .line 71
+    .line 91
     :cond_14
     :goto_14
     const/4 p0, 0x0
@@ -2322,32 +2154,32 @@
 .method private static fitHeroBox(Landroid/view/View;)V
     .registers 2
 
-    .line 434
+    .line 442
     if-nez p0, :cond_3
 
     return-void
 
-    .line 435
+    .line 443
     :cond_3
-    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$5;
+    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$6;
 
-    invoke-direct {v0, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$5;-><init>(Landroid/view/View;)V
+    invoke-direct {v0, p0}, Lde/telekom/epub/ui/activities/HomeLayouts$6;-><init>(Landroid/view/View;)V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 447
+    .line 455
     return-void
 .end method
 
 .method private static formatDuration(J)Ljava/lang/String;
     .registers 8
 
-    .line 216
+    .line 224
     const-wide/16 v0, 0x3c
 
     div-long/2addr p0, v0
 
-    .line 217
+    .line 225
     const-string v2, "m"
 
     cmp-long v3, p0, v0
@@ -2372,7 +2204,7 @@
 
     return-object p0
 
-    .line 218
+    .line 226
     :cond_1b
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -2408,151 +2240,227 @@
 .end method
 
 .method private static loadCover(Lde/telekom/epub/business/beans/BeanDeliverable;II)Landroid/graphics/Bitmap;
-    .registers 9
+    .registers 11
 
-    .line 117
-    const/4 v0, 0x0
+    .line 131
+    const-string v0, ":"
 
-    if-nez p0, :cond_4
+    const/4 v1, 0x0
 
-    return-object v0
+    if-nez p0, :cond_6
 
-    .line 118
-    :cond_4
-    :try_start_4
+    return-object v1
+
+    .line 132
+    :cond_6
+    :try_start_6
     invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getDeliverableIdSanitized()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 119
-    if-eqz p0, :cond_5c
+    .line 133
+    if-eqz p0, :cond_a2
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result v1
+    move-result v2
 
-    if-nez v1, :cond_11
+    if-nez v2, :cond_14
 
-    goto :goto_5c
-
-    .line 120
-    :cond_11
-    sget-object v1, Lde/telekom/epub/application/SDCardHelper;->FILE_BITMAP_ORIGINAL:Ljava/io/File;
-
-    .line 121
-    if-nez v1, :cond_16
-
-    return-object v0
-
-    .line 122
-    :cond_16
-    new-instance v2, Ljava/io/File;
-
-    invoke-direct {v2, v1, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    .line 123
-    invoke-virtual {v2}, Ljava/io/File;->exists()Z
-
-    move-result p0
-
-    if-nez p0, :cond_22
-
-    return-object v0
-
-    .line 124
-    :cond_22
-    new-instance p0, Landroid/graphics/BitmapFactory$Options;
-
-    invoke-direct {p0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
-
-    .line 125
-    const/4 v1, 0x1
-
-    iput-boolean v1, p0, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
-
-    .line 126
-    invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3, p0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
-
-    .line 127
-    iget v3, p0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
-
-    .line 128
-    iget p0, p0, Landroid/graphics/BitmapFactory$Options;->outHeight:I
-
-    .line 129
-    if-lez v3, :cond_5b
-
-    if-gtz p0, :cond_3a
-
-    goto :goto_5b
-
-    .line 130
-    :cond_3a
-    nop
-
-    .line 131
-    :goto_3b
-    mul-int/lit8 v4, v1, 0x2
-
-    div-int v5, v3, v4
-
-    if-lt v5, p1, :cond_47
-
-    div-int v5, p0, v4
-
-    if-lt v5, p2, :cond_47
-
-    move v1, v4
-
-    goto :goto_3b
-
-    .line 132
-    :cond_47
-    new-instance p0, Landroid/graphics/BitmapFactory$Options;
-
-    invoke-direct {p0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
-
-    .line 133
-    iput v1, p0, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+    goto/16 :goto_a2
 
     .line 134
-    sget-object p1, Landroid/graphics/Bitmap$Config;->RGB_565:Landroid/graphics/Bitmap$Config;
-
-    iput-object p1, p0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
+    :cond_14
+    sget-object v2, Lde/telekom/epub/application/SDCardHelper;->FILE_BITMAP_ORIGINAL:Ljava/io/File;
 
     .line 135
-    invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+    if-nez v2, :cond_19
+
+    return-object v1
+
+    .line 136
+    :cond_19
+    new-instance v3, Ljava/io/File;
+
+    invoke-direct {v3, v2, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 137
+    invoke-virtual {v3}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v4
+
+    .line 138
+    const-wide/16 v6, 0x0
+
+    cmp-long v2, v4, v6
+
+    if-gtz v2, :cond_29
+
+    return-object v1
+
+    .line 139
+    :cond_29
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v2, "x"
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 140
+    sget-object v0, Lde/telekom/epub/ui/activities/HomeLayouts;->COVER_CACHE:Landroid/util/LruCache;
+
+    invoke-virtual {v0, p0}, Landroid/util/LruCache;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Bitmap;
+
+    .line 141
+    if-eqz v0, :cond_61
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v2
+
+    if-nez v2, :cond_61
+
+    return-object v0
+
+    .line 142
+    :cond_61
+    new-instance v0, Landroid/graphics/BitmapFactory$Options;
+
+    invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+
+    .line 143
+    const/4 v2, 0x1
+
+    iput-boolean v2, v0, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+
+    .line 144
+    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v4, v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+
+    .line 145
+    iget v4, v0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
+
+    .line 146
+    iget v0, v0, Landroid/graphics/BitmapFactory$Options;->outHeight:I
+
+    .line 147
+    if-lez v4, :cond_a1
+
+    if-gtz v0, :cond_79
+
+    goto :goto_a1
+
+    .line 148
+    :cond_79
+    nop
+
+    .line 149
+    :goto_7a
+    mul-int/lit8 v5, v2, 0x2
+
+    div-int v6, v4, v5
+
+    if-lt v6, p1, :cond_86
+
+    div-int v6, v0, v5
+
+    if-lt v6, p2, :cond_86
+
+    move v2, v5
+
+    goto :goto_7a
+
+    .line 150
+    :cond_86
+    new-instance p1, Landroid/graphics/BitmapFactory$Options;
+
+    invoke-direct {p1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+
+    .line 151
+    iput v2, p1, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    .line 152
+    sget-object p2, Landroid/graphics/Bitmap$Config;->RGB_565:Landroid/graphics/Bitmap$Config;
+
+    iput-object p2, p1, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
+
+    .line 153
+    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p2, p1}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
     move-result-object p1
 
-    invoke-static {p1, p0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+    .line 154
+    if-eqz p1, :cond_a0
 
-    move-result-object p0
-    :try_end_5a
-    .catchall {:try_start_4 .. :try_end_5a} :catchall_5d
+    sget-object p2, Lde/telekom/epub/ui/activities/HomeLayouts;->COVER_CACHE:Landroid/util/LruCache;
 
-    return-object p0
+    invoke-virtual {p2, p0, p1}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_a0
+    .catchall {:try_start_6 .. :try_end_a0} :catchall_a3
 
-    .line 129
-    :cond_5b
-    :goto_5b
-    return-object v0
+    .line 155
+    :cond_a0
+    return-object p1
 
-    .line 119
-    :cond_5c
-    :goto_5c
-    return-object v0
+    .line 147
+    :cond_a1
+    :goto_a1
+    return-object v1
 
-    .line 136
-    :catchall_5d
+    .line 133
+    :cond_a2
+    :goto_a2
+    return-object v1
+
+    .line 156
+    :catchall_a3
     move-exception p0
 
-    .line 137
-    return-object v0
+    .line 157
+    return-object v1
 .end method
 
 .method private static loadItems(I)Ljava/util/List;
@@ -2566,19 +2474,19 @@
         }
     .end annotation
 
-    .line 222
+    .line 230
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 223
+    .line 231
     sget-object v1, Lde/telekom/epub/ui/activities/HomeLayouts;->books:Ljava/util/List;
 
     if-nez v1, :cond_a
 
     return-object v0
 
-    .line 224
+    .line 232
     :cond_a
     invoke-interface {v1}, Ljava/util/List;->size()I
 
@@ -2588,13 +2496,13 @@
 
     move-result p0
 
-    .line 225
+    .line 233
     const/4 v1, 0x0
 
     :goto_13
     if-ge v1, p0, :cond_4e
 
-    .line 226
+    .line 234
     sget-object v2, Lde/telekom/epub/ui/activities/HomeLayouts;->books:Ljava/util/List;
 
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2603,12 +2511,12 @@
 
     check-cast v2, Lde/telekom/epub/business/beans/BeanDeliverable;
 
-    .line 227
+    .line 235
     if-nez v2, :cond_20
 
     goto :goto_4b
 
-    .line 228
+    .line 236
     :cond_20
     new-instance v3, Lde/telekom/epub/ui/activities/HomeLayouts$Item;
 
@@ -2616,15 +2524,15 @@
 
     invoke-direct {v3, v4}, Lde/telekom/epub/ui/activities/HomeLayouts$Item;-><init>(Lde/telekom/epub/ui/activities/HomeLayouts$1;)V
 
-    .line 229
+    .line 237
     iput-object v2, v3, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->book:Lde/telekom/epub/business/beans/BeanDeliverable;
 
-    .line 230
+    .line 238
     invoke-virtual {v2}, Lde/telekom/epub/business/beans/BeanDeliverable;->getTitle()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 231
+    .line 239
     if-eqz v4, :cond_34
 
     invoke-virtual {v4}, Ljava/lang/String;->length()I
@@ -2639,12 +2547,12 @@
     :cond_36
     iput-object v4, v3, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->title:Ljava/lang/String;
 
-    .line 232
+    .line 240
     invoke-virtual {v2}, Lde/telekom/epub/business/beans/BeanDeliverable;->getAuthorString()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 233
+    .line 241
     if-nez v4, :cond_40
 
     const-string v4, ""
@@ -2652,23 +2560,23 @@
     :cond_40
     iput-object v4, v3, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->author:Ljava/lang/String;
 
-    .line 234
+    .line 242
     invoke-static {v2}, Lde/telekom/epub/ui/utils/ReadProgressBadge;->compute(Lde/telekom/epub/business/beans/BeanDeliverable;)I
 
     move-result v2
 
     iput v2, v3, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->pct:I
 
-    .line 235
+    .line 243
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 225
+    .line 233
     :goto_4b
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_13
 
-    .line 237
+    .line 245
     :cond_4e
     return-object v0
 .end method
@@ -2676,25 +2584,25 @@
 .method private static minsLeft(Lde/telekom/epub/business/beans/BeanDeliverable;)I
     .registers 4
 
-    .line 166
+    .line 186
     const/4 v0, -0x1
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 167
+    .line 187
     :cond_4
     invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getPageCount()I
 
     move-result v1
 
-    .line 168
+    .line 188
     invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getCurrentDisplayedPageNumber()I
 
     move-result p0
 
-    .line 169
+    .line 189
     const/4 v2, 0x1
 
     if-le v1, v2, :cond_23
@@ -2703,7 +2611,7 @@
 
     if-gt p0, v1, :cond_23
 
-    .line 170
+    .line 190
     if-lez p0, :cond_16
 
     goto :goto_17
@@ -2711,7 +2619,7 @@
     :cond_16
     const/4 p0, 0x1
 
-    .line 171
+    .line 191
     :goto_17
     sub-int/2addr v1, p0
 
@@ -2719,7 +2627,7 @@
 
     move-result p0
 
-    .line 172
+    .line 192
     div-int/lit8 p0, p0, 0x2
 
     invoke-static {v2, p0}, Ljava/lang/Math;->max(II)I
@@ -2728,7 +2636,7 @@
 
     return p0
 
-    .line 174
+    .line 194
     :cond_23
     return v0
 .end method
@@ -2736,7 +2644,7 @@
 .method public static mode(Landroid/content/Context;)I
     .registers 3
 
-    .line 56
+    .line 65
     const-string v0, "tolino_home"
 
     const/4 v1, 0x0
@@ -2757,26 +2665,26 @@
 .method public static onBooks(Landroid/app/Activity;Ljava/util/List;)Z
     .registers 2
 
-    .line 245
+    .line 253
     sput-object p1, Lde/telekom/epub/ui/activities/HomeLayouts;->books:Ljava/util/List;
 
-    .line 246
+    .line 254
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->mode(Landroid/content/Context;)I
 
     move-result p1
 
     if-nez p1, :cond_a
 
-    .line 247
+    .line 255
     const/4 p0, 0x0
 
     return p0
 
-    .line 249
+    .line 257
     :cond_a
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->render(Landroid/app/Activity;)V
 
-    .line 250
+    .line 258
     const/4 p0, 0x1
 
     return p0
@@ -2785,34 +2693,34 @@
 .method public static onResume(Landroid/app/Activity;)V
     .registers 5
 
-    .line 255
+    .line 263
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->endSession(Landroid/content/Context;)V
 
-    .line 256
+    .line 264
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->mode(Landroid/content/Context;)I
 
     move-result v0
 
-    .line 257
+    .line 265
     const/4 v1, 0x0
 
     if-nez v0, :cond_14
 
-    .line 258
+    .line 266
     sget v0, Lde/telekom/epub/ui/activities/HomeLayouts;->appliedMode:I
 
     if-lez v0, :cond_11
 
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->restoreClassic(Landroid/app/Activity;)V
 
-    .line 259
+    .line 267
     :cond_11
     sput v1, Lde/telekom/epub/ui/activities/HomeLayouts;->appliedMode:I
 
-    .line 260
+    .line 268
     return-void
 
-    .line 262
+    .line 270
     :cond_14
     const-string v2, "id"
 
@@ -2822,28 +2730,28 @@
 
     move-result v2
 
-    .line 263
+    .line 271
     if-nez v2, :cond_1f
 
     return-void
 
-    .line 264
+    .line 272
     :cond_1f
     sget v3, Lde/telekom/epub/ui/activities/HomeLayouts;->appliedMode:I
 
     if-eq v0, v3, :cond_41
 
-    .line 265
+    .line 273
     sget-object v0, Lde/telekom/epub/ui/activities/HomeLayouts;->books:Ljava/util/List;
 
     if-eqz v0, :cond_2b
 
-    .line 266
+    .line 274
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->render(Landroid/app/Activity;)V
 
     goto :goto_41
 
-    .line 268
+    .line 276
     :cond_2b
     const-string v0, "home_activity_app_area_first_part_paging"
 
@@ -2851,25 +2759,25 @@
 
     move-result-object v0
 
-    .line 269
+    .line 277
     if-eqz v0, :cond_38
 
     const/16 v3, 0x8
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 270
+    .line 278
     :cond_38
     invoke-virtual {p0, v2}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
 
     move-result-object p0
 
-    .line 271
+    .line 279
     if-eqz p0, :cond_41
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 274
+    .line 282
     :cond_41
     :goto_41
     return-void
@@ -2878,10 +2786,10 @@
 .method private static openAction(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/Runnable;
     .registers 3
 
-    .line 142
-    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$1;
+    .line 162
+    new-instance v0, Lde/telekom/epub/ui/activities/HomeLayouts$2;
 
-    invoke-direct {v0, p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts$1;-><init>(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
+    invoke-direct {v0, p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts$2;-><init>(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
 
     return-object v0
 .end method
@@ -2889,24 +2797,24 @@
 .method private static openBook(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
     .registers 5
 
-    .line 150
+    .line 170
     if-eqz p0, :cond_21
 
     if-nez p1, :cond_5
 
     goto :goto_21
 
-    .line 152
+    .line 172
     :cond_5
     :try_start_5
     invoke-static {p0}, Lde/telekom/epub/ui/activities/ReadingStats;->beginSession(Landroid/content/Context;)V
 
-    .line 153
+    .line 173
     instance-of v0, p0, Lde/telekom/epub/reader/ReaderOpeningActivity;
 
     if-eqz v0, :cond_17
 
-    .line 154
+    .line 174
     move-object v0, p0
 
     check-cast v0, Lde/telekom/epub/reader/ReaderOpeningActivity;
@@ -2921,26 +2829,26 @@
     :try_end_17
     .catchall {:try_start_5 .. :try_end_17} :catchall_18
 
-    .line 158
+    .line 178
     :cond_17
     goto :goto_20
 
-    .line 156
+    .line 176
     :catchall_18
     move-exception p0
 
-    .line 157
+    .line 177
     const-string p1, "TOLINO_LAYOUT"
 
     const-string v0, "open failed"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 159
+    .line 179
     :goto_20
     return-void
 
-    .line 150
+    .line 170
     :cond_21
     :goto_21
     return-void
@@ -2949,25 +2857,25 @@
 .method private static pagesLeftText(Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/String;
     .registers 5
 
-    .line 203
+    .line 211
     const-string v0, ""
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 204
+    .line 212
     :cond_5
     invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getPageCount()I
 
     move-result v1
 
-    .line 205
+    .line 213
     invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getCurrentDisplayedPageNumber()I
 
     move-result v2
 
-    .line 206
+    .line 214
     const/4 v3, 0x1
 
     if-le v1, v3, :cond_4b
@@ -2976,7 +2884,7 @@
 
     if-gt v2, v1, :cond_4b
 
-    .line 207
+    .line 215
     if-lez v2, :cond_17
 
     goto :goto_18
@@ -2984,7 +2892,7 @@
     :cond_17
     const/4 v2, 0x1
 
-    .line 208
+    .line 216
     :goto_18
     const/4 v0, 0x0
 
@@ -2994,12 +2902,12 @@
 
     move-result v0
 
-    .line 209
+    .line 217
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->minsLeft(Lde/telekom/epub/business/beans/BeanDeliverable;)I
 
     move-result p0
 
-    .line 210
+    .line 218
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3044,7 +2952,7 @@
 
     return-object p0
 
-    .line 212
+    .line 220
     :cond_4b
     return-object v0
 .end method
@@ -3052,25 +2960,25 @@
 .method private static pagesReadText(Lde/telekom/epub/business/beans/BeanDeliverable;)Ljava/lang/String;
     .registers 4
 
-    .line 191
+    .line 199
     const-string v0, ""
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 192
+    .line 200
     :cond_5
     invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getPageCount()I
 
     move-result v1
 
-    .line 193
+    .line 201
     invoke-virtual {p0}, Lde/telekom/epub/business/beans/BeanDeliverable;->getCurrentDisplayedPageNumber()I
 
     move-result p0
 
-    .line 194
+    .line 202
     const/4 v2, 0x1
 
     if-le v1, v2, :cond_36
@@ -3079,7 +2987,7 @@
 
     if-gt p0, v1, :cond_36
 
-    .line 195
+    .line 203
     if-lez p0, :cond_17
 
     goto :goto_18
@@ -3087,7 +2995,7 @@
     :cond_17
     const/4 p0, 0x1
 
-    .line 196
+    .line 204
     :goto_18
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -3119,90 +3027,52 @@
 
     return-object p0
 
-    .line 198
+    .line 206
     :cond_36
     return-object v0
 .end method
 
 .method private static recycle(Landroid/view/View;)V
-    .registers 4
+    .registers 3
 
-    .line 98
+    .line 118
     if-nez p0, :cond_3
 
     return-void
 
-    .line 99
+    .line 119
     :cond_3
     instance-of v0, p0, Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_29
+    if-eqz v0, :cond_e
 
-    .line 100
+    .line 121
     move-object v0, p0
 
     check-cast v0, Landroid/widget/ImageView;
 
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+    const/4 v1, 0x0
 
-    move-result-object v1
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 101
-    const/4 v2, 0x0
-
-    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 102
-    instance-of v0, v1, Landroid/graphics/drawable/BitmapDrawable;
-
-    if-eqz v0, :cond_29
-
-    .line 103
-    check-cast v1, Landroid/graphics/drawable/BitmapDrawable;
-
-    invoke-virtual {v1}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
-
-    move-result-object v0
-
-    .line 104
-    if-eqz v0, :cond_29
-
-    invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
-
-    move-result v1
-
-    if-nez v1, :cond_29
-
-    .line 105
-    :try_start_24
-    invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
-    :try_end_27
-    .catchall {:try_start_24 .. :try_end_27} :catchall_28
-
-    goto :goto_29
-
-    :catchall_28
-    move-exception v0
-
-    .line 109
-    :cond_29
-    :goto_29
+    .line 123
+    :cond_e
     instance-of v0, p0, Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_40
+    if-eqz v0, :cond_25
 
-    .line 110
+    .line 124
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 111
+    .line 125
     const/4 v0, 0x0
 
-    :goto_30
+    :goto_15
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_40
+    if-ge v0, v1, :cond_25
 
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -3212,90 +3082,90 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_30
+    goto :goto_15
 
-    .line 113
-    :cond_40
+    .line 127
+    :cond_25
     return-void
 .end method
 
 .method private static render(Landroid/app/Activity;)V
     .registers 9
 
-    .line 303
+    .line 311
     const-string v0, "home_activity_layout_host"
 
     invoke-static {p0, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->find(Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 304
+    .line 312
     instance-of v1, v0, Landroid/view/ViewGroup;
 
     if-nez v1, :cond_b
 
     return-void
 
-    .line 305
+    .line 313
     :cond_b
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 306
+    .line 314
     const-string v1, "home_activity_app_area_first_part_paging"
 
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->find(Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 307
+    .line 315
     invoke-static {p0}, Lde/telekom/epub/ui/activities/HomeLayouts;->mode(Landroid/content/Context;)I
 
     move-result v2
 
-    .line 308
+    .line 316
     sput v2, Lde/telekom/epub/ui/activities/HomeLayouts;->appliedMode:I
 
-    .line 309
+    .line 317
     invoke-static {v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->clearHost(Landroid/view/ViewGroup;)V
 
-    .line 310
+    .line 318
     const/4 v3, -0x1
 
     invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->setBackgroundColor(I)V
 
-    .line 311
+    .line 319
     const/16 v4, 0x8
 
     const/4 v5, 0x0
 
     if-nez v2, :cond_2e
 
-    .line 312
+    .line 320
     invoke-virtual {v0, v4}, Landroid/view/ViewGroup;->setVisibility(I)V
 
-    .line 313
+    .line 321
     if-eqz v1, :cond_2d
 
     invoke-virtual {v1, v5}, Landroid/view/View;->setVisibility(I)V
 
-    .line 314
+    .line 322
     :cond_2d
     return-void
 
-    .line 316
+    .line 324
     :cond_2e
     if-eqz v1, :cond_33
 
     invoke-virtual {v1, v4}, Landroid/view/View;->setVisibility(I)V
 
-    .line 317
+    .line 325
     :cond_33
     invoke-virtual {v0, v5}, Landroid/view/ViewGroup;->setVisibility(I)V
 
-    .line 319
+    .line 327
     sget-object v1, Lde/telekom/epub/ui/activities/HomeLayouts;->books:Ljava/util/List;
 
-    .line 320
+    .line 328
     const-string v4, "layout"
 
     if-eqz v1, :cond_95
@@ -3308,7 +3178,7 @@
 
     goto :goto_95
 
-    .line 329
+    .line 337
     :cond_43
     const/4 v1, 0x1
 
@@ -3322,7 +3192,7 @@
 
     goto :goto_94
 
-    .line 330
+    .line 338
     :cond_4c
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -3348,12 +3218,12 @@
 
     move-result v1
 
-    .line 331
+    .line 339
     if-nez v1, :cond_68
 
     return-void
 
-    .line 332
+    .line 340
     :cond_68
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
@@ -3363,62 +3233,62 @@
 
     move-result-object v1
 
-    .line 333
+    .line 341
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v4, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 335
+    .line 343
     packed-switch v2, :pswitch_data_b2
 
     goto :goto_93
 
-    .line 341
+    .line 349
     :pswitch_7c
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindStats(Landroid/app/Activity;Landroid/view/View;)V
 
     goto :goto_93
 
-    .line 340
+    .line 348
     :pswitch_80
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindZen(Landroid/app/Activity;Landroid/view/View;)V
 
     goto :goto_93
 
-    .line 339
+    .line 347
     :pswitch_84
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindQuote(Landroid/app/Activity;Landroid/view/View;)V
 
     goto :goto_93
 
-    .line 338
+    .line 346
     :pswitch_88
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindFocus(Landroid/app/Activity;Landroid/view/View;)V
 
     goto :goto_93
 
-    .line 337
+    .line 345
     :pswitch_8c
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindList(Landroid/app/Activity;Landroid/view/View;)V
 
     goto :goto_93
 
-    .line 336
+    .line 344
     :pswitch_90
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindEditorial(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 344
+    .line 352
     :goto_93
     return-void
 
-    .line 329
+    .line 337
     :cond_94
     :goto_94
     return-void
 
-    .line 321
+    .line 329
     :cond_95
     :goto_95
     const-string v1, "home_layout_empty"
@@ -3427,12 +3297,12 @@
 
     move-result v1
 
-    .line 322
+    .line 330
     if-nez v1, :cond_9e
 
     return-void
 
-    .line 323
+    .line 331
     :cond_9e
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
@@ -3442,17 +3312,17 @@
 
     move-result-object v1
 
-    .line 324
+    .line 332
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v2, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 326
+    .line 334
     invoke-static {p0, v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->bindEmpty(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 327
+    .line 335
     return-void
 
     :pswitch_data_b2
@@ -3467,52 +3337,147 @@
 .end method
 
 .method private static res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
-    .registers 4
+    .registers 6
 
-    .line 66
-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    .line 75
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
+
+    const-string v1, ":"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 76
+    sget-object v1, Lde/telekom/epub/ui/activities/HomeLayouts;->ID_CACHE:Ljava/util/HashMap;
+
+    monitor-enter v1
+
+    .line 77
+    :try_start_1a
+    invoke-virtual {v1, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Integer;
+
+    .line 78
+    if-eqz v2, :cond_28
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result p0
+
+    monitor-exit v1
+
+    return p0
+
+    .line 79
+    :cond_28
+    monitor-exit v1
+    :try_end_29
+    .catchall {:try_start_1a .. :try_end_29} :catchall_45
+
+    .line 80
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-virtual {v0, p2, p1, p0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v2, p2, p1, p0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p0
 
+    .line 81
+    if-eqz p0, :cond_44
+
+    .line 82
+    monitor-enter v1
+
+    .line 83
+    :try_start_38
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-virtual {v1, v0, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 84
+    monitor-exit v1
+
+    goto :goto_44
+
+    :catchall_41
+    move-exception p0
+
+    monitor-exit v1
+    :try_end_43
+    .catchall {:try_start_38 .. :try_end_43} :catchall_41
+
+    throw p0
+
+    .line 86
+    :cond_44
+    :goto_44
     return p0
+
+    .line 79
+    :catchall_45
+    move-exception p0
+
+    :try_start_46
+    monitor-exit v1
+    :try_end_47
+    .catchall {:try_start_46 .. :try_end_47} :catchall_45
+
+    throw p0
 .end method
 
 .method private static restoreClassic(Landroid/app/Activity;)V
     .registers 3
 
-    .line 292
+    .line 300
     const-string v0, "home_activity_layout_host"
 
     invoke-static {p0, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->find(Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 293
+    .line 301
     instance-of v1, v0, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_15
 
-    .line 294
+    .line 302
     move-object v1, v0
 
     check-cast v1, Landroid/view/ViewGroup;
 
     invoke-static {v1}, Lde/telekom/epub/ui/activities/HomeLayouts;->clearHost(Landroid/view/ViewGroup;)V
 
-    .line 295
+    .line 303
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 297
+    .line 305
     :cond_15
     const-string v0, "home_activity_app_area_first_part_paging"
 
@@ -3520,25 +3485,25 @@
 
     move-result-object p0
 
-    .line 298
+    .line 306
     const/4 v0, 0x0
 
     if-eqz p0, :cond_21
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 299
+    .line 307
     :cond_21
     sput v0, Lde/telekom/epub/ui/activities/HomeLayouts;->appliedMode:I
 
-    .line 300
+    .line 308
     return-void
 .end method
 
 .method public static setMode(Landroid/content/Context;I)V
     .registers 4
 
-    .line 60
+    .line 69
     const/4 v0, 0x0
 
     if-ltz p1, :cond_8
@@ -3552,7 +3517,7 @@
     :cond_8
     const/4 p1, 0x0
 
-    .line 61
+    .line 70
     :cond_9
     const-string v1, "tolino_home"
 
@@ -3560,7 +3525,7 @@
 
     move-result-object p0
 
-    .line 62
+    .line 71
     invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
@@ -3573,19 +3538,19 @@
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 63
+    .line 72
     return-void
 .end method
 
 .method private static setTxt(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
     .registers 3
 
-    .line 87
+    .line 107
     invoke-static {p0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p0
 
-    .line 88
+    .line 108
     instance-of p1, p0, Landroid/widget/TextView;
 
     if-eqz p1, :cond_11
@@ -3599,7 +3564,7 @@
     :cond_e
     invoke-virtual {p0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 89
+    .line 109
     :cond_11
     return-void
 .end method
@@ -3607,7 +3572,7 @@
 .method private static statusShort(Lde/telekom/epub/ui/activities/HomeLayouts$Item;)Ljava/lang/String;
     .registers 2
 
-    .line 162
+    .line 182
     iget v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$Item;->pct:I
 
     if-gtz v0, :cond_7
@@ -3644,14 +3609,14 @@
 .method private static str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 608
+    .line 586
     const-string v0, "string"
 
     invoke-static {p0, v0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 
-    .line 609
+    .line 587
     if-nez p1, :cond_b
 
     const-string p0, ""
@@ -3670,14 +3635,14 @@
 .method private static v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
     .registers 5
 
-    .line 76
+    .line 96
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return-object v0
 
-    .line 77
+    .line 97
     :cond_4
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -3689,7 +3654,7 @@
 
     move-result p1
 
-    .line 78
+    .line 98
     if-nez p1, :cond_11
 
     goto :goto_15

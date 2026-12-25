@@ -10,21 +10,13 @@
 # static fields
 .field private static final DELAY_MS:J = 0x96L
 
+.field private static final HANDLER:Landroid/os/Handler;
+
 
 # instance fields
 .field private final action:Ljava/lang/Runnable;
 
-.field private final colors:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "Ljava/lang/Integer;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private final handler:Landroid/os/Handler;
+.field private colors:[I
 
 .field private oldBg:Landroid/graphics/drawable/Drawable;
 
@@ -44,13 +36,10 @@
 
 
 # direct methods
-.method public constructor <init>(Landroid/view/View;Ljava/lang/Runnable;)V
-    .registers 5
+.method static constructor <clinit>()V
+    .registers 2
 
-    .line 24
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 18
+    .line 16
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -59,7 +48,16 @@
 
     invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    iput-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->handler:Landroid/os/Handler;
+    sput-object v0, Lde/telekom/epub/ui/activities/TapFlash;->HANDLER:Landroid/os/Handler;
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/view/View;Ljava/lang/Runnable;)V
+    .registers 4
+
+    .line 24
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 19
     new-instance v0, Ljava/util/ArrayList;
@@ -69,11 +67,11 @@
     iput-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
 
     .line 20
-    new-instance v0, Ljava/util/ArrayList;
+    const/4 v0, 0x0
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    new-array v0, v0, [I
 
-    iput-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:Ljava/util/List;
+    iput-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:[I
 
     .line 25
     iput-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
@@ -105,12 +103,12 @@
 .method private collect(Landroid/view/View;)V
     .registers 4
 
-    .line 48
+    .line 49
     instance-of v0, p1, Landroid/widget/TextView;
 
-    if-eqz v0, :cond_19
+    if-eqz v0, :cond_c
 
-    .line 49
+    .line 50
     iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
 
     move-object v1, p1
@@ -119,24 +117,11 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 50
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:Ljava/util/List;
-
-    invoke-virtual {v1}, Landroid/widget/TextView;->getCurrentTextColor()I
-
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
     .line 52
-    :cond_19
+    :cond_c
     instance-of v0, p1, Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_30
+    if-eqz v0, :cond_23
 
     .line 53
     check-cast p1, Landroid/view/ViewGroup;
@@ -144,12 +129,12 @@
     .line 54
     const/4 v0, 0x0
 
-    :goto_20
+    :goto_13
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_30
+    if-ge v0, v1, :cond_23
 
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -159,28 +144,28 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_20
+    goto :goto_13
 
     .line 56
-    :cond_30
+    :cond_23
     return-void
 .end method
 
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 5
 
     .line 35
     iget-boolean p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->pending:Z
 
-    if-nez p1, :cond_4c
+    if-nez p1, :cond_7a
 
     iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
 
     if-nez p1, :cond_9
 
-    goto :goto_4c
+    goto :goto_7a
 
     .line 36
     :cond_9
@@ -201,37 +186,91 @@
     invoke-interface {p1}, Ljava/util/List;->clear()V
 
     .line 39
-    iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:Ljava/util/List;
-
-    invoke-interface {p1}, Ljava/util/List;->clear()V
-
-    .line 40
     iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
 
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/activities/TapFlash;->collect(Landroid/view/View;)V
 
-    .line 41
-    iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
+    .line 40
+    iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:[I
 
-    const/high16 v0, -0x1000000
+    array-length p1, p1
 
-    invoke-virtual {p1, v0}, Landroid/view/View;->setBackgroundColor(I)V
+    iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
 
-    .line 42
-    iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
-
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object p1
-
-    :goto_2e
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-eqz v0, :cond_3f
+    if-ge p1, v0, :cond_31
 
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
+
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result p1
+
+    new-array p1, p1, [I
+
+    iput-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:[I
+
+    .line 41
+    :cond_31
+    const/4 p1, 0x0
+
+    const/4 v0, 0x0
+
+    :goto_33
+    iget-object v1, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge v0, v1, :cond_4e
+
+    iget-object v1, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:[I
+
+    iget-object v2, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
+
+    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/widget/TextView;
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getCurrentTextColor()I
+
+    move-result v2
+
+    aput v2, v1, v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_33
+
+    .line 42
+    :cond_4e
+    iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
+
+    const/high16 v1, -0x1000000
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    .line 43
+    nop
+
+    :goto_56
+    iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-ge p1, v0, :cond_6d
+
+    iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -241,27 +280,29 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    goto :goto_2e
+    add-int/lit8 p1, p1, 0x1
 
-    .line 43
-    :cond_3f
+    goto :goto_56
+
+    .line 44
+    :cond_6d
     iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
 
     invoke-virtual {p1}, Landroid/view/View;->invalidate()V
 
-    .line 44
-    iget-object p1, p0, Lde/telekom/epub/ui/activities/TapFlash;->handler:Landroid/os/Handler;
+    .line 45
+    sget-object p1, Lde/telekom/epub/ui/activities/TapFlash;->HANDLER:Landroid/os/Handler;
 
     const-wide/16 v0, 0x96
 
     invoke-virtual {p1, p0, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 45
+    .line 46
     return-void
 
     .line 35
-    :cond_4c
-    :goto_4c
+    :cond_7a
+    :goto_7a
     return-void
 .end method
 
@@ -271,7 +312,7 @@
     .line 60
     iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
 
-    if-eqz v0, :cond_38
+    if-eqz v0, :cond_30
 
     .line 61
     iget-object v1, p0, Lde/telekom/epub/ui/activities/TapFlash;->oldBg:Landroid/graphics/drawable/Drawable;
@@ -300,7 +341,7 @@
 
     move-result v1
 
-    if-ge v0, v1, :cond_33
+    if-ge v0, v1, :cond_2b
 
     .line 67
     iget-object v1, p0, Lde/telekom/epub/ui/activities/TapFlash;->texts:Ljava/util/List;
@@ -311,17 +352,9 @@
 
     check-cast v1, Landroid/widget/TextView;
 
-    iget-object v2, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:Ljava/util/List;
+    iget-object v2, p0, Lde/telekom/epub/ui/activities/TapFlash;->colors:[I
 
-    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Integer;
-
-    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
-
-    move-result v2
+    aget v2, v2, v0
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -331,20 +364,20 @@
     goto :goto_11
 
     .line 69
-    :cond_33
+    :cond_2b
     iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->row:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
     .line 71
-    :cond_38
+    :cond_30
     iget-object v0, p0, Lde/telekom/epub/ui/activities/TapFlash;->action:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_3f
+    if-eqz v0, :cond_37
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     .line 72
-    :cond_3f
+    :cond_37
     return-void
 .end method

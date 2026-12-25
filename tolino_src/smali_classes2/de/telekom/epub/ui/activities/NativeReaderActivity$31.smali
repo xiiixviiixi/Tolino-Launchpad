@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2164
+    .line 2198
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$31;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$31;->val$chosen:Lde/telekom/epub/ui/activities/UserFonts$Entry;
@@ -47,14 +47,14 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 2166
+    .line 2200
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$31;->val$chosen:Lde/telekom/epub/ui/activities/UserFonts$Entry;
 
     if-nez p1, :cond_5
 
     return-void
 
-    .line 2168
+    .line 2202
     :cond_5
     :try_start_5
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$31;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
@@ -77,7 +77,7 @@
 
     iget-object v1, v1, Lde/telekom/epub/ui/activities/UserFonts$Entry;->family:Ljava/lang/String;
 
-    .line 2169
+    .line 2203
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
@@ -88,7 +88,7 @@
 
     iget-object v1, v1, Lde/telekom/epub/ui/activities/UserFonts$Entry;->path:Ljava/lang/String;
 
-    .line 2170
+    .line 2204
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
@@ -99,34 +99,34 @@
 
     goto :goto_2b
 
-    .line 2171
+    .line 2205
     :catchall_2a
     move-exception p1
 
     :goto_2b
     nop
 
-    .line 2172
+    .line 2206
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$31;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->findFontDialog()Landroid/app/Dialog;
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/app/Dialog;
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/app/Dialog;
 
     move-result-object p1
 
-    .line 2173
+    .line 2207
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$31;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->applyUserFontLabel(Landroid/app/Dialog;)V
-    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5600(Lde/telekom/epub/ui/activities/NativeReaderActivity;Landroid/app/Dialog;)V
+    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Landroid/app/Dialog;)V
 
-    .line 2174
+    .line 2208
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$31;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->applyCurrentStyle()V
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
-    .line 2175
+    .line 2209
     if-eqz p1, :cond_49
 
     invoke-virtual {p1}, Landroid/app/Dialog;->isShowing()Z
@@ -135,7 +135,7 @@
 
     if-eqz v0, :cond_49
 
-    .line 2176
+    .line 2210
     :try_start_44
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
     :try_end_47
@@ -146,7 +146,7 @@
     :catchall_48
     move-exception p1
 
-    .line 2178
+    .line 2212
     :cond_49
     :goto_49
     return-void

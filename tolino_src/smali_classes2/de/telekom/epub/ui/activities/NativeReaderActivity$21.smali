@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 1588
+    .line 1622
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->val$steps:[I
@@ -55,62 +55,62 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 1590
+    .line 1624
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->val$steps:[I
 
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->val$pick:I
 
     aget p1, p1, v0
 
-    .line 1591
+    .line 1625
     iget-boolean v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->val$indentRow:Z
 
     if-eqz v0, :cond_17
 
-    .line 1592
+    .line 1626
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # setter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->firstIndentPct:I
-    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5802(Lde/telekom/epub/ui/activities/NativeReaderActivity;I)I
+    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5902(Lde/telekom/epub/ui/activities/NativeReaderActivity;I)I
 
-    .line 1593
+    .line 1627
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     const-string v1, "first_indent"
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->saveCustomizationInt(Ljava/lang/String;I)V
-    invoke-static {v0, v1, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5900(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;I)V
+    invoke-static {v0, v1, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6000(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;I)V
 
     goto :goto_23
 
-    .line 1595
+    .line 1629
     :cond_17
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # setter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->paraSpacingPct:I
-    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6002(Lde/telekom/epub/ui/activities/NativeReaderActivity;I)I
+    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6102(Lde/telekom/epub/ui/activities/NativeReaderActivity;I)I
 
-    .line 1596
+    .line 1630
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     const-string v1, "para_spacing"
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->saveCustomizationInt(Ljava/lang/String;I)V
-    invoke-static {v0, v1, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$5900(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;I)V
+    invoke-static {v0, v1, p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6000(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;I)V
 
-    .line 1598
+    .line 1632
     :goto_23
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->syncTypographyUi()V
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
-    .line 1599
+    .line 1633
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$21;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->applyCurrentStyle()V
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$6300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
-    .line 1600
+    .line 1634
     return-void
 .end method

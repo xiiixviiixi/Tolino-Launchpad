@@ -38,6 +38,8 @@
 
 .field private static volatile sCleanupDone:Z
 
+.field private static sNextCleanupAt:J
+
 .field private static volatile sStartAt:J
 
 .field private static sStarted:Z
@@ -70,16 +72,19 @@
 
     sput-wide v0, Lde/telekom/epub/keeper/AppDataKeeper;->sStartAt:J
 
+    .line 58
+    sput-wide v0, Lde/telekom/epub/keeper/AppDataKeeper;->sNextCleanupAt:J
+
     return-void
 .end method
 
 .method private constructor <init>()V
     .registers 1
 
-    .line 59
+    .line 60
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 60
+    .line 61
     return-void
 .end method
 
@@ -113,7 +118,7 @@
         }
     .end annotation
 
-    .line 727
+    .line 769
     if-eqz p0, :cond_26
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -124,11 +129,11 @@
 
     goto :goto_26
 
-    .line 730
+    .line 772
     :cond_9
     nop
 
-    .line 731
+    .line 773
     const-string v0, "file://"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -137,14 +142,14 @@
 
     if-eqz v0, :cond_17
 
-    .line 732
+    .line 774
     const/4 v0, 0x7
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 735
+    .line 777
     :cond_17
     :try_start_17
     new-instance v0, Ljava/io/File;
@@ -157,21 +162,21 @@
     :try_end_20
     .catch Ljava/io/IOException; {:try_start_17 .. :try_end_20} :catch_21
 
-    .line 737
+    .line 779
     goto :goto_22
 
-    .line 736
+    .line 778
     :catch_21
     move-exception v0
 
-    .line 738
+    .line 780
     :goto_22
     invoke-interface {p1, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 739
+    .line 781
     return-void
 
-    .line 728
+    .line 770
     :cond_26
     :goto_26
     return-void
@@ -189,7 +194,7 @@
         }
     .end annotation
 
-    .line 705
+    .line 747
     if-eqz p0, :cond_c5
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -200,7 +205,7 @@
 
     goto/16 :goto_c5
 
-    .line 708
+    .line 750
     :cond_a
     const-string v0, "/"
 
@@ -220,7 +225,7 @@
 
     goto :goto_89
 
-    .line 717
+    .line 759
     :cond_1b
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
@@ -232,7 +237,7 @@
 
     invoke-interface {p1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 718
+    .line 760
     const-string v0, "?size="
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -241,7 +246,7 @@
 
     if-nez v0, :cond_c4
 
-    .line 719
+    .line 761
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -270,7 +275,7 @@
 
     invoke-interface {p1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 720
+    .line 762
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -299,7 +304,7 @@
 
     invoke-interface {p1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 721
+    .line 763
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -330,7 +335,7 @@
 
     goto :goto_c4
 
-    .line 709
+    .line 751
     :cond_89
     :goto_89
     const/16 v0, 0x2f
@@ -339,7 +344,7 @@
 
     move-result v0
 
-    .line 710
+    .line 752
     if-ltz v0, :cond_a0
 
     add-int/lit8 v0, v0, 0x1
@@ -350,14 +355,14 @@
 
     if-ge v0, v1, :cond_a0
 
-    .line 711
+    .line 753
     invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-interface {p1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 713
+    .line 755
     :cond_a0
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
@@ -369,7 +374,7 @@
 
     invoke-interface {p1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 714
+    .line 756
     const-string v0, "file://"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -384,7 +389,7 @@
 
     move-result-object p0
 
-    .line 715
+    .line 757
     :cond_b8
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
@@ -396,15 +401,15 @@
 
     invoke-interface {p1, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 716
+    .line 758
     nop
 
-    .line 724
+    .line 766
     :cond_c4
     :goto_c4
     return-void
 
-    .line 706
+    .line 748
     :cond_c5
     :goto_c5
     return-void
@@ -425,7 +430,7 @@
         }
     .end annotation
 
-    .line 694
+    .line 736
     if-eqz p0, :cond_2e
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -436,11 +441,11 @@
 
     goto :goto_2e
 
-    .line 697
+    .line 739
     :cond_9
     invoke-interface {p1, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 698
+    .line 740
     const-string v0, "[^\\w-]"
 
     const-string v1, "_"
@@ -449,10 +454,10 @@
 
     move-result-object v0
 
-    .line 699
+    .line 741
     invoke-interface {p1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 700
+    .line 742
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
     move-result p0
@@ -463,7 +468,7 @@
 
     invoke-interface {p2, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 701
+    .line 743
     invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
 
     move-result p0
@@ -474,10 +479,10 @@
 
     invoke-interface {p2, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 702
+    .line 744
     return-void
 
-    .line 695
+    .line 737
     :cond_2e
     :goto_2e
     return-void
@@ -486,7 +491,7 @@
 .method private static backupDir()Ljava/io/File;
     .registers 4
 
-    .line 195
+    .line 223
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/io/File;
@@ -509,7 +514,7 @@
 .method private static backupNow(Landroid/content/Context;)V
     .registers 17
 
-    .line 339
+    .line 377
     new-instance v0, Ljava/io/File;
 
     invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
@@ -520,12 +525,12 @@
 
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 340
+    .line 378
     invoke-static {}, Lde/telekom/epub/keeper/AppDataKeeper;->backupDir()Ljava/io/File;
 
     move-result-object v1
 
-    .line 341
+    .line 379
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
     move-result v2
@@ -538,41 +543,41 @@
 
     if-nez v2, :cond_1c
 
-    .line 342
+    .line 380
     return-void
 
-    .line 344
+    .line 382
     :cond_1c
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 345
+    .line 383
     const-string v3, "shared_prefs"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 346
+    .line 384
     const-string v3, "databases"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 347
+    .line 385
     const-string v3, "files"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 348
+    .line 386
     invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v3
 
-    .line 349
+    .line 387
     const/4 v4, 0x0
 
     if-eqz v3, :cond_59
 
-    .line 350
+    .line 388
     array-length v5, v3
 
     const/4 v6, 0x0
@@ -582,7 +587,7 @@
 
     aget-object v7, v3, v6
 
-    .line 351
+    .line 389
     invoke-virtual {v7}, Ljava/io/File;->isDirectory()Z
 
     move-result v8
@@ -601,34 +606,34 @@
 
     if-eqz v8, :cond_56
 
-    .line 352
+    .line 390
     invoke-virtual {v7}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v7
 
     invoke-interface {v2, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 350
+    .line 388
     :cond_56
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_39
 
-    .line 356
+    .line 394
     :cond_59
     invoke-static {v1}, Lde/telekom/epub/keeper/AppDataKeeper;->readState(Ljava/io/File;)Ljava/util/Map;
 
     move-result-object v3
 
-    .line 357
+    .line 395
     new-instance v5, Ljava/util/HashMap;
 
     invoke-direct {v5}, Ljava/util/HashMap;-><init>()V
 
-    .line 358
+    .line 396
     nop
 
-    .line 359
+    .line 397
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -648,29 +653,29 @@
 
     check-cast v10, Ljava/lang/String;
 
-    .line 360
+    .line 398
     new-instance v7, Ljava/io/File;
 
     invoke-direct {v7, v0, v10}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 361
+    .line 399
     invoke-virtual {v7}, Ljava/io/File;->isDirectory()Z
 
     move-result v6
 
     if-eqz v6, :cond_9a
 
-    .line 362
+    .line 400
     new-instance v6, Ljava/io/File;
 
     invoke-direct {v6, v1, v10}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 363
+    .line 401
     new-instance v15, Ljava/util/HashSet;
 
     invoke-direct {v15}, Ljava/util/HashSet;-><init>()V
 
-    .line 364
+    .line 402
     const-string v9, ""
 
     const/4 v14, 0x1
@@ -689,16 +694,16 @@
 
     add-int/2addr v4, v7
 
-    .line 365
+    .line 403
     const-string v7, ""
 
     invoke-static {v6, v7, v15}, Lde/telekom/epub/keeper/AppDataKeeper;->pruneTree(Ljava/io/File;Ljava/lang/String;Ljava/util/Set;)V
 
-    .line 367
+    .line 405
     :cond_9a
     goto :goto_67
 
-    .line 368
+    .line 406
     :cond_9b
     invoke-interface {v5, v3}, Ljava/util/Map;->equals(Ljava/lang/Object;)Z
 
@@ -706,10 +711,10 @@
 
     if-nez v0, :cond_a4
 
-    .line 369
+    .line 407
     invoke-static {v1, v5}, Lde/telekom/epub/keeper/AppDataKeeper;->writeState(Ljava/io/File;Ljava/util/Map;)V
 
-    .line 371
+    .line 409
     :cond_a4
     if-gtz v4, :cond_b3
 
@@ -725,17 +730,17 @@
 
     if-nez v0, :cond_b8
 
-    .line 372
+    .line 410
     :cond_b3
     move-object/from16 v0, p0
 
     invoke-static {v1, v0}, Lde/telekom/epub/keeper/AppDataKeeper;->writeInfo(Ljava/io/File;Landroid/content/Context;)V
 
-    .line 374
+    .line 412
     :cond_b8
     if-lez v4, :cond_d8
 
-    .line 375
+    .line 413
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -764,7 +769,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 377
+    .line 415
     :cond_d8
     return-void
 .end method
@@ -781,30 +786,30 @@
         }
     .end annotation
 
-    .line 776
+    .line 818
     nop
 
-    .line 777
+    .line 819
     nop
 
-    .line 778
+    .line 820
     invoke-virtual/range {p0 .. p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v1
 
-    .line 779
+    .line 821
     const/4 v2, 0x3
 
     if-nez v1, :cond_f
 
-    .line 780
+    .line 822
     new-array v0, v2, [J
 
     fill-array-data v0, :array_64
 
     return-object v0
 
-    .line 782
+    .line 824
     :cond_f
     array-length v3, v1
 
@@ -821,19 +826,19 @@
 
     aget-object v10, v1, v9
 
-    .line 783
+    .line 825
     invoke-virtual {v10}, Ljava/io/File;->isFile()Z
 
     move-result v0
 
     if-nez v0, :cond_22
 
-    .line 784
+    .line 826
     move-object/from16 v11, p1
 
     goto :goto_53
 
-    .line 786
+    .line 828
     :cond_22
     invoke-virtual {v10}, Ljava/io/File;->lastModified()J
 
@@ -847,12 +852,12 @@
 
     if-gtz v0, :cond_32
 
-    .line 787
+    .line 829
     move-object/from16 v11, p1
 
     goto :goto_53
 
-    .line 791
+    .line 833
     :cond_32
     :try_start_32
     invoke-virtual {v10}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
@@ -861,19 +866,19 @@
     :try_end_36
     .catch Ljava/io/IOException; {:try_start_32 .. :try_end_36} :catch_37
 
-    .line 794
+    .line 836
     goto :goto_3c
 
-    .line 792
+    .line 834
     :catch_37
     move-exception v0
 
-    .line 793
+    .line 835
     invoke-virtual {v10}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 795
+    .line 837
     :goto_3c
     move-object/from16 v11, p1
 
@@ -883,38 +888,38 @@
 
     if-eqz v0, :cond_45
 
-    .line 796
+    .line 838
     goto :goto_53
 
-    .line 798
+    .line 840
     :cond_45
     invoke-virtual {v10}, Ljava/io/File;->length()J
 
     move-result-wide v12
 
-    .line 799
+    .line 841
     invoke-virtual {v10}, Ljava/io/File;->delete()Z
 
     move-result v0
 
     if-eqz v0, :cond_53
 
-    .line 800
+    .line 842
     const-wide/16 v14, 0x1
 
     add-long/2addr v5, v14
 
-    .line 801
+    .line 843
     add-long/2addr v7, v12
 
-    .line 782
+    .line 824
     :cond_53
     :goto_53
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_15
 
-    .line 804
+    .line 846
     :cond_56
     new-array v0, v2, [J
 
@@ -956,30 +961,30 @@
         }
     .end annotation
 
-    .line 746
+    .line 788
     nop
 
-    .line 747
+    .line 789
     nop
 
-    .line 748
+    .line 790
     invoke-virtual/range {p0 .. p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v0
 
-    .line 749
+    .line 791
     const/4 v1, 0x3
 
     if-nez v0, :cond_f
 
-    .line 750
+    .line 792
     new-array v0, v1, [J
 
     fill-array-data v0, :array_64
 
     return-object v0
 
-    .line 752
+    .line 794
     :cond_f
     array-length v2, v0
 
@@ -996,25 +1001,25 @@
 
     aget-object v9, v0, v8
 
-    .line 753
+    .line 795
     invoke-virtual {v9}, Ljava/io/File;->isFile()Z
 
     move-result v10
 
     if-nez v10, :cond_22
 
-    .line 754
+    .line 796
     move-object/from16 v11, p1
 
     goto :goto_54
 
-    .line 756
+    .line 798
     :cond_22
     invoke-virtual {v9}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v10
 
-    .line 757
+    .line 799
     move-object/from16 v11, p1
 
     invoke-interface {v11, v10}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -1023,10 +1028,10 @@
 
     if-eqz v12, :cond_2f
 
-    .line 758
+    .line 800
     goto :goto_54
 
-    .line 760
+    .line 802
     :cond_2f
     if-eqz p4, :cond_38
 
@@ -1036,10 +1041,10 @@
 
     if-nez v10, :cond_38
 
-    .line 761
+    .line 803
     goto :goto_54
 
-    .line 763
+    .line 805
     :cond_38
     invoke-virtual {v9}, Ljava/io/File;->lastModified()J
 
@@ -1053,38 +1058,38 @@
 
     if-gtz v10, :cond_46
 
-    .line 764
+    .line 806
     goto :goto_54
 
-    .line 766
+    .line 808
     :cond_46
     invoke-virtual {v9}, Ljava/io/File;->length()J
 
     move-result-wide v12
 
-    .line 767
+    .line 809
     invoke-virtual {v9}, Ljava/io/File;->delete()Z
 
     move-result v9
 
     if-eqz v9, :cond_54
 
-    .line 768
+    .line 810
     const-wide/16 v9, 0x1
 
     add-long/2addr v4, v9
 
-    .line 769
+    .line 811
     add-long/2addr v6, v12
 
-    .line 752
+    .line 794
     :cond_54
     :goto_54
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_15
 
-    .line 772
+    .line 814
     :cond_57
     new-array v1, v1, [J
 
@@ -1115,7 +1120,7 @@
 .method private static cleanupCaches(Landroid/content/Context;)Z
     .registers 14
 
-    .line 640
+    .line 682
     const-string v0, "TOLINO_KEEPER"
 
     const-string v1, "pageplace.db"
@@ -1124,7 +1129,7 @@
 
     move-result-object p0
 
-    .line 641
+    .line 683
     const/4 v1, 0x0
 
     if-eqz p0, :cond_14c
@@ -1147,29 +1152,29 @@
 
     goto/16 :goto_14c
 
-    .line 644
+    .line 686
     :cond_1d
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 645
+    .line 687
     new-instance v3, Ljava/util/HashSet;
 
     invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
 
-    .line 646
+    .line 688
     new-instance v4, Ljava/util/HashSet;
 
     invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
 
-    .line 647
+    .line 689
     nop
 
-    .line 648
+    .line 690
     nop
 
-    .line 650
+    .line 692
     const/4 v5, 0x0
 
     :try_start_2f
@@ -1185,7 +1190,7 @@
     :try_end_38
     .catchall {:try_start_2f .. :try_end_38} :catchall_114
 
-    .line 651
+    .line 693
     :try_start_38
     const-string v7, "SELECT deliverableId, frontCoverUrl, scaledCoverUrl, contentPath FROM deliverables"
 
@@ -1195,7 +1200,7 @@
     :try_end_3e
     .catchall {:try_start_38 .. :try_end_3e} :catchall_110
 
-    .line 652
+    .line 694
     :goto_3e
     :try_start_3e
     invoke-interface {v7}, Landroid/database/Cursor;->moveToNext()Z
@@ -1206,7 +1211,7 @@
 
     if-eqz v8, :cond_83
 
-    .line 653
+    .line 695
     invoke-interface {v7, v1}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v8
@@ -1222,7 +1227,7 @@
 
     move-result-object v8
 
-    .line 654
+    .line 696
     :goto_51
     invoke-interface {v7, v6}, Landroid/database/Cursor;->isNull(I)Z
 
@@ -1239,7 +1244,7 @@
 
     move-result-object v10
 
-    .line 655
+    .line 697
     :goto_5d
     invoke-interface {v7, v9}, Landroid/database/Cursor;->isNull(I)Z
 
@@ -1256,7 +1261,7 @@
 
     move-result-object v9
 
-    .line 656
+    .line 698
     :goto_69
     const/4 v11, 0x3
 
@@ -1275,63 +1280,63 @@
 
     move-result-object v11
 
-    .line 657
+    .line 699
     :goto_76
     invoke-static {v8, v2, v3}, Lde/telekom/epub/keeper/AppDataKeeper;->addId(Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;)V
 
-    .line 658
+    .line 700
     invoke-static {v10, v3}, Lde/telekom/epub/keeper/AppDataKeeper;->addCoverUrl(Ljava/lang/String;Ljava/util/Set;)V
 
-    .line 659
+    .line 701
     invoke-static {v9, v3}, Lde/telekom/epub/keeper/AppDataKeeper;->addCoverUrl(Ljava/lang/String;Ljava/util/Set;)V
 
-    .line 660
+    .line 702
     invoke-static {v11, v4}, Lde/telekom/epub/keeper/AppDataKeeper;->addContentPath(Ljava/lang/String;Ljava/util/Set;)V
     :try_end_82
     .catchall {:try_start_3e .. :try_end_82} :catchall_10e
 
-    .line 661
+    .line 703
     goto :goto_3e
 
-    .line 666
+    .line 708
     :cond_83
     if-eqz v7, :cond_8a
 
-    .line 668
+    .line 710
     :try_start_85
     invoke-interface {v7}, Landroid/database/Cursor;->close()V
     :try_end_88
     .catchall {:try_start_85 .. :try_end_88} :catchall_89
 
-    .line 670
+    .line 712
     goto :goto_8a
 
-    .line 669
+    .line 711
     :catchall_89
     move-exception v5
 
-    .line 672
+    .line 714
     :cond_8a
     :goto_8a
     if-eqz p0, :cond_92
 
-    .line 674
+    .line 716
     :try_start_8c
     invoke-virtual {p0}, Landroid/database/sqlite/SQLiteDatabase;->close()V
     :try_end_8f
     .catchall {:try_start_8c .. :try_end_8f} :catchall_90
 
-    .line 676
+    .line 718
     :goto_8f
     goto :goto_92
 
-    .line 675
+    .line 717
     :catchall_90
     move-exception p0
 
     goto :goto_8f
 
-    .line 680
+    .line 722
     :cond_92
     :goto_92
     new-instance p0, Ljava/io/File;
@@ -1344,12 +1349,12 @@
 
     invoke-direct {p0, v5, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 681
+    .line 723
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v7
 
-    .line 683
+    .line 725
     new-instance v5, Ljava/io/File;
 
     const-string v10, "cover_images_original"
@@ -1360,7 +1365,7 @@
 
     move-result-object v1
 
-    .line 684
+    .line 726
     new-instance v2, Ljava/io/File;
 
     const-string v5, "cover_images"
@@ -1371,7 +1376,7 @@
 
     move-result-object v2
 
-    .line 685
+    .line 727
     new-instance v3, Ljava/io/File;
 
     const-string v5, "epub"
@@ -1382,7 +1387,7 @@
 
     move-result-object p0
 
-    .line 687
+    .line 729
     aget-wide v3, v1, v9
 
     aget-wide v7, v2, v9
@@ -1393,7 +1398,7 @@
 
     add-long/2addr v3, v7
 
-    .line 688
+    .line 730
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1460,10 +1465,10 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 690
+    .line 732
     return v6
 
-    .line 662
+    .line 704
     :catchall_10e
     move-exception v2
 
@@ -1484,7 +1489,7 @@
 
     move-object v7, v5
 
-    .line 663
+    .line 705
     :goto_116
     :try_start_116
     new-instance p0, Ljava/lang/StringBuilder;
@@ -1509,91 +1514,91 @@
     :try_end_12c
     .catchall {:try_start_116 .. :try_end_12c} :catchall_13c
 
-    .line 664
+    .line 706
     nop
 
-    .line 666
+    .line 708
     if-eqz v7, :cond_134
 
-    .line 668
+    .line 710
     :try_start_12f
     invoke-interface {v7}, Landroid/database/Cursor;->close()V
     :try_end_132
     .catchall {:try_start_12f .. :try_end_132} :catchall_133
 
-    .line 670
+    .line 712
     goto :goto_134
 
-    .line 669
+    .line 711
     :catchall_133
     move-exception p0
 
-    .line 672
+    .line 714
     :cond_134
     :goto_134
     if-eqz v5, :cond_13b
 
-    .line 674
+    .line 716
     :try_start_136
     invoke-virtual {v5}, Landroid/database/sqlite/SQLiteDatabase;->close()V
     :try_end_139
     .catchall {:try_start_136 .. :try_end_139} :catchall_13a
 
-    .line 676
+    .line 718
     goto :goto_13b
 
-    .line 675
+    .line 717
     :catchall_13a
     move-exception p0
 
-    .line 664
+    .line 706
     :cond_13b
     :goto_13b
     return v1
 
-    .line 666
+    .line 708
     :catchall_13c
     move-exception p0
 
     if-eqz v7, :cond_144
 
-    .line 668
+    .line 710
     :try_start_13f
     invoke-interface {v7}, Landroid/database/Cursor;->close()V
     :try_end_142
     .catchall {:try_start_13f .. :try_end_142} :catchall_143
 
-    .line 670
+    .line 712
     goto :goto_144
 
-    .line 669
+    .line 711
     :catchall_143
     move-exception v0
 
-    .line 672
+    .line 714
     :cond_144
     :goto_144
     if-eqz v5, :cond_14b
 
-    .line 674
+    .line 716
     :try_start_146
     invoke-virtual {v5}, Landroid/database/sqlite/SQLiteDatabase;->close()V
     :try_end_149
     .catchall {:try_start_146 .. :try_end_149} :catchall_14a
 
-    .line 676
+    .line 718
     goto :goto_14b
 
-    .line 675
+    .line 717
     :catchall_14a
     move-exception v0
 
-    .line 678
+    .line 720
     :cond_14b
     :goto_14b
     throw p0
 
-    .line 642
+    .line 684
     :cond_14c
     :goto_14c
     return v1
@@ -1602,12 +1607,12 @@
 .method private static copyRaw(Ljava/io/File;Ljava/io/File;)Z
     .registers 13
 
-    .line 279
+    .line 317
     invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v0
 
-    .line 280
+    .line 318
     if-eqz v0, :cond_f
 
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
@@ -1616,10 +1621,10 @@
 
     if-nez v1, :cond_f
 
-    .line 281
+    .line 319
     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
 
-    .line 283
+    .line 321
     :cond_f
     new-instance v0, Ljava/io/File;
 
@@ -1647,23 +1652,23 @@
 
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 284
+    .line 322
     invoke-virtual {p0}, Ljava/io/File;->length()J
 
     move-result-wide v1
 
-    .line 285
+    .line 323
     invoke-virtual {p0}, Ljava/io/File;->lastModified()J
 
     move-result-wide v3
 
-    .line 286
+    .line 324
     nop
 
-    .line 287
+    .line 325
     nop
 
-    .line 289
+    .line 327
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -1675,7 +1680,7 @@
     :try_end_3c
     .catch Ljava/io/IOException; {:try_start_37 .. :try_end_3c} :catch_8d
 
-    .line 290
+    .line 328
     :try_start_3c
     new-instance v8, Ljava/io/FileOutputStream;
 
@@ -1683,13 +1688,13 @@
     :try_end_41
     .catch Ljava/io/IOException; {:try_start_3c .. :try_end_41} :catch_8b
 
-    .line 291
+    .line 329
     const v9, 0x8000
 
     :try_start_44
     new-array v9, v9, [B
 
-    .line 293
+    .line 331
     :goto_46
     invoke-virtual {v7, v9}, Ljava/io/FileInputStream;->read([B)I
 
@@ -1697,33 +1702,33 @@
 
     if-lez v10, :cond_50
 
-    .line 294
+    .line 332
     invoke-virtual {v8, v9, v5, v10}, Ljava/io/FileOutputStream;->write([BII)V
 
     goto :goto_46
 
-    .line 296
+    .line 334
     :cond_50
     invoke-virtual {v8}, Ljava/io/FileOutputStream;->flush()V
 
-    .line 297
+    .line 335
     invoke-virtual {v8}, Ljava/io/FileOutputStream;->close()V
     :try_end_56
     .catch Ljava/io/IOException; {:try_start_44 .. :try_end_56} :catch_88
 
-    .line 298
+    .line 336
     nop
 
-    .line 299
+    .line 337
     :try_start_57
     invoke-virtual {v7}, Ljava/io/FileInputStream;->close()V
     :try_end_5a
     .catch Ljava/io/IOException; {:try_start_57 .. :try_end_5a} :catch_8b
 
-    .line 300
+    .line 338
     nop
 
-    .line 302
+    .line 340
     :try_start_5b
     invoke-virtual {p0}, Ljava/io/File;->length()J
 
@@ -1743,7 +1748,7 @@
 
     goto :goto_84
 
-    .line 306
+    .line 344
     :cond_6c
     invoke-virtual {p1}, Ljava/io/File;->exists()Z
 
@@ -1751,10 +1756,10 @@
 
     if-eqz v1, :cond_75
 
-    .line 307
+    .line 345
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
-    .line 309
+    .line 347
     :cond_75
     invoke-virtual {v0, p1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
@@ -1762,32 +1767,32 @@
 
     if-nez v1, :cond_7f
 
-    .line 310
+    .line 348
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 311
+    .line 349
     return v5
 
-    .line 313
+    .line 351
     :cond_7f
     invoke-virtual {p1, v3, v4}, Ljava/io/File;->setLastModified(J)Z
 
-    .line 314
+    .line 352
     const/4 p0, 0x1
 
     return p0
 
-    .line 303
+    .line 341
     :cond_84
     :goto_84
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
     :try_end_87
     .catch Ljava/io/IOException; {:try_start_5b .. :try_end_87} :catch_8d
 
-    .line 304
+    .line 342
     return v5
 
-    .line 315
+    .line 353
     :catch_88
     move-exception p1
 
@@ -1805,7 +1810,7 @@
 
     move-object v7, v6
 
-    .line 316
+    .line 354
     :goto_8f
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1843,76 +1848,76 @@
 
     invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 317
+    .line 355
     if-eqz v6, :cond_bc
 
-    .line 319
+    .line 357
     :try_start_b7
     invoke-virtual {v6}, Ljava/io/FileOutputStream;->close()V
     :try_end_ba
     .catch Ljava/io/IOException; {:try_start_b7 .. :try_end_ba} :catch_bb
 
-    .line 321
+    .line 359
     goto :goto_bc
 
-    .line 320
+    .line 358
     :catch_bb
     move-exception p0
 
-    .line 323
+    .line 361
     :cond_bc
     :goto_bc
     if-eqz v7, :cond_c3
 
-    .line 325
+    .line 363
     :try_start_be
     invoke-virtual {v7}, Ljava/io/FileInputStream;->close()V
     :try_end_c1
     .catch Ljava/io/IOException; {:try_start_be .. :try_end_c1} :catch_c2
 
-    .line 327
+    .line 365
     goto :goto_c3
 
-    .line 326
+    .line 364
     :catch_c2
     move-exception p0
 
-    .line 329
+    .line 367
     :cond_c3
     :goto_c3
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 330
+    .line 368
     return v5
 .end method
 
 .method public static flush(Landroid/content/Context;)V
     .registers 3
 
-    .line 133
+    .line 135
     if-nez p0, :cond_3
 
-    .line 134
+    .line 136
     return-void
 
-    .line 137
+    .line 139
     :cond_3
     :try_start_3
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 138
+    .line 140
     if-nez v0, :cond_a
 
-    .line 139
+    .line 141
     goto :goto_b
 
-    .line 138
+    .line 140
     :cond_a
     move-object p0, v0
 
-    .line 141
+    .line 143
     :goto_b
     invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->isSetupComplete(Landroid/content/Context;)Z
 
@@ -1920,20 +1925,20 @@
 
     if-eqz v0, :cond_14
 
-    .line 142
+    .line 144
     invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->backupNow(Landroid/content/Context;)V
     :try_end_14
     .catchall {:try_start_3 .. :try_end_14} :catchall_15
 
-    .line 146
+    .line 148
     :cond_14
     goto :goto_2e
 
-    .line 144
+    .line 146
     :catchall_15
     move-exception p0
 
-    .line 145
+    .line 147
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1956,7 +1961,7 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 147
+    .line 149
     :goto_2e
     return-void
 .end method
@@ -1964,7 +1969,7 @@
 .method private static hasActiveDbSidecar(Ljava/io/File;Ljava/lang/String;)Z
     .registers 9
 
-    .line 523
+    .line 565
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1987,7 +1992,7 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 524
+    .line 566
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result v1
@@ -2012,10 +2017,10 @@
 
     if-eqz v0, :cond_30
 
-    .line 525
+    .line 567
     return v2
 
-    .line 527
+    .line 569
     :cond_30
     new-instance v0, Ljava/io/File;
 
@@ -2039,7 +2044,7 @@
 
     invoke-direct {v0, p0, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 528
+    .line 570
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result p0
@@ -2066,10 +2071,10 @@
 .method private static hasHotJournalHeader(Ljava/io/File;)Z
     .registers 7
 
-    .line 532
+    .line 574
     nop
 
-    .line 534
+    .line 576
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -2082,22 +2087,22 @@
     .catch Ljava/io/IOException; {:try_start_3 .. :try_end_8} :catch_4e
     .catchall {:try_start_3 .. :try_end_8} :catchall_45
 
-    .line 535
+    .line 577
     const/16 p0, 0x1c
 
     :try_start_a
     new-array v1, p0, [B
 
-    .line 536
+    .line 578
     const/4 v3, 0x0
 
     const/4 v4, 0x0
 
-    .line 537
+    .line 579
     :goto_e
     if-ge v4, p0, :cond_1b
 
-    .line 538
+    .line 580
     rsub-int/lit8 v5, v4, 0x1c
 
     invoke-virtual {v2, v1, v4, v5}, Ljava/io/FileInputStream;->read([BII)I
@@ -2107,55 +2112,55 @@
     .catch Ljava/io/IOException; {:try_start_a .. :try_end_16} :catch_42
     .catchall {:try_start_a .. :try_end_16} :catchall_3f
 
-    .line 539
+    .line 581
     if-gez v5, :cond_19
 
-    .line 540
+    .line 582
     goto :goto_1b
 
-    .line 542
+    .line 584
     :cond_19
     add-int/2addr v4, v5
 
-    .line 543
+    .line 585
     goto :goto_e
 
-    .line 544
+    .line 586
     :cond_1b
     :goto_1b
     if-ge v4, p0, :cond_25
 
-    .line 545
+    .line 587
     nop
 
-    .line 557
+    .line 599
     nop
 
-    .line 559
+    .line 601
     :try_start_1f
     invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
     :try_end_22
     .catch Ljava/io/IOException; {:try_start_1f .. :try_end_22} :catch_23
 
-    .line 561
+    .line 603
     goto :goto_24
 
-    .line 560
+    .line 602
     :catch_23
     move-exception p0
 
-    .line 545
+    .line 587
     :goto_24
     return v3
 
-    .line 547
+    .line 589
     :cond_25
     const/4 v4, 0x0
 
     :goto_26
     if-ge v4, p0, :cond_37
 
-    .line 548
+    .line 590
     :try_start_28
     aget-byte v5, v1, v4
     :try_end_2a
@@ -2164,60 +2169,60 @@
 
     if-eqz v5, :cond_34
 
-    .line 549
+    .line 591
     nop
 
-    .line 557
+    .line 599
     nop
 
-    .line 559
+    .line 601
     :try_start_2e
     invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
     :try_end_31
     .catch Ljava/io/IOException; {:try_start_2e .. :try_end_31} :catch_32
 
-    .line 561
+    .line 603
     goto :goto_33
 
-    .line 560
+    .line 602
     :catch_32
     move-exception p0
 
-    .line 549
+    .line 591
     :goto_33
     return v0
 
-    .line 547
+    .line 589
     :cond_34
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_26
 
-    .line 553
+    .line 595
     :cond_37
     nop
 
-    .line 557
+    .line 599
     nop
 
-    .line 559
+    .line 601
     :try_start_39
     invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
     :try_end_3c
     .catch Ljava/io/IOException; {:try_start_39 .. :try_end_3c} :catch_3d
 
-    .line 561
+    .line 603
     goto :goto_3e
 
-    .line 560
+    .line 602
     :catch_3d
     move-exception p0
 
-    .line 553
+    .line 595
     :goto_3e
     return v3
 
-    .line 557
+    .line 599
     :catchall_3f
     move-exception p0
 
@@ -2225,7 +2230,7 @@
 
     goto :goto_46
 
-    .line 554
+    .line 596
     :catch_42
     move-exception p0
 
@@ -2233,56 +2238,56 @@
 
     goto :goto_4f
 
-    .line 557
+    .line 599
     :catchall_45
     move-exception p0
 
     :goto_46
     if-eqz v1, :cond_4d
 
-    .line 559
+    .line 601
     :try_start_48
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
     :try_end_4b
     .catch Ljava/io/IOException; {:try_start_48 .. :try_end_4b} :catch_4c
 
-    .line 561
+    .line 603
     goto :goto_4d
 
-    .line 560
+    .line 602
     :catch_4c
     move-exception v0
 
-    .line 563
+    .line 605
     :cond_4d
     :goto_4d
     throw p0
 
-    .line 554
+    .line 596
     :catch_4e
     move-exception p0
 
-    .line 555
+    .line 597
     :goto_4f
     nop
 
-    .line 557
+    .line 599
     if-eqz v1, :cond_57
 
-    .line 559
+    .line 601
     :try_start_52
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
     :try_end_55
     .catch Ljava/io/IOException; {:try_start_52 .. :try_end_55} :catch_56
 
-    .line 561
+    .line 603
     goto :goto_57
 
-    .line 560
+    .line 602
     :catch_56
     move-exception p0
 
-    .line 555
+    .line 597
     :cond_57
     :goto_57
     return v0
@@ -2291,7 +2296,7 @@
 .method private static isNumericName(Ljava/lang/String;)Z
     .registers 6
 
-    .line 808
+    .line 850
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -2300,10 +2305,10 @@
 
     if-nez v0, :cond_8
 
-    .line 809
+    .line 851
     return v1
 
-    .line 811
+    .line 853
     :cond_8
     invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
 
@@ -2322,7 +2327,7 @@
     :cond_13
     const/4 v0, 0x0
 
-    .line 812
+    .line 854
     :goto_14
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -2330,10 +2335,10 @@
 
     if-lt v0, v2, :cond_1b
 
-    .line 813
+    .line 855
     return v1
 
-    .line 815
+    .line 857
     :cond_1b
     nop
 
@@ -2344,12 +2349,12 @@
 
     if-ge v0, v2, :cond_33
 
-    .line 816
+    .line 858
     invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
 
     move-result v2
 
-    .line 817
+    .line 859
     const/16 v4, 0x30
 
     if-lt v2, v4, :cond_32
@@ -2360,18 +2365,18 @@
 
     goto :goto_32
 
-    .line 815
+    .line 857
     :cond_2f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1c
 
-    .line 818
+    .line 860
     :cond_32
     :goto_32
     return v1
 
-    .line 821
+    .line 863
     :cond_33
     return v3
 .end method
@@ -2379,7 +2384,7 @@
 .method private static isSetupComplete(Landroid/content/Context;)Z
     .registers 4
 
-    .line 187
+    .line 215
     const/4 v0, 0x0
 
     :try_start_1
@@ -2389,7 +2394,7 @@
 
     move-result-object p0
 
-    .line 188
+    .line 216
     const-string v1, "de.telekom.epub.PREFS_FIRST_TIME_USAGE"
 
     const/4 v2, 0x1
@@ -2404,18 +2409,18 @@
 
     return p0
 
-    .line 189
+    .line 217
     :catchall_10
     move-exception p0
 
-    .line 190
+    .line 218
     return v0
 .end method
 
 .method private static isSqliteFile(Ljava/io/File;)Z
     .registers 7
 
-    .line 567
+    .line 609
     invoke-virtual {p0}, Ljava/io/File;->length()J
 
     move-result-wide v0
@@ -2428,14 +2433,14 @@
 
     if-gez v5, :cond_c
 
-    .line 568
+    .line 610
     return v4
 
-    .line 570
+    .line 612
     :cond_c
     nop
 
-    .line 572
+    .line 614
     const/4 v0, 0x0
 
     :try_start_e
@@ -2446,20 +2451,20 @@
     .catch Ljava/io/IOException; {:try_start_e .. :try_end_13} :catch_5f
     .catchall {:try_start_e .. :try_end_13} :catchall_56
 
-    .line 573
+    .line 615
     const/16 p0, 0x10
 
     :try_start_15
     new-array v0, p0, [B
 
-    .line 574
+    .line 616
     const/4 v2, 0x0
 
-    .line 575
+    .line 617
     :goto_18
     if-ge v2, p0, :cond_25
 
-    .line 576
+    .line 618
     rsub-int/lit8 v3, v2, 0x10
 
     invoke-virtual {v1, v0, v2, v3}, Ljava/io/FileInputStream;->read([BII)I
@@ -2469,48 +2474,48 @@
     .catch Ljava/io/IOException; {:try_start_15 .. :try_end_20} :catch_53
     .catchall {:try_start_15 .. :try_end_20} :catchall_50
 
-    .line 577
+    .line 619
     if-gez v3, :cond_23
 
-    .line 578
+    .line 620
     goto :goto_25
 
-    .line 580
+    .line 622
     :cond_23
     add-int/2addr v2, v3
 
-    .line 581
+    .line 623
     goto :goto_18
 
-    .line 582
+    .line 624
     :cond_25
     :goto_25
     if-ge v2, p0, :cond_2f
 
-    .line 583
+    .line 625
     nop
 
-    .line 590
+    .line 632
     nop
 
-    .line 592
+    .line 634
     :try_start_29
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
     :try_end_2c
     .catch Ljava/io/IOException; {:try_start_29 .. :try_end_2c} :catch_2d
 
-    .line 594
+    .line 636
     goto :goto_2e
 
-    .line 593
+    .line 635
     :catch_2d
     move-exception p0
 
-    .line 583
+    .line 625
     :goto_2e
     return v4
 
-    .line 585
+    .line 627
     :cond_2f
     :try_start_2f
     new-instance p0, Ljava/lang/String;
@@ -2519,7 +2524,7 @@
 
     invoke-direct {p0, v0, v2}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
 
-    .line 586
+    .line 628
     const-string v2, "SQLite format 3"
 
     const/16 v3, 0xf
@@ -2543,28 +2548,28 @@
 
     const/4 v4, 0x1
 
-    .line 590
+    .line 632
     :cond_49
     nop
 
-    .line 592
+    .line 634
     :try_start_4a
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
     :try_end_4d
     .catch Ljava/io/IOException; {:try_start_4a .. :try_end_4d} :catch_4e
 
-    .line 594
+    .line 636
     goto :goto_4f
 
-    .line 593
+    .line 635
     :catch_4e
     move-exception p0
 
-    .line 586
+    .line 628
     :goto_4f
     return v4
 
-    .line 590
+    .line 632
     :catchall_50
     move-exception p0
 
@@ -2572,7 +2577,7 @@
 
     goto :goto_57
 
-    .line 587
+    .line 629
     :catch_53
     move-exception p0
 
@@ -2580,56 +2585,56 @@
 
     goto :goto_60
 
-    .line 590
+    .line 632
     :catchall_56
     move-exception p0
 
     :goto_57
     if-eqz v0, :cond_5e
 
-    .line 592
+    .line 634
     :try_start_59
     invoke-virtual {v0}, Ljava/io/FileInputStream;->close()V
     :try_end_5c
     .catch Ljava/io/IOException; {:try_start_59 .. :try_end_5c} :catch_5d
 
-    .line 594
+    .line 636
     goto :goto_5e
 
-    .line 593
+    .line 635
     :catch_5d
     move-exception v0
 
-    .line 596
+    .line 638
     :cond_5e
     :goto_5e
     throw p0
 
-    .line 587
+    .line 629
     :catch_5f
     move-exception p0
 
-    .line 588
+    .line 630
     :goto_60
     nop
 
-    .line 590
+    .line 632
     if-eqz v0, :cond_68
 
-    .line 592
+    .line 634
     :try_start_63
     invoke-virtual {v0}, Ljava/io/FileInputStream;->close()V
     :try_end_66
     .catch Ljava/io/IOException; {:try_start_63 .. :try_end_66} :catch_67
 
-    .line 594
+    .line 636
     goto :goto_68
 
-    .line 593
+    .line 635
     :catch_67
     move-exception p0
 
-    .line 588
+    .line 630
     :cond_68
     :goto_68
     return v4
@@ -2658,14 +2663,14 @@
         }
     .end annotation
 
-    .line 382
+    .line 420
     move-object/from16 v8, p4
 
     move-object/from16 v9, p5
 
     move-object/from16 v10, p6
 
-    .line 383
+    .line 421
     invoke-virtual/range {p1 .. p1}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -2680,22 +2685,22 @@
 
     if-nez v0, :cond_14
 
-    .line 384
+    .line 422
     return v1
 
-    .line 386
+    .line 424
     :cond_14
     invoke-virtual/range {p0 .. p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v11
 
-    .line 387
+    .line 425
     if-nez v11, :cond_1b
 
-    .line 388
+    .line 426
     return v1
 
-    .line 390
+    .line 428
     :cond_1b
     array-length v12, v11
 
@@ -2704,16 +2709,16 @@
     const/4 v14, 0x0
 
     :goto_1e
-    if-ge v13, v12, :cond_140
+    if-ge v13, v12, :cond_14c
 
     aget-object v0, v11, v13
 
-    .line 391
+    .line 429
     invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 392
+    .line 430
     const-string v2, ".tmp"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -2722,28 +2727,43 @@
 
     if-eqz v2, :cond_32
 
-    .line 393
+    .line 431
     move-object/from16 v15, p2
 
-    goto/16 :goto_13c
+    goto/16 :goto_148
 
-    .line 395
+    .line 434
     :cond_32
+    const-string v2, "anilist_session.json"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3e
+
+    .line 435
+    move-object/from16 v15, p2
+
+    goto/16 :goto_148
+
+    .line 437
+    :cond_3e
     invoke-virtual/range {p2 .. p2}, Ljava/lang/String;->length()I
 
     move-result v2
 
     const-string v3, "/"
 
-    if-nez v2, :cond_3e
+    if-nez v2, :cond_4a
 
     move-object/from16 v15, p2
 
     move-object v2, v1
 
-    goto :goto_55
+    goto :goto_61
 
-    :cond_3e
+    :cond_4a
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2766,22 +2786,22 @@
 
     move-result-object v2
 
-    .line 396
-    :goto_55
+    .line 438
+    :goto_61
     new-instance v4, Ljava/io/File;
 
     move-object/from16 v7, p1
 
     invoke-direct {v4, v7, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 397
+    .line 439
     invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
 
     move-result v5
 
-    if-eqz v5, :cond_76
+    if-eqz v5, :cond_82
 
-    .line 398
+    .line 440
     const/16 v16, 0x0
 
     move-object v1, v4
@@ -2802,17 +2822,17 @@
 
     add-int/2addr v14, v0
 
-    goto/16 :goto_13c
+    goto/16 :goto_148
 
-    .line 399
-    :cond_76
+    .line 441
+    :cond_82
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result v5
 
-    if-eqz v5, :cond_13c
+    if-eqz v5, :cond_148
 
-    .line 400
+    .line 442
     invoke-virtual {v0}, Ljava/io/File;->length()J
 
     move-result-wide v5
@@ -2821,14 +2841,14 @@
 
     cmp-long v7, v5, v16
 
-    if-gtz v7, :cond_88
+    if-gtz v7, :cond_94
 
-    .line 401
-    goto/16 :goto_13c
+    .line 443
+    goto/16 :goto_148
 
-    .line 403
-    :cond_88
-    if-eqz p7, :cond_c9
+    .line 445
+    :cond_94
+    if-eqz p7, :cond_d5
 
     const-string v5, "databases"
 
@@ -2840,16 +2860,16 @@
 
     move-result v5
 
-    if-eqz v5, :cond_c9
+    if-eqz v5, :cond_d5
 
-    .line 406
+    .line 448
     const-string v5, "-journal"
 
     invoke-virtual {v1, v5}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v5
 
-    if-nez v5, :cond_c5
+    if-nez v5, :cond_d1
 
     const-string v5, "-wal"
 
@@ -2857,7 +2877,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_c5
+    if-nez v5, :cond_d1
 
     const-string v5, "-shm"
 
@@ -2865,53 +2885,53 @@
 
     move-result v5
 
-    if-eqz v5, :cond_b0
+    if-eqz v5, :cond_bc
 
-    .line 407
-    goto/16 :goto_13c
+    .line 449
+    goto/16 :goto_148
 
-    .line 409
-    :cond_b0
+    .line 451
+    :cond_bc
     invoke-static {v0}, Lde/telekom/epub/keeper/AppDataKeeper;->isSqliteFile(Ljava/io/File;)Z
 
     move-result v5
 
-    if-nez v5, :cond_b8
+    if-nez v5, :cond_c4
 
-    .line 410
-    goto/16 :goto_13c
+    .line 452
+    goto/16 :goto_148
 
-    .line 412
-    :cond_b8
+    .line 454
+    :cond_c4
     move-object/from16 v5, p0
 
     invoke-static {v5, v1}, Lde/telekom/epub/keeper/AppDataKeeper;->hasActiveDbSidecar(Ljava/io/File;Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_cb
+    if-eqz v1, :cond_d7
 
-    .line 415
+    .line 457
     invoke-interface {v8, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 416
-    goto/16 :goto_13c
+    .line 458
+    goto/16 :goto_148
 
-    .line 406
-    :cond_c5
+    .line 448
+    :cond_d1
     move-object/from16 v5, p0
 
-    goto/16 :goto_13c
+    goto/16 :goto_148
 
-    .line 403
-    :cond_c9
+    .line 445
+    :cond_d5
     move-object/from16 v5, p0
 
-    .line 419
-    :cond_cb
+    .line 461
+    :cond_d7
     invoke-interface {v8, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 420
+    .line 462
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2934,7 +2954,7 @@
 
     move-result-object v1
 
-    .line 421
+    .line 463
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2965,10 +2985,10 @@
 
     move-result-object v2
 
-    .line 422
+    .line 464
     invoke-interface {v10, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 423
+    .line 465
     invoke-interface {v9, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
@@ -2977,13 +2997,13 @@
 
     move-result v2
 
-    if-eqz v2, :cond_124
+    if-eqz v2, :cond_130
 
     invoke-virtual {v4}, Ljava/io/File;->isFile()Z
 
     move-result v2
 
-    if-eqz v2, :cond_124
+    if-eqz v2, :cond_130
 
     invoke-virtual {v4}, Ljava/io/File;->length()J
 
@@ -2995,53 +3015,53 @@
 
     cmp-long v7, v2, v5
 
-    if-nez v7, :cond_124
+    if-nez v7, :cond_130
 
-    .line 424
-    goto :goto_13c
+    .line 466
+    goto :goto_148
 
-    .line 426
-    :cond_124
+    .line 468
+    :cond_130
     invoke-static {v0, v4}, Lde/telekom/epub/keeper/AppDataKeeper;->copyRaw(Ljava/io/File;Ljava/io/File;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_12d
+    if-eqz v0, :cond_139
 
-    .line 427
+    .line 469
     add-int/lit8 v14, v14, 0x1
 
-    goto :goto_13c
+    goto :goto_148
 
-    .line 430
-    :cond_12d
+    .line 472
+    :cond_139
     invoke-interface {v9, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/lang/String;
 
-    .line 431
-    if-eqz v0, :cond_139
+    .line 473
+    if-eqz v0, :cond_145
 
-    .line 432
+    .line 474
     invoke-interface {v10, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_13c
+    goto :goto_148
 
-    .line 434
-    :cond_139
+    .line 476
+    :cond_145
     invoke-interface {v10, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 390
-    :cond_13c
-    :goto_13c
+    .line 428
+    :cond_148
+    :goto_148
     add-int/lit8 v13, v13, 0x1
 
     goto/16 :goto_1e
 
-    .line 439
-    :cond_140
+    .line 481
+    :cond_14c
     return v14
 .end method
 
@@ -3058,18 +3078,18 @@
         }
     .end annotation
 
-    .line 501
+    .line 543
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object p0
 
-    .line 502
+    .line 544
     if-nez p0, :cond_7
 
-    .line 503
+    .line 545
     return-void
 
-    .line 505
+    .line 547
     :cond_7
     array-length v0, p0
 
@@ -3080,12 +3100,12 @@
 
     aget-object v2, p0, v1
 
-    .line 506
+    .line 548
     invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 507
+    .line 549
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v4
@@ -3119,7 +3139,7 @@
 
     move-result-object v4
 
-    .line 508
+    .line 550
     :goto_30
     const-string v5, ".tmp"
 
@@ -3129,12 +3149,12 @@
 
     if-eqz v3, :cond_3c
 
-    .line 509
+    .line 551
     invoke-virtual {v2}, Ljava/io/File;->delete()Z
 
     goto :goto_5d
 
-    .line 510
+    .line 552
     :cond_3c
     invoke-virtual {v2}, Ljava/io/File;->isDirectory()Z
 
@@ -3142,27 +3162,27 @@
 
     if-eqz v3, :cond_52
 
-    .line 511
+    .line 553
     invoke-static {v2, v4, p2}, Lde/telekom/epub/keeper/AppDataKeeper;->pruneTree(Ljava/io/File;Ljava/lang/String;Ljava/util/Set;)V
 
-    .line 512
+    .line 554
     invoke-virtual {v2}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v3
 
-    .line 513
+    .line 555
     if-eqz v3, :cond_5c
 
     array-length v3, v3
 
     if-nez v3, :cond_5c
 
-    .line 514
+    .line 556
     invoke-virtual {v2}, Ljava/io/File;->delete()Z
 
     goto :goto_5c
 
-    .line 516
+    .line 558
     :cond_52
     invoke-interface {p2, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -3170,23 +3190,23 @@
 
     if-nez v3, :cond_5c
 
-    .line 517
+    .line 559
     invoke-virtual {v2}, Ljava/io/File;->delete()Z
 
     goto :goto_5d
 
-    .line 516
+    .line 558
     :cond_5c
     :goto_5c
     nop
 
-    .line 505
+    .line 547
     :goto_5d
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_9
 
-    .line 520
+    .line 562
     :cond_60
     return-void
 .end method
@@ -3205,33 +3225,33 @@
         }
     .end annotation
 
-    .line 443
+    .line 485
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    .line 444
+    .line 486
     new-instance v1, Ljava/io/File;
 
     const-string v2, "keeper.state"
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 445
+    .line 487
     invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
     move-result p0
 
     if-nez p0, :cond_13
 
-    .line 446
+    .line 488
     return-object v0
 
-    .line 448
+    .line 490
     :cond_13
     nop
 
-    .line 450
+    .line 492
     const/4 p0, 0x0
 
     :try_start_15
@@ -3252,7 +3272,7 @@
     .catch Ljava/io/IOException; {:try_start_15 .. :try_end_26} :catch_60
     .catchall {:try_start_15 .. :try_end_26} :catchall_55
 
-    .line 452
+    .line 494
     :goto_26
     :try_start_26
     invoke-virtual {v2}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -3261,14 +3281,14 @@
 
     if-eqz p0, :cond_4b
 
-    .line 453
+    .line 495
     const/16 v1, 0x9
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(I)I
 
     move-result v1
 
-    .line 454
+    .line 496
     if-lez v1, :cond_4a
 
     add-int/lit8 v3, v1, 0x2
@@ -3279,7 +3299,7 @@
 
     if-ge v3, v4, :cond_4a
 
-    .line 455
+    .line 497
     const/4 v3, 0x0
 
     invoke-virtual {p0, v3, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -3297,15 +3317,15 @@
     .catch Ljava/io/IOException; {:try_start_26 .. :try_end_4a} :catch_52
     .catchall {:try_start_26 .. :try_end_4a} :catchall_50
 
-    .line 457
+    .line 499
     :cond_4a
     goto :goto_26
 
-    .line 460
+    .line 502
     :cond_4b
     nop
 
-    .line 462
+    .line 504
     :try_start_4c
     invoke-virtual {v2}, Ljava/io/BufferedReader;->close()V
     :try_end_4f
@@ -3313,13 +3333,13 @@
 
     goto :goto_66
 
-    .line 460
+    .line 502
     :catchall_50
     move-exception p0
 
     goto :goto_58
 
-    .line 458
+    .line 500
     :catch_52
     move-exception p0
 
@@ -3327,7 +3347,7 @@
 
     goto :goto_61
 
-    .line 460
+    .line 502
     :catchall_55
     move-exception v0
 
@@ -3338,49 +3358,49 @@
     :goto_58
     if-eqz v2, :cond_5f
 
-    .line 462
+    .line 504
     :try_start_5a
     invoke-virtual {v2}, Ljava/io/BufferedReader;->close()V
     :try_end_5d
     .catch Ljava/io/IOException; {:try_start_5a .. :try_end_5d} :catch_5e
 
-    .line 464
+    .line 506
     goto :goto_5f
 
-    .line 463
+    .line 505
     :catch_5e
     move-exception v0
 
-    .line 466
+    .line 508
     :cond_5f
     :goto_5f
     throw p0
 
-    .line 458
+    .line 500
     :catch_60
     move-exception v1
 
-    .line 460
+    .line 502
     :goto_61
     if-eqz p0, :cond_69
 
-    .line 462
+    .line 504
     :try_start_63
     invoke-virtual {p0}, Ljava/io/BufferedReader;->close()V
     :try_end_66
     .catch Ljava/io/IOException; {:try_start_63 .. :try_end_66} :catch_67
 
-    .line 464
+    .line 506
     :goto_66
     goto :goto_69
 
-    .line 463
+    .line 505
     :catch_67
     move-exception p0
 
     goto :goto_66
 
-    .line 467
+    .line 509
     :cond_69
     :goto_69
     return-object v0
@@ -3389,27 +3409,27 @@
 .method private static requestBackup()V
     .registers 2
 
-    .line 150
+    .line 152
     sget-object v0, Lde/telekom/epub/keeper/AppDataKeeper;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 151
+    .line 153
     const/4 v1, 0x1
 
     :try_start_4
     sput-boolean v1, Lde/telekom/epub/keeper/AppDataKeeper;->sBackupRequested:Z
 
-    .line 152
+    .line 154
     invoke-virtual {v0}, Ljava/lang/Object;->notifyAll()V
 
-    .line 153
+    .line 155
     monitor-exit v0
 
-    .line 154
+    .line 156
     return-void
 
-    .line 153
+    .line 155
     :catchall_b
     move-exception v1
 
@@ -3421,9 +3441,9 @@
 .end method
 
 .method private static restoreIfNeeded(Landroid/content/Context;)V
-    .registers 10
+    .registers 11
 
-    .line 203
+    .line 231
     new-instance v0, Ljava/io/File;
 
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
@@ -3434,24 +3454,24 @@
 
     invoke-direct {v0, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 204
+    .line 232
     invoke-static {}, Lde/telekom/epub/keeper/AppDataKeeper;->backupDir()Ljava/io/File;
 
     move-result-object p0
 
-    .line 205
+    .line 233
     new-instance v1, Ljava/io/File;
 
     const-string v2, "keeper.info"
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 206
+    .line 234
     invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
     move-result v1
 
-    if-eqz v1, :cond_d7
+    if-eqz v1, :cond_f8
 
     invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
 
@@ -3459,9 +3479,9 @@
 
     if-nez v1, :cond_24
 
-    goto/16 :goto_d7
+    goto/16 :goto_f8
 
-    .line 209
+    .line 237
     :cond_24
     new-instance v1, Ljava/io/File;
 
@@ -3473,7 +3493,7 @@
 
     move-result v1
 
-    .line 210
+    .line 238
     new-instance v3, Ljava/io/File;
 
     const-string v4, "databases/pageplace.db"
@@ -3484,15 +3504,15 @@
 
     move-result v3
 
-    .line 211
+    .line 239
     if-eqz v1, :cond_3f
 
     if-eqz v3, :cond_3f
 
-    .line 212
+    .line 240
     return-void
 
-    .line 214
+    .line 242
     :cond_3f
     new-instance v1, Ljava/io/File;
 
@@ -3506,15 +3526,15 @@
 
     if-nez v1, :cond_52
 
-    .line 215
+    .line 243
     const-string p0, "backup exists but has no setup state; restore skipped"
 
     invoke-static {v2, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 216
+    .line 244
     return-void
 
-    .line 218
+    .line 246
     :cond_52
     new-instance v1, Ljava/io/File;
 
@@ -3526,39 +3546,39 @@
 
     if-nez v1, :cond_63
 
-    .line 219
+    .line 247
     const-string p0, "backup database is missing or invalid; restore skipped"
 
     invoke-static {v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 220
+    .line 248
     return-void
 
-    .line 222
+    .line 250
     :cond_63
     nop
 
-    .line 223
+    .line 251
     nop
 
-    .line 224
+    .line 252
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object p0
 
-    .line 225
+    .line 253
     if-nez p0, :cond_6c
 
-    .line 226
+    .line 254
     return-void
 
-    .line 228
+    .line 256
     :cond_6c
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 229
+    .line 257
     array-length v3, p0
 
     const/4 v4, 0x0
@@ -3570,23 +3590,23 @@
 
     aget-object v6, p0, v5
 
-    .line 230
+    .line 258
     invoke-virtual {v6}, Ljava/io/File;->isDirectory()Z
 
     move-result v7
 
     if-eqz v7, :cond_81
 
-    .line 231
+    .line 259
     invoke-interface {v1, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 229
+    .line 257
     :cond_81
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_74
 
-    .line 234
+    .line 262
     :cond_84
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -3601,7 +3621,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_ad
+    if-eqz v3, :cond_ce
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3609,7 +3629,42 @@
 
     check-cast v3, Ljava/io/File;
 
-    .line 235
+    .line 263
+    invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v8, "files"
+
+    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_b8
+
+    .line 264
+    new-instance v7, Ljava/io/File;
+
+    new-instance v9, Ljava/io/File;
+
+    invoke-direct {v9, v0, v8}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    const-string v8, "epub.properties"
+
+    invoke-direct {v7, v9, v8}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 265
+    invoke-virtual {v7}, Ljava/io/File;->exists()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_b8
+
+    .line 266
+    invoke-virtual {v7}, Ljava/io/File;->delete()Z
+
+    .line 269
+    :cond_b8
     new-instance v7, Ljava/io/File;
 
     invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
@@ -3622,25 +3677,25 @@
 
     move-result-object v3
 
-    .line 236
+    .line 270
     aget-wide v7, v3, v4
 
     long-to-int v8, v7
 
     add-int/2addr v1, v8
 
-    .line 237
+    .line 271
     const/4 v7, 0x1
 
     aget-wide v7, v3, v7
 
     add-long/2addr v5, v7
 
-    .line 238
+    .line 272
     goto :goto_8b
 
-    .line 239
-    :cond_ad
+    .line 273
+    :cond_ce
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3681,25 +3736,25 @@
 
     invoke-static {v2, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 240
+    .line 274
     return-void
 
-    .line 207
-    :cond_d7
-    :goto_d7
+    .line 235
+    :cond_f8
+    :goto_f8
     return-void
 .end method
 
 .method private static restoreTree(Ljava/io/File;Ljava/io/File;)[J
     .registers 19
 
-    .line 243
+    .line 277
     nop
 
-    .line 244
+    .line 278
     nop
 
-    .line 245
+    .line 279
     invoke-virtual/range {p1 .. p1}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -3714,30 +3769,30 @@
 
     if-nez v0, :cond_15
 
-    .line 246
+    .line 280
     new-array v0, v1, [J
 
-    fill-array-data v0, :array_8c
+    fill-array-data v0, :array_a2
 
     return-object v0
 
-    .line 248
+    .line 282
     :cond_15
     invoke-virtual/range {p0 .. p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v0
 
-    .line 249
+    .line 283
     if-nez v0, :cond_21
 
-    .line 250
+    .line 284
     new-array v0, v1, [J
 
-    fill-array-data v0, :array_98
+    fill-array-data v0, :array_ae
 
     return-object v0
 
-    .line 252
+    .line 286
     :cond_21
     array-length v2, v0
 
@@ -3754,16 +3809,16 @@
     :goto_28
     const/4 v10, 0x1
 
-    if-ge v6, v2, :cond_83
+    if-ge v6, v2, :cond_9a
 
     aget-object v11, v0, v6
 
-    .line 253
+    .line 287
     invoke-virtual {v11}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v12
 
-    .line 254
+    .line 288
     const-string v13, ".tmp"
 
     invoke-virtual {v12, v13}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -3772,112 +3827,139 @@
 
     if-eqz v13, :cond_3c
 
-    .line 255
+    .line 289
     move-object/from16 v14, p1
 
-    goto :goto_80
+    goto :goto_97
 
-    .line 257
+    .line 291
     :cond_3c
+    const-string v13, "files"
+
+    invoke-virtual/range {p0 .. p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v14
+
+    invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_53
+
+    const-string v13, "epub.properties"
+
+    invoke-virtual {v13, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_53
+
+    .line 293
+    move-object/from16 v14, p1
+
+    goto :goto_97
+
+    .line 295
+    :cond_53
     new-instance v13, Ljava/io/File;
 
     move-object/from16 v14, p1
 
     invoke-direct {v13, v14, v12}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 258
+    .line 296
     invoke-virtual {v11}, Ljava/io/File;->isDirectory()Z
 
     move-result v15
 
-    if-eqz v15, :cond_55
+    if-eqz v15, :cond_6c
 
-    .line 259
+    .line 297
     invoke-static {v11, v13}, Lde/telekom/epub/keeper/AppDataKeeper;->restoreTree(Ljava/io/File;Ljava/io/File;)[J
 
     move-result-object v11
 
-    .line 260
+    .line 298
     aget-wide v12, v11, v3
 
     long-to-int v13, v12
 
     add-int/2addr v7, v13
 
-    .line 261
+    .line 299
     aget-wide v10, v11, v10
 
     add-long/2addr v8, v10
 
-    .line 262
-    :cond_54
-    goto :goto_80
+    .line 300
+    :cond_6b
+    goto :goto_97
 
-    :cond_55
+    :cond_6c
     invoke-virtual {v11}, Ljava/io/File;->isFile()Z
 
     move-result v10
 
-    if-eqz v10, :cond_54
+    if-eqz v10, :cond_6b
 
-    .line 263
+    .line 301
     invoke-virtual {v11}, Ljava/io/File;->length()J
 
     move-result-wide v15
 
     cmp-long v10, v15, v4
 
-    if-gtz v10, :cond_64
+    if-gtz v10, :cond_7b
 
-    .line 264
-    goto :goto_80
+    .line 302
+    goto :goto_97
 
-    .line 266
-    :cond_64
+    .line 304
+    :cond_7b
     const-string v10, ".db"
 
     invoke-virtual {v12, v10}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_73
+    if-eqz v10, :cond_8a
 
     invoke-static {v11}, Lde/telekom/epub/keeper/AppDataKeeper;->isSqliteFile(Ljava/io/File;)Z
 
     move-result v10
 
-    if-nez v10, :cond_73
+    if-nez v10, :cond_8a
 
-    .line 267
-    goto :goto_80
+    .line 305
+    goto :goto_97
 
-    .line 269
-    :cond_73
+    .line 307
+    :cond_8a
     invoke-static {v11, v13}, Lde/telekom/epub/keeper/AppDataKeeper;->copyRaw(Ljava/io/File;Ljava/io/File;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_80
+    if-eqz v10, :cond_97
 
-    .line 270
+    .line 308
     add-int/lit8 v7, v7, 0x1
 
-    .line 271
+    .line 309
     invoke-virtual {v11}, Ljava/io/File;->length()J
 
     move-result-wide v10
 
     add-long/2addr v8, v10
 
-    .line 252
-    :cond_80
-    :goto_80
+    .line 286
+    :cond_97
+    :goto_97
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_28
 
-    .line 275
-    :cond_83
+    .line 313
+    :cond_9a
     new-array v0, v1, [J
 
     int-to-long v1, v7
@@ -3888,15 +3970,13 @@
 
     return-object v0
 
-    nop
-
-    :array_8c
+    :array_a2
     .array-data 8
         0x0
         0x0
     .end array-data
 
-    :array_98
+    :array_ae
     .array-data 8
         0x0
         0x0
@@ -3906,70 +3986,70 @@
 .method public static start(Landroid/content/Context;)V
     .registers 6
 
-    .line 64
+    .line 65
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 65
+    .line 66
     if-nez v0, :cond_7
 
-    .line 66
+    .line 67
     goto :goto_8
 
-    .line 65
+    .line 66
     :cond_7
     move-object p0, v0
 
-    .line 68
+    .line 69
     :goto_8
     sget-object v0, Lde/telekom/epub/keeper/AppDataKeeper;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 69
+    .line 70
     :try_start_b
     sget-boolean v1, Lde/telekom/epub/keeper/AppDataKeeper;->sStarted:Z
 
     if-eqz v1, :cond_11
 
-    .line 70
+    .line 71
     monitor-exit v0
 
     return-void
 
-    .line 72
+    .line 73
     :cond_11
     const/4 v1, 0x1
 
     sput-boolean v1, Lde/telekom/epub/keeper/AppDataKeeper;->sStarted:Z
 
-    .line 73
+    .line 74
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
     sput-wide v2, Lde/telekom/epub/keeper/AppDataKeeper;->sStartAt:J
 
-    .line 74
+    .line 75
     monitor-exit v0
     :try_end_1b
-    .catchall {:try_start_b .. :try_end_1b} :catchall_7d
+    .catchall {:try_start_b .. :try_end_1b} :catchall_80
 
-    .line 76
+    .line 77
     :try_start_1b
     invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->restoreIfNeeded(Landroid/content/Context;)V
     :try_end_1e
     .catchall {:try_start_1b .. :try_end_1e} :catchall_1f
 
-    .line 79
+    .line 80
     goto :goto_38
 
-    .line 77
+    .line 78
     :catchall_1f
     move-exception v0
 
-    .line 78
+    .line 79
     const-string v2, "TOLINO_KEEPER"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -3992,14 +4072,14 @@
 
     invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 81
+    .line 82
     :goto_38
     :try_start_38
     instance-of v0, p0, Landroid/app/Application;
 
     if-eqz v0, :cond_48
 
-    .line 82
+    .line 83
     move-object v0, p0
 
     check-cast v0, Landroid/app/Application;
@@ -4012,11 +4092,11 @@
 
     invoke-virtual {v0, v2}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
-    .line 84
+    .line 85
     :cond_48
     nop
 
-    .line 85
+    .line 86
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v2, Lde/telekom/epub/keeper/AppDataKeeper$1;
@@ -4027,29 +4107,32 @@
 
     invoke-direct {v0, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 91
+    .line 92
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 92
+    .line 93
+    invoke-static {}, Lde/telekom/epub/keeper/AppDataKeeper;->requestBackup()V
+
+    .line 94
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 93
+    .line 95
     const-string p0, "TOLINO_KEEPER"
 
     const-string v0, "keeper started"
 
     invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_62
-    .catchall {:try_start_38 .. :try_end_62} :catchall_63
+    :try_end_65
+    .catchall {:try_start_38 .. :try_end_65} :catchall_66
+
+    .line 98
+    goto :goto_7f
 
     .line 96
-    goto :goto_7c
-
-    .line 94
-    :catchall_63
+    :catchall_66
     move-exception p0
 
-    .line 95
+    .line 97
     const-string v0, "TOLINO_KEEPER"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4072,139 +4155,212 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 97
-    :goto_7c
+    .line 99
+    :goto_7f
     return-void
 
-    .line 74
-    :catchall_7d
+    .line 75
+    :catchall_80
     move-exception p0
 
-    :try_start_7e
+    :try_start_81
     monitor-exit v0
-    :try_end_7f
-    .catchall {:try_start_7e .. :try_end_7f} :catchall_7d
+    :try_end_82
+    .catchall {:try_start_81 .. :try_end_82} :catchall_80
 
     throw p0
 .end method
 
 .method private static workerLoop(Landroid/content/Context;)V
-    .registers 8
+    .registers 11
 
-    .line 158
+    .line 160
     nop
 
     :goto_1
+    nop
+
+    .line 161
+    nop
+
+    .line 162
     sget-object v0, Lde/telekom/epub/keeper/AppDataKeeper;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 159
-    :try_start_4
-    sget-boolean v1, Lde/telekom/epub/keeper/AppDataKeeper;->sBackupRequested:Z
-    :try_end_6
-    .catchall {:try_start_4 .. :try_end_6} :catchall_5c
-
-    if-nez v1, :cond_11
-
-    .line 161
-    const-wide/16 v1, 0x3a98
-
-    :try_start_a
-    invoke-virtual {v0, v1, v2}, Ljava/lang/Object;->wait(J)V
-    :try_end_d
-    .catch Ljava/lang/InterruptedException; {:try_start_a .. :try_end_d} :catch_e
-    .catchall {:try_start_a .. :try_end_d} :catchall_5c
-
     .line 164
-    goto :goto_11
+    :goto_6
+    :try_start_6
+    sget-boolean v1, Lde/telekom/epub/keeper/AppDataKeeper;->sBackupRequested:Z
 
-    .line 162
-    :catch_e
-    move-exception p0
+    const/4 v2, 0x1
 
-    .line 163
-    :try_start_f
-    monitor-exit v0
+    const/4 v3, 0x0
 
-    return-void
+    if-eqz v1, :cond_12
+
+    .line 165
+    sput-boolean v3, Lde/telekom/epub/keeper/AppDataKeeper;->sBackupRequested:Z
 
     .line 166
-    :cond_11
-    :goto_11
-    const/4 v1, 0x0
-
-    sput-boolean v1, Lde/telekom/epub/keeper/AppDataKeeper;->sBackupRequested:Z
+    nop
 
     .line 167
-    monitor-exit v0
-    :try_end_15
-    .catchall {:try_start_f .. :try_end_15} :catchall_5c
+    const/4 v1, 0x1
+
+    const/4 v4, 0x0
+
+    goto :goto_37
 
     .line 169
-    :try_start_15
+    :cond_12
+    nop
+
+    .line 170
+    sget-boolean v1, Lde/telekom/epub/keeper/AppDataKeeper;->sCleanupDone:Z
+
+    const-wide/16 v4, 0x0
+
+    if-nez v1, :cond_86
+
+    sget-wide v6, Lde/telekom/epub/keeper/AppDataKeeper;->sStartAt:J
+
+    cmp-long v1, v6, v4
+
+    if-lez v1, :cond_86
+
+    .line 171
+    sget-wide v6, Lde/telekom/epub/keeper/AppDataKeeper;->sNextCleanupAt:J
+
+    cmp-long v1, v6, v4
+
+    if-lez v1, :cond_26
+
+    goto :goto_2b
+
+    :cond_26
+    sget-wide v6, Lde/telekom/epub/keeper/AppDataKeeper;->sStartAt:J
+
+    const-wide/16 v8, 0x4e20
+
+    add-long/2addr v6, v8
+
+    .line 172
+    :goto_2b
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v8
+
+    sub-long/2addr v6, v8
+
+    .line 173
+    cmp-long v1, v6, v4
+
+    if-gtz v1, :cond_85
+
+    .line 174
+    nop
+
+    .line 175
+    const/4 v1, 0x0
+
+    const/4 v4, 0x1
+
+    .line 189
+    :goto_37
+    monitor-exit v0
+    :try_end_38
+    .catchall {:try_start_6 .. :try_end_38} :catchall_9c
+
+    .line 191
+    if-eqz v1, :cond_46
+
+    :try_start_3a
     invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->isSetupComplete(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-nez v0, :cond_1c
+    if-eqz v0, :cond_46
 
-    .line 170
-    goto :goto_1
-
-    .line 172
-    :cond_1c
+    .line 192
     invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->backupNow(Landroid/content/Context;)V
 
-    .line 173
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    goto :goto_46
 
-    move-result-wide v0
+    .line 207
+    :catchall_44
+    move-exception v0
 
-    .line 174
-    sget-boolean v2, Lde/telekom/epub/keeper/AppDataKeeper;->sCleanupDone:Z
+    goto :goto_69
 
-    if-nez v2, :cond_5b
+    .line 194
+    :cond_46
+    :goto_46
+    if-eqz v4, :cond_82
 
-    sget-wide v2, Lde/telekom/epub/keeper/AppDataKeeper;->sStartAt:J
+    .line 195
+    nop
 
-    const-wide/16 v4, 0x0
-
-    cmp-long v6, v2, v4
-
-    if-lez v6, :cond_5b
-
-    sget-wide v2, Lde/telekom/epub/keeper/AppDataKeeper;->sStartAt:J
-
-    sub-long/2addr v0, v2
-
-    const-wide/16 v2, 0x4e20
-
-    cmp-long v4, v0, v2
-
-    if-ltz v4, :cond_5b
-
-    .line 175
-    invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->cleanupCaches(Landroid/content/Context;)Z
+    .line 196
+    invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->isSetupComplete(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_5b
+    if-eqz v0, :cond_53
 
-    .line 176
-    const/4 v0, 0x1
+    .line 197
+    invoke-static {p0}, Lde/telekom/epub/keeper/AppDataKeeper;->cleanupCaches(Landroid/content/Context;)Z
 
-    sput-boolean v0, Lde/telekom/epub/keeper/AppDataKeeper;->sCleanupDone:Z
-    :try_end_41
-    .catchall {:try_start_15 .. :try_end_41} :catchall_42
+    move-result v3
 
-    goto :goto_5b
+    .line 199
+    :cond_53
+    if-eqz v3, :cond_58
 
-    .line 179
-    :catchall_42
-    move-exception v0
+    .line 200
+    sput-boolean v2, Lde/telekom/epub/keeper/AppDataKeeper;->sCleanupDone:Z
 
-    .line 180
+    goto :goto_82
+
+    .line 202
+    :cond_58
+    sget-object v0, Lde/telekom/epub/keeper/AppDataKeeper;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v0
+    :try_end_5b
+    .catchall {:try_start_3a .. :try_end_5b} :catchall_44
+
+    .line 203
+    :try_start_5b
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    const-wide/16 v3, 0x3a98
+
+    add-long/2addr v1, v3
+
+    sput-wide v1, Lde/telekom/epub/keeper/AppDataKeeper;->sNextCleanupAt:J
+
+    .line 204
+    monitor-exit v0
+
+    goto :goto_82
+
+    :catchall_66
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_68
+    .catchall {:try_start_5b .. :try_end_68} :catchall_66
+
+    :try_start_68
+    throw v1
+    :try_end_69
+    .catchall {:try_start_68 .. :try_end_69} :catchall_44
+
+    .line 208
+    :goto_69
     const-string v1, "TOLINO_KEEPER"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -4227,39 +4383,91 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 181
-    :cond_5b
-    :goto_5b
-    goto :goto_1
+    goto :goto_83
 
-    .line 167
-    :catchall_5c
+    .line 209
+    :cond_82
+    :goto_82
+    nop
+
+    .line 210
+    :goto_83
+    goto/16 :goto_1
+
+    .line 177
+    :cond_85
+    goto :goto_87
+
+    .line 180
+    :cond_86
+    move-wide v6, v4
+
+    :goto_87
+    cmp-long v1, v6, v4
+
+    if-lez v1, :cond_91
+
+    .line 181
+    :try_start_8b
+    sget-object v1, Lde/telekom/epub/keeper/AppDataKeeper;->LOCK:Ljava/lang/Object;
+
+    invoke-virtual {v1, v6, v7}, Ljava/lang/Object;->wait(J)V
+
+    goto :goto_96
+
+    .line 183
+    :cond_91
+    sget-object v1, Lde/telekom/epub/keeper/AppDataKeeper;->LOCK:Ljava/lang/Object;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->wait()V
+    :try_end_96
+    .catch Ljava/lang/InterruptedException; {:try_start_8b .. :try_end_96} :catch_99
+    .catchall {:try_start_8b .. :try_end_96} :catchall_9c
+
+    .line 187
+    :goto_96
+    nop
+
+    .line 188
+    goto/16 :goto_6
+
+    .line 185
+    :catch_99
     move-exception p0
 
-    :try_start_5d
+    .line 186
+    :try_start_9a
     monitor-exit v0
-    :try_end_5e
-    .catchall {:try_start_5d .. :try_end_5e} :catchall_5c
 
-    goto :goto_60
+    return-void
 
-    :goto_5f
+    .line 189
+    :catchall_9c
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_9e
+    .catchall {:try_start_9a .. :try_end_9e} :catchall_9c
+
+    goto :goto_a0
+
+    :goto_9f
     throw p0
 
-    :goto_60
-    goto :goto_5f
+    :goto_a0
+    goto :goto_9f
 .end method
 
 .method private static writeInfo(Ljava/io/File;Landroid/content/Context;)V
     .registers 9
 
-    .line 600
+    .line 642
     nop
 
-    .line 601
+    .line 643
     nop
 
-    .line 603
+    .line 645
     const/4 v0, 0x0
 
     :try_start_3
@@ -4275,24 +4483,24 @@
 
     move-result-object p1
 
-    .line 604
+    .line 646
     iget v0, p1, Landroid/content/pm/PackageInfo;->versionCode:I
 
-    .line 605
+    .line 647
     iget-object p1, p1, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
     :try_end_13
     .catchall {:try_start_3 .. :try_end_13} :catchall_14
 
-    .line 607
+    .line 649
     goto :goto_17
 
-    .line 606
+    .line 648
     :catchall_14
     move-exception p1
 
     const-string p1, ""
 
-    .line 608
+    .line 650
     :goto_17
     new-instance v1, Ljava/io/File;
 
@@ -4300,17 +4508,17 @@
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 609
+    .line 651
     new-instance v2, Ljava/io/File;
 
     const-string v3, "keeper.info"
 
     invoke-direct {v2, p0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 610
+    .line 652
     nop
 
-    .line 612
+    .line 654
     const/4 p0, 0x0
 
     :try_start_27
@@ -4320,7 +4528,7 @@
     :try_end_2c
     .catch Ljava/io/IOException; {:try_start_27 .. :try_end_2c} :catch_7d
 
-    .line 613
+    .line 655
     :try_start_2c
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -4370,7 +4578,7 @@
 
     move-result-object p1
 
-    .line 616
+    .line 658
     const-string v0, "UTF-8"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
@@ -4379,18 +4587,18 @@
 
     invoke-virtual {v3, p1}, Ljava/io/FileOutputStream;->write([B)V
 
-    .line 617
+    .line 659
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->flush()V
 
-    .line 618
+    .line 660
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
     :try_end_6c
     .catch Ljava/io/IOException; {:try_start_2c .. :try_end_6c} :catch_7a
 
-    .line 619
+    .line 661
     nop
 
-    .line 620
+    .line 662
     :try_start_6d
     invoke-virtual {v2}, Ljava/io/File;->exists()Z
 
@@ -4398,19 +4606,19 @@
 
     if-eqz p1, :cond_76
 
-    .line 621
+    .line 663
     invoke-virtual {v2}, Ljava/io/File;->delete()Z
 
-    .line 623
+    .line 665
     :cond_76
     invoke-virtual {v1, v2}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
     :try_end_79
     .catch Ljava/io/IOException; {:try_start_6d .. :try_end_79} :catch_7d
 
-    .line 632
+    .line 674
     goto :goto_88
 
-    .line 624
+    .line 666
     :catch_7a
     move-exception p0
 
@@ -4421,29 +4629,29 @@
     :catch_7d
     move-exception p1
 
-    .line 625
+    .line 667
     :goto_7e
     if-eqz p0, :cond_85
 
-    .line 627
+    .line 669
     :try_start_80
     invoke-virtual {p0}, Ljava/io/FileOutputStream;->close()V
     :try_end_83
     .catch Ljava/io/IOException; {:try_start_80 .. :try_end_83} :catch_84
 
-    .line 629
+    .line 671
     goto :goto_85
 
-    .line 628
+    .line 670
     :catch_84
     move-exception p0
 
-    .line 631
+    .line 673
     :cond_85
     :goto_85
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
-    .line 633
+    .line 675
     :goto_88
     return-void
 .end method
@@ -4461,24 +4669,24 @@
         }
     .end annotation
 
-    .line 471
+    .line 513
     new-instance v0, Ljava/io/File;
 
     const-string v1, "keeper.state.tmp"
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 472
+    .line 514
     new-instance v1, Ljava/io/File;
 
     const-string v2, "keeper.state"
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 473
+    .line 515
     nop
 
-    .line 475
+    .line 517
     const/4 p0, 0x0
 
     :try_start_10
@@ -4498,7 +4706,7 @@
     :try_end_21
     .catch Ljava/io/IOException; {:try_start_10 .. :try_end_21} :catch_69
 
-    .line 476
+    .line 518
     :try_start_21
     invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
@@ -4521,7 +4729,7 @@
 
     check-cast v3, Ljava/util/Map$Entry;
 
-    .line 477
+    .line 519
     invoke-interface {v3}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v4
@@ -4530,12 +4738,12 @@
 
     invoke-virtual {v2, v4}, Ljava/io/BufferedWriter;->write(Ljava/lang/String;)V
 
-    .line 478
+    .line 520
     const/16 v4, 0x9
 
     invoke-virtual {v2, v4}, Ljava/io/BufferedWriter;->write(I)V
 
-    .line 479
+    .line 521
     invoke-interface {v3}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v3
@@ -4544,27 +4752,27 @@
 
     invoke-virtual {v2, v3}, Ljava/io/BufferedWriter;->write(Ljava/lang/String;)V
 
-    .line 480
+    .line 522
     const/16 v3, 0xa
 
     invoke-virtual {v2, v3}, Ljava/io/BufferedWriter;->write(I)V
 
-    .line 481
+    .line 523
     goto :goto_29
 
-    .line 482
+    .line 524
     :cond_52
     invoke-virtual {v2}, Ljava/io/BufferedWriter;->flush()V
 
-    .line 483
+    .line 525
     invoke-virtual {v2}, Ljava/io/BufferedWriter;->close()V
     :try_end_58
     .catch Ljava/io/IOException; {:try_start_21 .. :try_end_58} :catch_66
 
-    .line 484
+    .line 526
     nop
 
-    .line 485
+    .line 527
     :try_start_59
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
@@ -4572,19 +4780,19 @@
 
     if-eqz p1, :cond_62
 
-    .line 486
+    .line 528
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
-    .line 488
+    .line 530
     :cond_62
     invoke-virtual {v0, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
     :try_end_65
     .catch Ljava/io/IOException; {:try_start_59 .. :try_end_65} :catch_69
 
-    .line 497
+    .line 539
     goto :goto_74
 
-    .line 489
+    .line 531
     :catch_66
     move-exception p0
 
@@ -4595,29 +4803,29 @@
     :catch_69
     move-exception p1
 
-    .line 490
+    .line 532
     :goto_6a
     if-eqz p0, :cond_71
 
-    .line 492
+    .line 534
     :try_start_6c
     invoke-virtual {p0}, Ljava/io/BufferedWriter;->close()V
     :try_end_6f
     .catch Ljava/io/IOException; {:try_start_6c .. :try_end_6f} :catch_70
 
-    .line 494
+    .line 536
     goto :goto_71
 
-    .line 493
+    .line 535
     :catch_70
     move-exception p0
 
-    .line 496
+    .line 538
     :cond_71
     :goto_71
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 498
+    .line 540
     :goto_74
     return-void
 .end method

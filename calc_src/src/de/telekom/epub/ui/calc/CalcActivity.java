@@ -53,6 +53,10 @@ public final class CalcActivity extends Activity {
     private ImageView wifiIcon;
     private ImageView batteryIcon;
     private BroadcastReceiver statusReceiver;
+    private int clearConfirmBg;
+    private int clearConfirmText;
+    private int clearBg;
+    private int clearText;
 
     private final CalcEngine engine = new CalcEngine();
     private final ArrayList<CalcStore.Entry> history = new ArrayList<CalcStore.Entry>();
@@ -99,6 +103,10 @@ public final class CalcActivity extends Activity {
             exprView.setTypeface(Typeface.MONOSPACE);
         }
         CalcUi.applyCrispText(rootView);
+        clearConfirmBg = CalcUi.res(this, "calc_clear_confirm_bg", "drawable");
+        clearConfirmText = CalcUi.res(this, "calc_clear_confirm_text", "color");
+        clearBg = CalcUi.res(this, "calc_clear_bg", "drawable");
+        clearText = CalcUi.res(this, "calc_key_text", "color");
 
         engine.setMemory(CalcStore.loadMemory(this));
         history.addAll(CalcStore.loadHistory(this));
@@ -356,38 +364,28 @@ public final class CalcActivity extends Activity {
             char c = label.charAt(0);
             if (c >= '0' && c <= '9') {
                 engine.inputDigit(c - '0');
-                Log.i(TAG, "key " + label);
                 updateDisplay();
                 return;
             }
         }
         if (label.equals(".")) {
             engine.inputDot();
-            Log.i(TAG, "key .");
         } else if (label.equals("C")) {
             engine.clear();
-            Log.i(TAG, "key C");
         } else if (label.equals("\u232B")) {
             engine.backspace();
-            Log.i(TAG, "key backspace");
         } else if (label.equals("\u00B1")) {
             engine.toggleSign();
-            Log.i(TAG, "key sign");
         } else if (label.equals("%")) {
             engine.percent();
-            Log.i(TAG, "key percent");
         } else if (label.equals("\u00F7")) {
             engine.operator('/');
-            Log.i(TAG, "key div");
         } else if (label.equals("\u00D7")) {
             engine.operator('*');
-            Log.i(TAG, "key mul");
         } else if (label.equals("\u2212")) {
             engine.operator('-');
-            Log.i(TAG, "key sub");
         } else if (label.equals("+")) {
             engine.operator('+');
-            Log.i(TAG, "key add");
         } else if (label.equals("=")) {
             String expr = engine.equalsOp();
             if (expr != null) {
@@ -401,9 +399,6 @@ public final class CalcActivity extends Activity {
                     history.remove(history.size() - 1);
                 }
                 CalcStore.saveHistory(this, history);
-                Log.i(TAG, "equals " + expr + " = " + e.result);
-            } else {
-                Log.i(TAG, "equals pending none error=" + engine.isError());
             }
         }
         updateDisplay();
@@ -471,16 +466,16 @@ public final class CalcActivity extends Activity {
         if (clearButton == null) return;
         if (confirmClear) {
             clearButton.setText("CONFIRM");
-            int bg = CalcUi.res(this, "calc_clear_confirm_bg", "drawable");
-            if (bg != 0) clearButton.setBackgroundResource(bg);
-            int tc = CalcUi.res(this, "calc_clear_confirm_text", "color");
-            if (tc != 0) clearButton.setTextColor(getResources().getColorStateList(tc));
+            if (clearConfirmBg != 0) clearButton.setBackgroundResource(clearConfirmBg);
+            if (clearConfirmText != 0) {
+                clearButton.setTextColor(getResources().getColorStateList(clearConfirmText));
+            }
         } else {
             clearButton.setText("CLEAR");
-            int bg = CalcUi.res(this, "calc_clear_bg", "drawable");
-            if (bg != 0) clearButton.setBackgroundResource(bg);
-            int tc = CalcUi.res(this, "calc_key_text", "color");
-            if (tc != 0) clearButton.setTextColor(getResources().getColorStateList(tc));
+            if (clearBg != 0) clearButton.setBackgroundResource(clearBg);
+            if (clearText != 0) {
+                clearButton.setTextColor(getResources().getColorStateList(clearText));
+            }
         }
     }
 

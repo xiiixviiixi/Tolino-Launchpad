@@ -268,7 +268,7 @@
 .method private notifyVisible(Z)V
     .registers 10
 
-    .line 217
+    .line 222
     iget-boolean v0, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->continuous:Z
 
     if-eqz v0, :cond_7b
@@ -279,28 +279,28 @@
 
     goto/16 :goto_7b
 
-    .line 218
+    .line 223
     :cond_a
     invoke-virtual {p0}, Lde/telekom/epub/ui/manga/MangaReaderView;->getHeight()I
 
     move-result v0
 
-    .line 219
+    .line 224
     if-gtz v0, :cond_11
 
     return-void
 
-    .line 220
+    .line 225
     :cond_11
     nop
 
-    .line 221
+    .line 226
     nop
 
-    .line 222
+    .line 227
     nop
 
-    .line 223
+    .line 228
     const/4 v1, 0x0
 
     const/4 v2, -0x1
@@ -320,7 +320,7 @@
 
     if-ge v1, v5, :cond_46
 
-    .line 224
+    .line 229
     iget-object v5, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->strip:Ljava/util/ArrayList;
 
     invoke-virtual {v5, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -329,19 +329,19 @@
 
     check-cast v5, Lde/telekom/epub/ui/manga/MangaReaderView$StripPage;
 
-    .line 225
+    .line 230
     iget-object v6, v5, Lde/telekom/epub/ui/manga/MangaReaderView$StripPage;->bmp:Landroid/graphics/Bitmap;
 
     invoke-direct {p0, v6}, Lde/telekom/epub/ui/manga/MangaReaderView;->pageHeight(Landroid/graphics/Bitmap;)I
 
     move-result v6
 
-    .line 226
+    .line 231
     if-gtz v6, :cond_32
 
     goto :goto_43
 
-    .line 227
+    .line 232
     :cond_32
     add-int/2addr v6, v2
 
@@ -353,7 +353,7 @@
 
     iget v3, v5, Lde/telekom/epub/ui/manga/MangaReaderView$StripPage;->page0:I
 
-    .line 228
+    .line 233
     :cond_3b
     iget v7, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
@@ -363,17 +363,17 @@
 
     iget v4, v5, Lde/telekom/epub/ui/manga/MangaReaderView$StripPage;->page0:I
 
-    .line 229
+    .line 234
     :cond_42
     move v2, v6
 
-    .line 223
+    .line 228
     :goto_43
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_19
 
-    .line 231
+    .line 236
     :cond_46
     if-gez v3, :cond_60
 
@@ -401,19 +401,19 @@
 
     iget v3, v0, Lde/telekom/epub/ui/manga/MangaReaderView$StripPage;->page0:I
 
-    .line 232
+    .line 237
     :cond_60
     if-gez v4, :cond_63
 
     move v4, v3
 
-    .line 233
+    .line 238
     :cond_63
     if-gez v3, :cond_66
 
     return-void
 
-    .line 234
+    .line 239
     :cond_66
     if-nez p1, :cond_71
 
@@ -427,22 +427,22 @@
 
     return-void
 
-    .line 235
+    .line 240
     :cond_71
     iput v3, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->lastTop:I
 
-    .line 236
+    .line 241
     iput v4, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->lastBottom:I
 
-    .line 237
+    .line 242
     iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->listener:Lde/telekom/epub/ui/manga/MangaReaderView$Listener;
 
     invoke-interface {p1, v3, v4}, Lde/telekom/epub/ui/manga/MangaReaderView$Listener;->onVisiblePagesChanged(II)V
 
-    .line 238
+    .line 243
     return-void
 
-    .line 217
+    .line 222
     :cond_7b
     :goto_7b
     return-void
@@ -877,6 +877,29 @@
     return-void
 .end method
 
+.method isAtBottom()Z
+    .registers 3
+
+    .line 204
+    iget v0, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
+
+    invoke-direct {p0}, Lde/telekom/epub/ui/manga/MangaReaderView;->maxScroll()I
+
+    move-result v1
+
+    if-lt v0, v1, :cond_a
+
+    const/4 v0, 0x1
+
+    goto :goto_b
+
+    :cond_a
+    const/4 v0, 0x0
+
+    :goto_b
+    return v0
+.end method
+
 .method isContinuous()Z
     .registers 2
 
@@ -889,7 +912,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 15
 
-    .line 249
+    .line 254
     iget-boolean v0, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->nightMode:Z
 
     if-eqz v0, :cond_7
@@ -904,24 +927,24 @@
     :goto_8
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->drawColor(I)V
 
-    .line 250
+    .line 255
     invoke-virtual {p0}, Lde/telekom/epub/ui/manga/MangaReaderView;->getWidth()I
 
     move-result v0
 
-    .line 251
+    .line 256
     invoke-virtual {p0}, Lde/telekom/epub/ui/manga/MangaReaderView;->getHeight()I
 
     move-result v1
 
-    .line 252
+    .line 257
     if-lez v0, :cond_b5
 
     if-gtz v1, :cond_19
 
     goto/16 :goto_b5
 
-    .line 253
+    .line 258
     :cond_19
     iget v2, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
@@ -931,7 +954,7 @@
 
     iput v2, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
-    .line 255
+    .line 260
     iget-boolean v2, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->continuous:Z
 
     const/4 v3, 0x0
@@ -940,10 +963,10 @@
 
     if-eqz v2, :cond_7f
 
-    .line 256
+    .line 261
     nop
 
-    .line 257
+    .line 262
     const/4 v2, 0x0
 
     const/4 v5, 0x0
@@ -957,7 +980,7 @@
 
     if-ge v2, v6, :cond_7e
 
-    .line 258
+    .line 263
     iget-object v6, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->strip:Ljava/util/ArrayList;
 
     invoke-virtual {v6, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -966,10 +989,10 @@
 
     check-cast v6, Lde/telekom/epub/ui/manga/MangaReaderView$StripPage;
 
-    .line 259
+    .line 264
     iget-object v6, v6, Lde/telekom/epub/ui/manga/MangaReaderView$StripPage;->bmp:Landroid/graphics/Bitmap;
 
-    .line 260
+    .line 265
     if-eqz v6, :cond_7b
 
     invoke-virtual {v6}, Landroid/graphics/Bitmap;->isRecycled()Z
@@ -980,18 +1003,18 @@
 
     goto :goto_7b
 
-    .line 261
+    .line 266
     :cond_46
     invoke-direct {p0, v6}, Lde/telekom/epub/ui/manga/MangaReaderView;->pageHeight(Landroid/graphics/Bitmap;)I
 
     move-result v7
 
-    .line 262
+    .line 267
     if-gtz v7, :cond_4d
 
     goto :goto_7b
 
-    .line 263
+    .line 268
     :cond_4d
     iget v8, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
@@ -999,7 +1022,7 @@
 
     int-to-float v8, v8
 
-    .line 264
+    .line 269
     int-to-float v9, v7
 
     add-float/2addr v9, v8
@@ -1016,12 +1039,12 @@
 
     if-gez v10, :cond_7a
 
-    .line 265
+    .line 270
     invoke-direct {p0, v6}, Lde/telekom/epub/ui/manga/MangaReaderView;->scaleFor(Landroid/graphics/Bitmap;)F
 
     move-result v10
 
-    .line 266
+    .line 271
     invoke-virtual {v6}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v11
@@ -1030,47 +1053,47 @@
 
     mul-float v11, v11, v10
 
-    .line 267
+    .line 272
     int-to-float v10, v0
 
     sub-float/2addr v10, v11
 
     mul-float v10, v10, v4
 
-    .line 268
+    .line 273
     iget-object v12, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->dst:Landroid/graphics/RectF;
 
     add-float/2addr v11, v10
 
     invoke-virtual {v12, v10, v8, v11, v9}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 269
+    .line 274
     iget-object v8, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->dst:Landroid/graphics/RectF;
 
     iget-object v9, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v6, v3, v8, v9}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 271
+    .line 276
     :cond_7a
     add-int/2addr v5, v7
 
-    .line 257
+    .line 262
     :cond_7b
     :goto_7b
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_2b
 
-    .line 273
+    .line 278
     :cond_7e
     return-void
 
-    .line 276
+    .line 281
     :cond_7f
     iget-object v1, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->page:Landroid/graphics/Bitmap;
 
-    .line 277
+    .line 282
     if-eqz v1, :cond_b4
 
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z
@@ -1081,24 +1104,24 @@
 
     goto :goto_b4
 
-    .line 278
+    .line 283
     :cond_8a
     invoke-direct {p0, v1}, Lde/telekom/epub/ui/manga/MangaReaderView;->pageHeight(Landroid/graphics/Bitmap;)I
 
     move-result v2
 
-    .line 279
+    .line 284
     if-gtz v2, :cond_91
 
     return-void
 
-    .line 280
+    .line 285
     :cond_91
     invoke-direct {p0, v1}, Lde/telekom/epub/ui/manga/MangaReaderView;->scaleFor(Landroid/graphics/Bitmap;)F
 
     move-result v5
 
-    .line 281
+    .line 286
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v6
@@ -1107,21 +1130,21 @@
 
     mul-float v6, v6, v5
 
-    .line 282
+    .line 287
     int-to-float v0, v0
 
     sub-float/2addr v0, v6
 
     mul-float v0, v0, v4
 
-    .line 283
+    .line 288
     iget v4, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
     neg-int v4, v4
 
     int-to-float v4, v4
 
-    .line 284
+    .line 289
     iget-object v5, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->dst:Landroid/graphics/RectF;
 
     add-float/2addr v6, v0
@@ -1132,22 +1155,22 @@
 
     invoke-virtual {v5, v0, v4, v6, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 285
+    .line 290
     iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->dst:Landroid/graphics/RectF;
 
     iget-object v2, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1, v3, v0, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 286
+    .line 291
     return-void
 
-    .line 277
+    .line 282
     :cond_b4
     :goto_b4
     return-void
 
-    .line 252
+    .line 257
     :cond_b5
     :goto_b5
     return-void
@@ -1156,10 +1179,10 @@
 .method protected onSizeChanged(IIII)V
     .registers 5
 
-    .line 242
+    .line 247
     invoke-super {p0, p1, p2, p3, p4}, Landroid/view/View;->onSizeChanged(IIII)V
 
-    .line 243
+    .line 248
     iget p1, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/manga/MangaReaderView;->clamp(I)I
@@ -1168,12 +1191,12 @@
 
     iput p1, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
-    .line 244
+    .line 249
     const/4 p1, 0x1
 
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/manga/MangaReaderView;->notifyVisible(Z)V
 
-    .line 245
+    .line 250
     return-void
 .end method
 
@@ -1192,30 +1215,30 @@
 .method scrollBy(I)Z
     .registers 5
 
-    .line 204
+    .line 209
     invoke-direct {p0}, Lde/telekom/epub/ui/manga/MangaReaderView;->maxScroll()I
 
     move-result v0
 
-    .line 205
+    .line 210
     const/4 v1, 0x0
 
     if-gtz v0, :cond_8
 
     return v1
 
-    .line 206
+    .line 211
     :cond_8
     iget v2, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
     add-int/2addr p1, v2
 
-    .line 207
+    .line 212
     if-gez p1, :cond_e
 
     const/4 p1, 0x0
 
-    .line 208
+    .line 213
     :cond_e
     if-le p1, v0, :cond_11
 
@@ -1224,23 +1247,23 @@
     :cond_11
     move v0, p1
 
-    .line 209
+    .line 214
     :goto_12
     if-ne v0, v2, :cond_15
 
     return v1
 
-    .line 210
+    .line 215
     :cond_15
     iput v0, p0, Lde/telekom/epub/ui/manga/MangaReaderView;->offsetY:I
 
-    .line 211
+    .line 216
     invoke-virtual {p0}, Lde/telekom/epub/ui/manga/MangaReaderView;->invalidate()V
 
-    .line 212
+    .line 217
     invoke-direct {p0, v1}, Lde/telekom/epub/ui/manga/MangaReaderView;->notifyVisible(Z)V
 
-    .line 213
+    .line 218
     const/4 p1, 0x1
 
     return p1

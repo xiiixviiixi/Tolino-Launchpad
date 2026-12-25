@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
     .registers 2
 
-    .line 205
+    .line 195
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$2;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 208
+    .line 198
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$2;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
 
     invoke-virtual {p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->finish()V
 
-    .line 209
+    .line 199
     return-void
 .end method

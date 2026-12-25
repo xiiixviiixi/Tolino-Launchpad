@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/manga_detail_menu_root"
+    android:layout_width="280px"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="17px"
+        android:orientation="vertical"
+        android:background="@drawable/manga_dropdown_card"
+        android:paddingLeft="14px"
+        android:paddingRight="14px"
+        android:paddingTop="9px"
+        android:paddingBottom="9px">
+
+        <TextView
+            android:id="@+id/manga_detail_menu_select"
+            android:layout_width="match_parent"
+            android:layout_height="50px"
+            android:background="@drawable/manga_menu_item"
+            android:gravity="center_vertical"
+            android:paddingLeft="8px"
+            android:paddingRight="8px"
+            android:text="SELECT"
+            android:textColor="#ff000000"
+            android:textSize="19px"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2px"
+            android:background="#ff000000" />
+
+        <TextView
+            android:id="@+id/manga_detail_menu_hide_read"
+            android:layout_width="match_parent"
+            android:layout_height="50px"
+            android:background="@drawable/manga_menu_item"
+            android:gravity="center_vertical"
+            android:paddingLeft="8px"
+            android:paddingRight="8px"
+            android:text="HIDE READ"
+            android:textColor="#ff000000"
+            android:textSize="19px"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2px"
+            android:background="#ff000000" />
+
+        <TextView
+            android:id="@+id/manga_detail_menu_refresh_meta"
+            android:layout_width="match_parent"
+            android:layout_height="50px"
+            android:background="@drawable/manga_menu_item"
+            android:gravity="center_vertical"
+            android:paddingLeft="8px"
+            android:paddingRight="8px"
+            android:text="REFRESH METADATA"
+            android:textColor="#ff000000"
+            android:textSize="19px"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2px"
+            android:background="#ff000000" />
+
+        <TextView
+            android:id="@+id/manga_detail_menu_remove_library"
+            android:layout_width="match_parent"
+            android:layout_height="50px"
+            android:background="@drawable/manga_menu_item"
+            android:gravity="center_vertical"
+            android:paddingLeft="8px"
+            android:paddingRight="8px"
+            android:text="REMOVE FROM LIBRARY"
+            android:textColor="#ff000000"
+            android:textSize="19px"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/manga_detail_menu_remove_divider"
+            android:layout_width="match_parent"
+            android:layout_height="2px"
+            android:background="#ff000000"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/manga_detail_menu_delete"
+            android:layout_width="match_parent"
+            android:layout_height="50px"
+            android:background="@drawable/manga_menu_item"
+            android:gravity="center_vertical"
+            android:paddingLeft="8px"
+            android:paddingRight="8px"
+            android:text="DELETE MANGA"
+            android:textColor="#ff000000"
+            android:textSize="19px"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <!-- Declared after the card so the pointer draws on top and hides the card
+         border where it joins the box. -->
+    <ImageView
+        android:id="@+id/manga_detail_menu_pointer"
+        android:layout_width="27px"
+        android:layout_height="19px"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="17px"
+        android:scaleType="fitXY"
+        android:src="@drawable/context_menu_position_indicator_top"
+        android:contentDescription="@null" />
+</RelativeLayout>

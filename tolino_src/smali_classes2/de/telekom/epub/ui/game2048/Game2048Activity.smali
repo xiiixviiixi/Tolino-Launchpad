@@ -28,6 +28,8 @@
 
 .field private header:Lde/telekom/epub/ui/game2048/Game2048Header;
 
+.field private moveBefore:[I
+
 .field private moveCount:I
 
 .field private overBestBadge:Landroid/widget/TextView;
@@ -59,7 +61,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .registers 3
+    .registers 4
 
     .line 15
     invoke-direct {p0}, Landroid/app/Activity;-><init>()V
@@ -88,17 +90,22 @@
     .line 39
     const/16 v1, 0x10
 
-    new-array v1, v1, [I
+    new-array v2, v1, [I
 
-    iput-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
+    iput-object v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
     .line 40
-    iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
+    new-array v1, v1, [I
+
+    iput-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveBefore:[I
 
     .line 41
-    iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
+    iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
 
     .line 42
+    iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
+
+    .line 43
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
     return-void
@@ -152,7 +159,7 @@
 .method private checkGameOver()V
     .registers 3
 
-    .line 338
+    .line 342
     iget-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
     if-eqz v0, :cond_d
@@ -165,10 +172,10 @@
 
     if-eqz v0, :cond_d
 
-    .line 340
+    .line 344
     return-void
 
-    .line 342
+    .line 346
     :cond_d
     iget-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
@@ -182,23 +189,23 @@
 
     if-nez v0, :cond_44
 
-    .line 343
+    .line 347
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
-    .line 344
+    .line 348
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->showGameOver()V
 
-    .line 345
+    .line 349
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 346
+    .line 350
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->rootView:Landroid/view/View;
 
     invoke-static {v1, v0}, Lde/telekom/epub/ui/game2048/Game2048Eink;->fullRefresh(Landroid/view/View;Z)V
 
-    .line 347
+    .line 351
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -227,16 +234,16 @@
 
     goto :goto_4b
 
-    .line 348
+    .line 352
     :cond_44
     iget-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
     if-eqz v0, :cond_4b
 
-    .line 349
+    .line 353
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->showGameOver()V
 
-    .line 351
+    .line 355
     :cond_4b
     :goto_4b
     return-void
@@ -245,7 +252,7 @@
 .method private static engineHasTile([I)Z
     .registers 4
 
-    .line 204
+    .line 205
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -255,7 +262,7 @@
 
     if-ge v1, v2, :cond_e
 
-    .line 205
+    .line 206
     aget v2, p0, v1
 
     if-eqz v2, :cond_b
@@ -264,13 +271,13 @@
 
     return p0
 
-    .line 204
+    .line 205
     :cond_b
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 207
+    .line 208
     :cond_e
     return v0
 .end method
@@ -278,14 +285,14 @@
 .method private handleSwipe(I)V
     .registers 7
 
-    .line 225
+    .line 226
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winOverlay:Landroid/view/View;
 
     invoke-direct {p0, v0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->isOverlayVisible(Landroid/view/View;)Z
 
     move-result v0
 
-    if-nez v0, :cond_fd
+    if-nez v0, :cond_fb
 
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overOverlay:Landroid/view/View;
 
@@ -295,82 +302,81 @@
 
     if-eqz v0, :cond_12
 
-    goto/16 :goto_fd
+    goto/16 :goto_fb
 
-    .line 226
+    .line 227
     :cond_12
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
-    iget-object v0, v0, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
-
-    invoke-virtual {v0}, [I->clone()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [I
-
-    .line 227
-    iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
-
-    iget v1, v1, Lde/telekom/epub/ui/game2048/Game2048Engine;->score:I
+    iget v0, v0, Lde/telekom/epub/ui/game2048/Game2048Engine;->score:I
 
     .line 228
-    iget-object v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
+    iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
-    invoke-virtual {v2, p1}, Lde/telekom/epub/ui/game2048/Game2048Engine;->move(I)Z
+    iget-object v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveBefore:[I
+
+    invoke-virtual {v1, p1, v2}, Lde/telekom/epub/ui/game2048/Game2048Engine;->move(I[I)Z
 
     move-result p1
 
-    if-nez p1, :cond_29
+    if-nez p1, :cond_21
 
     return-void
 
     .line 230
-    :cond_29
-    iput-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
+    :cond_21
+    iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
     .line 231
-    iput v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
+    iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveBefore:[I
+
+    iput-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
     .line 232
+    iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveBefore:[I
+
+    .line 233
+    iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
+
+    .line 234
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
-    .line 233
+    .line 235
     iget v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveCount:I
 
     add-int/2addr v0, p1
 
     iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveCount:I
 
-    .line 234
+    .line 236
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     iget v0, v0, Lde/telekom/epub/ui/game2048/Game2048Engine;->score:I
 
     iget v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->bestScore:I
 
-    if-le v0, v1, :cond_45
+    if-le v0, v1, :cond_43
 
-    .line 235
+    .line 237
     iput-boolean p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->beatBest:Z
 
-    .line 236
+    .line 238
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     iget v0, v0, Lde/telekom/epub/ui/game2048/Game2048Engine;->score:I
 
     iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->bestScore:I
 
-    .line 239
-    :cond_45
+    .line 241
+    :cond_43
     nop
 
-    .line 240
+    .line 242
     iget-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasWon:Z
 
-    if-nez v0, :cond_58
+    if-nez v0, :cond_56
 
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
@@ -380,43 +386,43 @@
 
     const/16 v1, 0x800
 
-    if-lt v0, v1, :cond_58
+    if-lt v0, v1, :cond_56
 
-    .line 241
+    .line 243
     iput-boolean p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasWon:Z
 
-    .line 242
+    .line 244
     const/4 v0, 0x1
 
-    goto :goto_59
+    goto :goto_57
 
-    .line 244
-    :cond_58
+    .line 246
+    :cond_56
     const/4 v0, 0x0
 
-    :goto_59
+    :goto_57
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     invoke-virtual {v1}, Lde/telekom/epub/ui/game2048/Game2048Engine;->canMove()Z
 
     move-result v1
 
-    .line 245
+    .line 247
     xor-int/2addr v1, p1
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
-    .line 247
+    .line 249
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->render()V
 
-    .line 249
+    .line 251
     const-string v2, " moves="
 
     const-string v3, "TOLINO_2048"
 
-    if-eqz v0, :cond_a4
+    if-eqz v0, :cond_a2
 
-    .line 250
+    .line 252
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -451,36 +457,36 @@
 
     invoke-static {v3, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 251
+    .line 253
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->showWin()V
 
-    .line 252
+    .line 254
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 253
+    .line 255
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->rootView:Landroid/view/View;
 
     invoke-static {v0, p1}, Lde/telekom/epub/ui/game2048/Game2048Eink;->fullRefresh(Landroid/view/View;Z)V
 
-    .line 254
-    if-eqz v1, :cond_a3
+    .line 256
+    if-eqz v1, :cond_a1
 
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overOverlay:Landroid/view/View;
 
-    if-eqz p1, :cond_a3
-
-    .line 256
-    invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->updateGameOverViews()V
+    if-eqz p1, :cond_a1
 
     .line 258
-    :cond_a3
-    return-void
+    invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->updateGameOverViews()V
 
     .line 260
-    :cond_a4
-    if-eqz v1, :cond_d6
+    :cond_a1
+    return-void
 
-    .line 261
+    .line 262
+    :cond_a2
+    if-eqz v1, :cond_d4
+
+    .line 263
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -515,32 +521,32 @@
 
     invoke-static {v3, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 262
+    .line 264
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->showGameOver()V
 
-    .line 263
+    .line 265
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 264
+    .line 266
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->rootView:Landroid/view/View;
 
     invoke-static {v0, p1}, Lde/telekom/epub/ui/game2048/Game2048Eink;->fullRefresh(Landroid/view/View;Z)V
 
-    .line 265
+    .line 267
     return-void
 
-    .line 267
-    :cond_d6
+    .line 269
+    :cond_d4
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 268
+    .line 270
     iget v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveCount:I
 
     rem-int/lit8 v0, v0, 0xf
 
-    if-nez v0, :cond_fc
+    if-nez v0, :cond_fa
 
-    .line 269
+    .line 271
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -563,25 +569,25 @@
 
     invoke-static {v3, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 270
+    .line 272
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->rootView:Landroid/view/View;
 
     invoke-static {v0, p1}, Lde/telekom/epub/ui/game2048/Game2048Eink;->fullRefresh(Landroid/view/View;Z)V
 
-    .line 272
-    :cond_fc
+    .line 274
+    :cond_fa
     return-void
 
-    .line 225
-    :cond_fd
-    :goto_fd
+    .line 226
+    :cond_fb
+    :goto_fb
     return-void
 .end method
 
 .method private isOverlayVisible(Landroid/view/View;)Z
     .registers 2
 
-    .line 354
+    .line 358
     if-eqz p1, :cond_a
 
     invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
@@ -604,17 +610,17 @@
 .method private loadState()V
     .registers 6
 
-    .line 180
+    .line 181
     invoke-static {p0}, Lde/telekom/epub/ui/game2048/Game2048Store;->load(Landroid/content/Context;)Lde/telekom/epub/ui/game2048/Game2048Store$State;
 
     move-result-object v0
 
-    .line 181
+    .line 182
     iget v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->best:I
 
     iput v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->bestScore:I
 
-    .line 182
+    .line 183
     iget-object v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->board:[I
 
     const/4 v2, 0x0
@@ -629,7 +635,7 @@
 
     if-eqz v1, :cond_3d
 
-    .line 183
+    .line 184
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     iget-object v3, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->board:[I
@@ -638,22 +644,22 @@
 
     invoke-virtual {v1, v3, v4}, Lde/telekom/epub/ui/game2048/Game2048Engine;->load([II)V
 
-    .line 184
+    .line 185
     iget-boolean v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->hasWon:Z
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasWon:Z
 
-    .line 185
+    .line 186
     iget-boolean v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->beatBest:Z
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->beatBest:Z
 
-    .line 186
+    .line 187
     iget v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->moves:I
 
     iput v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveCount:I
 
-    .line 187
+    .line 188
     iget-object v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->prevBoard:[I
 
     invoke-virtual {v1}, [I->clone()Ljava/lang/Object;
@@ -664,61 +670,61 @@
 
     iput-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
-    .line 188
+    .line 189
     iget v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->prevScore:I
 
     iput v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
 
-    .line 189
+    .line 190
     iget-boolean v0, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->hasPrev:Z
 
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
     goto :goto_55
 
-    .line 191
+    .line 192
     :cond_3d
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     invoke-virtual {v0}, Lde/telekom/epub/ui/game2048/Game2048Engine;->reset()V
 
-    .line 192
+    .line 193
     iput-boolean v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasWon:Z
 
-    .line 193
+    .line 194
     iput-boolean v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->beatBest:Z
 
-    .line 194
+    .line 195
     iput v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveCount:I
 
-    .line 195
+    .line 196
     const/16 v0, 0x10
 
     new-array v0, v0, [I
 
     iput-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
-    .line 196
+    .line 197
     iput v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
 
-    .line 197
+    .line 198
     iput-boolean v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
-    .line 198
+    .line 199
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 200
+    .line 201
     :goto_55
     iput-boolean v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
-    .line 201
+    .line 202
     return-void
 .end method
 
 .method private render()V
     .registers 3
 
-    .line 305
+    .line 309
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->boardView:Lde/telekom/epub/ui/game2048/Game2048BoardView;
 
     if-eqz v0, :cond_b
@@ -729,7 +735,7 @@
 
     invoke-virtual {v0, v1}, Lde/telekom/epub/ui/game2048/Game2048BoardView;->setBoard([I)V
 
-    .line 306
+    .line 310
     :cond_b
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->scoreView:Landroid/widget/TextView;
 
@@ -745,7 +751,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 307
+    .line 311
     :cond_1a
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->bestView:Landroid/widget/TextView;
 
@@ -759,18 +765,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 308
+    .line 312
     :cond_27
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->undoButton:Landroid/widget/TextView;
 
     if-eqz v0, :cond_30
 
-    .line 309
+    .line 313
     iget-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 311
+    .line 315
     :cond_30
     return-void
 .end method
@@ -778,12 +784,12 @@
 .method private saveState()V
     .registers 3
 
-    .line 211
+    .line 212
     new-instance v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;
 
     invoke-direct {v0}, Lde/telekom/epub/ui/game2048/Game2048Store$State;-><init>()V
 
-    .line 212
+    .line 213
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     iget-object v1, v1, Lde/telekom/epub/ui/game2048/Game2048Engine;->board:[I
@@ -796,34 +802,34 @@
 
     iput-object v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->board:[I
 
-    .line 213
+    .line 214
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     iget v1, v1, Lde/telekom/epub/ui/game2048/Game2048Engine;->score:I
 
     iput v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->score:I
 
-    .line 214
+    .line 215
     iget v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->bestScore:I
 
     iput v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->best:I
 
-    .line 215
+    .line 216
     iget-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasWon:Z
 
     iput-boolean v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->hasWon:Z
 
-    .line 216
+    .line 217
     iget-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->beatBest:Z
 
     iput-boolean v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->beatBest:Z
 
-    .line 217
+    .line 218
     iget v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveCount:I
 
     iput v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->moves:I
 
-    .line 218
+    .line 219
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
     invoke-virtual {v1}, [I->clone()Ljava/lang/Object;
@@ -834,34 +840,34 @@
 
     iput-object v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->prevBoard:[I
 
-    .line 219
+    .line 220
     iget v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
 
     iput v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->prevScore:I
 
-    .line 220
+    .line 221
     iget-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
     iput-boolean v1, v0, Lde/telekom/epub/ui/game2048/Game2048Store$State;->hasPrev:Z
 
-    .line 221
+    .line 222
     invoke-static {p0, v0}, Lde/telekom/epub/ui/game2048/Game2048Store;->save(Landroid/content/Context;Lde/telekom/epub/ui/game2048/Game2048Store$State;)V
 
-    .line 222
+    .line 223
     return-void
 .end method
 
 .method private setupSwipe()V
     .registers 4
 
-    .line 134
+    .line 135
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->boardView:Lde/telekom/epub/ui/game2048/Game2048BoardView;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 135
+    .line 136
     :cond_5
     invoke-static {p0}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
 
@@ -871,7 +877,7 @@
 
     move-result v0
 
-    .line 136
+    .line 137
     const/high16 v1, 0x42200000    # 40.0f
 
     invoke-static {p0, v1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->dp(Landroid/content/Context;F)I
@@ -884,7 +890,7 @@
 
     move-result v0
 
-    .line 137
+    .line 138
     iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->boardView:Lde/telekom/epub/ui/game2048/Game2048BoardView;
 
     new-instance v2, Lde/telekom/epub/ui/game2048/Game2048Activity$6;
@@ -893,17 +899,17 @@
 
     invoke-virtual {v1, v2}, Lde/telekom/epub/ui/game2048/Game2048BoardView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 177
+    .line 178
     return-void
 .end method
 
 .method private showGameOver()V
     .registers 3
 
-    .line 320
+    .line 324
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->updateGameOverViews()V
 
-    .line 321
+    .line 325
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winOverlay:Landroid/view/View;
 
     if-eqz v0, :cond_c
@@ -912,7 +918,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 322
+    .line 326
     :cond_c
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overOverlay:Landroid/view/View;
 
@@ -922,7 +928,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 323
+    .line 327
     :cond_14
     return-void
 .end method
@@ -930,7 +936,7 @@
 .method private showWin()V
     .registers 4
 
-    .line 314
+    .line 318
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winScore:Landroid/widget/TextView;
 
     if-eqz v0, :cond_1e
@@ -959,7 +965,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 315
+    .line 319
     :cond_1e
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winOverlay:Landroid/view/View;
 
@@ -969,7 +975,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 316
+    .line 320
     :cond_26
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overOverlay:Landroid/view/View;
 
@@ -979,7 +985,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 317
+    .line 321
     :cond_2f
     return-void
 .end method
@@ -987,39 +993,39 @@
 .method private startNewGame()V
     .registers 3
 
-    .line 289
+    .line 293
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
     invoke-virtual {v0}, Lde/telekom/epub/ui/game2048/Game2048Engine;->reset()V
 
-    .line 290
+    .line 294
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasWon:Z
 
-    .line 291
+    .line 295
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->beatBest:Z
 
-    .line 292
+    .line 296
     iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveCount:I
 
-    .line 293
+    .line 297
     const/16 v1, 0x10
 
     new-array v1, v1, [I
 
     iput-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
-    .line 294
+    .line 298
     iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
 
-    .line 295
+    .line 299
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
-    .line 296
+    .line 300
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
-    .line 297
+    .line 301
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winOverlay:Landroid/view/View;
 
     const/16 v1, 0x8
@@ -1028,7 +1034,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 298
+    .line 302
     :cond_21
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overOverlay:Landroid/view/View;
 
@@ -1036,14 +1042,14 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 299
+    .line 303
     :cond_28
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->render()V
 
-    .line 300
+    .line 304
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 301
+    .line 305
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1068,21 +1074,21 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 302
+    .line 306
     return-void
 .end method
 
 .method private undoMove()V
     .registers 4
 
-    .line 275
+    .line 277
     iget-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 276
+    .line 278
     :cond_5
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->engine:Lde/telekom/epub/ui/game2048/Game2048Engine;
 
@@ -1090,51 +1096,55 @@
 
     iget v2, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
 
-    invoke-virtual {v0, v1, v2}, Lde/telekom/epub/ui/game2048/Game2048Engine;->restore([II)V
+    invoke-virtual {v0, v1, v2}, Lde/telekom/epub/ui/game2048/Game2048Engine;->load([II)V
 
-    .line 277
-    const/16 v0, 0x10
+    .line 279
+    iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
-    new-array v0, v0, [I
+    .line 280
+    iget-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveBefore:[I
 
-    iput-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
+    iput-object v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevBoard:[I
 
-    .line 278
+    .line 281
+    iput-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->moveBefore:[I
+
+    .line 282
     const/4 v0, 0x0
 
     iput v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->prevScore:I
 
-    .line 279
+    .line 283
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->hasPrev:Z
 
-    .line 280
+    .line 284
     iput-boolean v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->gameOver:Z
 
-    .line 281
+    .line 285
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winOverlay:Landroid/view/View;
 
     const/16 v1, 0x8
 
-    if-eqz v0, :cond_24
+    if-eqz v0, :cond_26
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 282
-    :cond_24
+    .line 286
+    :cond_26
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overOverlay:Landroid/view/View;
 
-    if-eqz v0, :cond_2b
+    if-eqz v0, :cond_2d
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 283
-    :cond_2b
+    .line 287
+    :cond_2d
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->render()V
 
-    .line 284
+    .line 288
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 285
+    .line 289
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1173,14 +1183,14 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 286
+    .line 290
     return-void
 .end method
 
 .method private updateGameOverViews()V
     .registers 4
 
-    .line 326
+    .line 330
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overScore:Landroid/widget/TextView;
 
     if-eqz v0, :cond_1e
@@ -1209,18 +1219,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 327
+    .line 331
     :cond_1e
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overBestBadge:Landroid/widget/TextView;
 
     if-eqz v0, :cond_4a
 
-    .line 328
+    .line 332
     iget-boolean v1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->beatBest:Z
 
     if-eqz v1, :cond_45
 
-    .line 329
+    .line 333
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1243,7 +1253,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 330
+    .line 334
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overBestBadge:Landroid/widget/TextView;
 
     const/4 v1, 0x0
@@ -1252,13 +1262,13 @@
 
     goto :goto_4a
 
-    .line 332
+    .line 336
     :cond_45
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 335
+    .line 339
     :cond_4a
     :goto_4a
     return-void
@@ -1269,10 +1279,10 @@
 .method protected onCreate(Landroid/os/Bundle;)V
     .registers 4
 
-    .line 46
+    .line 47
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 47
+    .line 48
     const-string p1, "activity_game2048"
 
     const-string v0, "layout"
@@ -1281,27 +1291,27 @@
 
     move-result p1
 
-    .line 48
+    .line 49
     const-string v0, "TOLINO_2048"
 
     if-nez p1, :cond_18
 
-    .line 49
+    .line 50
     const-string p1, "activity_game2048 layout missing"
 
     invoke-static {v0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 50
+    .line 51
     invoke-virtual {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->finish()V
 
-    .line 51
+    .line 52
     return-void
 
-    .line 53
+    .line 54
     :cond_18
     invoke-virtual {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Activity;->setContentView(I)V
 
-    .line 55
+    .line 56
     const-string p1, "game2048_root"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1314,7 +1324,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->rootView:Landroid/view/View;
 
-    .line 56
+    .line 57
     const-string p1, "game2048_board"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1329,7 +1339,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->boardView:Lde/telekom/epub/ui/game2048/Game2048BoardView;
 
-    .line 57
+    .line 58
     const-string p1, "game2048_score"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1344,7 +1354,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->scoreView:Landroid/widget/TextView;
 
-    .line 58
+    .line 59
     const-string p1, "game2048_best"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1359,7 +1369,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->bestView:Landroid/widget/TextView;
 
-    .line 59
+    .line 60
     const-string p1, "game2048_undo"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1374,7 +1384,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->undoButton:Landroid/widget/TextView;
 
-    .line 60
+    .line 61
     const-string p1, "game2048_win_overlay"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1387,7 +1397,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winOverlay:Landroid/view/View;
 
-    .line 61
+    .line 62
     const-string p1, "game2048_win_score"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1402,7 +1412,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winScore:Landroid/widget/TextView;
 
-    .line 62
+    .line 63
     const-string p1, "game2048_win_keep"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1417,7 +1427,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winKeepButton:Landroid/widget/TextView;
 
-    .line 63
+    .line 64
     const-string p1, "game2048_win_new"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1432,7 +1442,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winNewButton:Landroid/widget/TextView;
 
-    .line 64
+    .line 65
     const-string p1, "game2048_gameover_overlay"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1445,7 +1455,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overOverlay:Landroid/view/View;
 
-    .line 65
+    .line 66
     const-string p1, "game2048_over_score"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1460,7 +1470,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overScore:Landroid/widget/TextView;
 
-    .line 66
+    .line 67
     const-string p1, "game2048_over_best"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1475,7 +1485,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->overBestBadge:Landroid/widget/TextView;
 
-    .line 67
+    .line 68
     const-string p1, "game2048_over_play_again"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1490,22 +1500,22 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->playAgainButton:Landroid/widget/TextView;
 
-    .line 69
+    .line 70
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->rootView:Landroid/view/View;
 
     invoke-static {p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->applyCrispText(Landroid/view/View;)V
 
-    .line 71
+    .line 72
     new-instance p1, Lde/telekom/epub/ui/game2048/Game2048Header;
 
     invoke-direct {p1, p0}, Lde/telekom/epub/ui/game2048/Game2048Header;-><init>(Landroid/app/Activity;)V
 
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->header:Lde/telekom/epub/ui/game2048/Game2048Header;
 
-    .line 72
+    .line 73
     invoke-virtual {p1}, Lde/telekom/epub/ui/game2048/Game2048Header;->bind()V
 
-    .line 74
+    .line 75
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->undoButton:Landroid/widget/TextView;
 
     new-instance v1, Lde/telekom/epub/ui/game2048/Game2048Activity$1;
@@ -1514,7 +1524,7 @@
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->bind(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 80
+    .line 81
     const-string p1, "game2048_new_game"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1527,14 +1537,14 @@
 
     check-cast p1, Landroid/widget/TextView;
 
-    .line 81
+    .line 82
     new-instance v1, Lde/telekom/epub/ui/game2048/Game2048Activity$2;
 
     invoke-direct {v1, p0}, Lde/telekom/epub/ui/game2048/Game2048Activity$2;-><init>(Lde/telekom/epub/ui/game2048/Game2048Activity;)V
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->bind(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 88
+    .line 89
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winKeepButton:Landroid/widget/TextView;
 
     new-instance v1, Lde/telekom/epub/ui/game2048/Game2048Activity$3;
@@ -1543,7 +1553,7 @@
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->bind(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 96
+    .line 97
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->winNewButton:Landroid/widget/TextView;
 
     new-instance v1, Lde/telekom/epub/ui/game2048/Game2048Activity$4;
@@ -1552,7 +1562,7 @@
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->bind(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 103
+    .line 104
     iget-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->playAgainButton:Landroid/widget/TextView;
 
     new-instance v1, Lde/telekom/epub/ui/game2048/Game2048Activity$5;
@@ -1561,16 +1571,16 @@
 
     invoke-static {p1, v1}, Lde/telekom/epub/ui/game2048/Game2048Ui;->bind(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 111
+    .line 112
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->setupSwipe()V
 
-    .line 113
+    .line 114
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->loadState()V
 
-    .line 114
+    .line 115
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->render()V
 
-    .line 115
+    .line 116
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1631,30 +1641,30 @@
 
     invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 117
+    .line 118
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->checkGameOver()V
 
-    .line 118
+    .line 119
     return-void
 .end method
 
 .method protected onPause()V
     .registers 2
 
-    .line 128
+    .line 129
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
-    .line 129
+    .line 130
     invoke-direct {p0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->saveState()V
 
-    .line 130
+    .line 131
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->header:Lde/telekom/epub/ui/game2048/Game2048Header;
 
     if-eqz v0, :cond_d
 
     invoke-virtual {v0}, Lde/telekom/epub/ui/game2048/Game2048Header;->pause()V
 
-    .line 131
+    .line 132
     :cond_d
     return-void
 .end method
@@ -1662,17 +1672,17 @@
 .method protected onResume()V
     .registers 2
 
-    .line 122
+    .line 123
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
-    .line 123
+    .line 124
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity;->header:Lde/telekom/epub/ui/game2048/Game2048Header;
 
     if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Lde/telekom/epub/ui/game2048/Game2048Header;->resume()V
 
-    .line 124
+    .line 125
     :cond_a
     return-void
 .end method

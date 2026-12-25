@@ -3,7 +3,7 @@
 .source "MangaReaderActivity.java"
 
 # interfaces
-.implements Landroid/widget/SeekBar$OnSeekBarChangeListener;
+.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
     .registers 2
 
-    .line 361
+    .line 387
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,103 +35,40 @@
 
 
 # virtual methods
-.method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
-    .registers 5
+.method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
+    .registers 4
 
-    .line 364
+    .line 390
     iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationUpdating:Z
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$700(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$800(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
 
     move-result p1
 
-    if-nez p1, :cond_5b
+    if-eqz p1, :cond_9
 
-    if-nez p3, :cond_b
+    return-void
 
-    goto :goto_5b
-
-    .line 365
-    :cond_b
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationSwitch:Landroid/widget/CompoundButton;
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$900(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Landroid/widget/CompoundButton;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_39
-
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationSwitch:Landroid/widget/CompoundButton;
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$900(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Landroid/widget/CompoundButton;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
-
-    move-result p1
-
-    if-nez p1, :cond_39
-
-    .line 366
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    const/4 p3, 0x1
-
-    # setter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationUpdating:Z
-    invoke-static {p1, p3}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$702(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)Z
-
-    .line 367
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationSwitch:Landroid/widget/CompoundButton;
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$900(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Landroid/widget/CompoundButton;
-
-    move-result-object p1
-
-    invoke-virtual {p1, p3}, Landroid/widget/CompoundButton;->setChecked(Z)V
-
-    .line 368
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    const/4 v0, 0x0
-
-    # setter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationUpdating:Z
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$702(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)Z
-
-    .line 369
+    .line 391
+    :cond_9
     iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->setLightEnabled(Z)V
-    invoke-static {p1, p3}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$800(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)V
+    invoke-static {p1, p2}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$900(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)V
 
-    .line 371
-    :cond_39
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$9;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->percentToBrightness(I)I
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$1000(Lde/telekom/epub/ui/manga/MangaReaderActivity;I)I
-
-    move-result p3
-
-    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->setLightBrightness(I)V
-    invoke-static {p1, p3}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$1100(Lde/telekom/epub/ui/manga/MangaReaderActivity;I)V
-
-    .line 372
+    .line 392
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p3, "illumination brightness="
+    const-string v0, "illumination enabled="
 
-    invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
@@ -143,25 +80,6 @@
 
     invoke-static {p2, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 373
-    return-void
-
-    .line 364
-    :cond_5b
-    :goto_5b
-    return-void
-.end method
-
-.method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
-    .registers 2
-
-    .line 375
-    return-void
-.end method
-
-.method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
-    .registers 2
-
-    .line 377
+    .line 393
     return-void
 .end method

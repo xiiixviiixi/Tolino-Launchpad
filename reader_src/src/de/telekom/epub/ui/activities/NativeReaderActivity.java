@@ -121,6 +121,16 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
         protected int sizeOf(Integer key, Bitmap value) {
             return 1;
         }
+
+        @Override
+        protected void entryRemoved(boolean evicted, Integer key, Bitmap oldValue, Bitmap newValue) {
+            // Recycle pages that leave the cache so old renders do not pile up.
+            // Keep the shared cover bitmap, it is reused by getCoverBitmap().
+            if (oldValue != null && oldValue != newValue && oldValue != coverBitmap
+                    && !oldValue.isRecycled()) {
+                try { oldValue.recycle(); } catch (Throwable ignored) {}
+            }
+        }
     };
 
     private NativeReaderView pageView;
@@ -229,7 +239,6 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
         super.onCreate(savedInstanceState);
         try {
             loadCustomizationPrefs();
-            UserFonts.ensureDir();
             applySystemNightMode(darkMode);
             webviewBox = (FrameLayout) findViewById(getId("webview"));
             if (webviewBox == null) {
@@ -538,7 +547,7 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
                     .putInt("last_right", s.right)
                     .putInt("last_bottom", s.bottom)
                     .putString("last_align", s.align)
-                    .commit();
+                    .apply();
         } catch (Throwable ignored) {}
     }
 
@@ -546,7 +555,7 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
         if (!opened || bookPath == null || pageCount <= 0) return;
         try {
             SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
-            sp.edit().putInt(bookPath + ":page", currentPage0).putInt(bookPath + ":count", pageCount).commit();
+            sp.edit().putInt(bookPath + ":page", currentPage0).putInt(bookPath + ":count", pageCount).apply();
         } catch (Throwable ignored) {}
     }
 
@@ -568,12 +577,12 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
             while ((bw / (sample * 2)) >= w && (bh / (sample * 2)) >= h) sample *= 2;
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
-            opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            opts.inPreferredConfig = Bitmap.Config.RGB_565;
             Bitmap src = BitmapFactory.decodeByteArray(data, 0, data.length, opts);
             if (src == null) return null;
             int sw = src.getWidth();
             int sh = src.getHeight();
-            Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
             Canvas canvas = new Canvas(out);
             canvas.drawColor(Color.WHITE);
             Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
@@ -619,7 +628,11 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
             int b = rgba[o + 2] & 0xff;
             pixels[i] = 0xff000000 | (r << 16) | (g << 8) | b;
         }
-        return Bitmap.createBitmap(pixels, w, h, Bitmap.Config.ARGB_8888);
+        // RGB_565 halves the memory of a page; pages are grayscale on E-Ink.
+        // It is mutable so applyLook() can invert dark pages in place.
+        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
+        out.setPixels(pixels, 0, w, 0, 0, w, h);
+        return out;
     }
 
     private Bitmap applyLook(Bitmap src) {
@@ -635,7 +648,16 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
             int b = 255 - (c & 0xff);
             px[i] = 0xff000000 | (r << 16) | (g << 8) | b;
         }
-        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888);
+        if (src.isMutable()) {
+            // In-place invert: no second full-page bitmap.
+            src.setPixels(px, 0, w, 0, 0, w, h);
+            return src;
+        }
+        // Immutable bitmap (for example the cached cover): invert into one new
+        // RGB_565 bitmap and leave the source intact because it is cached.
+        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
+        out.setPixels(px, 0, w, 0, 0, w, h);
+        return out;
     }
 
     private List<BeanTocEntry> parseToc(String raw) {
@@ -696,6 +718,9 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
      * reader. Without this, the stock "last book read" sleep screen keeps showing
      * the last book opened in the old Readium reader.
      */
+    private long lastSyncTime;
+    private int lastSyncPage = -1;
+
     private void syncLastReadToLibrary(boolean triggerSleep) {
         if (!opened) return;
         try {
@@ -705,6 +730,15 @@ public class NativeReaderActivity extends ReadiumViewerActivity {
             if (pk <= 0L) return;
             try { setBookmarkForDeliverable(); } catch (Throwable ignored) {}
             long now = System.currentTimeMillis();
+            int syncPage = d.getCurrentDisplayedPageNumber();
+            // finishReader() and onPause() both run when the reader closes;
+            // skip the second DB write and sleep screen refresh for the same page.
+            if (syncPage == lastSyncPage && now - lastSyncTime < 1500L) {
+                saveProgress();
+                return;
+            }
+            lastSyncPage = syncPage;
+            lastSyncTime = now;
             try {
                 Class<?> c = Class.forName("de.telekom.epub.business.http.LastModifiedTimestampManager");
                 Object delta = c.getMethod("getDeltaTime").invoke(null);

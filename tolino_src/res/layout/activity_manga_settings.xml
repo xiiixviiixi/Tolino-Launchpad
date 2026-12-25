@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/manga_settings_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#ffffffff">
+
+    <RelativeLayout
+        android:id="@+id/manga_settings_topbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="10.0dp"
+        android:paddingRight="12.0dp"
+        android:background="#ffffffff">
+
+        <ImageView
+            android:id="@+id/manga_settings_back"
+            android:layout_width="48.0dp"
+            android:layout_height="56.0dp"
+            android:paddingLeft="7.8dp"
+            android:paddingTop="5.0dp"
+            android:paddingRight="7.8dp"
+            android:paddingBottom="5.0dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_notes_back"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Back" />
+
+        <android.widget.TextClock
+            android:id="@+id/manga_settings_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toRightOf="@id/manga_settings_back"
+            android:layout_centerVertical="true"
+            android:textSize="27.0dp"
+            android:textStyle="normal"
+            android:textColor="#ff000000"
+            android:format12Hour="hh:mm a"
+            android:format24Hour="HH:mm" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@id/light_button_in_home_activity"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:padding="9.0dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/head_light_off"
+                android:contentDescription="Light" />
+
+            <ImageView
+                android:id="@+id/manga_settings_wifi"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:padding="10.5dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/head_wifi_disconnected"
+                android:contentDescription="Wi-Fi" />
+
+            <ImageView
+                android:id="@+id/manga_settings_battery"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:padding="9.0dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/head_battery_full"
+                android:contentDescription="Battery" />
+
+            <ImageView
+                android:id="@+id/manga_settings_discover"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:padding="11.0dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_manga_discover"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Discover" />
+
+            <ImageView
+                android:id="@+id/manga_settings_settings"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:padding="9.55dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_manga_settings_active"
+                android:background="@drawable/manga_discover_active_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Settings" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/manga_settings_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_area_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="4.0dp"
+        android:background="#ffffffff">
+
+        <FrameLayout
+            android:id="@+id/manga_settings_tab_settings"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginRight="12.0dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                android:id="@+id/manga_settings_tab_settings_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                style="@style/tab_button"
+                android:background="@drawable/manga_tab_button_background"
+                android:text="SETTINGS"
+                android:singleLine="true" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/manga_settings_tab_sources"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginRight="12.0dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <de.telekom.epub.ui.views.TelekomTextView
+                android:id="@+id/manga_settings_tab_sources_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                style="@style/tab_button"
+                android:background="@drawable/manga_tab_button_background"
+                android:text="SOURCES"
+                android:singleLine="true" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/manga_settings_panel_settings"
+        android:layout_width="match_parent"
+        android:layout_height="0px"
+        android:layout_weight="1.0"
+        android:fillViewport="true"
+        android:background="#ffffffff">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="24px"
+            android:paddingRight="24px"
+            android:paddingTop="18px"
+            android:paddingBottom="22px">
+
+            <LinearLayout
+                android:id="@+id/manga_settings_anilist_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/manga_card"
+                android:paddingLeft="14px"
+                android:paddingRight="14px"
+                android:paddingTop="14px"
+                android:paddingBottom="14px">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ANILIST"
+                    android:textColor="#ff000000"
+                    android:textSize="17px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/manga_settings_anilist_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:textColor="#ff000000"
+                    android:textSize="21px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/manga_settings_anilist_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:textColor="#ff444444"
+                    android:textSize="15px" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10px"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/manga_settings_anilist_connect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44px"
+                        android:background="@drawable/manga_button_outline"
+                        android:paddingLeft="12px"
+                        android:paddingRight="12px"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="CONNECT"
+                        android:textColor="#ff000000"
+                        android:textSize="16px"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <TextView
+                        android:id="@+id/manga_settings_anilist_check"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44px"
+                        android:layout_marginLeft="8px"
+                        android:background="@drawable/manga_button_outline"
+                        android:paddingLeft="12px"
+                        android:paddingRight="12px"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="CHECK AGAIN"
+                        android:textColor="#ff000000"
+                        android:textSize="16px"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/manga_settings_anilist_disconnect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44px"
+                        android:layout_marginLeft="8px"
+                        android:background="@drawable/manga_button_outline"
+                        android:paddingLeft="12px"
+                        android:paddingRight="12px"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="DISCONNECT"
+                        android:textColor="#ff000000"
+                        android:textSize="16px"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Reading and downloads section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16px"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="READING &amp; DOWNLOADS"
+                    android:textColor="#ff000000"
+                    android:textSize="17px"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12px"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0px"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.0"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="AUTO DELETE COMPLETED"
+                            android:textColor="#ff000000"
+                            android:textSize="18px"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/manga_settings_auto_delete_desc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2px"
+                            android:lineSpacingMultiplier="1.1"
+                            android:textColor="#ff444444"
+                            android:textSize="15px" />
+                    </LinearLayout>
+
+                    <de.telekom.epub.ui.views.TelekomSwitchButton
+                        android:id="@+id/manga_settings_auto_delete"
+                        android:layout_width="72.0dp"
+                        android:layout_height="56.0dp"
+                        android:layout_marginLeft="10px"
+                        android:button="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:layout_marginTop="12px"
+                    android:layout_marginBottom="12px"
+                    android:background="#ffc8c8c8" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0px"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.0"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SLEEP SCREEN COVER"
+                            android:textColor="#ff000000"
+                            android:textSize="18px"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/manga_settings_sleep_cover_desc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2px"
+                            android:lineSpacingMultiplier="1.1"
+                            android:textColor="#ff444444"
+                            android:textSize="15px" />
+                    </LinearLayout>
+
+                    <de.telekom.epub.ui.views.TelekomSwitchButton
+                        android:id="@+id/manga_settings_sleep_cover"
+                        android:layout_width="72.0dp"
+                        android:layout_height="56.0dp"
+                        android:layout_marginLeft="10px"
+                        android:button="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:layout_marginTop="12px"
+                    android:layout_marginBottom="12px"
+                    android:background="#ffc8c8c8" />
+
+                <LinearLayout
+                    android:id="@+id/manga_settings_save_cover_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="0px"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.0"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ORIGINAL COVER IMAGE"
+                            android:textColor="#ff000000"
+                            android:textSize="18px"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/manga_settings_save_cover_desc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2px"
+                            android:lineSpacingMultiplier="1.1"
+                            android:textColor="#ff444444"
+                            android:textSize="15px" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/manga_settings_save_cover"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44px"
+                        android:layout_marginLeft="10px"
+                        android:background="@drawable/manga_button_outline"
+                        android:paddingLeft="12px"
+                        android:paddingRight="12px"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:textColor="#ff000000"
+                        android:textSize="16px"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0px"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.0"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="COVER CACHE"
+                            android:textColor="#ff000000"
+                            android:textSize="18px"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/manga_settings_cache_desc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2px"
+                            android:lineSpacingMultiplier="1.1"
+                            android:textColor="#ff444444"
+                            android:textSize="15px" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/manga_settings_clear_cache"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44px"
+                        android:layout_marginLeft="10px"
+                        android:background="@drawable/manga_button_outline"
+                        android:paddingLeft="12px"
+                        android:paddingRight="12px"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:text="CLEAR"
+                        android:textColor="#ff000000"
+                        android:textSize="16px"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:layout_marginTop="16px"
+                android:layout_marginBottom="14px"
+                android:background="#ffb8b8b8" />
+
+            <!-- Online helper section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ONLINE HELPER"
+                    android:textColor="#ff000000"
+                    android:textSize="17px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/manga_settings_helper_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:textColor="#ff000000"
+                    android:textSize="18px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:text="The helper starts only while Discover is open and while a manga is downloading."
+                    android:textColor="#ff444444"
+                    android:textSize="15px" />
+
+                <TextView
+                    android:id="@+id/manga_settings_helper_action"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44px"
+                    android:layout_marginTop="12px"
+                    android:background="@drawable/manga_button_outline"
+                    android:paddingLeft="16px"
+                    android:paddingRight="16px"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="DOWNLOAD &amp; INSTALL"
+                    android:textColor="#ff000000"
+                    android:textSize="16px"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/manga_settings_panel_sources"
+        android:layout_width="match_parent"
+        android:layout_height="0px"
+        android:layout_weight="1.0"
+        android:background="#ffffffff"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/manga_settings_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="24px"
+            android:paddingRight="24px"
+            android:paddingTop="10px"
+            android:paddingBottom="4px" />
+
+        <TextView
+            android:id="@+id/manga_settings_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingLeft="36px"
+            android:paddingRight="36px"
+            android:paddingTop="18px"
+            android:paddingBottom="18px"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.2"
+            android:textSize="20px"
+            android:textColor="#ff444444"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <RelativeLayout
+        android:id="@+id/manga_settings_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="32.0dp"
+        android:paddingLeft="24px"
+        android:paddingRight="24px"
+        android:background="#ffffffff"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/manga_settings_prev"
+            android:layout_width="56.0dp"
+            android:layout_height="32.0dp"
+            android:paddingTop="8.0dp"
+            android:paddingBottom="8.0dp"
+            android:src="@drawable/chevron_left_icon"
+            android:scaleType="fitCenter"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Previous page" />
+
+        <TextView
+            android:id="@+id/manga_settings_page"
+            android:layout_width="232.0dp"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="1 of 1"
+            android:textColor="#ff000000"
+            android:textSize="18.0sp" />
+
+        <ImageView
+            android:id="@+id/manga_settings_next"
+            android:layout_width="56.0dp"
+            android:layout_height="32.0dp"
+            android:paddingTop="8.0dp"
+            android:paddingBottom="8.0dp"
+            android:src="@drawable/chevron_right_icon"
+            android:scaleType="fitCenter"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Next page" />
+    </RelativeLayout>
+</LinearLayout>

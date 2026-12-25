@@ -25,13 +25,13 @@
 .method constructor <init>([Ljavax/net/ssl/X509TrustManager;)V
     .registers 2
 
-    .line 198
+    .line 260
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 199
+    .line 261
     iput-object p1, p0, Lde/telekom/epub/ui/news/Tls12SocketFactory$CompositeTrustManager;->delegates:[Ljavax/net/ssl/X509TrustManager;
 
-    .line 200
+    .line 262
     return-void
 .end method
 
@@ -45,10 +45,10 @@
         }
     .end annotation
 
-    .line 205
+    .line 267
     nop
 
-    .line 206
+    .line 268
     iget-object v0, p0, Lde/telekom/epub/ui/news/Tls12SocketFactory$CompositeTrustManager;->delegates:[Ljavax/net/ssl/X509TrustManager;
 
     array-length v1, v0
@@ -62,28 +62,28 @@
 
     aget-object v2, v0, v3
 
-    .line 208
+    .line 270
     :try_start_a
     invoke-interface {v2, p1, p2}, Ljavax/net/ssl/X509TrustManager;->checkClientTrusted([Ljava/security/cert/X509Certificate;Ljava/lang/String;)V
     :try_end_d
     .catch Ljava/security/cert/CertificateException; {:try_start_a .. :try_end_d} :catch_e
 
-    .line 209
+    .line 271
     return-void
 
-    .line 210
+    .line 272
     :catch_e
     move-exception v2
 
-    .line 211
+    .line 273
     nop
 
-    .line 206
+    .line 268
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_6
 
-    .line 214
+    .line 276
     :cond_13
     if-eqz v2, :cond_16
 
@@ -114,10 +114,10 @@
         }
     .end annotation
 
-    .line 220
+    .line 282
     nop
 
-    .line 221
+    .line 283
     iget-object v0, p0, Lde/telekom/epub/ui/news/Tls12SocketFactory$CompositeTrustManager;->delegates:[Ljavax/net/ssl/X509TrustManager;
 
     array-length v1, v0
@@ -131,28 +131,28 @@
 
     aget-object v2, v0, v3
 
-    .line 223
+    .line 285
     :try_start_a
     invoke-interface {v2, p1, p2}, Ljavax/net/ssl/X509TrustManager;->checkServerTrusted([Ljava/security/cert/X509Certificate;Ljava/lang/String;)V
     :try_end_d
     .catch Ljava/security/cert/CertificateException; {:try_start_a .. :try_end_d} :catch_e
 
-    .line 224
+    .line 286
     return-void
 
-    .line 225
+    .line 287
     :catch_e
     move-exception v2
 
-    .line 226
+    .line 288
     nop
 
-    .line 221
+    .line 283
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_6
 
-    .line 229
+    .line 291
     :cond_13
     if-eqz v2, :cond_16
 
@@ -178,12 +178,12 @@
 .method public getAcceptedIssuers()[Ljava/security/cert/X509Certificate;
     .registers 10
 
-    .line 234
+    .line 296
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 235
+    .line 297
     iget-object v1, p0, Lde/telekom/epub/ui/news/Tls12SocketFactory$CompositeTrustManager;->delegates:[Ljavax/net/ssl/X509TrustManager;
 
     array-length v2, v1
@@ -197,17 +197,17 @@
 
     aget-object v5, v1, v4
 
-    .line 236
+    .line 298
     invoke-interface {v5}, Ljavax/net/ssl/X509TrustManager;->getAcceptedIssuers()[Ljava/security/cert/X509Certificate;
 
     move-result-object v5
 
-    .line 237
+    .line 299
     if-nez v5, :cond_15
 
     goto :goto_23
 
-    .line 238
+    .line 300
     :cond_15
     array-length v6, v5
 
@@ -218,25 +218,25 @@
 
     aget-object v8, v5, v7
 
-    .line 239
+    .line 301
     if-eqz v8, :cond_20
 
     invoke-interface {v0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 238
+    .line 300
     :cond_20
     add-int/lit8 v7, v7, 0x1
 
     goto :goto_17
 
-    .line 235
+    .line 297
     :cond_23
     :goto_23
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_a
 
-    .line 242
+    .line 304
     :cond_26
     invoke-interface {v0}, Ljava/util/List;->size()I
 

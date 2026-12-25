@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 1228
+    .line 1262
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$14;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$14;->val$gen:I
@@ -51,7 +51,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 5
 
-    .line 1229
+    .line 1263
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$14;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$14;->val$gen:I
@@ -61,7 +61,7 @@
     const-string v2, "de"
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->switchTranslateTarget(ILjava/lang/String;Ljava/lang/String;)V
-    invoke-static {p1, v0, v1, v2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4800(Lde/telekom/epub/ui/activities/NativeReaderActivity;ILjava/lang/String;Ljava/lang/String;)V
+    invoke-static {p1, v0, v1, v2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4900(Lde/telekom/epub/ui/activities/NativeReaderActivity;ILjava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method

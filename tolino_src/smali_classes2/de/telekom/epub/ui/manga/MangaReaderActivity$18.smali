@@ -3,12 +3,12 @@
 .source "MangaReaderActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->setupHeaderDivider()V
+    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->setIlluminationVisible(Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
     .registers 2
 
-    .line 623
+    .line 562
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$18;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,35 +35,25 @@
 
 
 # virtual methods
-.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .registers 10
+.method public run()V
+    .registers 2
 
-    .line 627
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$18;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->controlsVisible:Z
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$300(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_10
-
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$18;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    .line 565
+    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$18;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationVisible:Z
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$500(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
+    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$600(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
 
-    move-result p1
+    move-result v0
 
-    if-eqz p1, :cond_15
+    if-eqz v0, :cond_d
 
-    :cond_10
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$18;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$18;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->updateHeaderDivider()V
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$2700(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
+    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$2800(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
 
-    .line 628
-    :cond_15
+    .line 566
+    :cond_d
     return-void
 .end method

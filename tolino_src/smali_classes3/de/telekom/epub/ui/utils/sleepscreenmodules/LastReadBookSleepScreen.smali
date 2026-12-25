@@ -255,6 +255,16 @@
 .method public getSleepScreen(Landroid/content/Context;Lde/telekom/epub/ui/utils/sleepscreenmodules/SleepScreenType;I)Landroid/graphics/Bitmap;
     .locals 7
 
+    invoke-static {p1, p3}, Lde/telekom/epub/ui/manga/MangaSleepCover;->loadSleepCover(Landroid/content/Context;I)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    if-eqz v0, :manga_sleep_none
+
+    return-object v0
+
+    :manga_sleep_none
+
     .line 34
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -477,6 +487,33 @@
 
 .method public needToRegenerateSleepScreen()Z
     .locals 3
+
+    invoke-static {}, Lde/telekom/epub/application/Globals;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaSleepCover;->needRegenerate(Landroid/content/Context;)I
+
+    move-result v0
+
+    const/4 v1, -0x1
+
+    if-eq v0, v1, :manga_regen_original
+
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :manga_regen_true
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :manga_regen_true
+    const/4 v0, 0x1
+
+    return v0
+
+    :manga_regen_original
 
     .line 141
     invoke-static {}, Lde/telekom/epub/persistence/db/DbHelper;->getInstance()Lde/telekom/epub/persistence/db/DbHelper;

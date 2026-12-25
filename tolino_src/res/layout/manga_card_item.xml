@@ -5,42 +5,40 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/manga_card"
-    android:paddingLeft="10px"
-    android:paddingRight="13px"
-    android:paddingTop="10px"
-    android:paddingBottom="13px"
+    android:paddingLeft="8px"
+    android:paddingRight="8px"
+    android:paddingTop="8px"
+    android:paddingBottom="8px"
     android:clickable="true"
     android:focusable="true">
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="282px"
         android:background="#ffffffff">
 
         <ImageView
             android:id="@+id/manga_card_cover"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:adjustViewBounds="true"
-            android:maxHeight="277px"
-            android:scaleType="fitCenter"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
             android:background="#ffffffff"
             android:contentDescription="Cover" />
 
         <TextView
             android:id="@+id/manga_card_placeholder"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:gravity="center"
             android:textColor="#ff444444"
-            android:textSize="34px"
+            android:textSize="28px"
             android:textStyle="bold" />
     </FrameLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8px"
+        android:layout_marginTop="3px"
         android:orientation="horizontal"
         android:gravity="top">
 
@@ -51,23 +49,24 @@
             android:layout_weight="1.0"
             android:ellipsize="end"
             android:maxLines="2"
+            android:minLines="2"
             android:lineSpacingMultiplier="0.95"
             android:textColor="#ff000000"
-            android:textSize="20px"
+            android:textSize="17px"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/manga_card_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="6px"
+            android:layout_marginLeft="4px"
             android:background="#ff000000"
-            android:paddingLeft="8px"
-            android:paddingRight="8px"
-            android:paddingTop="4px"
-            android:paddingBottom="4px"
+            android:paddingLeft="6px"
+            android:paddingRight="6px"
+            android:paddingTop="3px"
+            android:paddingBottom="3px"
             android:textColor="#ffffffff"
-            android:textSize="13px"
+            android:textSize="11px"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -75,8 +74,8 @@
         android:id="@+id/manga_card_progress"
         style="@android:style/Widget.ProgressBar.Horizontal"
         android:layout_width="match_parent"
-        android:layout_height="8px"
-        android:layout_marginTop="6px"
+        android:layout_height="6px"
+        android:layout_marginTop="2px"
         android:max="100"
         android:progress="0"
         android:progressDrawable="@drawable/manga_progress" />
@@ -85,9 +84,9 @@
         android:id="@+id/manga_card_volumes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6px"
+        android:layout_marginTop="2px"
         android:singleLine="true"
         android:ellipsize="end"
         android:textColor="#ff444444"
-        android:textSize="16px" />
+        android:textSize="13px" />
 </LinearLayout>

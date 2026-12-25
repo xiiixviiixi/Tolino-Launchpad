@@ -157,6 +157,15 @@
     return-void
 .end method
 
+.method static synthetic access$1400(Landroid/app/Activity;Ljava/io/File;Ljava/lang/String;)V
+    .registers 3
+
+    .line 57
+    invoke-static {p0, p1, p2}, Lde/telekom/epub/ui/activities/LauncherUpdater;->openInstaller(Landroid/app/Activity;Ljava/io/File;Ljava/lang/String;)V
+
+    return-void
+.end method
+
 .method static synthetic access$200(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 4
 
@@ -238,7 +247,7 @@
 .method private static applyTls(Ljavax/net/ssl/HttpsURLConnection;)V
     .registers 8
 
-    .line 732
+    .line 762
     const/4 v0, 0x0
 
     :try_start_1
@@ -248,7 +257,7 @@
 
     move-result-object v1
 
-    .line 733
+    .line 763
     const-string v2, "apply"
 
     const/4 v3, 0x1
@@ -273,14 +282,14 @@
     :try_end_1c
     .catchall {:try_start_1 .. :try_end_1c} :catchall_1d
 
-    .line 734
+    .line 764
     return-void
 
-    .line 735
+    .line 765
     :catchall_1d
     move-exception v1
 
-    .line 736
+    .line 766
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -303,7 +312,7 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 739
+    .line 769
     :try_start_36
     const-string v1, "TLSv1.2"
 
@@ -311,31 +320,31 @@
 
     move-result-object v1
 
-    .line 741
+    .line 771
     invoke-static {}, Ljavax/net/ssl/TrustManagerFactory;->getDefaultAlgorithm()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 740
+    .line 770
     invoke-static {v3}, Ljavax/net/ssl/TrustManagerFactory;->getInstance(Ljava/lang/String;)Ljavax/net/ssl/TrustManagerFactory;
 
     move-result-object v3
 
-    .line 742
+    .line 772
     move-object v4, v0
 
     check-cast v4, Ljava/security/KeyStore;
 
     invoke-virtual {v3, v0}, Ljavax/net/ssl/TrustManagerFactory;->init(Ljava/security/KeyStore;)V
 
-    .line 743
+    .line 773
     invoke-virtual {v3}, Ljavax/net/ssl/TrustManagerFactory;->getTrustManagers()[Ljavax/net/ssl/TrustManager;
 
     move-result-object v3
 
     invoke-virtual {v1, v0, v3, v0}, Ljavax/net/ssl/SSLContext;->init([Ljavax/net/ssl/KeyManager;[Ljavax/net/ssl/TrustManager;Ljava/security/SecureRandom;)V
 
-    .line 744
+    .line 774
     invoke-virtual {v1}, Ljavax/net/ssl/SSLContext;->getSocketFactory()Ljavax/net/ssl/SSLSocketFactory;
 
     move-result-object v0
@@ -344,14 +353,14 @@
     :try_end_58
     .catchall {:try_start_36 .. :try_end_58} :catchall_59
 
-    .line 747
+    .line 777
     goto :goto_70
 
-    .line 745
+    .line 775
     :catchall_59
     move-exception p0
 
-    .line 746
+    .line 776
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -372,7 +381,7 @@
 
     invoke-static {v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 748
+    .line 778
     :goto_70
     return-void
 .end method
@@ -718,7 +727,7 @@
 .method private static clearPending(Landroid/content/Context;)V
     .registers 3
 
-    .line 811
+    .line 841
     :try_start_0
     const-string v0, "tolino_update"
 
@@ -734,31 +743,31 @@
 
     const-string v0, "pending_version"
 
-    .line 812
+    .line 842
     invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
     const-string v0, "pending_path"
 
-    .line 813
+    .line 843
     invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
-    .line 814
+    .line 844
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->commit()Z
     :try_end_1a
     .catchall {:try_start_0 .. :try_end_1a} :catchall_1b
 
-    .line 817
+    .line 847
     goto :goto_34
 
-    .line 815
+    .line 845
     :catchall_1b
     move-exception p0
 
-    .line 816
+    .line 846
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -781,7 +790,7 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 818
+    .line 848
     :goto_34
     return-void
 .end method
@@ -789,17 +798,17 @@
 .method private static compareVersions(Ljava/lang/String;Ljava/lang/String;)I
     .registers 7
 
-    .line 843
+    .line 873
     invoke-static {p0}, Lde/telekom/epub/ui/activities/LauncherUpdater;->parseVersion(Ljava/lang/String;)[I
 
     move-result-object p0
 
-    .line 844
+    .line 874
     invoke-static {p1}, Lde/telekom/epub/ui/activities/LauncherUpdater;->parseVersion(Ljava/lang/String;)[I
 
     move-result-object p1
 
-    .line 845
+    .line 875
     array-length v0, p0
 
     array-length v1, p1
@@ -808,7 +817,7 @@
 
     move-result v0
 
-    .line 846
+    .line 876
     const/4 v1, 0x0
 
     const/4 v2, 0x0
@@ -816,7 +825,7 @@
     :goto_10
     if-ge v2, v0, :cond_2b
 
-    .line 847
+    .line 877
     array-length v3, p0
 
     if-ge v2, v3, :cond_18
@@ -828,7 +837,7 @@
     :cond_18
     const/4 v3, 0x0
 
-    .line 848
+    .line 878
     :goto_19
     array-length v4, p1
 
@@ -841,11 +850,11 @@
     :cond_1f
     const/4 v4, 0x0
 
-    .line 849
+    .line 879
     :goto_20
     if-eq v3, v4, :cond_28
 
-    .line 850
+    .line 880
     if-ge v3, v4, :cond_26
 
     const/4 p0, -0x1
@@ -858,13 +867,13 @@
     :goto_27
     return p0
 
-    .line 846
+    .line 876
     :cond_28
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_10
 
-    .line 853
+    .line 883
     :cond_2b
     return v1
 .end method
@@ -872,7 +881,7 @@
 .method private static currentVersion(Landroid/content/Context;)Ljava/lang/String;
     .registers 3
 
-    .line 767
+    .line 797
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -888,7 +897,7 @@
 
     move-result-object p0
 
-    .line 768
+    .line 798
     iget-object v0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
     if-nez v0, :cond_14
@@ -905,11 +914,11 @@
     :goto_16
     return-object p0
 
-    .line 769
+    .line 799
     :catchall_17
     move-exception p0
 
-    .line 770
+    .line 800
     const/4 p0, 0x0
 
     return-object p0
@@ -923,10 +932,10 @@
         }
     .end annotation
 
-    .line 640
+    .line 670
     move-object/from16 v1, p2
 
-    .line 641
+    .line 671
     const/4 v2, 0x0
 
     move-object/from16 v0, p0
@@ -938,10 +947,10 @@
 
     if-ge v3, v4, :cond_19a
 
-    .line 642
+    .line 672
     nop
 
-    .line 644
+    .line 674
     const/4 v4, 0x0
 
     :try_start_c
@@ -953,63 +962,63 @@
 
     move-result-object v5
 
-    .line 645
+    .line 675
     instance-of v6, v5, Ljava/net/HttpURLConnection;
 
     if-eqz v6, :cond_177
 
-    .line 648
+    .line 678
     check-cast v5, Ljava/net/HttpURLConnection;
     :try_end_1b
     .catchall {:try_start_c .. :try_end_1b} :catchall_190
 
-    .line 649
+    .line 679
     :try_start_1b
     instance-of v6, v5, Ljavax/net/ssl/HttpsURLConnection;
 
     if-eqz v6, :cond_25
 
-    .line 650
+    .line 680
     move-object v6, v5
 
     check-cast v6, Ljavax/net/ssl/HttpsURLConnection;
 
     invoke-static {v6}, Lde/telekom/epub/ui/activities/LauncherUpdater;->applyTls(Ljavax/net/ssl/HttpsURLConnection;)V
 
-    .line 652
+    .line 682
     :cond_25
     invoke-virtual {v5, v2}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 653
+    .line 683
     const/16 v6, 0x3a98
 
     invoke-virtual {v5, v6}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 654
+    .line 684
     const/16 v6, 0x7530
 
     invoke-virtual {v5, v6}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 655
+    .line 685
     const-string v6, "User-Agent"
 
     const-string v7, "TolinoLaunchpad-Updater/1.0 (Android 4.4.2)"
 
     invoke-virtual {v5, v6, v7}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 656
+    .line 686
     const-string v6, "Accept"
 
     const-string v7, "application/octet-stream, */*"
 
     invoke-virtual {v5, v6, v7}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 657
+    .line 687
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v6
 
-    .line 658
+    .line 688
     const/16 v7, 0x12d
 
     if-eq v6, v7, :cond_146
@@ -1034,13 +1043,13 @@
 
     goto/16 :goto_148
 
-    .line 666
+    .line 696
     :cond_5c
     const/16 v0, 0xc8
 
     if-ne v6, v0, :cond_12d
 
-    .line 669
+    .line 699
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->getContentLength()I
 
     move-result v0
@@ -1049,7 +1058,7 @@
 
     int-to-long v6, v0
 
-    .line 670
+    .line 700
     const-string v0, "File too large"
 
     const-wide/32 v8, 0x5000000
@@ -1058,7 +1067,7 @@
 
     if-gtz v3, :cond_127
 
-    .line 673
+    .line 703
     :try_start_6e
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
@@ -1066,10 +1075,10 @@
     :try_end_72
     .catchall {:try_start_6e .. :try_end_72} :catchall_173
 
-    .line 674
+    .line 704
     nop
 
-    .line 676
+    .line 706
     :try_start_73
     new-instance v10, Ljava/io/FileOutputStream;
 
@@ -1079,21 +1088,21 @@
     :try_end_7a
     .catchall {:try_start_73 .. :try_end_7a} :catchall_116
 
-    .line 677
+    .line 707
     const/16 v4, 0x4000
 
     :try_start_7c
     new-array v4, v4, [B
 
-    .line 678
+    .line 708
     nop
 
-    .line 679
+    .line 709
     const/4 v13, -0x1
 
     const-wide/16 v14, 0x0
 
-    .line 681
+    .line 711
     :goto_82
     invoke-virtual {v3, v4}, Ljava/io/InputStream;->read([B)I
 
@@ -1103,25 +1112,25 @@
 
     if-lez v11, :cond_bb
 
-    .line 682
+    .line 712
     move-object/from16 v16, v3
 
     int-to-long v2, v11
 
     add-long/2addr v14, v2
 
-    .line 683
+    .line 713
     cmp-long v2, v14, v8
 
     if-gtz v2, :cond_b5
 
-    .line 686
+    .line 716
     const/4 v2, 0x0
 
     :try_start_91
     invoke-virtual {v10, v4, v2, v11}, Ljava/io/FileOutputStream;->write([BII)V
 
-    .line 687
+    .line 717
     const-wide/16 v11, 0x0
 
     cmp-long v3, v6, v11
@@ -1130,7 +1139,7 @@
 
     if-eqz v1, :cond_b2
 
-    .line 688
+    .line 718
     const-wide/16 v11, 0x64
 
     mul-long v11, v11, v14
@@ -1139,39 +1148,39 @@
 
     long-to-int v3, v11
 
-    .line 689
+    .line 719
     const/16 v11, 0x64
 
     if-le v3, v11, :cond_a8
 
-    .line 690
+    .line 720
     const/16 v3, 0x64
 
-    .line 692
+    .line 722
     :cond_a8
     if-eq v3, v13, :cond_af
 
-    .line 693
+    .line 723
     nop
 
-    .line 694
+    .line 724
     invoke-interface {v1, v3}, Lde/telekom/epub/ui/activities/LauncherUpdater$Progress;->onProgress(I)V
 
     move v13, v3
 
-    .line 696
+    .line 726
     :cond_af
     move-object/from16 v3, v16
 
     goto :goto_82
 
-    .line 681
+    .line 711
     :cond_b2
     move-object/from16 v3, v16
 
     goto :goto_82
 
-    .line 684
+    .line 714
     :cond_b5
     new-instance v1, Ljava/io/IOException;
 
@@ -1179,20 +1188,20 @@
 
     throw v1
 
-    .line 698
+    .line 728
     :cond_bb
     move-object/from16 v16, v3
 
     invoke-virtual {v10}, Ljava/io/FileOutputStream;->flush()V
 
-    .line 699
+    .line 729
     const-wide/16 v0, 0x0
 
     cmp-long v2, v14, v0
 
     if-lez v2, :cond_106
 
-    .line 702
+    .line 732
     cmp-long v2, v6, v0
 
     if-lez v2, :cond_f2
@@ -1203,7 +1212,7 @@
 
     goto :goto_f2
 
-    .line 703
+    .line 733
     :cond_cf
     new-instance v0, Ljava/io/IOException;
 
@@ -1241,64 +1250,64 @@
     :try_end_f2
     .catchall {:try_start_91 .. :try_end_f2} :catchall_10e
 
-    .line 705
+    .line 735
     :cond_f2
     :goto_f2
     nop
 
-    .line 707
+    .line 737
     nop
 
-    .line 709
+    .line 739
     :try_start_f4
     invoke-virtual {v10}, Ljava/io/FileOutputStream;->close()V
     :try_end_f7
     .catchall {:try_start_f4 .. :try_end_f7} :catchall_f8
 
-    .line 711
+    .line 741
     goto :goto_f9
 
-    .line 710
+    .line 740
     :catchall_f8
     move-exception v0
 
-    .line 714
+    .line 744
     :goto_f9
     :try_start_f9
     invoke-virtual/range {v16 .. v16}, Ljava/io/InputStream;->close()V
     :try_end_fc
     .catchall {:try_start_f9 .. :try_end_fc} :catchall_fd
 
-    .line 716
+    .line 746
     goto :goto_fe
 
-    .line 715
+    .line 745
     :catchall_fd
     move-exception v0
 
-    .line 719
+    .line 749
     :goto_fe
     if-eqz v5, :cond_105
 
-    .line 721
+    .line 751
     :try_start_100
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_103
     .catchall {:try_start_100 .. :try_end_103} :catchall_104
 
-    .line 723
+    .line 753
     goto :goto_105
 
-    .line 722
+    .line 752
     :catchall_104
     move-exception v0
 
-    .line 705
+    .line 735
     :cond_105
     :goto_105
     return-wide v14
 
-    .line 700
+    .line 730
     :cond_106
     :try_start_106
     new-instance v0, Ljava/io/IOException;
@@ -1311,7 +1320,7 @@
     :try_end_10e
     .catchall {:try_start_106 .. :try_end_10e} :catchall_10e
 
-    .line 707
+    .line 737
     :catchall_10e
     move-exception v0
 
@@ -1339,20 +1348,20 @@
     :goto_11a
     if-eqz v4, :cond_121
 
-    .line 709
+    .line 739
     :try_start_11c
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
     :try_end_11f
     .catchall {:try_start_11c .. :try_end_11f} :catchall_120
 
-    .line 711
+    .line 741
     goto :goto_121
 
-    .line 710
+    .line 740
     :catchall_120
     move-exception v0
 
-    .line 714
+    .line 744
     :cond_121
     :goto_121
     :try_start_121
@@ -1360,19 +1369,19 @@
     :try_end_124
     .catchall {:try_start_121 .. :try_end_124} :catchall_125
 
-    .line 716
+    .line 746
     goto :goto_126
 
-    .line 715
+    .line 745
     :catchall_125
     move-exception v0
 
-    .line 717
+    .line 747
     :goto_126
     :try_start_126
     throw v1
 
-    .line 671
+    .line 701
     :cond_127
     new-instance v1, Ljava/io/IOException;
 
@@ -1380,7 +1389,7 @@
 
     throw v1
 
-    .line 667
+    .line 697
     :cond_12d
     new-instance v0, Ljava/io/IOException;
 
@@ -1406,11 +1415,11 @@
 
     throw v0
 
-    .line 658
+    .line 688
     :cond_146
     move-object/from16 v11, p1
 
-    .line 659
+    .line 689
     :goto_148
     const-string v4, "Location"
 
@@ -1418,10 +1427,10 @@
 
     move-result-object v4
 
-    .line 660
+    .line 690
     if-eqz v4, :cond_16b
 
-    .line 663
+    .line 693
     new-instance v6, Ljava/net/URL;
 
     new-instance v7, Ljava/net/URL;
@@ -1436,26 +1445,26 @@
     :try_end_15e
     .catchall {:try_start_126 .. :try_end_15e} :catchall_173
 
-    .line 719
+    .line 749
     if-eqz v5, :cond_166
 
-    .line 721
+    .line 751
     :try_start_160
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_163
     .catchall {:try_start_160 .. :try_end_163} :catchall_164
 
-    .line 723
+    .line 753
     :goto_163
     goto :goto_166
 
-    .line 722
+    .line 752
     :catchall_164
     move-exception v0
 
     goto :goto_163
 
-    .line 641
+    .line 671
     :cond_166
     :goto_166
     add-int/lit8 v3, v3, 0x1
@@ -1464,7 +1473,7 @@
 
     goto/16 :goto_6
 
-    .line 661
+    .line 691
     :cond_16b
     :try_start_16b
     new-instance v0, Ljava/io/IOException;
@@ -1477,7 +1486,7 @@
     :try_end_173
     .catchall {:try_start_16b .. :try_end_173} :catchall_173
 
-    .line 719
+    .line 749
     :catchall_173
     move-exception v0
 
@@ -1487,7 +1496,7 @@
 
     goto :goto_192
 
-    .line 646
+    .line 676
     :cond_177
     :try_start_177
     new-instance v1, Ljava/io/IOException;
@@ -1516,7 +1525,7 @@
     :try_end_190
     .catchall {:try_start_177 .. :try_end_190} :catchall_190
 
-    .line 719
+    .line 749
     :catchall_190
     move-exception v0
 
@@ -1525,25 +1534,25 @@
     :goto_192
     if-eqz v4, :cond_199
 
-    .line 721
+    .line 751
     :try_start_194
     invoke-virtual {v4}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_197
     .catchall {:try_start_194 .. :try_end_197} :catchall_198
 
-    .line 723
+    .line 753
     goto :goto_199
 
-    .line 722
+    .line 752
     :catchall_198
     move-exception v0
 
-    .line 725
+    .line 755
     :cond_199
     :goto_199
     throw v1
 
-    .line 727
+    .line 757
     :cond_19a
     new-instance v0, Ljava/io/IOException;
 
@@ -1568,10 +1577,10 @@
         }
     .end annotation
 
-    .line 578
+    .line 608
     nop
 
-    .line 579
+    .line 609
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -1581,10 +1590,10 @@
 
     if-ge v1, v2, :cond_10c
 
-    .line 580
+    .line 610
     nop
 
-    .line 582
+    .line 612
     const/4 v2, 0x0
 
     :try_start_9
@@ -1596,63 +1605,63 @@
 
     move-result-object v3
 
-    .line 583
+    .line 613
     instance-of v4, v3, Ljava/net/HttpURLConnection;
 
     if-eqz v4, :cond_ea
 
-    .line 586
+    .line 616
     check-cast v3, Ljava/net/HttpURLConnection;
     :try_end_18
     .catchall {:try_start_9 .. :try_end_18} :catchall_103
 
-    .line 587
+    .line 617
     :try_start_18
     instance-of v2, v3, Ljavax/net/ssl/HttpsURLConnection;
 
     if-eqz v2, :cond_22
 
-    .line 588
+    .line 618
     move-object v2, v3
 
     check-cast v2, Ljavax/net/ssl/HttpsURLConnection;
 
     invoke-static {v2}, Lde/telekom/epub/ui/activities/LauncherUpdater;->applyTls(Ljavax/net/ssl/HttpsURLConnection;)V
 
-    .line 590
+    .line 620
     :cond_22
     invoke-virtual {v3, v0}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 591
+    .line 621
     const/16 v2, 0x3a98
 
     invoke-virtual {v3, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 592
+    .line 622
     const/16 v2, 0x7530
 
     invoke-virtual {v3, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 593
+    .line 623
     const-string v2, "User-Agent"
 
     const-string v4, "TolinoLaunchpad-Updater/1.0 (Android 4.4.2)"
 
     invoke-virtual {v3, v2, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 594
+    .line 624
     const-string v2, "Accept"
 
     const-string v4, "application/vnd.github+json, application/json, */*"
 
     invoke-virtual {v3, v2, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 595
+    .line 625
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v2
 
-    .line 596
+    .line 626
     const/16 v4, 0x12d
 
     if-eq v2, v4, :cond_bd
@@ -1675,7 +1684,7 @@
 
     goto :goto_bd
 
-    .line 604
+    .line 634
     :cond_56
     const/16 p0, 0xc8
 
@@ -1685,28 +1694,28 @@
 
     if-ge v2, p0, :cond_a4
 
-    .line 607
+    .line 637
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object p0
     :try_end_62
     .catchall {:try_start_18 .. :try_end_62} :catchall_e7
 
-    .line 609
+    .line 639
     :try_start_62
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 610
+    .line 640
     const/16 v2, 0x2000
 
     new-array v2, v2, [B
 
-    .line 612
+    .line 642
     const-wide/16 v4, 0x0
 
-    .line 613
+    .line 643
     :goto_6d
     invoke-virtual {p0, v2}, Ljava/io/InputStream;->read([B)I
 
@@ -1714,22 +1723,22 @@
 
     if-lez v6, :cond_85
 
-    .line 614
+    .line 644
     int-to-long v7, v6
 
     add-long/2addr v4, v7
 
-    .line 615
+    .line 645
     cmp-long v7, v4, p1
 
     if-gtz v7, :cond_7d
 
-    .line 618
+    .line 648
     invoke-virtual {v1, v2, v0, v6}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_6d
 
-    .line 616
+    .line 646
     :cond_7d
     new-instance p1, Ljava/io/IOException;
 
@@ -1739,7 +1748,7 @@
 
     throw p1
 
-    .line 620
+    .line 650
     :cond_85
     new-instance p1, Ljava/lang/String;
 
@@ -1753,64 +1762,64 @@
     :try_end_90
     .catchall {:try_start_62 .. :try_end_90} :catchall_9d
 
-    .line 623
+    .line 653
     :try_start_90
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_93
     .catchall {:try_start_90 .. :try_end_93} :catchall_94
 
-    .line 625
+    .line 655
     goto :goto_95
 
-    .line 624
+    .line 654
     :catchall_94
     move-exception p0
 
-    .line 628
+    .line 658
     :goto_95
     if-eqz v3, :cond_9c
 
-    .line 630
+    .line 660
     :try_start_97
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_9a
     .catchall {:try_start_97 .. :try_end_9a} :catchall_9b
 
-    .line 632
+    .line 662
     goto :goto_9c
 
-    .line 631
+    .line 661
     :catchall_9b
     move-exception p0
 
-    .line 620
+    .line 650
     :cond_9c
     :goto_9c
     return-object p1
 
-    .line 622
+    .line 652
     :catchall_9d
     move-exception p1
 
-    .line 623
+    .line 653
     :try_start_9e
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_a1
     .catchall {:try_start_9e .. :try_end_a1} :catchall_a2
 
-    .line 625
+    .line 655
     goto :goto_a3
 
-    .line 624
+    .line 654
     :catchall_a2
     move-exception p0
 
-    .line 626
+    .line 656
     :goto_a3
     :try_start_a3
     throw p1
 
-    .line 605
+    .line 635
     :cond_a4
     new-instance p0, Ljava/io/IOException;
 
@@ -1836,7 +1845,7 @@
 
     throw p0
 
-    .line 597
+    .line 627
     :cond_bd
     :goto_bd
     const-string v2, "Location"
@@ -1845,10 +1854,10 @@
 
     move-result-object v2
 
-    .line 598
+    .line 628
     if-eqz v2, :cond_df
 
-    .line 601
+    .line 631
     new-instance v4, Ljava/net/URL;
 
     new-instance v5, Ljava/net/URL;
@@ -1863,33 +1872,33 @@
     :try_end_d3
     .catchall {:try_start_a3 .. :try_end_d3} :catchall_e7
 
-    .line 628
+    .line 658
     if-eqz v3, :cond_db
 
-    .line 630
+    .line 660
     :try_start_d5
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_d8
     .catchall {:try_start_d5 .. :try_end_d8} :catchall_d9
 
-    .line 632
+    .line 662
     :goto_d8
     goto :goto_db
 
-    .line 631
+    .line 661
     :catchall_d9
     move-exception v2
 
     goto :goto_d8
 
-    .line 579
+    .line 609
     :cond_db
     :goto_db
     add-int/lit8 v1, v1, 0x1
 
     goto/16 :goto_3
 
-    .line 599
+    .line 629
     :cond_df
     :try_start_df
     new-instance p0, Ljava/io/IOException;
@@ -1902,7 +1911,7 @@
     :try_end_e7
     .catchall {:try_start_df .. :try_end_e7} :catchall_e7
 
-    .line 628
+    .line 658
     :catchall_e7
     move-exception p0
 
@@ -1910,7 +1919,7 @@
 
     goto :goto_104
 
-    .line 584
+    .line 614
     :cond_ea
     :try_start_ea
     new-instance p1, Ljava/io/IOException;
@@ -1939,32 +1948,32 @@
     :try_end_103
     .catchall {:try_start_ea .. :try_end_103} :catchall_103
 
-    .line 628
+    .line 658
     :catchall_103
     move-exception p0
 
     :goto_104
     if-eqz v2, :cond_10b
 
-    .line 630
+    .line 660
     :try_start_106
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_109
     .catchall {:try_start_106 .. :try_end_109} :catchall_10a
 
-    .line 632
+    .line 662
     goto :goto_10b
 
-    .line 631
+    .line 661
     :catchall_10a
     move-exception p1
 
-    .line 634
+    .line 664
     :cond_10b
     :goto_10b
     throw p0
 
-    .line 636
+    .line 666
     :cond_10c
     new-instance p0, Ljava/io/IOException;
 
@@ -2117,15 +2126,15 @@
 .method private static isDestroyed(Landroid/app/Activity;)Z
     .registers 3
 
-    .line 785
+    .line 815
     const/4 v0, 0x1
 
     if-nez p0, :cond_4
 
-    .line 786
+    .line 816
     return v0
 
-    .line 788
+    .line 818
     :cond_4
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
@@ -2133,10 +2142,10 @@
 
     if-eqz v1, :cond_b
 
-    .line 789
+    .line 819
     return v0
 
-    .line 792
+    .line 822
     :cond_b
     :try_start_b
     invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
@@ -2147,11 +2156,11 @@
 
     return p0
 
-    .line 793
+    .line 823
     :catchall_10
     move-exception p0
 
-    .line 794
+    .line 824
     const/4 p0, 0x0
 
     return p0
@@ -2160,7 +2169,7 @@
 .method private static isOnline(Landroid/content/Context;)Z
     .registers 3
 
-    .line 822
+    .line 852
     const/4 v0, 0x0
 
     :try_start_1
@@ -2172,7 +2181,7 @@
 
     check-cast p0, Landroid/net/ConnectivityManager;
 
-    .line 824
+    .line 854
     if-nez p0, :cond_d
 
     const/4 p0, 0x0
@@ -2184,7 +2193,7 @@
 
     move-result-object p0
 
-    .line 825
+    .line 855
     :goto_11
     if-eqz p0, :cond_1a
 
@@ -2201,11 +2210,11 @@
     :cond_1a
     return v0
 
-    .line 826
+    .line 856
     :catchall_1b
     move-exception p0
 
-    .line 827
+    .line 857
     return v0
 .end method
 
@@ -2291,9 +2300,127 @@
 .end method
 
 .method private static launchVerifiedInstaller(Landroid/app/Activity;Ljava/io/File;Ljava/lang/String;)V
+    .registers 8
+
+    .line 550
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    :try_start_2
+    invoke-virtual {p1, v0, v1}, Ljava/io/File;->setReadable(ZZ)Z
+
+    .line 551
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    .line 552
+    new-instance v3, Ljava/lang/Thread;
+
+    new-instance v4, Lde/telekom/epub/ui/activities/LauncherUpdater$11;
+
+    invoke-direct {v4, v2, p0, p1, p2}, Lde/telekom/epub/ui/activities/LauncherUpdater$11;-><init>(Landroid/content/Context;Landroid/app/Activity;Ljava/io/File;Ljava/lang/String;)V
+
+    const-string p1, "LauncherUpdater-flush"
+
+    invoke-direct {v3, v4, p1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 568
+    invoke-virtual {v3, v0}, Ljava/lang/Thread;->setDaemon(Z)V
+
+    .line 569
+    invoke-virtual {v3}, Ljava/lang/Thread;->start()V
+    :try_end_1b
+    .catchall {:try_start_2 .. :try_end_1b} :catchall_1c
+
+    .line 576
+    goto :goto_63
+
+    .line 570
+    :catchall_1c
+    move-exception p1
+
+    .line 571
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "installer launch failed: "
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    const-string v0, "TOLINO_UPDATE"
+
+    invoke-static {v0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 572
+    new-array p2, v1, [Ljava/lang/Object;
+
+    .line 573
+    const-string v0, "launcher_update_failed_title"
+
+    const-string v2, "Update failed"
+
+    invoke-static {p0, v0, v2, p2}, Lde/telekom/epub/ui/activities/LauncherUpdater;->text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    .line 574
+    const-string v2, "launcher_update_installer_missing"
+
+    const-string v3, "The package installer was not found."
+
+    invoke-static {p0, v2, v3, v1}, Lde/telekom/epub/ui/activities/LauncherUpdater;->text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "\n\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 572
+    invoke-static {p0, p2, p1}, Lde/telekom/epub/ui/activities/LauncherUpdater;->showSimpleDialog(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 577
+    :goto_63
+    return-void
+.end method
+
+.method private static openInstaller(Landroid/app/Activity;Ljava/io/File;Ljava/lang/String;)V
     .registers 12
 
-    .line 549
+    .line 581
     const-string v0, "The package installer was not found."
 
     const-string v1, "launcher_update_installer_missing"
@@ -2304,42 +2431,30 @@
 
     const-string v4, "TOLINO_UPDATE"
 
-    const/4 v5, 0x1
+    const/4 v5, 0x0
 
-    const/4 v6, 0x0
-
-    :try_start_c
-    invoke-virtual {p1, v5, v6}, Ljava/io/File;->setReadable(ZZ)Z
-
-    .line 550
-    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object v5
-
-    invoke-static {v5}, Lde/telekom/epub/keeper/AppDataKeeper;->flush(Landroid/content/Context;)V
-
-    .line 551
-    new-instance v5, Landroid/content/Intent;
+    :try_start_b
+    new-instance v6, Landroid/content/Intent;
 
     const-string v7, "android.intent.action.VIEW"
 
-    invoke-direct {v5, v7}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    invoke-direct {v6, v7}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 552
+    .line 582
     invoke-static {p1}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
 
     move-result-object v7
 
     const-string v8, "application/vnd.android.package-archive"
 
-    invoke-virtual {v5, v7, v8}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {v6, v7, v8}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 554
+    .line 584
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v7
 
-    invoke-virtual {v7, v5, v6}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
+    invoke-virtual {v7, v6, v5}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
 
     move-result-object v7
 
@@ -2347,31 +2462,31 @@
 
     move-result v7
 
-    if-eqz v7, :cond_44
+    if-eqz v7, :cond_39
 
-    .line 555
-    new-array p1, v6, [Ljava/lang/Object;
+    .line 585
+    new-array p1, v5, [Ljava/lang/Object;
 
-    .line 556
+    .line 586
     invoke-static {p0, v3, v2, p1}, Lde/telekom/epub/ui/activities/LauncherUpdater;->text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p1
 
-    new-array p2, v6, [Ljava/lang/Object;
+    new-array p2, v5, [Ljava/lang/Object;
 
-    .line 557
+    .line 587
     invoke-static {p0, v1, v0, p2}, Lde/telekom/epub/ui/activities/LauncherUpdater;->text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 555
+    .line 585
     invoke-static {p0, p1, p2}, Lde/telekom/epub/ui/activities/LauncherUpdater;->showSimpleDialog(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 559
+    .line 589
     return-void
 
-    .line 561
-    :cond_44
+    .line 591
+    :cond_39
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -2406,49 +2521,49 @@
 
     invoke-static {v4, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 562
+    .line 592
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result p1
 
-    if-nez p1, :cond_72
+    if-nez p1, :cond_67
 
-    .line 563
-    invoke-virtual {p0, v5}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    .line 593
+    invoke-virtual {p0, v6}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    goto :goto_7e
+    goto :goto_73
 
-    .line 565
-    :cond_72
+    .line 595
+    :cond_67
     const/high16 p1, 0x10000000
 
-    invoke-virtual {v5, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual {v6, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 566
+    .line 596
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p1
 
-    invoke-virtual {p1, v5}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-    :try_end_7e
-    .catchall {:try_start_c .. :try_end_7e} :catchall_7f
+    invoke-virtual {p1, v6}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    :try_end_73
+    .catchall {:try_start_b .. :try_end_73} :catchall_74
 
-    .line 574
-    :goto_7e
-    goto :goto_bc
+    .line 604
+    :goto_73
+    goto :goto_b1
 
-    .line 568
-    :catchall_7f
+    .line 598
+    :catchall_74
     move-exception p1
 
-    .line 569
+    .line 599
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "installer launch failed: "
+    const-string v6, "installer launch failed: "
 
-    invoke-virtual {p2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
 
@@ -2462,10 +2577,10 @@
 
     invoke-static {v4, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 570
-    new-array p2, v6, [Ljava/lang/Object;
+    .line 600
+    new-array p2, v5, [Ljava/lang/Object;
 
-    .line 571
+    .line 601
     invoke-static {p0, v3, v2, p2}, Lde/telekom/epub/ui/activities/LauncherUpdater;->text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p2
@@ -2474,9 +2589,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    new-array v3, v6, [Ljava/lang/Object;
+    new-array v3, v5, [Ljava/lang/Object;
 
-    .line 572
+    .line 602
     invoke-static {p0, v1, v0, v3}, Lde/telekom/epub/ui/activities/LauncherUpdater;->text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -2499,28 +2614,28 @@
 
     move-result-object p1
 
-    .line 570
+    .line 600
     invoke-static {p0, p2, p1}, Lde/telekom/epub/ui/activities/LauncherUpdater;->showSimpleDialog(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 575
-    :goto_bc
+    .line 605
+    :goto_b1
     return-void
 .end method
 
 .method private static parseVersion(Ljava/lang/String;)[I
     .registers 6
 
-    .line 857
+    .line 887
     invoke-static {p0}, Lde/telekom/epub/ui/activities/LauncherUpdater;->stripV(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 858
+    .line 888
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 859
+    .line 889
     const/4 v1, 0x0
 
     const/4 v2, 0x0
@@ -2532,12 +2647,12 @@
 
     if-ge v2, v3, :cond_27
 
-    .line 860
+    .line 890
     invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v3
 
-    .line 861
+    .line 891
     const/16 v4, 0x30
 
     if-lt v3, v4, :cond_1d
@@ -2551,16 +2666,16 @@
 
     if-ne v3, v4, :cond_27
 
-    .line 862
+    .line 892
     :cond_21
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 859
+    .line 889
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_b
 
-    .line 867
+    .line 897
     :cond_27
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -2572,12 +2687,12 @@
 
     move-result-object p0
 
-    .line 868
+    .line 898
     array-length v0, p0
 
     new-array v0, v0, [I
 
-    .line 869
+    .line 899
     const/4 v2, 0x0
 
     :goto_35
@@ -2585,7 +2700,7 @@
 
     if-ge v2, v3, :cond_47
 
-    .line 871
+    .line 901
     :try_start_38
     aget-object v3, p0, v2
 
@@ -2597,23 +2712,23 @@
     :try_end_40
     .catchall {:try_start_38 .. :try_end_40} :catchall_41
 
-    .line 874
+    .line 904
     goto :goto_44
 
-    .line 872
+    .line 902
     :catchall_41
     move-exception v3
 
-    .line 873
+    .line 903
     aput v1, v0, v2
 
-    .line 869
+    .line 899
     :goto_44
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_35
 
-    .line 876
+    .line 906
     :cond_47
     return-object v0
 .end method
@@ -2621,7 +2736,7 @@
 .method private static sameSignatures([Landroid/content/pm/Signature;[Landroid/content/pm/Signature;)Z
     .registers 7
 
-    .line 751
+    .line 781
     const/4 v0, 0x0
 
     if-eqz p0, :cond_4e
@@ -2638,18 +2753,18 @@
 
     goto :goto_4e
 
-    .line 754
+    .line 784
     :cond_c
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 755
+    .line 785
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 756
+    .line 786
     const/4 v3, 0x0
 
     :goto_17
@@ -2657,7 +2772,7 @@
 
     if-ge v3, v4, :cond_26
 
-    .line 757
+    .line 787
     aget-object v4, p0, v3
 
     invoke-virtual {v4}, Landroid/content/pm/Signature;->toCharsString()Ljava/lang/String;
@@ -2666,12 +2781,12 @@
 
     invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 756
+    .line 786
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_17
 
-    .line 759
+    .line 789
     :cond_26
     const/4 p0, 0x0
 
@@ -2680,7 +2795,7 @@
 
     if-ge p0, v3, :cond_36
 
-    .line 760
+    .line 790
     aget-object v3, p1, p0
 
     invoke-virtual {v3}, Landroid/content/pm/Signature;->toCharsString()Ljava/lang/String;
@@ -2689,12 +2804,12 @@
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 759
+    .line 789
     add-int/lit8 p0, p0, 0x1
 
     goto :goto_27
 
-    .line 762
+    .line 792
     :cond_36
     invoke-interface {v1}, Ljava/util/List;->size()I
 
@@ -2723,7 +2838,7 @@
     :cond_4d
     return v0
 
-    .line 752
+    .line 782
     :cond_4e
     :goto_4e
     return v0
@@ -2732,7 +2847,7 @@
 .method private static savePending(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)V
     .registers 5
 
-    .line 800
+    .line 830
     :try_start_0
     const-string v0, "tolino_update"
 
@@ -2748,14 +2863,14 @@
 
     const-string v0, "pending_version"
 
-    .line 801
+    .line 831
     invoke-interface {p0, v0, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
     const-string p1, "pending_path"
 
-    .line 802
+    .line 832
     invoke-virtual {p2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object p2
@@ -2764,19 +2879,19 @@
 
     move-result-object p0
 
-    .line 803
+    .line 833
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->commit()Z
     :try_end_1e
     .catchall {:try_start_0 .. :try_end_1e} :catchall_1f
 
-    .line 806
+    .line 836
     goto :goto_38
 
-    .line 804
+    .line 834
     :catchall_1f
     move-exception p0
 
-    .line 805
+    .line 835
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2799,7 +2914,7 @@
 
     invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 807
+    .line 837
     :goto_38
     return-void
 .end method
@@ -2965,49 +3080,49 @@
 .method private static showProgress(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Landroid/app/ProgressDialog;
     .registers 4
 
-    .line 896
+    .line 926
     :try_start_0
     new-instance v0, Landroid/app/ProgressDialog;
 
     invoke-direct {v0, p0}, Landroid/app/ProgressDialog;-><init>(Landroid/content/Context;)V
 
-    .line 897
+    .line 927
     invoke-virtual {v0, p1}, Landroid/app/ProgressDialog;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 898
+    .line 928
     invoke-virtual {v0, p2}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 
-    .line 899
+    .line 929
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Landroid/app/ProgressDialog;->setProgressStyle(I)V
 
-    .line 900
+    .line 930
     const/16 p0, 0x64
 
     invoke-virtual {v0, p0}, Landroid/app/ProgressDialog;->setMax(I)V
 
-    .line 901
+    .line 931
     const/4 p0, 0x0
 
     invoke-virtual {v0, p0}, Landroid/app/ProgressDialog;->setProgress(I)V
 
-    .line 902
+    .line 932
     invoke-virtual {v0, p0}, Landroid/app/ProgressDialog;->setCancelable(Z)V
 
-    .line 903
+    .line 933
     invoke-virtual {v0}, Landroid/app/ProgressDialog;->show()V
     :try_end_1e
     .catchall {:try_start_0 .. :try_end_1e} :catchall_1f
 
-    .line 904
+    .line 934
     return-object v0
 
-    .line 905
+    .line 935
     :catchall_1f
     move-exception p0
 
-    .line 906
+    .line 936
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3030,7 +3145,7 @@
 
     invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 907
+    .line 937
     const/4 p0, 0x0
 
     return-object p0
@@ -3039,7 +3154,7 @@
 .method private static showSimpleDialog(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     .registers 7
 
-    .line 912
+    .line 942
     if-eqz p0, :cond_56
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
@@ -3050,7 +3165,7 @@
 
     goto :goto_56
 
-    .line 916
+    .line 946
     :cond_9
     const/4 v0, 0x1
 
@@ -3059,12 +3174,12 @@
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 917
+    .line 947
     invoke-virtual {v1, p1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 918
+    .line 948
     invoke-virtual {p1, p2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
@@ -3077,7 +3192,7 @@
 
     new-array v3, v3, [Ljava/lang/Object;
 
-    .line 919
+    .line 949
     invoke-static {p0, v1, v2, v3}, Lde/telekom/epub/ui/activities/LauncherUpdater;->text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
@@ -3088,24 +3203,24 @@
 
     move-result-object p1
 
-    .line 920
+    .line 950
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 921
+    .line 951
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_2e
     .catchall {:try_start_a .. :try_end_2e} :catchall_2f
 
-    .line 928
+    .line 958
     goto :goto_55
 
-    .line 922
+    .line 952
     :catchall_2f
     move-exception p1
 
-    .line 923
+    .line 953
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3128,7 +3243,7 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 925
+    .line 955
     :try_start_48
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
@@ -3142,18 +3257,18 @@
     :try_end_53
     .catchall {:try_start_48 .. :try_end_53} :catchall_54
 
-    .line 927
+    .line 957
     goto :goto_55
 
-    .line 926
+    .line 956
     :catchall_54
     move-exception p0
 
-    .line 929
+    .line 959
     :goto_55
     return-void
 
-    .line 913
+    .line 943
     :cond_56
     :goto_56
     return-void
@@ -3162,41 +3277,41 @@
 .method private static showSpinner(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Landroid/app/ProgressDialog;
     .registers 4
 
-    .line 881
+    .line 911
     :try_start_0
     new-instance v0, Landroid/app/ProgressDialog;
 
     invoke-direct {v0, p0}, Landroid/app/ProgressDialog;-><init>(Landroid/content/Context;)V
 
-    .line 882
+    .line 912
     invoke-virtual {v0, p1}, Landroid/app/ProgressDialog;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 883
+    .line 913
     invoke-virtual {v0, p2}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 
-    .line 884
+    .line 914
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Landroid/app/ProgressDialog;->setIndeterminate(Z)V
 
-    .line 885
+    .line 915
     const/4 p0, 0x0
 
     invoke-virtual {v0, p0}, Landroid/app/ProgressDialog;->setCancelable(Z)V
 
-    .line 886
+    .line 916
     invoke-virtual {v0}, Landroid/app/ProgressDialog;->show()V
     :try_end_16
     .catchall {:try_start_0 .. :try_end_16} :catchall_17
 
-    .line 887
+    .line 917
     return-object v0
 
-    .line 888
+    .line 918
     :catchall_17
     move-exception p0
 
-    .line 889
+    .line 919
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3219,7 +3334,7 @@
 
     invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 890
+    .line 920
     const/4 p0, 0x0
 
     return-object p0
@@ -3571,21 +3686,21 @@
 .method private static stripV(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 832
+    .line 862
     if-nez p0, :cond_5
 
-    .line 833
+    .line 863
     const-string p0, ""
 
     return-object p0
 
-    .line 835
+    .line 865
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 836
+    .line 866
     const-string v0, "v"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -3602,7 +3717,7 @@
 
     if-eqz v0, :cond_1e
 
-    .line 837
+    .line 867
     :cond_19
     const/4 v0, 0x1
 
@@ -3610,7 +3725,7 @@
 
     move-result-object p0
 
-    .line 839
+    .line 869
     :cond_1e
     return-object p0
 .end method
@@ -3618,7 +3733,7 @@
 .method private static varargs text(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 7
 
-    .line 933
+    .line 963
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -3634,24 +3749,24 @@
 
     move-result p1
 
-    .line 934
+    .line 964
     if-eqz p1, :cond_1f
 
-    .line 935
+    .line 965
     if-eqz p3, :cond_1a
 
     array-length v0, p3
 
     if-lez v0, :cond_1a
 
-    .line 936
+    .line 966
     invoke-virtual {p0, p1, p3}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    .line 938
+    .line 968
     :cond_1a
     invoke-virtual {p0, p1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -3661,15 +3776,15 @@
 
     return-object p0
 
-    .line 941
+    .line 971
     :cond_1f
     goto :goto_21
 
-    .line 940
+    .line 970
     :catchall_20
     move-exception p0
 
-    .line 942
+    .line 972
     :goto_21
     if-eqz p3, :cond_2c
 
@@ -3677,7 +3792,7 @@
 
     if-lez p0, :cond_2c
 
-    .line 944
+    .line 974
     :try_start_26
     invoke-static {p2, p3}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -3687,11 +3802,11 @@
 
     return-object p0
 
-    .line 945
+    .line 975
     :catchall_2b
     move-exception p0
 
-    .line 948
+    .line 978
     :cond_2c
     return-object p2
 .end method
@@ -3699,7 +3814,7 @@
 .method private static unknownSourcesEnabled(Landroid/content/Context;)Z
     .registers 4
 
-    .line 776
+    .line 806
     const/4 v0, 0x1
 
     :try_start_1
@@ -3727,11 +3842,11 @@
     :goto_10
     return v0
 
-    .line 778
+    .line 808
     :catchall_11
     move-exception p0
 
-    .line 779
+    .line 809
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3754,7 +3869,7 @@
 
     invoke-static {v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 780
+    .line 810
     return v0
 .end method
 

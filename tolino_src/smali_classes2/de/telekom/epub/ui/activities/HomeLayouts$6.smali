@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/activities/HomeLayouts;->bindEditorial(Landroid/app/Activity;Landroid/view/View;)V
+    value = Lde/telekom/epub/ui/activities/HomeLayouts;->fitHeroBox(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 483
+    .line 443
     iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$6;->val$heroBox:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,19 +43,19 @@
 .method public run()V
     .registers 4
 
-    .line 485
+    .line 445
     iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$6;->val$heroBox:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getHeight()I
 
     move-result v0
 
-    .line 486
+    .line 446
     if-gtz v0, :cond_9
 
     return-void
 
-    .line 487
+    .line 447
     :cond_9
     iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$6;->val$heroBox:Landroid/view/View;
 
@@ -63,23 +63,23 @@
 
     move-result-object v1
 
-    .line 488
+    .line 448
     instance-of v2, v1, Landroid/widget/LinearLayout$LayoutParams;
 
     if-nez v2, :cond_14
 
     return-void
 
-    .line 489
+    .line 449
     :cond_14
     check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 490
+    .line 450
     const/4 v2, 0x0
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->weight:F
 
-    .line 491
+    .line 451
     int-to-float v0, v0
 
     const/high16 v2, 0x40400000    # 3.0f
@@ -96,11 +96,11 @@
 
     iput v0, v1, Landroid/widget/LinearLayout$LayoutParams;->width:I
 
-    .line 492
+    .line 452
     iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$6;->val$heroBox:Landroid/view/View;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 493
+    .line 453
     return-void
 .end method

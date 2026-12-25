@@ -3,7 +3,7 @@
 .source "MangaReaderActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnTouchListener;
+.implements Lde/telekom/epub/ui/manga/MangaReaderView$Listener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
     .registers 2
 
-    .line 185
+    .line 214
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$3;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,16 +35,15 @@
 
 
 # virtual methods
-.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .registers 3
+.method public onVisiblePagesChanged(II)V
+    .registers 4
 
-    .line 188
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$3;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    .line 217
+    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$3;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->handleTouch(Landroid/view/MotionEvent;)Z
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$100(Lde/telekom/epub/ui/manga/MangaReaderActivity;Landroid/view/MotionEvent;)Z
+    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->onContinuousVisible(II)V
+    invoke-static {v0, p1, p2}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$100(Lde/telekom/epub/ui/manga/MangaReaderActivity;II)V
 
-    move-result p1
-
-    return p1
+    .line 218
+    return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 623
+    .line 601
     iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$8;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/HomeLayouts$8;->val$hero:Lde/telekom/epub/ui/activities/HomeLayouts$Item;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 625
+    .line 603
     iget-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$8;->val$a:Landroid/app/Activity;
 
     iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$8;->val$hero:Lde/telekom/epub/ui/activities/HomeLayouts$Item;
@@ -57,6 +57,6 @@
     # invokes: Lde/telekom/epub/ui/activities/HomeLayouts;->openBook(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
     invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/HomeLayouts;->access$000(Landroid/app/Activity;Lde/telekom/epub/business/beans/BeanDeliverable;)V
 
-    .line 626
+    .line 604
     return-void
 .end method

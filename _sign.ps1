@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Continue'
-Set-Location "x:\Documents\The Standard Software Company\Tolino\Launcher"
+Set-Location (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
 $bt = ".\tools\build-tools\android-14"
 

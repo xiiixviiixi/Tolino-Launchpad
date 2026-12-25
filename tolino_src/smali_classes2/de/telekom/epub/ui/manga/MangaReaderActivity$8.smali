@@ -3,7 +3,7 @@
 .source "MangaReaderActivity.java"
 
 # interfaces
-.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
     .registers 2
 
-    .line 351
+    .line 380
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$8;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,51 +35,22 @@
 
 
 # virtual methods
-.method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
-    .registers 4
+.method public run()V
+    .registers 3
 
-    .line 354
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$8;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    .line 383
+    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$8;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationUpdating:Z
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$700(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
+    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->illuminationVisible:Z
+    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$600(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
 
-    move-result p1
+    move-result v1
 
-    if-eqz p1, :cond_9
+    xor-int/lit8 v1, v1, 0x1
 
-    return-void
+    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->setIlluminationVisible(Z)V
+    invoke-static {v0, v1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$700(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)V
 
-    .line 355
-    :cond_9
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$8;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
-
-    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->setLightEnabled(Z)V
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$800(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)V
-
-    .line 356
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v0, "illumination enabled="
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string p2, "TOLINO_MANGA"
-
-    invoke-static {p2, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 357
+    .line 384
     return-void
 .end method

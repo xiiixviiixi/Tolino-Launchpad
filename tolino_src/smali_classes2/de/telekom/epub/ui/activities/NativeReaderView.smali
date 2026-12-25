@@ -248,7 +248,7 @@
 .method private drawHeaderStatus(Landroid/graphics/Canvas;II)V
     .registers 19
 
-    .line 192
+    .line 188
     move-object v0, p0
 
     move-object/from16 v7, p1
@@ -269,22 +269,22 @@
 
     goto/16 :goto_ab
 
-    .line 193
+    .line 189
     :cond_13
     add-int/lit8 v2, v1, -0x5
 
-    .line 194
+    .line 190
     nop
 
-    .line 195
+    .line 191
     const/16 v8, 0x20
 
     add-int/lit8 v9, v2, -0x20
 
-    .line 196
+    .line 192
     nop
 
-    .line 197
+    .line 193
     iget-object v2, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->clockFormat:Ljava/text/SimpleDateFormat;
 
     iget-object v3, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->now:Ljava/util/Date;
@@ -293,7 +293,7 @@
 
     move-result-object v10
 
-    .line 198
+    .line 194
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -320,40 +320,40 @@
 
     move-result-object v11
 
-    .line 199
+    .line 195
     iget-object v2, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->textPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v10}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
     move-result v2
 
-    .line 200
+    .line 196
     iget-object v3, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->textPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v11}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
     move-result v3
 
-    .line 201
+    .line 197
     add-int/lit8 v4, v9, -0x6
 
     int-to-float v4, v4
 
-    .line 202
+    .line 198
     sub-float v12, v4, v2
 
-    .line 203
+    .line 199
     const/high16 v2, 0x41200000    # 10.0f
 
     sub-float v13, v12, v2
 
-    .line 204
+    .line 200
     sub-float v4, v13, v2
 
-    .line 205
+    .line 201
     sub-float v14, v4, v3
 
-    .line 207
+    .line 203
     sub-float v2, v14, v2
 
     const/4 v3, 0x0
@@ -368,14 +368,14 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 208
+    .line 204
     iget-object v1, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->textPaint:Landroid/graphics/Paint;
 
     const/high16 v2, 0x41c00000    # 24.0f
 
     invoke-virtual {v7, v11, v14, v2, v1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 209
+    .line 205
     const/high16 v1, 0x40000000    # 2.0f
 
     iget-object v3, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->dotPaint:Landroid/graphics/Paint;
@@ -384,12 +384,12 @@
 
     invoke-virtual {v7, v13, v4, v1, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 210
+    .line 206
     iget-object v1, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->textPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v10, v12, v2, v1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 211
+    .line 207
     iget-object v1, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->batteryIcon:Landroid/graphics/Bitmap;
 
     if-eqz v1, :cond_aa
@@ -400,7 +400,7 @@
 
     if-nez v1, :cond_aa
 
-    .line 212
+    .line 208
     iget-object v1, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->src:Landroid/graphics/Rect;
 
     iget-object v2, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->batteryIcon:Landroid/graphics/Bitmap;
@@ -419,7 +419,7 @@
 
     invoke-virtual {v1, v4, v4, v2, v3}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 213
+    .line 209
     iget-object v1, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->dst:Landroid/graphics/RectF;
 
     int-to-float v2, v9
@@ -434,7 +434,7 @@
 
     invoke-virtual {v1, v2, v3, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 214
+    .line 210
     iget-object v1, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->batteryIcon:Landroid/graphics/Bitmap;
 
     iget-object v2, v0, Lde/telekom/epub/ui/activities/NativeReaderView;->src:Landroid/graphics/Rect;
@@ -445,11 +445,11 @@
 
     invoke-virtual {v7, v1, v2, v3, v4}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 216
+    .line 212
     :cond_aa
     return-void
 
-    .line 192
+    .line 188
     :cond_ab
     :goto_ab
     return-void
@@ -458,7 +458,7 @@
 .method private drawSelection(Landroid/graphics/Canvas;)V
     .registers 15
 
-    .line 126
+    .line 122
     iget-boolean v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionVisible:Z
 
     if-eqz v0, :cond_7b
@@ -473,7 +473,7 @@
 
     goto :goto_7b
 
-    .line 127
+    .line 123
     :cond_d
     const/4 v0, 0x0
 
@@ -494,7 +494,7 @@
 
     if-ge v1, v2, :cond_37
 
-    .line 128
+    .line 124
     iget-object v2, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionBoxes:Ljava/util/List;
 
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -503,7 +503,7 @@
 
     check-cast v2, [I
 
-    .line 129
+    .line 125
     aget v6, v2, v0
 
     int-to-float v8, v6
@@ -526,12 +526,12 @@
 
     invoke-virtual/range {v7 .. v12}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 127
+    .line 123
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_f
 
-    .line 131
+    .line 127
     :cond_37
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionBoxes:Ljava/util/List;
 
@@ -541,7 +541,7 @@
 
     check-cast v1, [I
 
-    .line 132
+    .line 128
     iget-object v2, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionBoxes:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->size()I
@@ -556,7 +556,7 @@
 
     check-cast v2, [I
 
-    .line 133
+    .line 129
     iget v5, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->pageH:I
 
     if-lez v5, :cond_51
@@ -569,7 +569,7 @@
     :goto_53
     add-int/lit8 v5, v5, -0x10
 
-    .line 134
+    .line 130
     aget v6, v1, v4
 
     int-to-float v6, v6
@@ -584,7 +584,7 @@
 
     move-result v6
 
-    .line 135
+    .line 131
     aget v4, v2, v4
 
     int-to-float v4, v4
@@ -595,7 +595,7 @@
 
     move-result v4
 
-    .line 136
+    .line 132
     aget v0, v1, v0
 
     int-to-float v0, v0
@@ -606,7 +606,7 @@
 
     invoke-virtual {p1, v0, v6, v5, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 137
+    .line 133
     aget v0, v2, v3
 
     int-to-float v0, v0
@@ -615,10 +615,10 @@
 
     invoke-virtual {p1, v0, v4, v5, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 138
+    .line 134
     return-void
 
-    .line 126
+    .line 122
     :cond_7b
     :goto_7b
     return-void
@@ -627,7 +627,7 @@
 .method private setBatteryIntent(Landroid/content/Intent;)V
     .registers 6
 
-    .line 141
+    .line 137
     const-string v0, "status"
 
     const/4 v1, 0x0
@@ -636,14 +636,14 @@
 
     move-result v0
 
-    .line 142
+    .line 138
     const-string v2, "level"
 
     invoke-virtual {p1, v2, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     move-result v1
 
-    .line 143
+    .line 139
     const-string v2, "scale"
 
     const/16 v3, 0x64
@@ -652,76 +652,76 @@
 
     move-result p1
 
-    .line 144
+    .line 140
     if-gtz p1, :cond_19
 
     const/16 p1, 0x64
 
-    .line 145
+    .line 141
     :cond_19
     mul-int/lit8 v1, v1, 0x64
 
     div-int/2addr v1, p1
 
-    .line 147
+    .line 143
     const/4 p1, 0x2
 
     if-ne v0, p1, :cond_22
 
-    .line 148
+    .line 144
     const-string p1, "head_battery_charging"
 
     goto :goto_3f
 
-    .line 149
+    .line 145
     :cond_22
     const/4 p1, 0x5
 
     if-gt v1, p1, :cond_28
 
-    .line 150
+    .line 146
     const-string p1, "head_battery_empty"
 
     goto :goto_3f
 
-    .line 151
+    .line 147
     :cond_28
     const/16 p1, 0x14
 
     if-gt v1, p1, :cond_2f
 
-    .line 152
+    .line 148
     const-string p1, "head_battery_low"
 
     goto :goto_3f
 
-    .line 153
+    .line 149
     :cond_2f
     const/16 p1, 0x32
 
     if-gt v1, p1, :cond_36
 
-    .line 154
+    .line 150
     const-string p1, "head_battery_medium1"
 
     goto :goto_3f
 
-    .line 155
+    .line 151
     :cond_36
     const/16 p1, 0x5a
 
     if-gt v1, p1, :cond_3d
 
-    .line 156
+    .line 152
     const-string p1, "head_battery_medium2"
 
     goto :goto_3f
 
-    .line 158
+    .line 154
     :cond_3d
     const-string p1, "head_battery_full"
 
-    .line 160
+    .line 156
     :goto_3f
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->batteryName:Ljava/lang/String;
 
@@ -737,11 +737,11 @@
 
     return-void
 
-    .line 161
+    .line 157
     :cond_4c
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->batteryName:Ljava/lang/String;
 
-    .line 163
+    .line 159
     const/4 v0, 0x0
 
     :try_start_4f
@@ -763,7 +763,7 @@
 
     move-result p1
 
-    .line 164
+    .line 160
     if-eqz p1, :cond_6c
 
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderView;->getResources()Landroid/content/res/Resources;
@@ -784,17 +784,17 @@
     :try_end_6f
     .catchall {:try_start_4f .. :try_end_6f} :catchall_70
 
-    .line 167
+    .line 163
     goto :goto_73
 
-    .line 165
+    .line 161
     :catchall_70
     move-exception p1
 
-    .line 166
+    .line 162
     iput-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->batteryIcon:Landroid/graphics/Bitmap;
 
-    .line 168
+    .line 164
     :goto_73
     return-void
 .end method
@@ -804,7 +804,7 @@
 .method clearSelection()V
     .registers 2
 
-    .line 99
+    .line 95
     iget-boolean v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionVisible:Z
 
     if-nez v0, :cond_d
@@ -819,37 +819,28 @@
 
     return-void
 
-    .line 100
+    .line 96
     :cond_d
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionBoxes:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 101
+    .line 97
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionVisible:Z
 
-    .line 102
+    .line 98
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderView;->invalidate()V
 
-    .line 103
+    .line 99
     return-void
-.end method
-
-.method getPageBitmap()Landroid/graphics/Bitmap;
-    .registers 2
-
-    .line 88
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->page:Landroid/graphics/Bitmap;
-
-    return-object v0
 .end method
 
 .method getPageHeightPx()I
     .registers 2
 
-    .line 122
+    .line 118
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->pageH:I
 
     return v0
@@ -858,31 +849,31 @@
 .method protected onAttachedToWindow()V
     .registers 4
 
-    .line 172
+    .line 168
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
 
-    .line 174
+    .line 170
     :try_start_3
     new-instance v0, Landroid/content/IntentFilter;
 
     invoke-direct {v0}, Landroid/content/IntentFilter;-><init>()V
 
-    .line 175
+    .line 171
     const-string v1, "android.intent.action.TIME_TICK"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 176
+    .line 172
     const-string v1, "android.intent.action.TIME_SET"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 177
+    .line 173
     const-string v1, "android.intent.action.BATTERY_CHANGED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 178
+    .line 174
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderView;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -893,7 +884,7 @@
 
     move-result-object v0
 
-    .line 179
+    .line 175
     if-eqz v0, :cond_28
 
     invoke-direct {p0, v0}, Lde/telekom/epub/ui/activities/NativeReaderView;->setBatteryIntent(Landroid/content/Intent;)V
@@ -902,7 +893,7 @@
 
     goto :goto_28
 
-    .line 180
+    .line 176
     :catchall_27
     move-exception v0
 
@@ -910,14 +901,14 @@
     :goto_28
     nop
 
-    .line 181
+    .line 177
     return-void
 .end method
 
 .method protected onDetachedFromWindow()V
     .registers 3
 
-    .line 186
+    .line 182
     :try_start_0
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderView;->getContext()Landroid/content/Context;
 
@@ -931,32 +922,32 @@
 
     goto :goto_b
 
-    .line 187
+    .line 183
     :catchall_a
     move-exception v0
 
     :goto_b
     nop
 
-    .line 188
+    .line 184
     invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
 
-    .line 189
+    .line 185
     return-void
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 12
 
-    .line 220
+    .line 216
     const/4 v0, -0x1
 
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->drawColor(I)V
 
-    .line 221
+    .line 217
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->page:Landroid/graphics/Bitmap;
 
-    .line 222
+    .line 218
     if-eqz v0, :cond_9e
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
@@ -967,50 +958,50 @@
 
     goto/16 :goto_9e
 
-    .line 223
+    .line 219
     :cond_10
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderView;->getWidth()I
 
     move-result v1
 
-    .line 224
+    .line 220
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderView;->getHeight()I
 
     move-result v2
 
-    .line 225
+    .line 221
     if-lez v1, :cond_9d
 
     if-gtz v2, :cond_1e
 
     goto/16 :goto_9d
 
-    .line 226
+    .line 222
     :cond_1e
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v3
 
-    .line 227
+    .line 223
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v4
 
-    .line 228
+    .line 224
     if-lez v3, :cond_9c
 
     if-gtz v4, :cond_2b
 
     goto :goto_9c
 
-    .line 229
+    .line 225
     :cond_2b
     iput v3, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->pageW:I
 
-    .line 230
+    .line 226
     iput v4, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->pageH:I
 
-    .line 231
+    .line 227
     sub-int v5, v1, v3
 
     invoke-static {v5}, Ljava/lang/Math;->abs(I)I
@@ -1029,34 +1020,34 @@
 
     if-gt v5, v6, :cond_55
 
-    .line 232
+    .line 228
     const/high16 v1, 0x3f800000    # 1.0f
 
     iput v1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitScale:F
 
-    .line 233
+    .line 229
     const/4 v1, 0x0
 
     iput v1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitLeft:F
 
-    .line 234
+    .line 230
     iput v1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitTop:F
 
-    .line 235
+    .line 231
     iget-object v2, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1, v1, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    .line 236
+    .line 232
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/activities/NativeReaderView;->drawSelection(Landroid/graphics/Canvas;)V
 
-    .line 237
+    .line 233
     invoke-direct {p0, p1, v3, v4}, Lde/telekom/epub/ui/activities/NativeReaderView;->drawHeaderStatus(Landroid/graphics/Canvas;II)V
 
-    .line 238
+    .line 234
     return-void
 
-    .line 240
+    .line 236
     :cond_55
     int-to-float v1, v1
 
@@ -1074,41 +1065,41 @@
 
     move-result v6
 
-    .line 241
+    .line 237
     mul-float v5, v5, v6
 
-    .line 242
+    .line 238
     mul-float v7, v7, v6
 
-    .line 243
+    .line 239
     sub-float/2addr v1, v5
 
     const/high16 v8, 0x3f000000    # 0.5f
 
     mul-float v1, v1, v8
 
-    .line 244
+    .line 240
     sub-float/2addr v2, v7
 
     mul-float v2, v2, v8
 
-    .line 245
+    .line 241
     iput v6, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitScale:F
 
-    .line 246
+    .line 242
     iput v1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitLeft:F
 
-    .line 247
+    .line 243
     iput v2, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitTop:F
 
-    .line 248
+    .line 244
     iget-object v8, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->src:Landroid/graphics/Rect;
 
     const/4 v9, 0x0
 
     invoke-virtual {v8, v9, v9, v3, v4}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 249
+    .line 245
     iget-object v8, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->dst:Landroid/graphics/RectF;
 
     add-float/2addr v5, v1
@@ -1117,7 +1108,7 @@
 
     invoke-virtual {v8, v1, v2, v5, v7}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 250
+    .line 246
     iget-object v5, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->src:Landroid/graphics/Rect;
 
     iget-object v7, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->dst:Landroid/graphics/RectF;
@@ -1126,38 +1117,38 @@
 
     invoke-virtual {p1, v0, v5, v7, v8}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 251
+    .line 247
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 252
+    .line 248
     invoke-virtual {p1, v1, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 253
+    .line 249
     invoke-virtual {p1, v6, v6}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 254
+    .line 250
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/activities/NativeReaderView;->drawSelection(Landroid/graphics/Canvas;)V
 
-    .line 255
+    .line 251
     invoke-direct {p0, p1, v3, v4}, Lde/telekom/epub/ui/activities/NativeReaderView;->drawHeaderStatus(Landroid/graphics/Canvas;II)V
 
-    .line 256
+    .line 252
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 257
+    .line 253
     return-void
 
-    .line 228
+    .line 224
     :cond_9c
     :goto_9c
     return-void
 
-    .line 225
+    .line 221
     :cond_9d
     :goto_9d
     return-void
 
-    .line 222
+    .line 218
     :cond_9e
     :goto_9e
     return-void
@@ -1166,7 +1157,7 @@
 .method pageToViewX(F)F
     .registers 4
 
-    .line 106
+    .line 102
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitLeft:F
 
     iget v1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitScale:F
@@ -1181,7 +1172,7 @@
 .method pageToViewY(F)F
     .registers 4
 
-    .line 110
+    .line 106
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitTop:F
 
     iget v1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitScale:F
@@ -1227,19 +1218,19 @@
         }
     .end annotation
 
-    .line 92
+    .line 88
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionBoxes:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 93
+    .line 89
     if-eqz p1, :cond_c
 
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionBoxes:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 94
+    .line 90
     :cond_c
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionBoxes:Ljava/util/List;
 
@@ -1251,17 +1242,17 @@
 
     iput-boolean p1, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->selectionVisible:Z
 
-    .line 95
+    .line 91
     invoke-virtual {p0}, Lde/telekom/epub/ui/activities/NativeReaderView;->invalidate()V
 
-    .line 96
+    .line 92
     return-void
 .end method
 
 .method viewToPageX(F)F
     .registers 4
 
-    .line 114
+    .line 110
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitScale:F
 
     const/4 v1, 0x0
@@ -1283,7 +1274,7 @@
 .method viewToPageY(F)F
     .registers 4
 
-    .line 118
+    .line 114
     iget v0, p0, Lde/telekom/epub/ui/activities/NativeReaderView;->fitScale:F
 
     const/4 v1, 0x0

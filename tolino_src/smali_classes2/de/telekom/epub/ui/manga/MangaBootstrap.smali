@@ -47,5 +47,8 @@
     sput-boolean v0, Lde/telekom/epub/ui/manga/MangaBootstrap;->checkedAtStartup:Z
 
     .line 13
+    invoke-static {}, Lde/telekom/epub/ui/manga/AniListStore;->pruneDiscoverCache()V
+
+    .line 14
     return-void
 .end method

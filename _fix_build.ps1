@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Continue'
-Set-Location "x:\Documents\The Standard Software Company\Tolino\Launcher"
+Set-Location (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
 New-Item -ItemType Directory -Force -Path "_res_v2_backup" | Out-Null
 

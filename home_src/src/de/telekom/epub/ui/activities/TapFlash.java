@@ -13,11 +13,11 @@ import java.util.List;
 /** Inverts the tapped item (black background, white text) for 150 ms, then runs the action. */
 public final class TapFlash implements View.OnClickListener, Runnable {
     private static final long DELAY_MS = 150L;
+    private static final Handler HANDLER = new Handler(Looper.getMainLooper());
     private final View row;
     private final Runnable action;
-    private final Handler handler = new Handler(Looper.getMainLooper());
     private final List<TextView> texts = new ArrayList<TextView>();
-    private final List<Integer> colors = new ArrayList<Integer>();
+    private int[] colors = new int[0];
     private Drawable oldBg;
     private boolean pending;
 
@@ -36,18 +36,18 @@ public final class TapFlash implements View.OnClickListener, Runnable {
         pending = true;
         oldBg = row.getBackground();
         texts.clear();
-        colors.clear();
         collect(row);
+        if (colors.length < texts.size()) colors = new int[texts.size()];
+        for (int i = 0; i < texts.size(); i++) colors[i] = texts.get(i).getCurrentTextColor();
         row.setBackgroundColor(Color.BLACK);
-        for (TextView t : texts) t.setTextColor(Color.WHITE);
+        for (int i = 0; i < texts.size(); i++) texts.get(i).setTextColor(Color.WHITE);
         row.invalidate();
-        handler.postDelayed(this, DELAY_MS);
+        HANDLER.postDelayed(this, DELAY_MS);
     }
 
     private void collect(View v) {
         if (v instanceof TextView) {
             texts.add((TextView) v);
-            colors.add(Integer.valueOf(((TextView) v).getCurrentTextColor()));
         }
         if (v instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) v;
@@ -64,7 +64,7 @@ public final class TapFlash implements View.OnClickListener, Runnable {
                 row.setBackgroundColor(Color.WHITE);
             }
             for (int i = 0; i < texts.size(); i++) {
-                texts.get(i).setTextColor(colors.get(i).intValue());
+                texts.get(i).setTextColor(colors[i]);
             }
             row.invalidate();
         }

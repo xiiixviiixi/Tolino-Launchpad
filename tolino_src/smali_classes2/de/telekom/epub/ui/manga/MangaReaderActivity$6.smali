@@ -3,12 +3,12 @@
 .source "MangaReaderActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->bindControls()V
+    value = Lde/telekom/epub/ui/manga/MangaReaderActivity;->bindClick(ILjava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
 
+.field final synthetic val$action:Ljava/lang/Runnable;
+
 
 # direct methods
-.method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;)V
-    .registers 2
+.method constructor <init>(Lde/telekom/epub/ui/manga/MangaReaderActivity;Ljava/lang/Runnable;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 338
+    .line 365
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$6;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+
+    iput-object p2, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$6;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,22 +44,14 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onClick(Landroid/view/View;)V
+    .registers 2
 
-    .line 341
-    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$6;->this$0:Lde/telekom/epub/ui/manga/MangaReaderActivity;
+    .line 368
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaReaderActivity$6;->val$action:Ljava/lang/Runnable;
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaReaderActivity;->controlsVisible:Z
-    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$300(Lde/telekom/epub/ui/manga/MangaReaderActivity;)Z
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    move-result v1
-
-    xor-int/lit8 v1, v1, 0x1
-
-    # invokes: Lde/telekom/epub/ui/manga/MangaReaderActivity;->setControlsVisible(Z)V
-    invoke-static {v0, v1}, Lde/telekom/epub/ui/manga/MangaReaderActivity;->access$400(Lde/telekom/epub/ui/manga/MangaReaderActivity;Z)V
-
-    .line 342
+    .line 369
     return-void
 .end method

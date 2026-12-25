@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/manga_cover_menu_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/manga_row"
+    android:paddingLeft="12px"
+    android:paddingRight="15px"
+    android:paddingTop="10px"
+    android:paddingBottom="13px">
+
+    <TextView
+        android:id="@+id/manga_cover_menu_download_anilist"
+        android:layout_width="match_parent"
+        android:layout_height="50px"
+        android:background="@drawable/manga_menu_item"
+        android:gravity="center_vertical"
+        android:paddingLeft="10px"
+        android:paddingRight="10px"
+        android:text="DOWNLOAD COVER ART FROM ANILIST"
+        android:textColor="#ff000000"
+        android:textSize="15px"
+        android:textStyle="bold"
+        android:singleLine="true"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2px"
+        android:background="#ff000000" />
+
+    <TextView
+        android:id="@+id/manga_cover_menu_download_source"
+        android:layout_width="match_parent"
+        android:layout_height="50px"
+        android:background="@drawable/manga_menu_item"
+        android:gravity="center_vertical"
+        android:paddingLeft="10px"
+        android:paddingRight="10px"
+        android:text="DOWNLOAD COVER ART FROM MAIN SOURCE"
+        android:textColor="#ff000000"
+        android:textSize="15px"
+        android:textStyle="bold"
+        android:singleLine="true"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2px"
+        android:background="#ff000000" />
+
+    <TextView
+        android:id="@+id/manga_cover_menu_remove"
+        android:layout_width="match_parent"
+        android:layout_height="50px"
+        android:background="@drawable/manga_menu_item"
+        android:gravity="center_vertical"
+        android:paddingLeft="10px"
+        android:paddingRight="10px"
+        android:text="REMOVE COVER ART"
+        android:textColor="#ff000000"
+        android:textSize="15px"
+        android:textStyle="bold"
+        android:singleLine="true"
+        android:clickable="true"
+        android:focusable="true" />
+</LinearLayout>

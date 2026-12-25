@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/calc/CalcActivity;)V
     .registers 2
 
-    .line 110
+    .line 118
     iput-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$1;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,12 +38,12 @@
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
     .registers 10
 
-    .line 114
+    .line 122
     iget-object p1, p0, Lde/telekom/epub/ui/calc/CalcActivity$1;->this$0:Lde/telekom/epub/ui/calc/CalcActivity;
 
     # invokes: Lde/telekom/epub/ui/calc/CalcActivity;->fitReadout()V
     invoke-static {p1}, Lde/telekom/epub/ui/calc/CalcActivity;->access$000(Lde/telekom/epub/ui/calc/CalcActivity;)V
 
-    .line 115
+    .line 123
     return-void
 .end method

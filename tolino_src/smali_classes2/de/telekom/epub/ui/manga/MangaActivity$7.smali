@@ -3,12 +3,12 @@
 .source "MangaActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaActivity;->scan()V
+    value = Lde/telekom/epub/ui/manga/MangaActivity;->onCreate(Landroid/os/Bundle;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,26 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lde/telekom/epub/ui/manga/MangaActivity;
 
-.field final synthetic val$ctx:Landroid/content/Context;
-
-.field final synthetic val$gen:I
+.field final synthetic val$idx:I
 
 
 # direct methods
-.method constructor <init>(Lde/telekom/epub/ui/manga/MangaActivity;Landroid/content/Context;I)V
-    .registers 4
+.method constructor <init>(Lde/telekom/epub/ui/manga/MangaActivity;I)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 259
+    .line 199
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
 
-    iput-object p2, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->val$ctx:Landroid/content/Context;
-
-    iput p3, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->val$gen:I
+    iput p2, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->val$idx:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,30 +44,74 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 262
-    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->val$ctx:Landroid/content/Context;
+    .line 202
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
 
-    invoke-static {v0}, Lde/telekom/epub/ui/manga/MangaStore;->scan(Landroid/content/Context;)Ljava/util/ArrayList;
+    # getter for: Lde/telekom/epub/ui/manga/MangaActivity;->filter:I
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaActivity;->access$500(Lde/telekom/epub/ui/manga/MangaActivity;)I
 
-    move-result-object v0
+    move-result p1
 
-    .line 263
+    iget v0, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->val$idx:I
+
+    if-ne p1, v0, :cond_b
+
+    return-void
+
+    .line 203
+    :cond_b
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
+
+    # setter for: Lde/telekom/epub/ui/manga/MangaActivity;->filter:I
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/MangaActivity;->access$502(Lde/telekom/epub/ui/manga/MangaActivity;I)I
+
+    .line 204
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
+
+    const/4 v0, 0x0
+
+    # setter for: Lde/telekom/epub/ui/manga/MangaActivity;->page:I
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/MangaActivity;->access$602(Lde/telekom/epub/ui/manga/MangaActivity;I)I
+
+    .line 205
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
+
+    # operator++ for: Lde/telekom/epub/ui/manga/MangaActivity;->turns:I
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaActivity;->access$708(Lde/telekom/epub/ui/manga/MangaActivity;)I
+
+    .line 206
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
+
+    # invokes: Lde/telekom/epub/ui/manga/MangaActivity;->applyFilter()Z
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaActivity;->access$800(Lde/telekom/epub/ui/manga/MangaActivity;)Z
+
+    .line 207
+    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
+
+    # getter for: Lde/telekom/epub/ui/manga/MangaActivity;->rootView:Landroid/view/View;
+    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaActivity;->access$100(Lde/telekom/epub/ui/manga/MangaActivity;)Landroid/view/View;
+
+    move-result-object p1
+
     iget-object v1, p0, Lde/telekom/epub/ui/manga/MangaActivity$7;->this$0:Lde/telekom/epub/ui/manga/MangaActivity;
 
-    # getter for: Lde/telekom/epub/ui/manga/MangaActivity;->handler:Landroid/os/Handler;
-    invoke-static {v1}, Lde/telekom/epub/ui/manga/MangaActivity;->access$1100(Lde/telekom/epub/ui/manga/MangaActivity;)Landroid/os/Handler;
+    # getter for: Lde/telekom/epub/ui/manga/MangaActivity;->turns:I
+    invoke-static {v1}, Lde/telekom/epub/ui/manga/MangaActivity;->access$700(Lde/telekom/epub/ui/manga/MangaActivity;)I
 
-    move-result-object v1
+    move-result v1
 
-    new-instance v2, Lde/telekom/epub/ui/manga/MangaActivity$7$1;
+    rem-int/lit8 v1, v1, 0x4
 
-    invoke-direct {v2, p0, v0}, Lde/telekom/epub/ui/manga/MangaActivity$7$1;-><init>(Lde/telekom/epub/ui/manga/MangaActivity$7;Ljava/util/ArrayList;)V
+    if-nez v1, :cond_31
 
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    const/4 v0, 0x1
 
-    .line 271
+    :cond_31
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/EinkRefresh;->fullRefresh(Landroid/view/View;Z)V
+
+    .line 208
     return-void
 .end method

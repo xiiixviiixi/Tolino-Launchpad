@@ -10,6 +10,9 @@ import android.util.LruCache;
 import android.widget.ImageView;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -29,8 +32,9 @@ public final class ImageLoader {
             15, 7, 13, 5
     };
 
+    private static final int DISK_CACHE_MAX_FILES = 40;
     private static final LruCache<String, Bitmap> MEM =
-            new LruCache<String, Bitmap>(4 * 1024 * 1024) {
+            new LruCache<String, Bitmap>(2 * 1024 * 1024) {
                 @Override
                 protected int sizeOf(String key, Bitmap value) {
                     return value == null ? 0 : value.getByteCount();
@@ -38,6 +42,8 @@ public final class ImageLoader {
             };
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final ExecutorService EXEC = Executors.newFixedThreadPool(2);
+    private static final Object PIXEL_LOCK = new Object();
+    private static int[] PIXELS = new int[0];
 
     private ImageLoader() {}
 
@@ -85,7 +91,9 @@ public final class ImageLoader {
         String key = Integer.toHexString(url.hashCode()) + "_" + targetWidth;
         File cacheFile = new File(FeedRepository.newsCacheDir(app), "img_" + key + ".png");
         if (cacheFile.exists()) {
-            Bitmap stored = BitmapFactory.decodeFile(cacheFile.getAbsolutePath());
+            BitmapFactory.Options cachedOpts = new BitmapFactory.Options();
+            cachedOpts.inPreferredConfig = Bitmap.Config.RGB_565;
+            Bitmap stored = BitmapFactory.decodeFile(cacheFile.getAbsolutePath(), cachedOpts);
             if (stored != null) return stored;
         }
 
@@ -107,7 +115,7 @@ public final class ImageLoader {
         while ((bounds.outWidth / sample) > targetWidth * 2) sample *= 2;
         BitmapFactory.Options opts = new BitmapFactory.Options();
         opts.inSampleSize = sample;
-        opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
+        opts.inPreferredConfig = Bitmap.Config.RGB_565;
         Bitmap src = BitmapFactory.decodeByteArray(data, 0, data.length, opts);
         if (src == null) return null;
 
@@ -138,34 +146,45 @@ public final class ImageLoader {
     private static Bitmap process(Bitmap src) {
         int w = src.getWidth();
         int h = src.getHeight();
-        int[] px = new int[w * h];
-        src.getPixels(px, 0, w, 0, 0, w, h);
-        int maxLevel = LEVELS - 1;
-        for (int y = 0; y < h; y++) {
-            int row = y * w;
-            int bayerRow = (y & 3) * 4;
-            for (int x = 0; x < w; x++) {
-                int idx = row + x;
-                int p = px[idx];
-                int r = (p >> 16) & 0xFF;
-                int g = (p >> 8) & 0xFF;
-                int b = p & 0xFF;
-                float lum = 0.299f * r + 0.587f * g + 0.114f * b;
-                float v = (lum - 128f) * CONTRAST + 128f;
-                if (v < 0f) v = 0f;
-                if (v > 255f) v = 255f;
-                float q = v * maxLevel / 255f;
-                float t = (BAYER[bayerRow + (x & 3)] + 0.5f) / 16f;
-                int level = (int) Math.floor(q + t);
-                if (level < 0) level = 0;
-                if (level > maxLevel) level = maxLevel;
-                int gv = level * 255 / maxLevel;
-                px[idx] = 0xFF000000 | (gv << 16) | (gv << 8) | gv;
+        int count = w * h;
+        synchronized (PIXEL_LOCK) {
+            int[] px = PIXELS;
+            if (px.length < count) {
+                px = new int[count];
+                PIXELS = px;
             }
+            src.getPixels(px, 0, w, 0, 0, w, h);
+            int maxLevel = LEVELS - 1;
+            for (int y = 0; y < h; y++) {
+                int row = y * w;
+                int bayerRow = (y & 3) * 4;
+                for (int x = 0; x < w; x++) {
+                    int idx = row + x;
+                    int p = px[idx];
+                    int r = (p >> 16) & 0xFF;
+                    int g = (p >> 8) & 0xFF;
+                    int b = p & 0xFF;
+                    float lum = 0.299f * r + 0.587f * g + 0.114f * b;
+                    float v = (lum - 128f) * CONTRAST + 128f;
+                    if (v < 0f) v = 0f;
+                    if (v > 255f) v = 255f;
+                    float q = v * maxLevel / 255f;
+                    float t = (BAYER[bayerRow + (x & 3)] + 0.5f) / 16f;
+                    int level = (int) Math.floor(q + t);
+                    if (level < 0) level = 0;
+                    if (level > maxLevel) level = maxLevel;
+                    int gv = level * 255 / maxLevel;
+                    px[idx] = 0xFF000000 | (gv << 16) | (gv << 8) | gv;
+                }
+            }
+            if (src.isMutable()) {
+                src.setPixels(px, 0, w, 0, 0, w, h);
+                return src;
+            }
+            Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
+            out.setPixels(px, 0, w, 0, 0, w, h);
+            return out;
         }
-        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        out.setPixels(px, 0, w, 0, 0, w, h);
-        return out;
     }
 
     private static void savePng(File file, Bitmap bitmap) {
@@ -186,5 +205,35 @@ public final class ImageLoader {
                 } catch (Throwable ignored) {}
             }
         }
+        pruneCache(file);
+    }
+
+    /** Keeps at most DISK_CACHE_MAX_FILES processed images, deleting the oldest first. */
+    private static void pruneCache(File keep) {
+        try {
+            File dir = keep == null ? null : keep.getParentFile();
+            if (dir == null) return;
+            File[] files = dir.listFiles();
+            if (files == null || files.length <= DISK_CACHE_MAX_FILES) return;
+            ArrayList<File> imgs = new ArrayList<File>();
+            for (File f : files) {
+                if (f != null && f.isFile() && f.getName().startsWith("img_")) imgs.add(f);
+            }
+            if (imgs.size() <= DISK_CACHE_MAX_FILES) return;
+            Collections.sort(imgs, new Comparator<File>() {
+                @Override
+                public int compare(File a, File b) {
+                    long ma = a.lastModified();
+                    long mb = b.lastModified();
+                    if (ma == mb) return 0;
+                    return ma < mb ? -1 : 1;
+                }
+            });
+            int remove = imgs.size() - DISK_CACHE_MAX_FILES;
+            for (int i = 0; i < remove; i++) {
+                File f = imgs.get(i);
+                if (f != null && !f.equals(keep)) f.delete();
+            }
+        } catch (Throwable ignored) {}
     }
 }

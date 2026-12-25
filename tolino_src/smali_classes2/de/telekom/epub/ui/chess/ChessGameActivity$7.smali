@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 295
+    .line 308
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$7;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$7;->val$matches:Ljava/util/ArrayList;
@@ -47,7 +47,7 @@
 .method public onPromote(I)V
     .registers 5
 
-    .line 298
+    .line 311
     const/4 v0, 0x0
 
     :goto_1
@@ -59,7 +59,7 @@
 
     if-ge v0, v1, :cond_1e
 
-    .line 299
+    .line 312
     iget-object v1, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$7;->val$matches:Ljava/util/ArrayList;
 
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -68,27 +68,27 @@
 
     check-cast v1, Lde/telekom/epub/ui/chess/ChessEngine$Move;
 
-    .line 300
+    .line 313
     iget v2, v1, Lde/telekom/epub/ui/chess/ChessEngine$Move;->promo:I
 
     if-ne v2, p1, :cond_1b
 
-    .line 301
+    .line 314
     iget-object p1, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$7;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     # invokes: Lde/telekom/epub/ui/chess/ChessGameActivity;->applyMove(Lde/telekom/epub/ui/chess/ChessEngine$Move;)V
     invoke-static {p1, v1}, Lde/telekom/epub/ui/chess/ChessGameActivity;->access$500(Lde/telekom/epub/ui/chess/ChessGameActivity;Lde/telekom/epub/ui/chess/ChessEngine$Move;)V
 
-    .line 302
+    .line 315
     return-void
 
-    .line 298
+    .line 311
     :cond_1b
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 305
+    .line 318
     :cond_1e
     return-void
 .end method

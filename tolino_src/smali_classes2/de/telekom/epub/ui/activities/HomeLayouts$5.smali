@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/activities/HomeLayouts;->fitHeroBox(Landroid/view/View;)V
+    value = Lde/telekom/epub/ui/activities/HomeLayouts;->bindShelf(Landroid/app/Activity;Landroid/view/View;IILjava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,11 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$heroBox:Landroid/view/View;
+.field final synthetic val$shelf:Landroid/widget/LinearLayout;
 
 
 # direct methods
-.method constructor <init>(Landroid/view/View;)V
+.method constructor <init>(Landroid/widget/LinearLayout;)V
     .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +30,8 @@
         }
     .end annotation
 
-    .line 435
-    iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;->val$heroBox:Landroid/view/View;
+    .line 420
+    iput-object p1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;->val$shelf:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,66 +41,93 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 6
 
-    .line 437
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;->val$heroBox:Landroid/view/View;
+    .line 422
+    const/4 v0, 0x0
 
-    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+    :goto_1
+    iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;->val$shelf:Landroid/widget/LinearLayout;
 
-    move-result v0
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    .line 438
-    if-gtz v0, :cond_9
+    move-result v1
 
-    return-void
+    if-ge v0, v1, :cond_3d
 
-    .line 439
-    :cond_9
-    iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;->val$heroBox:Landroid/view/View;
+    .line 423
+    iget-object v1, p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;->val$shelf:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 440
-    instance-of v2, v1, Landroid/widget/LinearLayout$LayoutParams;
+    .line 424
+    const-string v2, "row_cover_box"
 
-    if-nez v2, :cond_14
+    # invokes: Lde/telekom/epub/ui/activities/HomeLayouts;->v(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {v1, v2}, Lde/telekom/epub/ui/activities/HomeLayouts;->access$200(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
-    return-void
+    move-result-object v2
 
-    .line 441
-    :cond_14
-    check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
+    .line 425
+    invoke-virtual {v1}, Landroid/view/View;->getWidth()I
 
-    .line 442
-    const/4 v2, 0x0
+    move-result v1
 
-    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->weight:F
+    .line 426
+    if-eqz v2, :cond_3a
 
-    .line 443
-    int-to-float v0, v0
+    if-gtz v1, :cond_1e
 
-    const/high16 v2, 0x40400000    # 3.0f
+    goto :goto_3a
 
-    mul-float v0, v0, v2
+    .line 427
+    :cond_1e
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    const/high16 v2, 0x40800000    # 4.0f
+    move-result-object v3
 
-    div-float/2addr v0, v2
+    .line 428
+    if-nez v3, :cond_25
 
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+    goto :goto_3a
 
-    move-result v0
+    .line 429
+    :cond_25
+    int-to-float v1, v1
 
-    iput v0, v1, Landroid/widget/LinearLayout$LayoutParams;->width:I
+    const/high16 v4, 0x40800000    # 4.0f
 
-    .line 444
-    iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeLayouts$5;->val$heroBox:Landroid/view/View;
+    mul-float v1, v1, v4
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    const/high16 v4, 0x40400000    # 3.0f
 
-    .line 445
+    div-float/2addr v1, v4
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    .line 430
+    iget v4, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq v4, v1, :cond_3a
+
+    .line 431
+    iput v1, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 432
+    invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 422
+    :cond_3a
+    :goto_3a
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1
+
+    .line 435
+    :cond_3d
     return-void
 .end method

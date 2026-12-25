@@ -29,6 +29,28 @@ public final class Tls12SocketFactory extends SSLSocketFactory {
     private static final String TAG = "TOLINO_NEWS";
     private static SSLSocketFactory factory;
 
+    private static final String SECTIGO_ROOT_E46 =
+            "-----BEGIN CERTIFICATE-----\n"
+            + "MIIDRjCCAsugAwIBAgIQGp6v7G3o4ZtcGTFBto2Q3TAKBggqhkjOPQQDAzCBiDEL\n"
+            + "MAkGA1UEBhMCVVMxEzARBgNVBAgTCk5ldyBKZXJzZXkxFDASBgNVBAcTC0plcnNl\n"
+            + "eSBDaXR5MR4wHAYDVQQKExVUaGUgVVNFUlRSVVNUIE5ldHdvcmsxLjAsBgNVBAMT\n"
+            + "JVVTRVJUcnVzdCBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMjEwMzIy\n"
+            + "MDAwMDAwWhcNMzgwMTE4MjM1OTU5WjBfMQswCQYDVQQGEwJHQjEYMBYGA1UEChMP\n"
+            + "U2VjdGlnbyBMaW1pdGVkMTYwNAYDVQQDEy1TZWN0aWdvIFB1YmxpYyBTZXJ2ZXIg\n"
+            + "QXV0aGVudGljYXRpb24gUm9vdCBFNDYwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAR2\n"
+            + "+pmpbiDt+dd34wc7qNs9Xzjoq1WmVk/WSOrsfy2qw7LFeeyZYX8QeccCWvkEN/U0\n"
+            + "NSt3zn8gj1KjAIns1aeibVvjS5KToID1AZTc8GgHHs3u/iVStSBDHBv+6xnOQ6Oj\n"
+            + "ggEgMIIBHDAfBgNVHSMEGDAWgBQ64QmG1M8ZwpZ2dEl23OA1xmNjmjAdBgNVHQ4E\n"
+            + "FgQU0SLaTFnxS18mOKqd1u7rDcP7qWEwDgYDVR0PAQH/BAQDAgGGMA8GA1UdEwEB\n"
+            + "/wQFMAMBAf8wHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMBEGA1UdIAQK\n"
+            + "MAgwBgYEVR0gADBQBgNVHR8ESTBHMEWgQ6BBhj9odHRwOi8vY3JsLnVzZXJ0cnVz\n"
+            + "dC5jb20vVVNFUlRydXN0RUNDQ2VydGlmaWNhdGlvbkF1dGhvcml0eS5jcmwwNQYI\n"
+            + "KwYBBQUHAQEEKTAnMCUGCCsGAQUFBzABhhlodHRwOi8vb2NzcC51c2VydHJ1c3Qu\n"
+            + "Y29tMAoGCCqGSM49BAMDA2kAMGYCMQCMCyBit99vX2ba6xEkDe+YO7vC0twjbkv9\n"
+            + "PKpqGGuZ61JZryjFsp+DFpEclCVy4noCMQCwvZDXD/m2Ko1HA5Bkmz7YQOFAiNDD\n"
+            + "49IWa2wdT7R3DtODaSXH/BiXv8fwB9su4tU=\n"
+            + "-----END CERTIFICATE-----\n";
+
     private static final String ISRG_ROOT_X1 =
             "-----BEGIN CERTIFICATE-----\n"
             + "MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw\n"
@@ -68,9 +90,22 @@ public final class Tls12SocketFactory extends SSLSocketFactory {
         this.delegate = delegate;
     }
 
-    /** Returns the shared TLS 1.2 factory. */
+    /** Returns the shared TLS factory. Uses Conscrypt so modern GCM suites work. */
     public static synchronized SSLSocketFactory get() {
         if (factory != null) return factory;
+        try {
+            Class<?> conscrypt = Class.forName("org.conscrypt.Conscrypt");
+            Object provider = conscrypt.getMethod("newProvider").invoke(null);
+            SSLContext ctx = SSLContext.getInstance("TLS",
+                    (java.security.Provider) provider);
+            ctx.init(null, buildTrustManagers(), null);
+            // Conscrypt enables TLS 1.2 and GCM ciphers itself.
+            factory = ctx.getSocketFactory();
+            Log.i(TAG, "TLS via Conscrypt ready");
+            return factory;
+        } catch (Throwable t) {
+            Log.w(TAG, "Conscrypt unavailable: " + t);
+        }
         try {
             SSLContext ctx = SSLContext.getInstance("TLSv1.2");
             ctx.init(null, buildTrustManagers(), null);
@@ -108,6 +143,9 @@ public final class Tls12SocketFactory extends SSLSocketFactory {
             X509Certificate root = (X509Certificate) cf.generateCertificate(
                     new ByteArrayInputStream(ISRG_ROOT_X1.getBytes("UTF-8")));
             extra.setCertificateEntry("isrg_root_x1", root);
+            X509Certificate sectigo = (X509Certificate) cf.generateCertificate(
+                    new ByteArrayInputStream(SECTIGO_ROOT_E46.getBytes("UTF-8")));
+            extra.setCertificateEntry("sectigo_root_e46", sectigo);
             TrustManagerFactory extraTmf =
                     TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
             extraTmf.init(extra);
@@ -141,6 +179,30 @@ public final class Tls12SocketFactory extends SSLSocketFactory {
                 if (chosen.size() > 0) {
                     ssl.setEnabledProtocols(chosen.toArray(new String[chosen.size()]));
                 }
+                // GitHub and other modern hosts need AEAD (GCM) suites.
+                // KitKat supports some GCM suites but does not enable them.
+                String[] supportedCiphers = ssl.getSupportedCipherSuites();
+                List<String> ciphers = new ArrayList<String>();
+                String[] enabledCiphers = ssl.getEnabledCipherSuites();
+                if (enabledCiphers != null) {
+                    for (String c : enabledCiphers) {
+                        if (c != null) ciphers.add(c);
+                    }
+                }
+                int extra = 0;
+                if (supportedCiphers != null) {
+                    for (String c : supportedCiphers) {
+                        if (c == null) continue;
+                        if (c.contains("_GCM_") && !ciphers.contains(c)) {
+                            ciphers.add(c);
+                            extra++;
+                        }
+                    }
+                }
+                if (extra > 0) {
+                    ssl.setEnabledCipherSuites(ciphers.toArray(new String[ciphers.size()]));
+                }
+                Log.i(TAG, "TLS 1.2 enabled, GCM suites added: " + extra);
             } catch (Throwable t) {
                 Log.w(TAG, "TLS 1.2 enable failed: " + t);
             }

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaStore;->buildSeries(Landroid/content/Context;Ljava/io/File;)Lde/telekom/epub/ui/manga/MangaStore$Series;
+    value = Lde/telekom/epub/ui/manga/MangaStore;->seriesChapterFiles(Ljava/io/File;)Ljava/util/ArrayList;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 217
+    .line 193
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Ljava/io/File;Ljava/io/File;)I
     .registers 3
 
-    .line 220
+    .line 196
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object p1
@@ -60,7 +60,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 217
+    .line 193
     check-cast p1, Ljava/io/File;
 
     check-cast p2, Ljava/io/File;

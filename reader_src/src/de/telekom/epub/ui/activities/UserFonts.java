@@ -1,8 +1,10 @@
 package de.telekom.epub.ui.activities;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.graphics.Typeface;
+import android.os.SystemClock;
 import android.util.Log;
 
 import java.io.File;
@@ -39,52 +41,106 @@ final class UserFonts {
     private static final String[] DIRS = {"/storage/sdcard1/Fonts", "/sdcard/Fonts"};
 
     private static final String ASSET_DIR = "fonts";
+    private static final String PREFS = "native_reader_prefs";
+    private static final String KEY_BUNDLED_VERSION = "fonts_bundled_version";
+
+    // Bundled font files inside the APK (relative to assets/fonts). A fixed
+    // list avoids slow AssetManager.list() calls on the device (each takes
+    // about 0.5-0.9 s here; listing the folders cost 4-5 s per engine start).
+    private static final String[] BUNDLED_FILES = {
+            "AdobeCaslonPro/Caslon-Pro-Regular.otf",
+            "Bookerly/Bookerly-Bold.ttf",
+            "Bookerly/Bookerly-Italic.ttf",
+            "Bookerly/Bookerly-Regular.ttf",
+            "EBGaramond/EBGaramond-Bold.ttf",
+            "EBGaramond/EBGaramond-Italic.ttf",
+            "EBGaramond/EBGaramond-Regular.ttf",
+            "Georgia/Georgia-Bold.ttf",
+            "Georgia/Georgia-Italic.ttf",
+            "Georgia/Georgia-Regular.ttf",
+            "Literata/Literata-Bold.ttf",
+            "Literata/Literata-Italic.ttf",
+            "Literata/Literata-Regular.ttf",
+            "Merriweather/Merriweather-Bold.otf",
+            "Merriweather/Merriweather-Italic.otf",
+            "Merriweather/Merriweather-Regular.otf",
+            "Palatino/Palatino.ttf"
+    };
+
+    // The font folders on the SD card and in the APK barely change, but the
+    // scan is slow (about 4-5 s on the device). Cache the result for the
+    // process so the reader open and the engine warm-up do not scan again.
+    private static List<Entry> cachedList;
+    private static boolean bundledScanned;
 
     static File bundledDir(Context ctx) {
         return new File(ctx.getFilesDir(), "fonts");
     }
 
     /** Copies bundled fonts from APK assets into app files so CREngine can read them. */
+    private static int versionCode(Context ctx) {
+        try {
+            return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionCode;
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
     static void ensureBundled(Context ctx) {
         if (ctx == null) return;
         try {
-            AssetManager am = ctx.getAssets();
-            String[] families = am.list(ASSET_DIR);
-            if (families == null || families.length == 0) return;
+            long t0 = SystemClock.uptimeMillis();
+            int version = versionCode(ctx);
             File base = bundledDir(ctx);
-            if (!base.exists()) base.mkdirs();
-            for (int di = 0; di < families.length; di++) {
-                String folder = families[di];
-                if (folder == null || folder.length() == 0) continue;
-                String[] files = null;
-                try { files = am.list(ASSET_DIR + "/" + folder); } catch (Throwable ignored) {}
-                if (files == null || files.length == 0) continue;
-                File sub = new File(base, folder);
-                if (!sub.exists()) sub.mkdirs();
-                for (int fi = 0; fi < files.length; fi++) {
-                    String name = files[fi];
-                    if (name == null) continue;
-                    String low = name.toLowerCase();
-                    if (!low.endsWith(".ttf") && !low.endsWith(".otf")) continue;
-                    File out = new File(sub, name);
-                    if (out.exists() && out.length() > 0) continue;
-                    InputStream in = null;
-                    FileOutputStream os = null;
-                    try {
-                        in = am.open(ASSET_DIR + "/" + folder + "/" + name);
-                        os = new FileOutputStream(out);
-                        byte[] buf = new byte[16384];
-                        int n;
-                        while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
-                        os.flush();
-                    } catch (Throwable t) {
-                        Log.w(TAG, "copy bundled font failed: " + folder + "/" + name, t);
-                    } finally {
-                        try { if (os != null) os.close(); } catch (Throwable ignored) {}
-                        try { if (in != null) in.close(); } catch (Throwable ignored) {}
+            if (version > 0) {
+                try {
+                    SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                    if (sp.getInt(KEY_BUNDLED_VERSION, -1) == version && base.isDirectory()) {
+                        return;
                     }
+                } catch (Throwable ignored) {}
+            }
+            AssetManager am = ctx.getAssets();
+            if (!base.exists()) base.mkdirs();
+            int copied = 0;
+            int skipped = 0;
+            for (int i = 0; i < BUNDLED_FILES.length; i++) {
+                String rel = BUNDLED_FILES[i];
+                int slash = rel.indexOf('/');
+                String folder = slash < 0 ? "" : rel.substring(0, slash);
+                String name = slash < 0 ? rel : rel.substring(slash + 1);
+                File sub = folder.length() == 0 ? base : new File(base, folder);
+                if (!sub.exists()) sub.mkdirs();
+                File out = new File(sub, name);
+                if (out.exists() && out.length() > 0) {
+                    skipped++;
+                    continue;
+                }
+                InputStream in = null;
+                FileOutputStream os = null;
+                try {
+                    in = am.open(ASSET_DIR + "/" + rel);
+                    os = new FileOutputStream(out);
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+                    os.flush();
+                    copied++;
+                } catch (Throwable t) {
+                    Log.w(TAG, "copy bundled font failed: " + rel, t);
+                } finally {
+                    try { if (os != null) os.close(); } catch (Throwable ignored) {}
+                    try { if (in != null) in.close(); } catch (Throwable ignored) {}
                 }
             }
+            if (version > 0) {
+                try {
+                    ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                            .putInt(KEY_BUNDLED_VERSION, version).apply();
+                } catch (Throwable ignored) {}
+            }
+            Log.i(TAG, "bundled fonts copied=" + copied + " skipped=" + skipped
+                    + " ms=" + (SystemClock.uptimeMillis() - t0));
         } catch (Throwable t) {
             Log.w(TAG, "extract bundled fonts failed", t);
         }
@@ -121,9 +177,11 @@ final class UserFonts {
         }
     }
 
-    static List<Entry> list(Context ctx) {
+    static synchronized List<Entry> list(Context ctx) {
+        if (cachedList != null) return cachedList;
         List<Entry> out = new ArrayList<Entry>();
         try {
+            long t0 = SystemClock.uptimeMillis();
             File scanDir = null;
             for (int di = 0; di < DIRS.length && scanDir == null; di++) {
                 File dir = new File(DIRS[di]);
@@ -134,12 +192,21 @@ final class UserFonts {
             }
             List<File> fontFiles = new ArrayList<File>();
             if (scanDir != null) collectFonts(scanDir, fontFiles, 0);
+            long t1 = SystemClock.uptimeMillis();
             if (ctx != null) {
-                ensureBundled(ctx);
+                if (!bundledScanned) {
+                    ensureBundled(ctx);
+                    bundledScanned = true;
+                }
+                long t1b = SystemClock.uptimeMillis();
                 File bundled = bundledDir(ctx);
                 if (bundled.isDirectory()) collectFonts(bundled, fontFiles, 0);
+                Log.i(TAG, "user font scan files=" + fontFiles.size()
+                        + " sdMs=" + (t1 - t0) + " bundleMs=" + (t1b - t1)
+                        + " listMs=" + (SystemClock.uptimeMillis() - t1b));
+            } else {
+                Log.i(TAG, "user font scan files=" + fontFiles.size() + " sdMs=" + (t1 - t0));
             }
-            Log.i(TAG, "user font scan files=" + fontFiles.size());
             for (int i = 0; i < fontFiles.size(); i++) {
                 File f = fontFiles.get(i);
                 String low = f.getName().toLowerCase();
@@ -154,6 +221,7 @@ final class UserFonts {
                 }
                 out.add(new Entry(family, display, f.getAbsolutePath(), f));
             }
+            cachedList = out;
         } catch (Throwable t) {
             Log.w(TAG, "scan user fonts failed", t);
         }

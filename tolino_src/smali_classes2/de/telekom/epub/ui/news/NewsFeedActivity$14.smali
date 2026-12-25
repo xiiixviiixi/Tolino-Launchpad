@@ -3,12 +3,12 @@
 .source "NewsFeedActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/news/NewsFeedActivity;->buildGrid()V
+    value = Lde/telekom/epub/ui/news/NewsFeedActivity;->renderTimeline()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
 
-.field final synthetic val$slot:I
-
 
 # direct methods
-.method constructor <init>(Lde/telekom/epub/ui/news/NewsFeedActivity;I)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
+    .registers 2
 
-    .line 532
+    .line 645
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
-
-    iput p2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->val$slot:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,17 +35,89 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public run()V
     .registers 3
 
-    .line 535
-    iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+    .line 648
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
 
-    iget v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->val$slot:I
+    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePendingLayout:Z
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$000(Lde/telekom/epub/ui/news/NewsFeedActivity;)Z
 
-    # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->openGrid(I)V
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$2700(Lde/telekom/epub/ui/news/NewsFeedActivity;I)V
+    move-result v0
 
-    .line 536
+    if-eqz v0, :cond_44
+
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->isTimeline()Z
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$100(Lde/telekom/epub/ui/news/NewsFeedActivity;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_44
+
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$200(Lde/telekom/epub/ui/news/NewsFeedActivity;)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_44
+
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    .line 649
+    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$500(Lde/telekom/epub/ui/news/NewsFeedActivity;)Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getWidth()I
+
+    move-result v0
+
+    if-lez v0, :cond_44
+
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    # getter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$500(Lde/telekom/epub/ui/news/NewsFeedActivity;)Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getHeight()I
+
+    move-result v0
+
+    if-lez v0, :cond_44
+
+    .line 650
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    const/4 v1, 0x0
+
+    # setter for: Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePendingLayout:Z
+    invoke-static {v0, v1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$002(Lde/telekom/epub/ui/news/NewsFeedActivity;Z)Z
+
+    .line 651
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->renderTimeline()V
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$300(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
+
+    .line 652
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity$14;->this$0:Lde/telekom/epub/ui/news/NewsFeedActivity;
+
+    # invokes: Lde/telekom/epub/ui/news/NewsFeedActivity;->updatePager()V
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->access$400(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
+
+    .line 654
+    :cond_44
     return-void
 .end method

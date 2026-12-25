@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 1127
+    .line 1161
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$11;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$11;->val$ax:I
@@ -63,12 +63,12 @@
 .method public run()V
     .registers 6
 
-    .line 1130
+    .line 1164
     :try_start_0
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$11;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->engine:Lde/telekom/epub/ui/activities/NativeEpubEngine;
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Lde/telekom/epub/ui/activities/NativeEpubEngine;
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Lde/telekom/epub/ui/activities/NativeEpubEngine;
 
     move-result-object v0
 
@@ -76,12 +76,12 @@
 
     return-void
 
-    .line 1131
+    .line 1165
     :cond_9
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$11;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->engine:Lde/telekom/epub/ui/activities/NativeEpubEngine;
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Lde/telekom/epub/ui/activities/NativeEpubEngine;
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Lde/telekom/epub/ui/activities/NativeEpubEngine;
 
     move-result-object v0
 
@@ -97,11 +97,11 @@
 
     move-result-object v0
 
-    .line 1132
+    .line 1166
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$11;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->main:Landroid/os/Handler;
-    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/os/Handler;
+    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/os/Handler;
 
     move-result-object v1
 
@@ -113,21 +113,21 @@
     :try_end_29
     .catchall {:try_start_0 .. :try_end_29} :catchall_2a
 
-    .line 1141
+    .line 1175
     goto :goto_32
 
-    .line 1139
+    .line 1173
     :catchall_2a
     move-exception v0
 
-    .line 1140
+    .line 1174
     const-string v1, "TOLINO_NATIVE"
 
     const-string v2, "selection drag failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1142
+    .line 1176
     :goto_32
     return-void
 .end method

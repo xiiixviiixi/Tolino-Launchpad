@@ -1,14 +1,11 @@
 .class Lde/telekom/epub/ui/manga/MangaStore$1;
-.super Ljava/lang/Object;
+.super Landroid/util/LruCache;
 .source "MangaStore.java"
-
-# interfaces
-.implements Ljava/util/Comparator;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lde/telekom/epub/ui/manga/MangaStore;->scan(Landroid/content/Context;)Ljava/util/ArrayList;
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lde/telekom/epub/ui/manga/MangaStore;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,52 +15,56 @@
 
 .annotation system Ldalvik/annotation/Signature;
     value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/Comparator<",
-        "Lde/telekom/epub/ui/manga/MangaStore$Series;",
+        "Landroid/util/LruCache<",
+        "Ljava/lang/String;",
+        "Landroid/graphics/Bitmap;",
         ">;"
     }
 .end annotation
 
 
 # direct methods
-.method constructor <init>()V
-    .registers 1
+.method constructor <init>(I)V
+    .registers 2
 
-    .line 183
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 48
+    invoke-direct {p0, p1}, Landroid/util/LruCache;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public compare(Lde/telekom/epub/ui/manga/MangaStore$Series;Lde/telekom/epub/ui/manga/MangaStore$Series;)I
+.method protected bridge synthetic sizeOf(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 186
-    iget-object p1, p1, Lde/telekom/epub/ui/manga/MangaStore$Series;->title:Ljava/lang/String;
+    .line 48
+    check-cast p1, Ljava/lang/String;
 
-    iget-object p2, p2, Lde/telekom/epub/ui/manga/MangaStore$Series;->title:Ljava/lang/String;
+    check-cast p2, Landroid/graphics/Bitmap;
 
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/manga/MangaStore;->naturalCompare(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {p0, p1, p2}, Lde/telekom/epub/ui/manga/MangaStore$1;->sizeOf(Ljava/lang/String;Landroid/graphics/Bitmap;)I
 
     move-result p1
 
     return p1
 .end method
 
-.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
+.method protected sizeOf(Ljava/lang/String;Landroid/graphics/Bitmap;)I
     .registers 3
 
-    .line 183
-    check-cast p1, Lde/telekom/epub/ui/manga/MangaStore$Series;
+    .line 51
+    if-nez p2, :cond_4
 
-    check-cast p2, Lde/telekom/epub/ui/manga/MangaStore$Series;
+    const/4 p1, 0x0
 
-    invoke-virtual {p0, p1, p2}, Lde/telekom/epub/ui/manga/MangaStore$1;->compare(Lde/telekom/epub/ui/manga/MangaStore$Series;Lde/telekom/epub/ui/manga/MangaStore$Series;)I
+    goto :goto_8
+
+    :cond_4
+    invoke-virtual {p2}, Landroid/graphics/Bitmap;->getByteCount()I
 
     move-result p1
 
+    :goto_8
     return p1
 .end method

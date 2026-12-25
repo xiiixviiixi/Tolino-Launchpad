@@ -272,6 +272,11 @@ public final class AppsCardView {
         addEntry(apps, "Manga", "Comic Library",
                 loadDrawable(context, "ic_app_manga"), mangaIntent);
 
+        Intent zlibIntent = new Intent();
+        zlibIntent.setClassName(pkg, "de.telekom.epub.ui.zlib.ZlibActivity");
+        addEntry(apps, "Z-Library", "Book Downloads",
+                loadDrawable(context, "ic_app_zlib"), zlibIntent);
+
         PackageManager pm = context.getPackageManager();
         Intent query = new Intent(Intent.ACTION_MAIN);
         query.addCategory(Intent.CATEGORY_LAUNCHER);

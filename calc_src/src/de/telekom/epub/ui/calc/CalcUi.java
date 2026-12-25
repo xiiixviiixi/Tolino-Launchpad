@@ -9,17 +9,30 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import java.util.HashMap;
 
 /** Small UI helpers: dynamic resources, crisp E-Ink text, press inversion, readout fit. */
 final class CalcUi {
+    private static final HashMap<String, Integer> RES_CACHE = new HashMap<String, Integer>();
+
     private CalcUi() {}
 
     static int res(Context context, String name, String type) {
-        try {
-            return context.getResources().getIdentifier(name, type, context.getPackageName());
-        } catch (Throwable t) {
-            return 0;
+        String key = type + "/" + name;
+        synchronized (RES_CACHE) {
+            Integer cached = RES_CACHE.get(key);
+            if (cached != null) return cached.intValue();
         }
+        int id = 0;
+        try {
+            id = context.getResources().getIdentifier(name, type, context.getPackageName());
+        } catch (Throwable t) {
+            id = 0;
+        }
+        synchronized (RES_CACHE) {
+            RES_CACHE.put(key, Integer.valueOf(id));
+        }
+        return id;
     }
 
     static int id(Context context, String name) {
@@ -158,11 +171,21 @@ final class CalcUi {
             px = maxPx * avail / w;
             if (px < minPx) px = minPx;
             tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
-            int guard = 0;
-            while (paint.measureText(s) > avail && px > minPx && guard < 500) {
-                px -= 1f;
+            if (px > minPx && paint.measureText(s) > avail) {
+                // Binary search the largest size that fits, between minPx and px.
+                float lo = minPx;
+                float hi = px;
+                for (int i = 0; i < 12 && hi - lo > 0.25f; i++) {
+                    float mid = (lo + hi) * 0.5f;
+                    tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, mid);
+                    if (paint.measureText(s) > avail) {
+                        hi = mid;
+                    } else {
+                        lo = mid;
+                    }
+                }
+                px = lo;
                 tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
-                guard++;
             }
         }
     }

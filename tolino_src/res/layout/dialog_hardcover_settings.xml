@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hardcover_settings_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/application_dialog_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_area_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="4.0dp">
+
+        <de.telekom.epub.ui.views.TelekomTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            style="@style/tab_button"
+            android:text="HARDCOVER"
+            android:singleLine="true" />
+
+        <View
+            android:layout_width="0px"
+            android:layout_height="1px"
+            android:layout_weight="1.0" />
+
+        <com.shamanland.fonticon.FontIconView
+            android:id="@+id/hardcover_settings_close"
+            android:layout_width="@dimen/application_dialog_headline_area_close_button_width"
+            android:layout_height="@dimen/application_dialog_headline_area_close_button_height"
+            android:text="@string/ic_close_large"
+            android:contentDescription="Close"
+            android:clickable="true"
+            android:focusable="true"
+            style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="24px"
+        android:paddingRight="24px"
+        android:paddingTop="18px"
+        android:paddingBottom="18px">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HARDCOVER SYNC"
+            android:textColor="#ff000000"
+            android:textSize="22px"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/hardcover_settings_account"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6px"
+            android:textColor="#ff000000"
+            android:textSize="19px" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18px"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AUTO SYNC"
+                    android:textColor="#ff000000"
+                    android:textSize="19px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:text="Sync when the launcher opens and Wi-Fi is on."
+                    android:textColor="#ff444444"
+                    android:textSize="15px" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hardcover_settings_auto_sync"
+                android:layout_width="wrap_content"
+                android:layout_height="44px"
+                android:layout_marginLeft="10px"
+                android:background="@drawable/manga_button_outline"
+                android:paddingLeft="12px"
+                android:paddingRight="12px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="#ff000000"
+                android:textSize="16px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SYNC UNREAD BOOKS"
+                    android:textColor="#ff000000"
+                    android:textSize="19px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:text="Add unread library books to Hardcover as Want to Read."
+                    android:textColor="#ff444444"
+                    android:textSize="15px" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hardcover_settings_unread"
+                android:layout_width="wrap_content"
+                android:layout_height="44px"
+                android:layout_marginLeft="10px"
+                android:background="@drawable/manga_button_outline"
+                android:paddingLeft="12px"
+                android:paddingRight="12px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="#ff000000"
+                android:textSize="16px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10px"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PRIVACY"
+                    android:textColor="#ff000000"
+                    android:textSize="19px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:text="Who can see your reading activity on Hardcover."
+                    android:textColor="#ff444444"
+                    android:textSize="15px" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hardcover_settings_privacy"
+                android:layout_width="wrap_content"
+                android:layout_height="44px"
+                android:layout_marginLeft="10px"
+                android:background="@drawable/manga_button_outline"
+                android:paddingLeft="12px"
+                android:paddingRight="12px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="#ff000000"
+                android:textSize="16px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16px"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SYNC NOW"
+                    android:textColor="#ff000000"
+                    android:textSize="19px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/hardcover_settings_sync_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2px"
+                    android:lineSpacingMultiplier="1.1"
+                    android:textColor="#ff444444"
+                    android:textSize="15px" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hardcover_settings_sync_now"
+                android:layout_width="wrap_content"
+                android:layout_height="44px"
+                android:layout_marginLeft="10px"
+                android:background="@drawable/manga_button_black"
+                android:paddingLeft="14px"
+                android:paddingRight="14px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="SYNC NOW"
+                android:textColor="#ffffffff"
+                android:textSize="16px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

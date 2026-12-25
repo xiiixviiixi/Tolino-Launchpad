@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1979
+    .line 2013
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->val$fontClickListener:Landroid/view/View$OnClickListener;
@@ -47,11 +47,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 1981
+    .line 2015
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->fontDialogNames:[Ljava/lang/String;
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7400(Lde/telekom/epub/ui/activities/NativeReaderActivity;)[Ljava/lang/String;
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)[Ljava/lang/String;
 
     move-result-object p1
 
@@ -65,11 +65,11 @@
 
     div-int/lit8 p1, p1, 0x14
 
-    .line 1982
+    .line 2016
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->fontPageIndex:I
-    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7200(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
+    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
 
     move-result v1
 
@@ -77,27 +77,27 @@
 
     if-ge v1, p1, :cond_27
 
-    .line 1983
+    .line 2017
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # operator++ for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->fontPageIndex:I
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7208(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7308(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
 
-    .line 1984
+    .line 2018
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->val$fontClickListener:Landroid/view/View$OnClickListener;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->buildFontSelectPage(Landroid/view/View$OnClickListener;)V
-    invoke-static {p1, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7300(Lde/telekom/epub/ui/activities/NativeReaderActivity;Landroid/view/View$OnClickListener;)V
+    invoke-static {p1, v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7400(Lde/telekom/epub/ui/activities/NativeReaderActivity;Landroid/view/View$OnClickListener;)V
 
-    .line 1985
+    .line 2019
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$29;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->applyFontSelectHeight(Z)V
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7100(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7200(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
 
-    .line 1987
+    .line 2021
     :cond_27
     return-void
 .end method

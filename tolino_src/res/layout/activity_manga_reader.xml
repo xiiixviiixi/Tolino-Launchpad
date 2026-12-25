@@ -53,6 +53,24 @@
                 android:format12Hour="hh:mm a"
                 android:format24Hour="HH:mm" />
 
+            <TextView
+                android:id="@+id/manga_reader_page_pill"
+                android:layout_width="wrap_content"
+                android:layout_height="38.0dp"
+                android:layout_toRightOf="@id/manga_reader_clock"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="10.0dp"
+                android:background="@drawable/manga_page_pill"
+                android:paddingLeft="12px"
+                android:paddingRight="12px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:includeFontPadding="false"
+                android:text="1/1"
+                android:textColor="#ff000000"
+                android:textSize="15.0dp"
+                android:textStyle="bold" />
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -139,6 +157,28 @@
         android:background="#ffffffff"
         android:textColor="#ff000000"
         android:textSize="24px"
+        android:visibility="gone" />
+
+    <!-- Single action shown at the end of a chapter when the next one is not downloaded -->
+    <TextView
+        android:id="@+id/manga_reader_next_download"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="64px"
+        android:background="@drawable/manga_button_black"
+        android:paddingLeft="22px"
+        android:paddingRight="22px"
+        android:paddingTop="14px"
+        android:paddingBottom="14px"
+        android:gravity="center"
+        android:singleLine="true"
+        android:text="DOWNLOAD NEXT EPISODE"
+        android:textColor="#ffffffff"
+        android:textSize="18px"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"
         android:visibility="gone" />
 
     <!-- Reader controls dropdown: under the header, square, no top border, bottom line -->

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Active Discover button background: black rounded square. 48dp x 56dp button,
+     4dp side inset and 8dp top/bottom inset keep the panel 40dp x 40dp (1:1). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="4.0dp"
+    android:insetTop="8.0dp"
+    android:insetRight="4.0dp"
+    android:insetBottom="8.0dp">
+    <shape android:shape="rectangle">
+        <solid android:color="#ff000000" />
+        <corners android:radius="8.0dp" />
+    </shape>
+</inset>

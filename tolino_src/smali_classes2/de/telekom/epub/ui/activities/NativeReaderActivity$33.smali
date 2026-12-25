@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2343
+    .line 2377
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$33;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$33;->val$info:Lde/telekom/epub/ui/activities/DictionaryStore$Info;
@@ -51,7 +51,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 2345
+    .line 2379
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$33;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$33;->val$info:Lde/telekom/epub/ui/activities/DictionaryStore$Info;
@@ -62,13 +62,13 @@
 
     invoke-static {p1, v0, v1}, Lde/telekom/epub/ui/activities/DictionaryStore;->move(Landroid/content/Context;Ljava/lang/String;I)V
 
-    .line 2346
+    .line 2380
     iget p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$33;->val$gen:I
 
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$33;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->popupSession:I
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
 
     move-result v0
 
@@ -77,9 +77,9 @@
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$33;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->showDictionariesPopup()V
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$7100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
 
-    .line 2347
+    .line 2381
     :cond_19
     return-void
 .end method

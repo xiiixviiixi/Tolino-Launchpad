@@ -2,12 +2,15 @@ package de.telekom.epub.ui.activities;
 
 import android.app.Activity;
 import android.view.View;
+import java.util.HashMap;
 
 /**
  * Shows the file manager controls in the shared launcher app header:
  * standard back button and select/view/action buttons.
  */
 public final class FilesHeader {
+    private static final HashMap<String, Integer> ID_CACHE = new HashMap<String, Integer>();
+
     private FilesHeader() {
     }
 
@@ -70,7 +73,19 @@ public final class FilesHeader {
     }
 
     private static View find(Activity activity, String name) {
-        int id = activity.getResources().getIdentifier(name, "id", activity.getPackageName());
+        int id;
+        synchronized (ID_CACHE) {
+            Integer cached = ID_CACHE.get(name);
+            id = cached == null ? 0 : cached.intValue();
+        }
+        if (id == 0) {
+            id = activity.getResources().getIdentifier(name, "id", activity.getPackageName());
+            if (id != 0) {
+                synchronized (ID_CACHE) {
+                    ID_CACHE.put(name, Integer.valueOf(id));
+                }
+            }
+        }
         return id == 0 ? null : activity.findViewById(id);
     }
 

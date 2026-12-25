@@ -3,7 +3,7 @@
 .source "MangaDetailActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lde/telekom/epub/ui/manga/MangaSwipe$Listener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaDetailActivity;)V
     .registers 2
 
-    .line 92
+    .line 151
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaDetailActivity$2;->this$0:Lde/telekom/epub/ui/manga/MangaDetailActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,15 +35,15 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 2
+.method public onSwipe(I)V
+    .registers 3
 
-    .line 95
-    iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaDetailActivity$2;->this$0:Lde/telekom/epub/ui/manga/MangaDetailActivity;
+    .line 154
+    iget-object v0, p0, Lde/telekom/epub/ui/manga/MangaDetailActivity$2;->this$0:Lde/telekom/epub/ui/manga/MangaDetailActivity;
 
-    # invokes: Lde/telekom/epub/ui/manga/MangaDetailActivity;->openContinue()V
-    invoke-static {p1}, Lde/telekom/epub/ui/manga/MangaDetailActivity;->access$000(Lde/telekom/epub/ui/manga/MangaDetailActivity;)V
+    # invokes: Lde/telekom/epub/ui/manga/MangaDetailActivity;->turn(I)V
+    invoke-static {v0, p1}, Lde/telekom/epub/ui/manga/MangaDetailActivity;->access$000(Lde/telekom/epub/ui/manga/MangaDetailActivity;I)V
 
-    .line 96
+    .line 155
     return-void
 .end method

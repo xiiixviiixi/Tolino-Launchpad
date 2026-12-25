@@ -1,6 +1,6 @@
 #!/bin/bash
 # Start the launcher and complete the first-run flow (language, WLAN skip).
-cd "X:/Documents/The Standard Software Company/Tolino/Launcher" || exit 1
+cd "$(dirname "$0")" || exit 1
 export MSYS2_ARG_CONV_EXCL='*'
 
 adb shell am start -n com.tsswco.tolinolauncher/de.telekom.epub.ui.activities.HomeActivity \

@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 1256
+    .line 1290
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->val$text:Ljava/lang/String;
@@ -55,10 +55,10 @@
 .method public run()V
     .registers 4
 
-    .line 1258
+    .line 1292
     nop
 
-    .line 1260
+    .line 1294
     :try_start_1
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->val$text:Ljava/lang/String;
 
@@ -70,14 +70,14 @@
     :try_end_9
     .catchall {:try_start_1 .. :try_end_9} :catchall_a
 
-    .line 1263
+    .line 1297
     goto :goto_24
 
-    .line 1261
+    .line 1295
     :catchall_a
     move-exception v0
 
-    .line 1262
+    .line 1296
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -102,15 +102,15 @@
 
     const/4 v0, 0x0
 
-    .line 1264
+    .line 1298
     :goto_24
     nop
 
-    .line 1265
+    .line 1299
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$15;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->main:Landroid/os/Handler;
-    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4000(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/os/Handler;
+    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4100(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/os/Handler;
 
     move-result-object v1
 
@@ -120,6 +120,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1275
+    .line 1309
     return-void
 .end method

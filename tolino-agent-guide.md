@@ -6,8 +6,8 @@ Tolino Launchpad is a modified build of the stock Tolino app (`de.telekom.epub`)
 | :--- | :--- |
 | Target device | Tolino Page 2 — Android 4.4.2 / API 19, `armeabi-v7a`, 758 × 1024, 212 dpi |
 | Source APK | `TolinoStock.apk` (stock `de.telekom.epub`) |
-| Output APK | `TolinoLaunchpad_aligned.apk` (`com.tsswco.tolinolauncher`, version 17.0.0, versionCode 37) |
-| Repository | <https://github.com/xiiixviiixi/Tolino-Launchpad> (`main`, release `v17.0.0`) |
+| Output APK | `TolinoLaunchpad_aligned.apk` (`com.tsswco.tolinolauncher`, version 18.0.0, versionCode 38) |
+| Repository | <https://github.com/xiiixviiixi/Tolino-Launchpad> (`main`, release `v18.0.0`) |
 | UI reference | `docs/assets/screenshots/` |
 
 ## 1. Tools and environment
@@ -61,7 +61,7 @@ Important details:
 - Signing is in place on `TolinoLaunchpad_aligned.apk`. `_deploy.sh` deletes any old aligned APK before signing.
 - Android 4.4.2 requires a v1 (JAR) signature. `--min-sdk-version 19` makes apksigner add v1 together with v2/v3.
 - `adb install -r` works with the project key and keeps app data. If it fails or does not install new code, `_deploy.sh` falls back to a clean install; launch the app once to restore the SD backup.
-- The scripts contain the workspace path `X:/Documents/The Standard Software Company/Tolino/Launcher`; update the `cd`/`Set-Location` lines if the workspace moves.
+- The scripts locate their own folder (for example a checkout at `path/to/Tolino-Launcher`); no hardcoded path edit is needed.
 - `_fix_build.ps1` moves API 21+ resource dirs to `_res_v2_backup/` and prunes stale `res/values/public.xml` entries. `_fix_manifest.ps1` strips newer manifest attributes.
 
 ## 3. Implemented features
@@ -155,7 +155,15 @@ Important details:
 - Cards without images show a solid black typographic placeholder (category label) instead of blank space.
 - Verification on device: all 7 feeds loaded (75 items), World category images dithered, pagination and full refresh, reader font/star/page turn, add/edit/delete/reset custom feeds; no `TOLINO_CRASH`/`TOLINO_GUARD`/`AndroidRuntime` errors.
 
-### I. Legacy UI cleanup
+### I. Online manga, Z-Library, AniList, and Hardcover (18.0.0)
+
+- **Online manga (RakuYomi):** `manga_src` adds `RakuClient` (HTTP/JSON to the helper on `127.0.0.1:8787`), `RakuBridge` (finds/downloads/validates/installs `RakuyomiBridgeHeadless.apk`, starts and stops the helper, repairs incompatible source/settings files), `RakuActivity` (Discover search and recommendations), `RakuDetailActivity` (series details and chapter downloads), and `MangaSettingsActivity` (sources, helper control, auto-delete, sleep cover, AniList). The helper package is `git.shin.rakuyomi_bridge.headless`. `RakuBridge.validateApk` accepts either the launcher key or the official RakuYomi helper certificate (`00bc5ecaaca3aa481b2431e60c1af6793bd18b3e1173534e949823f940738c9a`).
+- **AniList:** `AniListAuth`, `AniListClient`, `AniListDiscover`, `AniListQr`, `AniListQrDialog`, `AniListStore`, and `AniListSync` handle QR/token login, metadata and cover fetch, and queued progress sync over Wi-Fi. `anilist_config.json` is a public client-ID template for USB token import; the token moves to private app storage and is left out of the SD backup.
+- **Z-Library:** `zlib_src/` compiles to `de.telekom.epub.ui.zlib` (`ZlibActivity`, `ZlibClient`, `ZlibPrefs`, `ZlibSettingsDialog`, `ZlibUi`). Uses the user's own account, searches with pagination, and saves downloads to `/storage/sdcard1/Books`. Opened by the **Z-Library** tile in Apps.
+- **Hardcover:** `hardcover_src/` compiles to `de.telekom.epub.ui.hardcover`. `HardcoverAccount.wire` adds the **My accounts** row and settings button; `HardcoverSync` reads the launcher library database and pushes reading status/progress. `HardcoverAccount.onHomeResume` runs throttled auto sync on Wi-Fi. Prefs file `tolino_hardcover`; logs use tag `TOLINO_HARDCOVER`.
+- **Apps and TLS:** the Apps page uses section dividers and adds the Z-Library tile (Files is now an Apps tile; Menu shows Settings, My accounts, and Information & help). Conscrypt (`libconscrypt_jni.so`) enables TLS 1.2/GCM on Android 4.4.2 for the new online modules and the helper download.
+
+### J. Legacy UI cleanup
 
 Removed from the build and APK:
 

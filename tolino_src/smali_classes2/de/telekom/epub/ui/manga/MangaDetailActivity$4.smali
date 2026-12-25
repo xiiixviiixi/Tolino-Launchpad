@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/manga/MangaDetailActivity;)V
     .registers 2
 
-    .line 108
+    .line 213
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaDetailActivity$4;->this$0:Lde/telekom/epub/ui/manga/MangaDetailActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,14 +38,14 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 111
+    .line 216
     iget-object p1, p0, Lde/telekom/epub/ui/manga/MangaDetailActivity$4;->this$0:Lde/telekom/epub/ui/manga/MangaDetailActivity;
 
-    const/4 v0, 0x1
+    const/4 v0, 0x0
 
-    # invokes: Lde/telekom/epub/ui/manga/MangaDetailActivity;->turn(I)V
-    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/MangaDetailActivity;->access$100(Lde/telekom/epub/ui/manga/MangaDetailActivity;I)V
+    # invokes: Lde/telekom/epub/ui/manga/MangaDetailActivity;->setTab(I)V
+    invoke-static {p1, v0}, Lde/telekom/epub/ui/manga/MangaDetailActivity;->access$300(Lde/telekom/epub/ui/manga/MangaDetailActivity;I)V
 
-    .line 112
+    .line 217
     return-void
 .end method

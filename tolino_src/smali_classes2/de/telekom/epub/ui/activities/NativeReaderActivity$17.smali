@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
     .registers 2
 
-    .line 1312
+    .line 1346
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$17;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,6 +38,6 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 1313
+    .line 1347
     return-void
 .end method

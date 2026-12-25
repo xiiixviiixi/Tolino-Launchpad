@@ -351,6 +351,11 @@
 
     if-eqz p1, :cond_2
 
+    # Empty list: refresh the custom Home layout host too, so a mode switch shows the empty state.
+    iget-object v0, p0, Lde/telekom/epub/ui/activities/HomeActivity$AppAreaAsyncTask;->this$0:Lde/telekom/epub/ui/activities/HomeActivity;
+    iget-object p1, p0, Lde/telekom/epub/ui/activities/HomeActivity$AppAreaAsyncTask;->deliverables:Ljava/util/List;
+    invoke-static {v0, p1}, Lde/telekom/epub/ui/activities/HomeLayouts;->onBooks(Landroid/app/Activity;Ljava/util/List;)Z
+
     .line 145
     invoke-direct {p0}, Lde/telekom/epub/ui/activities/HomeActivity$AppAreaAsyncTask;->initLibraryEmptyViews()V
 

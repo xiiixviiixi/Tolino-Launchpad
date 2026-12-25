@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hardcover_login_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/application_dialog_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_area_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="4.0dp">
+
+        <de.telekom.epub.ui.views.TelekomTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            style="@style/tab_button"
+            android:text="HARDCOVER"
+            android:singleLine="true" />
+
+        <View
+            android:layout_width="0px"
+            android:layout_height="1px"
+            android:layout_weight="1.0" />
+
+        <com.shamanland.fonticon.FontIconView
+            android:id="@+id/hardcover_login_close"
+            android:layout_width="@dimen/application_dialog_headline_area_close_button_width"
+            android:layout_height="@dimen/application_dialog_headline_area_close_button_height"
+            android:text="@string/ic_close_large"
+            android:contentDescription="Close"
+            android:clickable="true"
+            android:focusable="true"
+            style="@style/iconfont_no_pressed_state" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="24px"
+        android:paddingRight="24px"
+        android:paddingTop="14px"
+        android:paddingBottom="18px">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LOG IN TO HARDCOVER"
+            android:textColor="#ff000000"
+            android:textSize="22px"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6px"
+            android:lineSpacingMultiplier="1.15"
+            android:text="Paste your Hardcover API token. Open hardcover.app/account/api in a browser and copy the key after Bearer."
+            android:textColor="#ff444444"
+            android:textSize="17px" />
+
+        <EditText
+            android:id="@+id/hardcover_login_token"
+            android:layout_width="match_parent"
+            android:layout_height="54px"
+            android:layout_marginTop="14px"
+            android:background="@drawable/manga_button_outline"
+            android:paddingLeft="12px"
+            android:paddingRight="10px"
+            android:singleLine="true"
+            android:hint="API token"
+            android:textSize="18px"
+            android:textColor="#ff000000"
+            android:textColorHint="#ff666666" />
+
+        <TextView
+            android:id="@+id/hardcover_login_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8px"
+            android:lineSpacingMultiplier="1.15"
+            android:textColor="#ff444444"
+            android:textSize="17px" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14px"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/hardcover_login_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="48px"
+                android:background="@drawable/manga_button_outline"
+                android:paddingLeft="18px"
+                android:paddingRight="18px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="CANCEL"
+                android:textColor="#ff000000"
+                android:textSize="17px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <View
+                android:layout_width="0px"
+                android:layout_height="1px"
+                android:layout_weight="1.0" />
+
+            <TextView
+                android:id="@+id/hardcover_login_submit"
+                android:layout_width="wrap_content"
+                android:layout_height="48px"
+                android:background="@drawable/manga_button_black"
+                android:paddingLeft="22px"
+                android:paddingRight="22px"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="LOG IN"
+                android:textColor="#ffffffff"
+                android:textSize="17px"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 1178
+    .line 1212
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$12;
 
     iput-object p2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12$1;->val$entries:Ljava/util/List;
@@ -51,13 +51,13 @@
 .method public run()V
     .registers 5
 
-    .line 1180
+    .line 1214
     iget-object v0, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$12;
 
     iget-object v0, v0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->destroyed:Z
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$1300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$1400(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
 
     move-result v0
 
@@ -72,7 +72,7 @@
     iget-object v1, v1, Lde/telekom/epub/ui/activities/NativeReaderActivity$12;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->popupSession:I
-    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4500(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
+    invoke-static {v1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)I
 
     move-result v1
 
@@ -83,7 +83,7 @@
     iget-object v0, v0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->popupBodyView:Landroid/widget/TextView;
-    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4600(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/widget/TextView;
+    invoke-static {v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4700(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -91,13 +91,13 @@
 
     goto/16 :goto_9a
 
-    .line 1181
+    .line 1215
     :cond_24
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1182
+    .line 1216
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12$1;->val$entries:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
@@ -106,7 +106,7 @@
 
     if-eqz v1, :cond_5a
 
-    .line 1183
+    .line 1217
     const-string v1, "No entry for \u201c"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -125,19 +125,19 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1184
+    .line 1218
     iget v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12$1;->val$dictCount:I
 
     if-nez v1, :cond_8e
 
-    .line 1185
+    .line 1219
     const-string v1, "\n\nNo dictionaries are installed.\nCopy StarDict files (.ifo, .idx, .dict or .dict.dz) to:\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
-    .line 1186
+    .line 1220
     invoke-static {}, Lde/telekom/epub/ui/activities/DictionaryStore;->dictDir()Ljava/io/File;
 
     move-result-object v2
@@ -150,7 +150,7 @@
 
     goto :goto_8e
 
-    .line 1189
+    .line 1223
     :cond_5a
     const/4 v1, 0x0
 
@@ -163,14 +163,14 @@
 
     if-ge v1, v2, :cond_8e
 
-    .line 1190
+    .line 1224
     if-lez v1, :cond_6a
 
     const-string v2, "\n\n"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1191
+    .line 1225
     :cond_6a
     iget-object v2, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12$1;->val$entries:Ljava/util/List;
 
@@ -204,12 +204,12 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1189
+    .line 1223
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_5b
 
-    .line 1194
+    .line 1228
     :cond_8e
     :goto_8e
     iget-object v1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$12$1;->this$1:Lde/telekom/epub/ui/activities/NativeReaderActivity$12;
@@ -221,12 +221,12 @@
     move-result-object v0
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setPopupBody(Ljava/lang/String;)V
-    invoke-static {v1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4700(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$4800(Lde/telekom/epub/ui/activities/NativeReaderActivity;Ljava/lang/String;)V
 
-    .line 1195
+    .line 1229
     return-void
 
-    .line 1180
+    .line 1214
     :cond_9a
     :goto_9a
     return-void

@@ -118,16 +118,32 @@ public final class AppsSimpleView {
                 group.set(j + 1, key);
             }
 
+            LinearLayout header = new LinearLayout(context);
+            header.setOrientation(LinearLayout.HORIZONTAL);
+            header.setGravity(Gravity.CENTER_VERTICAL);
+            int headerPad = dp(context, 28);
+            header.setPadding(headerPad, 0, headerPad, 0);
+
             TextView title = new TextView(context);
             title.setText(sections[s]);
-            title.setTextSize(22f);
+            title.setTextSize(24f);
             title.setTextColor(0xFF000000);
             title.setGravity(Gravity.LEFT);
+            header.addView(title, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            View line = new View(context);
+            line.setBackgroundColor(0xFF4D4D4D);
+            LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
+                    0, Math.max(1, dp(context, 0.5f)), 1f);
+            lineLp.leftMargin = dp(context, 12);
+            header.addView(line, lineLp);
+
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             tp.topMargin = dp(context, 24);
-            tp.bottomMargin = dp(context, 12);
-            root.addView(title, tp);
+            tp.bottomMargin = dp(context, 32);
+            root.addView(header, tp);
 
             LinearLayout row = null;
             for (int i = 0; i < group.size(); i++) {
@@ -209,6 +225,8 @@ public final class AppsSimpleView {
                 "de.telekom.epub.ui.game2048.Game2048Activity", "ic_game2048_launchpad");
         addBuiltIn(context, out, SECTION_READING, "Manga",
                 "de.telekom.epub.ui.manga.MangaActivity", "ic_app_manga");
+        addBuiltIn(context, out, SECTION_READING, "Z-Library",
+                "de.telekom.epub.ui.zlib.ZlibActivity", "ic_app_zlib");
 
         PackageManager pm = context.getPackageManager();
         List<ResolveInfo> apps = null;

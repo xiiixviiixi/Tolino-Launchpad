@@ -30,18 +30,18 @@
 .method constructor <init>(Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 49
+    .line 66
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 50
+    .line 67
     iput-object p1, p0, Lde/telekom/epub/ui/manga/MangaStore$Volume;->file:Ljava/io/File;
 
-    .line 51
+    .line 68
     iput-object p2, p0, Lde/telekom/epub/ui/manga/MangaStore$Volume;->name:Ljava/lang/String;
 
-    .line 52
+    .line 69
     iput-object p3, p0, Lde/telekom/epub/ui/manga/MangaStore$Volume;->format:Ljava/lang/String;
 
-    .line 53
+    .line 70
     return-void
 .end method

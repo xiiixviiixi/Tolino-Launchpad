@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="#ffffffff">
 
-    <!-- Launcher-style app header: back icon, clock, status icons, manga refresh button -->
+    <!-- Launcher-style app header: back icon, clock, status icons, discover and settings buttons -->
     <RelativeLayout
         android:id="@+id/manga_shelf_topbar"
         android:layout_width="match_parent"
@@ -79,17 +79,213 @@
                 android:contentDescription="Battery" />
 
             <ImageView
-                android:id="@+id/manga_shelf_refresh"
+                android:id="@+id/manga_shelf_discover"
                 android:layout_width="48.0dp"
                 android:layout_height="56.0dp"
-                android:padding="12.0dp"
+                android:padding="11.0dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_refresh"
+                android:src="@drawable/ic_manga_discover"
                 android:clickable="true"
                 android:focusable="true"
-                android:contentDescription="Refresh" />
+                android:contentDescription="Discover" />
+
+            <ImageView
+                android:id="@+id/manga_shelf_settings"
+                android:layout_width="48.0dp"
+                android:layout_height="56.0dp"
+                android:padding="9.55dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_manga_settings"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Settings" />
+
         </LinearLayout>
     </RelativeLayout>
+
+    <!-- Resume box: shows the manga that is currently being read -->
+    <LinearLayout
+        android:id="@+id/manga_resume_wrap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
+        android:paddingTop="6px"
+        android:paddingBottom="20.0dp"
+        android:background="#ffffffff"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/manga_resume_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:background="@drawable/manga_resume_card"
+            android:paddingLeft="18px"
+            android:paddingRight="18px"
+            android:paddingTop="18px"
+            android:paddingBottom="18px"
+            android:clickable="true"
+            android:focusable="true">
+
+            <FrameLayout
+                android:id="@+id/manga_resume_cover_box"
+                android:layout_width="248px"
+                android:layout_height="372px"
+                android:background="@drawable/manga_resume_cover_box"
+                android:padding="2px">
+
+                <ImageView
+                    android:id="@+id/manga_resume_cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Cover" />
+
+                <TextView
+                    android:id="@+id/manga_resume_placeholder"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:textColor="#ffffffff"
+                    android:textSize="24px"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:layout_marginLeft="18px"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/manga_resume_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:lineSpacingMultiplier="0.95"
+                    android:textColor="#ffffffff"
+                    android:textSize="34px"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/manga_resume_sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8px"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:textColor="#ffd0d0d0"
+                    android:textSize="23px" />
+
+                <TextView
+                    android:id="@+id/manga_resume_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6px"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:textColor="#ffd0d0d0"
+                    android:textSize="21px" />
+
+                <LinearLayout
+                    android:id="@+id/manga_resume_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12px"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/manga_resume_state"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/manga_resume_tag"
+                        android:paddingLeft="10px"
+                        android:paddingRight="10px"
+                        android:paddingTop="5px"
+                        android:paddingBottom="5px"
+                        android:singleLine="true"
+                        android:text="READING"
+                        android:textColor="#ffffffff"
+                        android:textSize="16px"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/manga_resume_storage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8px"
+                        android:background="@drawable/manga_resume_tag"
+                        android:paddingLeft="10px"
+                        android:paddingRight="10px"
+                        android:paddingTop="5px"
+                        android:paddingBottom="5px"
+                        android:singleLine="true"
+                        android:text="ON DEVICE"
+                        android:textColor="#ffffffff"
+                        android:textSize="16px"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/manga_resume_format"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8px"
+                        android:background="@drawable/manga_resume_tag"
+                        android:paddingLeft="10px"
+                        android:paddingRight="10px"
+                        android:paddingTop="5px"
+                        android:paddingBottom="5px"
+                        android:singleLine="true"
+                        android:text="CBZ"
+                        android:textColor="#ffffffff"
+                        android:textSize="16px"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/manga_resume_footer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10px"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:textColor="#ffb8b8b8"
+                    android:textSize="19px" />
+
+                <ProgressBar
+                    android:id="@+id/manga_resume_progress"
+                    style="@android:style/Widget.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="12px"
+                    android:layout_marginTop="16px"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/manga_resume_progress" />
+
+                <TextView
+                    android:id="@+id/manga_resume_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="58px"
+                    android:layout_marginTop="18px"
+                    android:background="@drawable/manga_resume_btn"
+                    android:gravity="center"
+                    android:paddingLeft="24px"
+                    android:paddingRight="24px"
+                    android:singleLine="true"
+                    android:text="RESUME"
+                    android:textColor="#ff000000"
+                    android:textSize="20px"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 
     <!-- Filter tabs: same look and spacing as the library page tabs -->
     <LinearLayout
@@ -174,7 +370,7 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- Page content: 2x2 grid or empty prompt (no scrolling) -->
+    <!-- Page content: 2x3 grid (3 cards per row) or empty prompt (no scrolling) -->
     <FrameLayout
         android:id="@+id/manga_shelf_content"
         android:layout_width="match_parent"
@@ -187,10 +383,10 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingLeft="12px"
-            android:paddingRight="12px"
-            android:paddingTop="12px"
-            android:paddingBottom="12px" />
+            android:paddingLeft="20.0dp"
+            android:paddingRight="20.0dp"
+            android:paddingTop="8px"
+            android:paddingBottom="20.0dp" />
 
         <LinearLayout
             android:id="@+id/manga_shelf_empty"
@@ -198,8 +394,8 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:gravity="center"
-            android:paddingLeft="36px"
-            android:paddingRight="36px"
+            android:paddingLeft="20.0dp"
+            android:paddingRight="20.0dp"
             android:visibility="gone">
 
             <TextView
@@ -218,7 +414,7 @@
                 android:layout_marginTop="16px"
                 android:gravity="center"
                 android:lineSpacingMultiplier="1.2"
-                android:text="Copy .cbz, .cbr, .zip or .pdf files to /storage/sdcard1/manga"
+                android:text="Copy .cbz, .cbr, .zip or .pdf files to /storage/sdcard1/manga, or tap the Discover icon above to download manga."
                 android:textColor="#ff444444"
                 android:textSize="18px" />
         </LinearLayout>
@@ -229,8 +425,8 @@
         android:id="@+id/manga_shelf_bar"
         android:layout_width="match_parent"
         android:layout_height="32.0dp"
-        android:paddingLeft="5.0dp"
-        android:paddingRight="5.0dp"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
         android:background="#ffffffff">
 
         <ImageView

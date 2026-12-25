@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/game2048/Game2048Activity;)V
     .registers 2
 
-    .line 81
+    .line 82
     iput-object p1, p0, Lde/telekom/epub/ui/game2048/Game2048Activity$2;->this$0:Lde/telekom/epub/ui/game2048/Game2048Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,19 +38,19 @@
 .method public run()V
     .registers 3
 
-    .line 84
+    .line 85
     const-string v0, "TOLINO_2048"
 
     const-string v1, "new game button"
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 85
+    .line 86
     iget-object v0, p0, Lde/telekom/epub/ui/game2048/Game2048Activity$2;->this$0:Lde/telekom/epub/ui/game2048/Game2048Activity;
 
     # invokes: Lde/telekom/epub/ui/game2048/Game2048Activity;->startNewGame()V
     invoke-static {v0}, Lde/telekom/epub/ui/game2048/Game2048Activity;->access$100(Lde/telekom/epub/ui/game2048/Game2048Activity;)V
 
-    .line 86
+    .line 87
     return-void
 .end method

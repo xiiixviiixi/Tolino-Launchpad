@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/activities/NativeReaderActivity;)V
     .registers 2
 
-    .line 3270
+    .line 3304
     iput-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$45;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
     .registers 3
 
-    .line 3272
+    .line 3306
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$45;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # getter for: Lde/telekom/epub/ui/activities/NativeReaderActivity;->customizeUpdating:Z
-    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8300(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
+    invoke-static {p1}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8400(Lde/telekom/epub/ui/activities/NativeReaderActivity;)Z
 
     move-result p1
 
@@ -50,13 +50,13 @@
 
     return-void
 
-    .line 3273
+    .line 3307
     :cond_9
     iget-object p1, p0, Lde/telekom/epub/ui/activities/NativeReaderActivity$45;->this$0:Lde/telekom/epub/ui/activities/NativeReaderActivity;
 
     # invokes: Lde/telekom/epub/ui/activities/NativeReaderActivity;->setDarkModeEnabled(Z)V
-    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8400(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
+    invoke-static {p1, p2}, Lde/telekom/epub/ui/activities/NativeReaderActivity;->access$8500(Lde/telekom/epub/ui/activities/NativeReaderActivity;Z)V
 
-    .line 3274
+    .line 3308
     return-void
 .end method

@@ -1,6 +1,7 @@
 package de.telekom.epub.ui.chess;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
 import android.graphics.Paint;
@@ -32,6 +33,8 @@ public final class ChessBoardView extends View {
     private int boardSize = 0;
     private int originX = 0;
     private int originY = 0;
+    private Bitmap hatchBitmap;
+    private int hatchBitmapSize = 0;
 
     private final Paint hatchPaint = new Paint();
     private final Paint borderPaint = new Paint();
@@ -161,6 +164,32 @@ public final class ChessBoardView extends View {
         ringPaint.setPathEffect(new DashPathEffect(new float[] {dash, dash * 0.65f}, 0f));
         selectBlackPaint.setStrokeWidth(Math.max(4f, cellSize * 0.055f));
         selectWhitePaint.setStrokeWidth(Math.max(2f, cellSize * 0.025f));
+        rebuildHatchBitmap();
+    }
+
+    private void rebuildHatchBitmap() {
+        if (boardSize <= 0) return;
+        if (hatchBitmap != null && hatchBitmapSize == boardSize) return;
+        if (hatchBitmap != null) hatchBitmap.recycle();
+        try {
+            Bitmap bmp = Bitmap.createBitmap(boardSize, boardSize, Bitmap.Config.RGB_565);
+            Canvas c = new Canvas(bmp);
+            c.drawColor(0xFFFFFFFF);
+            for (int drow = 0; drow < 8; drow++) {
+                for (int dcol = 0; dcol < 8; dcol++) {
+                    int idx = squareAtDisplay(drow, dcol);
+                    boolean dark = (((idx / 8) + (idx % 8)) & 1) == 1;
+                    if (dark) {
+                        drawHatch(c, dcol * cellSize, drow * cellSize, cellSize);
+                    }
+                }
+            }
+            hatchBitmap = bmp;
+            hatchBitmapSize = boardSize;
+        } catch (Throwable t) {
+            hatchBitmap = null;
+            hatchBitmapSize = 0;
+        }
     }
 
     @Override
@@ -169,14 +198,18 @@ public final class ChessBoardView extends View {
         canvas.drawColor(0xFFFFFFFF);
         if (boardSize <= 0) return;
 
-        for (int drow = 0; drow < 8; drow++) {
-            for (int dcol = 0; dcol < 8; dcol++) {
-                int idx = squareAtDisplay(drow, dcol);
-                boolean dark = (((idx / 8) + (idx % 8)) & 1) == 1;
-                if (dark) {
-                    int left = originX + dcol * cellSize;
-                    int top = originY + drow * cellSize;
-                    drawHatch(canvas, left, top, cellSize);
+        if (hatchBitmap != null && !hatchBitmap.isRecycled()) {
+            canvas.drawBitmap(hatchBitmap, originX, originY, null);
+        } else {
+            for (int drow = 0; drow < 8; drow++) {
+                for (int dcol = 0; dcol < 8; dcol++) {
+                    int idx = squareAtDisplay(drow, dcol);
+                    boolean dark = (((idx / 8) + (idx % 8)) & 1) == 1;
+                    if (dark) {
+                        int left = originX + dcol * cellSize;
+                        int top = originY + drow * cellSize;
+                        drawHatch(canvas, left, top, cellSize);
+                    }
                 }
             }
         }
@@ -402,6 +435,16 @@ public final class ChessBoardView extends View {
 
     private static void addBase(Path p) {
         p.addRoundRect(new RectF(20f, 83f, 80f, 94f), 5f, 5f, Path.Direction.CW);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (hatchBitmap != null) {
+            hatchBitmap.recycle();
+            hatchBitmap = null;
+            hatchBitmapSize = 0;
+        }
     }
 
     @Override

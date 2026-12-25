@@ -7,7 +7,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 15
+    .line 14
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -16,12 +16,12 @@
 .method static applyCrispText(Landroid/view/View;)V
     .registers 3
 
-    .line 36
+    .line 35
     if-nez p0, :cond_3
 
     return-void
 
-    .line 37
+    .line 36
     :cond_3
     instance-of v0, p0, Landroid/widget/TextView;
 
@@ -29,28 +29,28 @@
 
     if-eqz v0, :cond_12
 
-    .line 38
+    .line 37
     move-object v0, p0
 
     check-cast v0, Landroid/widget/TextView;
 
-    .line 39
+    .line 38
     invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v0
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setAntiAlias(Z)V
 
-    .line 41
+    .line 40
     :cond_12
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_29
 
-    .line 42
+    .line 41
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 43
+    .line 42
     nop
 
     :goto_19
@@ -60,19 +60,19 @@
 
     if-ge v1, v0, :cond_29
 
-    .line 44
+    .line 43
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
     invoke-static {v0}, Lde/telekom/epub/ui/chess/ChessUi;->applyCrispText(Landroid/view/View;)V
 
-    .line 43
+    .line 42
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_19
 
-    .line 47
+    .line 46
     :cond_29
     return-void
 .end method
@@ -80,31 +80,31 @@
 .method static bind(Landroid/view/View;Ljava/lang/Runnable;)V
     .registers 3
 
-    .line 51
+    .line 50
     if-nez p0, :cond_3
 
     return-void
 
-    .line 52
+    .line 51
     :cond_3
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setClickable(Z)V
 
-    .line 53
+    .line 52
     invoke-virtual {p0, v0}, Landroid/view/View;->setFocusable(Z)V
 
-    .line 54
+    .line 53
     if-eqz p1, :cond_14
 
-    .line 55
+    .line 54
     new-instance v0, Lde/telekom/epub/ui/chess/ChessUi$1;
 
     invoke-direct {v0, p1}, Lde/telekom/epub/ui/chess/ChessUi$1;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 62
+    .line 61
     :cond_14
     new-instance p1, Lde/telekom/epub/ui/chess/ChessUi$2;
 
@@ -112,28 +112,28 @@
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 77
+    .line 76
     return-void
 .end method
 
 .method static bindIcon(Landroid/widget/ImageView;Ljava/lang/Runnable;)V
     .registers 5
 
-    .line 81
+    .line 80
     if-nez p0, :cond_3
 
     return-void
 
-    .line 82
+    .line 81
     :cond_3
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setClickable(Z)V
 
-    .line 83
+    .line 82
     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setFocusable(Z)V
 
-    .line 84
+    .line 83
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -146,17 +146,17 @@
 
     move-result v0
 
-    .line 85
+    .line 84
     if-eqz p1, :cond_20
 
-    .line 86
+    .line 85
     new-instance v1, Lde/telekom/epub/ui/chess/ChessUi$3;
 
     invoke-direct {v1, p1}, Lde/telekom/epub/ui/chess/ChessUi$3;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {p0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 93
+    .line 92
     :cond_20
     new-instance p1, Lde/telekom/epub/ui/chess/ChessUi$4;
 
@@ -164,14 +164,14 @@
 
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 113
+    .line 112
     return-void
 .end method
 
 .method static dp(Landroid/content/Context;F)I
     .registers 2
 
-    .line 30
+    .line 29
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -182,7 +182,7 @@
 
     iget p0, p0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 31
+    .line 30
     mul-float p1, p1, p0
 
     invoke-static {p1}, Ljava/lang/Math;->round(F)I
@@ -195,7 +195,7 @@
 .method static id(Landroid/content/Context;Ljava/lang/String;)I
     .registers 3
 
-    .line 26
+    .line 25
     const-string v0, "id"
 
     invoke-static {p0, p1, v0}, Lde/telekom/epub/ui/chess/ChessUi;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
@@ -208,17 +208,17 @@
 .method static inside(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 127
+    .line 126
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
-    .line 128
+    .line 127
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result p1
 
-    .line 129
+    .line 128
     const/4 v1, 0x0
 
     cmpl-float v2, v0, v1
@@ -263,7 +263,7 @@
 .method static res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
     .registers 4
 
-    .line 19
+    .line 18
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -281,11 +281,11 @@
 
     return p0
 
-    .line 20
+    .line 19
     :catchall_d
     move-exception p0
 
-    .line 21
+    .line 20
     const/4 p0, 0x0
 
     return p0
@@ -294,58 +294,40 @@
 .method static setIconPressed(Landroid/widget/ImageView;IZ)V
     .registers 4
 
-    .line 116
+    .line 115
     if-nez p0, :cond_3
 
     return-void
 
-    .line 117
+    .line 116
     :cond_3
     if-eqz p2, :cond_11
 
-    .line 118
+    .line 117
     const/4 p2, -0x1
 
     sget-object v0, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
     invoke-virtual {p0, p2, v0}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
 
-    .line 119
+    .line 118
     if-eqz p1, :cond_18
 
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setBackgroundResource(I)V
 
     goto :goto_18
 
-    .line 121
+    .line 120
     :cond_11
     invoke-virtual {p0}, Landroid/widget/ImageView;->clearColorFilter()V
 
-    .line 122
+    .line 121
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setBackgroundColor(I)V
 
-    .line 124
+    .line 123
     :cond_18
     :goto_18
-    return-void
-.end method
-
-.method static setTextSizeSp(Landroid/widget/TextView;F)V
-    .registers 3
-
-    .line 133
-    if-nez p0, :cond_3
-
-    return-void
-
-    .line 134
-    :cond_3
-    const/4 v0, 0x2
-
-    invoke-virtual {p0, v0, p1}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    .line 135
     return-void
 .end method

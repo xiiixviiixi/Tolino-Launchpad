@@ -55,6 +55,7 @@ public final class AppDataKeeper {
     private static boolean sBackupRequested = false;
     private static volatile boolean sCleanupDone = false;
     private static volatile long sStartAt = 0L;
+    private static long sNextCleanupAt = 0L;
 
     private AppDataKeeper() {
     }
@@ -89,6 +90,7 @@ public final class AppDataKeeper {
                 }
             }, "AppDataKeeper");
             thread.setDaemon(true);
+            requestBackup();
             thread.start();
             Log.i(TAG, "keeper started");
         } catch (Throwable t) {
@@ -155,25 +157,51 @@ public final class AppDataKeeper {
 
     private static void workerLoop(Context ctx) {
         while (true) {
+            boolean doBackup = false;
+            boolean doCleanup = false;
             synchronized (LOCK) {
-                if (!sBackupRequested) {
+                while (true) {
+                    if (sBackupRequested) {
+                        sBackupRequested = false;
+                        doBackup = true;
+                        break;
+                    }
+                    long waitMs = 0L;
+                    if (!sCleanupDone && sStartAt > 0L) {
+                        long due = sNextCleanupAt > 0L ? sNextCleanupAt : sStartAt + CLEANUP_IDLE_MS;
+                        long remaining = due - System.currentTimeMillis();
+                        if (remaining <= 0L) {
+                            doCleanup = true;
+                            break;
+                        }
+                        waitMs = remaining;
+                    }
                     try {
-                        LOCK.wait(WORKER_INTERVAL_MS);
+                        if (waitMs > 0L) {
+                            LOCK.wait(waitMs);
+                        } else {
+                            LOCK.wait();
+                        }
                     } catch (InterruptedException e) {
                         return;
                     }
                 }
-                sBackupRequested = false;
             }
             try {
-                if (!isSetupComplete(ctx)) {
-                    continue;
+                if (doBackup && isSetupComplete(ctx)) {
+                    backupNow(ctx);
                 }
-                backupNow(ctx);
-                long now = System.currentTimeMillis();
-                if (!sCleanupDone && sStartAt > 0L && now - sStartAt >= CLEANUP_IDLE_MS) {
-                    if (cleanupCaches(ctx)) {
+                if (doCleanup) {
+                    boolean done = false;
+                    if (isSetupComplete(ctx)) {
+                        done = cleanupCaches(ctx);
+                    }
+                    if (done) {
                         sCleanupDone = true;
+                    } else {
+                        synchronized (LOCK) {
+                            sNextCleanupAt = System.currentTimeMillis() + WORKER_INTERVAL_MS;
+                        }
                     }
                 }
             } catch (Throwable t) {
@@ -232,6 +260,12 @@ public final class AppDataKeeper {
             }
         }
         for (File dir : dirs) {
+            if ("files".equals(dir.getName())) {
+                File stale = new File(new File(dataDir, "files"), "epub.properties");
+                if (stale.exists()) {
+                    stale.delete();
+                }
+            }
             long[] result = restoreTree(dir, new File(dataDir, dir.getName()));
             files += (int) result[0];
             bytes += result[1];
@@ -252,6 +286,10 @@ public final class AppDataKeeper {
         for (File src : items) {
             String name = src.getName();
             if (name.endsWith(".tmp")) {
+                continue;
+            }
+            if ("files".equals(srcDir.getName()) && "epub.properties".equals(name)) {
+                // Encrypted with the old install's UID; let the app create a new one.
                 continue;
             }
             File dst = new File(dstDir, name);
@@ -390,6 +428,10 @@ public final class AppDataKeeper {
         for (File src : items) {
             String name = src.getName();
             if (name.endsWith(".tmp")) {
+                continue;
+            }
+            // Keep the AniList token out of the readable SD backup.
+            if ("anilist_session.json".equals(name)) {
                 continue;
             }
             String childRel = rel.length() == 0 ? name : rel + "/" + name;

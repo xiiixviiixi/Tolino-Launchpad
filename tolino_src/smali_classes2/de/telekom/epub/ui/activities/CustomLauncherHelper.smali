@@ -101,6 +101,9 @@
 
     # Auto-detect GitHub release updates (at most once a day).
     invoke-static {p0}, Lde/telekom/epub/ui/activities/LauncherUpdater;->checkOnStart(Landroid/app/Activity;)V
+
+    # Sync reading status and progress with Hardcover in the background.
+    invoke-static {p0}, Lde/telekom/epub/ui/hardcover/HardcoverAccount;->onHomeResume(Landroid/app/Activity;)V
     return-void
 .end method
 

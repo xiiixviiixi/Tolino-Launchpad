@@ -25,7 +25,7 @@
 .method constructor <init>(Lde/telekom/epub/ui/chess/ChessGameActivity;)V
     .registers 2
 
-    .line 109
+    .line 117
     iput-object p1, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$4;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 112
+    .line 120
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$4;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     # getter for: Lde/telekom/epub/ui/chess/ChessGameActivity;->flipped:Z
@@ -51,7 +51,7 @@
     # setter for: Lde/telekom/epub/ui/chess/ChessGameActivity;->flipped:Z
     invoke-static {v0, v1}, Lde/telekom/epub/ui/chess/ChessGameActivity;->access$302(Lde/telekom/epub/ui/chess/ChessGameActivity;Z)Z
 
-    .line 113
+    .line 121
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -81,12 +81,12 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 114
+    .line 122
     iget-object v0, p0, Lde/telekom/epub/ui/chess/ChessGameActivity$4;->this$0:Lde/telekom/epub/ui/chess/ChessGameActivity;
 
     # invokes: Lde/telekom/epub/ui/chess/ChessGameActivity;->renderAll()V
     invoke-static {v0}, Lde/telekom/epub/ui/chess/ChessGameActivity;->access$400(Lde/telekom/epub/ui/chess/ChessGameActivity;)V
 
-    .line 115
+    .line 123
     return-void
 .end method

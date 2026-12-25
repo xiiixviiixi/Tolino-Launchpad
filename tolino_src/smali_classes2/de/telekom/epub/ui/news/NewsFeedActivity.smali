@@ -66,18 +66,6 @@
 
 .field private compact2Summary:Landroid/widget/TextView;
 
-.field private compact3Card:Landroid/view/View;
-
-.field private compact3Headline:Landroid/widget/TextView;
-
-.field private compact3Image:Landroid/widget/ImageView;
-
-.field private compact3Meta:Landroid/widget/TextView;
-
-.field private compact3Placeholder:Landroid/widget/TextView;
-
-.field private compact3Summary:Landroid/widget/TextView;
-
 .field private contentArea:Landroid/view/View;
 
 .field private final gridCards:Ljava/util/ArrayList;
@@ -158,6 +146,10 @@
 
 .field private timelineCacheW:I
 
+.field private timelineHeightCache:[I
+
+.field private timelineHeightW:I
+
 .field private timelinePage:Landroid/view/View;
 
 .field private timelinePendingLayout:Z
@@ -166,6 +158,10 @@
 
 .field private timelineStartsCache:[I
 
+.field private timelineTextCache:[Ljava/lang/CharSequence;
+
+.field private final touchLoc:[I
+
 .field private turns:I
 
 .field private wifiIcon:Landroid/widget/ImageView;
@@ -173,7 +169,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .registers 2
+    .registers 3
 
     .line 38
     invoke-direct {p0}, Landroid/app/Activity;-><init>()V
@@ -202,16 +198,23 @@
 
     iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
-    .line 72
+    .line 74
+    const/4 v1, 0x2
+
+    new-array v1, v1, [I
+
+    iput-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->touchLoc:[I
+
+    .line 76
     iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->loadGen:I
 
-    .line 73
+    .line 77
     iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->turns:I
 
-    .line 74
+    .line 78
     iput-boolean v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->loading:Z
 
-    .line 111
+    .line 108
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -340,13 +343,13 @@
     return p1
 .end method
 
-.method static synthetic access$1902(Lde/telekom/epub/ui/news/NewsFeedActivity;[I)[I
-    .registers 2
+.method static synthetic access$1900(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
+    .registers 1
 
     .line 38
-    iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineStartsCache:[I
+    invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->resetTimelineCaches()V
 
-    return-object p1
+    return-void
 .end method
 
 .method static synthetic access$200(Lde/telekom/epub/ui/news/NewsFeedActivity;)Ljava/util/ArrayList;
@@ -514,7 +517,7 @@
 .method private applyLightButton()V
     .registers 7
 
-    .line 979
+    .line 986
     :try_start_0
     const-string v0, "de.telekom.epub.ui.activities.LightButton"
 
@@ -522,7 +525,7 @@
 
     move-result-object v0
 
-    .line 980
+    .line 987
     const-string v1, "apply"
 
     const/4 v2, 0x1
@@ -549,14 +552,14 @@
     :try_end_1c
     .catchall {:try_start_0 .. :try_end_1c} :catchall_1d
 
-    .line 983
+    .line 990
     goto :goto_36
 
-    .line 981
+    .line 988
     :catchall_1d
     move-exception v0
 
-    .line 982
+    .line 989
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -579,7 +582,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 984
+    .line 991
     :goto_36
     return-void
 .end method
@@ -587,41 +590,41 @@
 .method private bindCompact(Landroid/view/View;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Lde/telekom/epub/ui/news/NewsItem;)V
     .registers 10
 
-    .line 859
+    .line 867
     if-nez p1, :cond_3
 
     return-void
 
-    .line 860
+    .line 868
     :cond_3
     const/16 v0, 0x8
 
     if-nez p7, :cond_b
 
-    .line 861
+    .line 869
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 862
+    .line 870
     return-void
 
-    .line 864
+    .line 872
     :cond_b
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 865
+    .line 873
     if-eqz p4, :cond_25
 
-    .line 866
+    .line 874
     invoke-static {p7}, Lde/telekom/epub/ui/news/NewsFeedActivity;->metaText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 867
+    .line 875
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 868
+    .line 876
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p1
@@ -638,7 +641,7 @@
     :goto_22
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 870
+    .line 878
     :cond_25
     if-eqz p5, :cond_2c
 
@@ -646,19 +649,19 @@
 
     invoke-virtual {p5, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 871
+    .line 879
     :cond_2c
     if-eqz p6, :cond_42
 
-    .line 872
+    .line 880
     invoke-static {p7}, Lde/telekom/epub/ui/news/NewsFeedActivity;->summaryText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 873
+    .line 881
     invoke-virtual {p6, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 874
+    .line 882
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p1
@@ -675,7 +678,7 @@
     :goto_3f
     invoke-virtual {p6, p1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 876
+    .line 884
     :cond_42
     iget-object p1, p7, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
@@ -696,17 +699,17 @@
     :cond_50
     const/4 p1, 0x0
 
-    .line 877
+    .line 885
     :goto_51
     if-eqz p2, :cond_63
 
-    .line 878
+    .line 886
     if-eqz p1, :cond_60
 
-    .line 879
+    .line 887
     invoke-virtual {p2, v1}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 880
+    .line 888
     iget-object p4, p7, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
     const/16 p5, 0xa0
@@ -715,24 +718,24 @@
 
     goto :goto_63
 
-    .line 882
+    .line 890
     :cond_60
     invoke-virtual {p2, v0}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 885
+    .line 893
     :cond_63
     :goto_63
     if-eqz p3, :cond_75
 
-    .line 886
+    .line 894
     if-eqz p1, :cond_6b
 
-    .line 887
+    .line 895
     invoke-virtual {p3, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
     goto :goto_75
 
-    .line 889
+    .line 897
     :cond_6b
     invoke-static {p7}, Lde/telekom/epub/ui/news/NewsFeedActivity;->categoryLabel(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
 
@@ -740,10 +743,10 @@
 
     invoke-virtual {p3, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 890
+    .line 898
     invoke-virtual {p3, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 893
+    .line 901
     :cond_75
     :goto_75
     return-void
@@ -752,7 +755,7 @@
 .method private bindGrid(Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;Lde/telekom/epub/ui/news/NewsItem;)V
     .registers 9
 
-    .line 546
+    .line 525
     if-eqz p1, :cond_9f
 
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->card:Landroid/view/View;
@@ -761,21 +764,21 @@
 
     goto/16 :goto_9f
 
-    .line 547
+    .line 526
     :cond_8
     const/16 v0, 0x8
 
     if-nez p2, :cond_12
 
-    .line 548
+    .line 527
     iget-object p1, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->card:Landroid/view/View;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 549
+    .line 528
     return-void
 
-    .line 551
+    .line 530
     :cond_12
     iget-object v1, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->card:Landroid/view/View;
 
@@ -783,22 +786,22 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 552
+    .line 531
     iget-object v1, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->meta:Landroid/widget/TextView;
 
     if-eqz v1, :cond_34
 
-    .line 553
+    .line 532
     invoke-static {p2}, Lde/telekom/epub/ui/news/NewsFeedActivity;->metaText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 554
+    .line 533
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->meta:Landroid/widget/TextView;
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 555
+    .line 534
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->meta:Landroid/widget/TextView;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -817,7 +820,7 @@
     :goto_31
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 557
+    .line 536
     :cond_34
     iget-object v1, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->headline:Landroid/widget/TextView;
 
@@ -829,23 +832,23 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 558
+    .line 537
     :cond_3f
     iget-object v1, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->summary:Landroid/widget/TextView;
 
     if-eqz v1, :cond_5b
 
-    .line 559
+    .line 538
     invoke-static {p2}, Lde/telekom/epub/ui/news/NewsFeedActivity;->summaryText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 560
+    .line 539
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->summary:Landroid/widget/TextView;
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 561
+    .line 540
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->summary:Landroid/widget/TextView;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -864,7 +867,7 @@
     :goto_58
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 563
+    .line 542
     :cond_5b
     iget-object v1, p2, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
@@ -885,21 +888,21 @@
     :cond_69
     const/4 v1, 0x0
 
-    .line 564
+    .line 543
     :goto_6a
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->image:Landroid/widget/ImageView;
 
     if-eqz v3, :cond_84
 
-    .line 565
+    .line 544
     if-eqz v1, :cond_7f
 
-    .line 566
+    .line 545
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->image:Landroid/widget/ImageView;
 
     invoke-virtual {v3, v2}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 567
+    .line 546
     iget-object v3, p2, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
     const/16 v4, 0xf0
@@ -910,30 +913,30 @@
 
     goto :goto_84
 
-    .line 569
+    .line 548
     :cond_7f
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->image:Landroid/widget/ImageView;
 
     invoke-virtual {v3, v0}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 572
+    .line 551
     :cond_84
     :goto_84
     iget-object v3, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->placeholder:Landroid/widget/TextView;
 
     if-eqz v3, :cond_9e
 
-    .line 573
+    .line 552
     if-eqz v1, :cond_90
 
-    .line 574
+    .line 553
     iget-object p1, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->placeholder:Landroid/widget/TextView;
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
     goto :goto_9e
 
-    .line 576
+    .line 555
     :cond_90
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->placeholder:Landroid/widget/TextView;
 
@@ -943,17 +946,17 @@
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 577
+    .line 556
     iget-object p1, p1, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->placeholder:Landroid/widget/TextView;
 
     invoke-virtual {p1, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 580
+    .line 559
     :cond_9e
     :goto_9e
     return-void
 
-    .line 546
+    .line 525
     :cond_9f
     :goto_9f
     return-void
@@ -962,7 +965,7 @@
 .method private bindHero(Lde/telekom/epub/ui/news/NewsItem;)V
     .registers 11
 
-    .line 773
+    .line 781
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroCard:Landroid/view/View;
 
     if-eqz v0, :cond_14e
@@ -971,7 +974,7 @@
 
     goto/16 :goto_14e
 
-    .line 774
+    .line 782
     :cond_8
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroSource:Landroid/widget/TextView;
 
@@ -983,7 +986,7 @@
 
     if-eqz v0, :cond_3f
 
-    .line 775
+    .line 783
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
     if-nez v0, :cond_17
@@ -999,7 +1002,7 @@
 
     move-result-object v0
 
-    .line 776
+    .line 784
     :goto_1d
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -1015,51 +1018,51 @@
 
     goto :goto_35
 
-    .line 780
+    .line 788
     :cond_2a
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroSource:Landroid/widget/TextView;
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 781
+    .line 789
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroSource:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
     goto :goto_3f
 
-    .line 777
+    .line 785
     :cond_35
     :goto_35
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroSource:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 778
+    .line 786
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroSource:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 784
+    .line 792
     :cond_3f
     :goto_3f
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTime:Landroid/widget/TextView;
 
     if-eqz v0, :cond_5d
 
-    .line 785
+    .line 793
     iget-wide v4, p1, Lde/telekom/epub/ui/news/NewsItem;->pubDate:J
 
     invoke-static {v4, v5}, Lde/telekom/epub/ui/news/NewsUi;->relativeTime(J)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 786
+    .line 794
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTime:Landroid/widget/TextView;
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 787
+    .line 795
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTime:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -1078,13 +1081,13 @@
     :goto_5a
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 789
+    .line 797
     :cond_5d
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroPill:Landroid/widget/TextView;
 
     if-eqz v0, :cond_87
 
-    .line 790
+    .line 798
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->category:Ljava/lang/String;
 
     if-nez v0, :cond_67
@@ -1100,7 +1103,7 @@
 
     move-result-object v0
 
-    .line 791
+    .line 799
     :goto_6d
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroPill:Landroid/widget/TextView;
 
@@ -1112,7 +1115,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 792
+    .line 800
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroPill:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -1131,7 +1134,7 @@
     :goto_84
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 794
+    .line 802
     :cond_87
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroHeadline:Landroid/widget/TextView;
 
@@ -1141,7 +1144,7 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 796
+    .line 804
     :cond_90
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->takeaways:Ljava/util/ArrayList;
 
@@ -1164,7 +1167,7 @@
     :cond_a1
     move-object v0, v2
 
-    .line 797
+    .line 805
     :goto_a2
     iget-object v4, p1, Lde/telekom/epub/ui/news/NewsItem;->takeaways:Ljava/util/ArrayList;
 
@@ -1189,7 +1192,7 @@
     :cond_b4
     move-object v4, v2
 
-    .line 798
+    .line 806
     :goto_b5
     iget-object v6, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTake1:Landroid/widget/TextView;
 
@@ -1197,7 +1200,7 @@
 
     if-eqz v6, :cond_e6
 
-    .line 799
+    .line 807
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v8
@@ -1228,7 +1231,7 @@
     :goto_d4
     invoke-virtual {v6, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 800
+    .line 808
     iget-object v6, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTake1:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -1247,13 +1250,13 @@
     :goto_e3
     invoke-virtual {v6, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 802
+    .line 810
     :cond_e6
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTake2:Landroid/widget/TextView;
 
     if-eqz v0, :cond_113
 
-    .line 803
+    .line 811
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
     move-result v6
@@ -1279,7 +1282,7 @@
     :cond_101
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 804
+    .line 812
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTake2:Landroid/widget/TextView;
 
     invoke-virtual {v4}, Ljava/lang/String;->length()I
@@ -1298,7 +1301,7 @@
     :goto_110
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 807
+    .line 815
     :cond_113
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
@@ -1317,19 +1320,19 @@
     :cond_120
     const/4 v5, 0x0
 
-    .line 808
+    .line 816
     :goto_121
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroImage:Landroid/widget/ImageView;
 
     if-eqz v0, :cond_137
 
-    .line 809
+    .line 817
     if-eqz v5, :cond_134
 
-    .line 810
+    .line 818
     invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 811
+    .line 819
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
     const/16 v2, 0x2bc
@@ -1340,26 +1343,26 @@
 
     goto :goto_137
 
-    .line 813
+    .line 821
     :cond_134
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 816
+    .line 824
     :cond_137
     :goto_137
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroPlaceholder:Landroid/widget/TextView;
 
     if-eqz v0, :cond_14d
 
-    .line 817
+    .line 825
     if-eqz v5, :cond_141
 
-    .line 818
+    .line 826
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
     goto :goto_14d
 
-    .line 820
+    .line 828
     :cond_141
     invoke-static {p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->categoryLabel(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
 
@@ -1367,17 +1370,17 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 821
+    .line 829
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroPlaceholder:Landroid/widget/TextView;
 
     invoke-virtual {p1, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 824
+    .line 832
     :cond_14d
     :goto_14d
     return-void
 
-    .line 773
+    .line 781
     :cond_14e
     :goto_14e
     return-void
@@ -1386,23 +1389,23 @@
 .method private buildGrid()V
     .registers 14
 
-    .line 499
+    .line 478
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridPage:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 500
+    .line 479
     :cond_5
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 501
+    .line 480
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridCards:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 502
+    .line 481
     const-string v0, "news_grid_card"
 
     const-string v1, "layout"
@@ -1411,33 +1414,33 @@
 
     move-result v0
 
-    .line 503
+    .line 482
     if-nez v0, :cond_1f
 
-    .line 504
+    .line 483
     const-string v0, "TOLINO_NEWS"
 
     const-string v1, "news_grid_card layout missing"
 
     invoke-static {v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 505
+    .line 484
     return-void
 
-    .line 507
+    .line 486
     :cond_1f
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v1
 
-    .line 508
+    .line 487
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-static {p0, v2}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
-    .line 509
+    .line 488
     const/4 v3, 0x0
 
     const/4 v4, 0x0
@@ -1447,15 +1450,15 @@
 
     if-ge v4, v5, :cond_c8
 
-    .line 510
+    .line 489
     new-instance v5, Landroid/widget/LinearLayout;
 
     invoke-direct {v5, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 511
+    .line 490
     invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 512
+    .line 491
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x1
@@ -1464,16 +1467,16 @@
 
     invoke-direct {v6, v7, v3, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 514
+    .line 493
     if-lez v4, :cond_42
 
     iput v2, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 515
+    .line 494
     :cond_42
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 516
+    .line 495
     const/4 v6, 0x0
 
     :goto_46
@@ -1481,36 +1484,36 @@
 
     if-ge v6, v9, :cond_bf
 
-    .line 517
+    .line 496
     invoke-virtual {v1, v0, v5, v3}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
 
     move-result-object v9
 
-    .line 518
+    .line 497
     new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v10, v3, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 520
+    .line 499
     if-lez v6, :cond_56
 
     iput v2, v10, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 521
+    .line 500
     :cond_56
     invoke-virtual {v9, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 522
+    .line 501
     new-instance v10, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;
 
     const/4 v11, 0x0
 
     invoke-direct {v10, v11}, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity$1;)V
 
-    .line 523
+    .line 502
     iput-object v9, v10, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->card:Landroid/view/View;
 
-    .line 524
+    .line 503
     const-string v11, "news_grid_image"
 
     invoke-static {p0, v11}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1525,17 +1528,17 @@
 
     iput-object v11, v10, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->image:Landroid/widget/ImageView;
 
-    .line 525
+    .line 504
     nop
 
-    .line 526
+    .line 505
     const-string v11, "news_grid_placeholder"
 
     invoke-static {p0, v11}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
 
     move-result v11
 
-    .line 525
+    .line 504
     invoke-virtual {v9, v11}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v11
@@ -1544,7 +1547,7 @@
 
     iput-object v11, v10, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->placeholder:Landroid/widget/TextView;
 
-    .line 527
+    .line 506
     const-string v11, "news_grid_meta"
 
     invoke-static {p0, v11}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1559,17 +1562,17 @@
 
     iput-object v11, v10, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->meta:Landroid/widget/TextView;
 
-    .line 528
+    .line 507
     nop
 
-    .line 529
+    .line 508
     const-string v11, "news_grid_headline"
 
     invoke-static {p0, v11}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
 
     move-result v11
 
-    .line 528
+    .line 507
     invoke-virtual {v9, v11}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v11
@@ -1578,7 +1581,7 @@
 
     iput-object v11, v10, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->headline:Landroid/widget/TextView;
 
-    .line 530
+    .line 509
     const-string v11, "news_grid_summary"
 
     invoke-static {p0, v11}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -1593,43 +1596,43 @@
 
     iput-object v11, v10, Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;->summary:Landroid/widget/TextView;
 
-    .line 531
+    .line 510
     mul-int/lit8 v11, v4, 0x3
 
     add-int/2addr v11, v6
 
-    .line 532
-    new-instance v12, Lde/telekom/epub/ui/news/NewsFeedActivity$14;
+    .line 511
+    new-instance v12, Lde/telekom/epub/ui/news/NewsFeedActivity$13;
 
-    invoke-direct {v12, p0, v11}, Lde/telekom/epub/ui/news/NewsFeedActivity$14;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;I)V
+    invoke-direct {v12, p0, v11}, Lde/telekom/epub/ui/news/NewsFeedActivity$13;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;I)V
 
     invoke-virtual {v9, v12}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 538
+    .line 517
     iget-object v11, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridCards:Ljava/util/ArrayList;
 
     invoke-virtual {v11, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 539
+    .line 518
     invoke-virtual {v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 516
+    .line 495
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_46
 
-    .line 541
+    .line 520
     :cond_bf
     iget-object v6, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridPage:Landroid/widget/LinearLayout;
 
     invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 509
+    .line 488
     add-int/lit8 v4, v4, 0x1
 
     goto/16 :goto_2b
 
-    .line 543
+    .line 522
     :cond_c8
     return-void
 .end method
@@ -1637,7 +1640,7 @@
 .method private static categoryLabel(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
     .registers 4
 
-    .line 827
+    .line 835
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsItem;->category:Ljava/lang/String;
 
     const-string v1, ""
@@ -1655,7 +1658,7 @@
 
     move-result-object v0
 
-    .line 828
+    .line 836
     :goto_e
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -1679,7 +1682,7 @@
     :goto_1f
     move-object v0, v1
 
-    .line 829
+    .line 837
     :cond_20
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -1689,7 +1692,7 @@
 
     const-string v0, "NEWS"
 
-    .line 830
+    .line 838
     :cond_28
     sget-object p0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -1703,14 +1706,14 @@
 .method private computeTimelinePageStarts(II)[I
     .registers 14
 
-    .line 614
+    .line 600
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    .line 615
+    .line 601
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-static {p0, v1}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
@@ -1725,138 +1728,167 @@
 
     add-int/2addr v1, v2
 
-    .line 616
+    .line 602
     const/high16 v2, 0x40000000    # 2.0f
 
     invoke-static {p1, v2}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
-    move-result p1
+    move-result v2
 
-    .line 617
-    const/4 v2, 0x0
+    .line 603
+    const/4 v3, 0x0
 
-    invoke-static {v2, v2}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+    invoke-static {v3, v3}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
-    move-result v3
+    move-result v4
 
-    .line 618
-    new-array v4, v0, [I
+    .line 604
+    iget-object v5, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightCache:[I
 
-    .line 619
+    if-eqz v5, :cond_29
+
+    array-length v5, v5
+
+    if-ne v5, v0, :cond_29
+
+    iget v5, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightW:I
+
+    if-eq v5, p1, :cond_2f
+
+    .line 606
+    :cond_29
+    new-array v5, v0, [I
+
+    iput-object v5, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightCache:[I
+
+    .line 607
+    iput p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightW:I
+
+    .line 609
+    :cond_2f
+    new-array p1, v0, [I
+
+    .line 610
     nop
 
-    .line 620
+    .line 611
     const/4 v5, 0x0
 
     const/4 v6, 0x0
 
-    .line 621
-    :goto_23
-    if-ge v5, v0, :cond_56
+    .line 612
+    :goto_34
+    if-ge v5, v0, :cond_69
 
-    .line 622
+    .line 613
     add-int/lit8 v7, v6, 0x1
 
-    aput v5, v4, v6
+    aput v5, p1, v6
 
-    .line 623
+    .line 614
     nop
 
-    .line 624
+    .line 615
     const/4 v6, 0x0
 
     const/4 v8, 0x0
 
-    .line 625
-    :goto_2c
-    if-ge v5, v0, :cond_54
+    .line 616
+    :goto_3d
+    if-ge v5, v0, :cond_67
 
-    .line 626
-    iget-object v9, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
+    .line 617
+    iget-object v9, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightCache:[I
 
-    invoke-virtual {v9, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    aget v9, v9, v5
+
+    .line 618
+    if-gtz v9, :cond_54
+
+    .line 619
+    invoke-direct {p0, v5}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRow(I)Landroid/view/View;
 
     move-result-object v9
 
-    check-cast v9, Lde/telekom/epub/ui/news/NewsItem;
+    .line 620
+    invoke-virtual {v9, v2, v4}, Landroid/view/View;->measure(II)V
 
-    invoke-direct {p0, v9}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRow(Lde/telekom/epub/ui/news/NewsItem;)Landroid/view/View;
-
-    move-result-object v9
-
-    .line 627
-    invoke-virtual {v9, p1, v3}, Landroid/view/View;->measure(II)V
-
-    .line 628
+    .line 621
     invoke-virtual {v9}, Landroid/view/View;->getMeasuredHeight()I
 
     move-result v9
 
-    .line 629
-    if-nez v6, :cond_45
+    .line 622
+    iget-object v10, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightCache:[I
+
+    aput v9, v10, v5
+
+    .line 624
+    :cond_54
+    if-nez v6, :cond_58
 
     const/4 v10, 0x0
 
-    goto :goto_46
+    goto :goto_59
 
-    :cond_45
+    :cond_58
     move v10, v1
 
-    :goto_46
+    :goto_59
     add-int/2addr v10, v9
 
-    .line 630
-    if-lez v6, :cond_4e
+    .line 625
+    if-lez v6, :cond_61
 
     add-int v9, v8, v10
 
-    if-le v9, p2, :cond_4e
+    if-le v9, p2, :cond_61
 
-    goto :goto_54
+    goto :goto_67
 
-    .line 631
-    :cond_4e
+    .line 626
+    :cond_61
     add-int/2addr v8, v10
 
-    .line 632
+    .line 627
     add-int/lit8 v6, v6, 0x1
 
-    .line 633
+    .line 628
     add-int/lit8 v5, v5, 0x1
 
-    .line 634
-    goto :goto_2c
+    .line 629
+    goto :goto_3d
 
-    .line 635
-    :cond_54
-    :goto_54
+    .line 630
+    :cond_67
+    :goto_67
     move v6, v7
 
-    goto :goto_23
+    goto :goto_34
 
-    .line 636
-    :cond_56
-    new-array p1, v6, [I
+    .line 631
+    :cond_69
+    new-array p2, v6, [I
 
-    .line 637
-    invoke-static {v4, v2, p1, v2, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+    .line 632
+    invoke-static {p1, v3, p2, v3, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 638
-    return-object p1
+    .line 633
+    return-object p2
 .end method
 
 .method private isTimeline()Z
     .registers 3
 
-    .line 423
+    .line 404
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->category:Ljava/lang/String;
 
-    .line 424
+    .line 405
     invoke-static {v0}, Lde/telekom/epub/ui/news/FeedRepository;->normalizeCategory(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 423
+    .line 404
     const-string v1, "Today in History"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1867,14 +1899,14 @@
 .end method
 
 .method private isTouchInContent(FF)Z
-    .registers 7
+    .registers 6
 
-    .line 951
+    .line 959
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->contentArea:Landroid/view/View;
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_3f
+    if-eqz v0, :cond_42
 
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
@@ -1882,56 +1914,30 @@
 
     if-eqz v0, :cond_c
 
-    goto :goto_3f
+    goto :goto_42
 
-    .line 952
+    .line 960
     :cond_c
-    const/4 v0, 0x2
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->contentArea:Landroid/view/View;
 
-    new-array v0, v0, [I
+    iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->touchLoc:[I
 
-    .line 953
-    iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->contentArea:Landroid/view/View;
+    invoke-virtual {v0, v2}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    invoke-virtual {v2, v0}, Landroid/view/View;->getLocationOnScreen([I)V
+    .line 961
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->touchLoc:[I
 
-    .line 954
-    aget v2, v0, v1
-
-    int-to-float v3, v2
-
-    cmpl-float v3, p1, v3
-
-    if-ltz v3, :cond_3d
-
-    iget-object v3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->contentArea:Landroid/view/View;
-
-    invoke-virtual {v3}, Landroid/view/View;->getWidth()I
-
-    move-result v3
-
-    add-int/2addr v2, v3
-
-    int-to-float v2, v2
-
-    cmpg-float p1, p1, v2
-
-    if-gtz p1, :cond_3d
-
-    const/4 p1, 0x1
-
-    aget v0, v0, p1
+    aget v0, v0, v1
 
     int-to-float v2, v0
 
-    cmpl-float v2, p2, v2
+    cmpl-float v2, p1, v2
 
-    if-ltz v2, :cond_3d
+    if-ltz v2, :cond_40
 
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->contentArea:Landroid/view/View;
 
-    .line 955
-    invoke-virtual {v2}, Landroid/view/View;->getHeight()I
+    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
 
     move-result v2
 
@@ -1939,36 +1945,63 @@
 
     int-to-float v0, v0
 
-    cmpg-float p2, p2, v0
+    cmpg-float p1, p1, v0
 
-    if-gtz p2, :cond_3d
+    if-gtz p1, :cond_40
+
+    iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->touchLoc:[I
+
+    const/4 v0, 0x1
+
+    aget p1, p1, v0
+
+    int-to-float v2, p1
+
+    cmpl-float v2, p2, v2
+
+    if-ltz v2, :cond_40
+
+    iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->contentArea:Landroid/view/View;
+
+    .line 962
+    invoke-virtual {v2}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    add-int/2addr p1, v2
+
+    int-to-float p1, p1
+
+    cmpg-float p1, p2, p1
+
+    if-gtz p1, :cond_40
 
     const/4 v1, 0x1
 
-    goto :goto_3e
+    goto :goto_41
 
-    :cond_3d
+    :cond_40
     nop
 
-    .line 954
-    :goto_3e
+    .line 961
+    :goto_41
     return v1
 
-    .line 951
-    :cond_3f
-    :goto_3f
+    .line 959
+    :cond_42
+    :goto_42
     return v1
 .end method
 
 .method private makePill(Ljava/lang/String;)Landroid/widget/TextView;
     .registers 7
 
-    .line 314
+    .line 295
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 315
+    .line 296
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
@@ -1977,27 +2010,27 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 316
+    .line 297
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
-    .line 318
+    .line 299
     const/4 v1, 0x2
 
     const/high16 v2, 0x41880000    # 17.0f
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 319
+    .line 300
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 320
+    .line 301
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 321
+    .line 302
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-static {p0, v1}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
@@ -2010,7 +2043,7 @@
 
     move-result v4
 
-    .line 322
+    .line 303
     invoke-static {p0, v1}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
@@ -2019,18 +2052,18 @@
 
     move-result v3
 
-    .line 321
+    .line 302
     invoke-virtual {v0, v2, v4, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 323
+    .line 304
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 324
+    .line 305
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 325
+    .line 306
     const-string v1, "news_pill_bg"
 
     const-string v2, "drawable"
@@ -2039,12 +2072,12 @@
 
     move-result v1
 
-    .line 326
+    .line 307
     if-eqz v1, :cond_4c
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundResource(I)V
 
-    .line 327
+    .line 308
     :cond_4c
     const-string v1, "news_pill_text"
 
@@ -2054,7 +2087,7 @@
 
     move-result v1
 
-    .line 328
+    .line 309
     if-eqz v1, :cond_61
 
     invoke-virtual {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->getResources()Landroid/content/res/Resources;
@@ -2067,7 +2100,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
-    .line 329
+    .line 310
     :cond_61
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -2075,7 +2108,7 @@
 
     invoke-direct {v1, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 331
+    .line 312
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-static {p0, v2}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
@@ -2084,31 +2117,31 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 332
+    .line 313
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 333
-    new-instance v1, Lde/telekom/epub/ui/news/NewsFeedActivity$11;
+    .line 314
+    new-instance v1, Lde/telekom/epub/ui/news/NewsFeedActivity$10;
 
-    invoke-direct {v1, p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity$11;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity$10;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 345
+    .line 326
     return-object v0
 .end method
 
 .method private static metaText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
     .registers 4
 
-    .line 834
+    .line 842
     iget-wide v0, p0, Lde/telekom/epub/ui/news/NewsItem;->pubDate:J
 
     invoke-static {v0, v1}, Lde/telekom/epub/ui/news/NewsUi;->relativeTime(J)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 835
+    .line 843
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
     const-string v2, ""
@@ -2126,7 +2159,7 @@
 
     move-result-object p0
 
-    .line 836
+    .line 844
     :goto_14
     invoke-static {p0}, Lde/telekom/epub/ui/news/NewsUi;->isKagiSource(Ljava/lang/String;)Z
 
@@ -2139,7 +2172,7 @@
     :cond_1b
     move-object v2, p0
 
-    .line 837
+    .line 845
     :goto_1c
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -2177,7 +2210,7 @@
 
     return-object p0
 
-    .line 838
+    .line 846
     :cond_40
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -2194,7 +2227,7 @@
 .method private openCompact(I)V
     .registers 3
 
-    .line 590
+    .line 569
     iget v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
     if-nez v0, :cond_1d
@@ -2205,11 +2238,11 @@
 
     goto :goto_1d
 
-    .line 591
+    .line 570
     :cond_8
     add-int/2addr p1, v0
 
-    .line 592
+    .line 571
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -2228,11 +2261,11 @@
 
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->openReader(Lde/telekom/epub/ui/news/NewsItem;)V
 
-    .line 593
+    .line 572
     :cond_1c
     return-void
 
-    .line 590
+    .line 569
     :cond_1d
     :goto_1d
     return-void
@@ -2241,14 +2274,14 @@
 .method private openGrid(I)V
     .registers 3
 
-    .line 583
+    .line 562
     iget v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
     if-gtz v0, :cond_5
 
     return-void
 
-    .line 584
+    .line 563
     :cond_5
     add-int/lit8 v0, v0, -0x1
 
@@ -2256,10 +2289,10 @@
 
     add-int/lit8 v0, v0, 0x3
 
-    .line 585
+    .line 564
     add-int/2addr v0, p1
 
-    .line 586
+    .line 565
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
     invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
@@ -2278,7 +2311,7 @@
 
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->openReader(Lde/telekom/epub/ui/news/NewsItem;)V
 
-    .line 587
+    .line 566
     :cond_1f
     return-void
 .end method
@@ -2286,12 +2319,12 @@
 .method private openReader(Lde/telekom/epub/ui/news/NewsItem;)V
     .registers 6
 
-    .line 896
+    .line 904
     if-nez p1, :cond_3
 
     return-void
 
-    .line 897
+    .line 905
     :cond_3
     new-instance v0, Landroid/content/Intent;
 
@@ -2299,70 +2332,70 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 898
+    .line 906
     const-string v1, "title"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 899
+    .line 907
     const-string v1, "link"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->link:Ljava/lang/String;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 900
+    .line 908
     const-string v1, "source"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->source:Ljava/lang/String;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 901
+    .line 909
     const-string v1, "category"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->category:Ljava/lang/String;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 902
+    .line 910
     const-string v1, "feedTitle"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->feedTitle:Ljava/lang/String;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 903
+    .line 911
     const-string v1, "date"
 
     iget-wide v2, p1, Lde/telekom/epub/ui/news/NewsItem;->pubDate:J
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;J)Landroid/content/Intent;
 
-    .line 904
+    .line 912
     const-string v1, "image"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->imageUrl:Ljava/lang/String;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 905
+    .line 913
     const-string v1, "body"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->body:Ljava/lang/String;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 906
+    .line 914
     const-string v1, "takeaways"
 
     iget-object v2, p1, Lde/telekom/epub/ui/news/NewsItem;->takeaways:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    .line 907
+    .line 915
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2387,50 +2420,50 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 908
+    .line 916
     invoke-virtual {p0, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->startActivity(Landroid/content/Intent;)V
 
-    .line 909
+    .line 917
     return-void
 .end method
 
 .method private openSettings()V
     .registers 3
 
-    .line 365
+    .line 346
     new-instance v0, Lde/telekom/epub/ui/news/FeedSettingsDialog;
 
-    new-instance v1, Lde/telekom/epub/ui/news/NewsFeedActivity$12;
+    new-instance v1, Lde/telekom/epub/ui/news/NewsFeedActivity$11;
 
-    invoke-direct {v1, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$12;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
+    invoke-direct {v1, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$11;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-direct {v0, p0, v1}, Lde/telekom/epub/ui/news/FeedSettingsDialog;-><init>(Landroid/content/Context;Lde/telekom/epub/ui/news/FeedSettingsDialog$Listener;)V
 
-    .line 374
+    .line 355
     invoke-virtual {v0}, Lde/telekom/epub/ui/news/FeedSettingsDialog;->show()V
 
-    .line 375
+    .line 356
     return-void
 .end method
 
 .method private pageCount()I
     .registers 4
 
-    .line 428
+    .line 409
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    .line 429
+    .line 410
     if-gtz v0, :cond_a
 
     const/4 v0, 0x0
 
     return v0
 
-    .line 430
+    .line 411
     :cond_a
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->isTimeline()Z
 
@@ -2440,12 +2473,12 @@
 
     if-eqz v1, :cond_1a
 
-    .line 431
+    .line 412
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineStarts()[I
 
     move-result-object v0
 
-    .line 432
+    .line 413
     array-length v1, v0
 
     if-lez v1, :cond_19
@@ -2455,7 +2488,7 @@
     :cond_19
     return v2
 
-    .line 434
+    .line 415
     :cond_1a
     const/4 v1, 0x3
 
@@ -2463,7 +2496,7 @@
 
     return v2
 
-    .line 435
+    .line 416
     :cond_1e
     sub-int/2addr v0, v1
 
@@ -2481,40 +2514,40 @@
 .method private rebuildPills()V
     .registers 8
 
-    .line 287
+    .line 268
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsBox:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 288
+    .line 269
     :cond_5
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 289
+    .line 270
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 290
+    .line 271
     const-string v1, "ALL"
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 291
+    .line 272
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->categories:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
-    .line 292
+    .line 273
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->category:Ljava/lang/String;
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    .line 293
+    .line 274
     iget-object v3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->categories:Ljava/util/ArrayList;
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -2536,7 +2569,7 @@
 
     check-cast v4, Ljava/lang/String;
 
-    .line 294
+    .line 275
     iget-object v6, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->category:Ljava/lang/String;
 
     invoke-virtual {v4, v6}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -2547,17 +2580,17 @@
 
     const/4 v2, 0x1
 
-    .line 295
+    .line 276
     :cond_39
     goto :goto_23
 
-    .line 296
+    .line 277
     :cond_3a
     if-nez v2, :cond_3e
 
     iput-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->category:Ljava/lang/String;
 
-    .line 297
+    .line 278
     :cond_3e
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -2576,7 +2609,7 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 298
+    .line 279
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsBox:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->makePill(Ljava/lang/String;)Landroid/widget/TextView;
@@ -2585,10 +2618,10 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 299
+    .line 280
     goto :goto_42
 
-    .line 301
+    .line 282
     :cond_58
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsBox:Landroid/widget/LinearLayout;
 
@@ -2596,10 +2629,10 @@
 
     move-result v0
 
-    .line 302
+    .line 283
     if-lez v0, :cond_78
 
-    .line 303
+    .line 284
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsBox:Landroid/widget/LinearLayout;
 
     sub-int/2addr v0, v5
@@ -2608,17 +2641,17 @@
 
     move-result-object v0
 
-    .line 304
+    .line 285
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
-    .line 305
+    .line 286
     instance-of v2, v1, Landroid/view/ViewGroup$MarginLayoutParams;
 
     if-eqz v2, :cond_78
 
-    .line 306
+    .line 287
     move-object v2, v1
 
     check-cast v2, Landroid/view/ViewGroup$MarginLayoutParams;
@@ -2627,76 +2660,76 @@
 
     iput v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    .line 307
+    .line 288
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 310
+    .line 291
     :cond_78
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->updatePillSelection()V
 
-    .line 311
+    .line 292
     return-void
 .end method
 
 .method private registerStatus()V
     .registers 4
 
-    .line 987
+    .line 994
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusReceiver:Landroid/content/BroadcastReceiver;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 988
+    .line 995
     :cond_5
-    new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$17;
+    new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$16;
 
-    invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$17;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
+    invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$16;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     iput-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 995
+    .line 1002
     :try_start_c
     new-instance v0, Landroid/content/IntentFilter;
 
     invoke-direct {v0}, Landroid/content/IntentFilter;-><init>()V
 
-    .line 996
+    .line 1003
     const-string v1, "android.intent.action.BATTERY_CHANGED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 997
+    .line 1004
     const-string v1, "android.net.wifi.WIFI_STATE_CHANGED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 998
+    .line 1005
     const-string v1, "android.net.wifi.RSSI_CHANGED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 999
+    .line 1006
     const-string v1, "android.net.wifi.STATE_CHANGE"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 1000
+    .line 1007
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusReceiver:Landroid/content/BroadcastReceiver;
 
     invoke-virtual {p0, v1, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
     :try_end_2a
     .catchall {:try_start_c .. :try_end_2a} :catchall_2b
 
-    .line 1003
+    .line 1010
     goto :goto_44
 
-    .line 1001
+    .line 1008
     :catchall_2b
     move-exception v0
 
-    .line 1002
+    .line 1009
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2719,7 +2752,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1004
+    .line 1011
     :goto_44
     return-void
 .end method
@@ -2727,7 +2760,7 @@
 .method private renderPage()V
     .registers 10
 
-    .line 466
+    .line 447
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -2738,7 +2771,7 @@
 
     return-void
 
-    .line 467
+    .line 448
     :cond_9
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->isTimeline()Z
 
@@ -2748,14 +2781,14 @@
 
     if-eqz v0, :cond_23
 
-    .line 468
+    .line 449
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageView:Landroid/view/View;
 
     if-eqz v0, :cond_18
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 469
+    .line 450
     :cond_18
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridPage:Landroid/widget/LinearLayout;
 
@@ -2763,14 +2796,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 470
+    .line 451
     :cond_1f
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->renderTimeline()V
 
-    .line 471
+    .line 452
     return-void
 
-    .line 473
+    .line 454
     :cond_23
     iget v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
@@ -2780,16 +2813,16 @@
 
     const/4 v4, 0x1
 
-    if-nez v0, :cond_9b
+    if-nez v0, :cond_8b
 
-    .line 474
+    .line 455
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridPage:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_31
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 475
+    .line 456
     :cond_31
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageView:Landroid/view/View;
 
@@ -2797,7 +2830,7 @@
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 476
+    .line 457
     :cond_38
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
@@ -2809,7 +2842,7 @@
 
     invoke-direct {p0, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->bindHero(Lde/telekom/epub/ui/news/NewsItem;)V
 
-    .line 477
+    .line 458
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -2833,7 +2866,7 @@
     :cond_55
     move-object v7, v2
 
-    .line 478
+    .line 459
     :goto_56
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
@@ -2860,7 +2893,7 @@
     :cond_69
     move-object v8, v2
 
-    .line 479
+    .line 460
     :goto_6a
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Card:Landroid/view/View;
 
@@ -2878,7 +2911,7 @@
 
     invoke-direct/range {v0 .. v7}, Lde/telekom/epub/ui/news/NewsFeedActivity;->bindCompact(Landroid/view/View;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Lde/telekom/epub/ui/news/NewsItem;)V
 
-    .line 481
+    .line 462
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Card:Landroid/view/View;
 
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Image:Landroid/widget/ImageView;
@@ -2895,44 +2928,27 @@
 
     invoke-direct/range {v0 .. v7}, Lde/telekom/epub/ui/news/NewsFeedActivity;->bindCompact(Landroid/view/View;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Lde/telekom/epub/ui/news/NewsItem;)V
 
-    .line 483
-    iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Card:Landroid/view/View;
+    .line 464
+    goto :goto_cb
 
-    iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Image:Landroid/widget/ImageView;
-
-    iget-object v3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Placeholder:Landroid/widget/TextView;
-
-    iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Meta:Landroid/widget/TextView;
-
-    iget-object v5, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Headline:Landroid/widget/TextView;
-
-    iget-object v6, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Summary:Landroid/widget/TextView;
-
-    const/4 v7, 0x0
-
-    invoke-direct/range {v0 .. v7}, Lde/telekom/epub/ui/news/NewsFeedActivity;->bindCompact(Landroid/view/View;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Lde/telekom/epub/ui/news/NewsItem;)V
-
-    .line 485
-    goto :goto_db
-
-    .line 487
-    :cond_9b
+    .line 466
+    :cond_8b
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageView:Landroid/view/View;
 
-    if-eqz v0, :cond_a2
+    if-eqz v0, :cond_92
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 488
-    :cond_a2
+    .line 467
+    :cond_92
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridPage:Landroid/widget/LinearLayout;
 
-    if-eqz v0, :cond_a9
+    if-eqz v0, :cond_99
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 489
-    :cond_a9
+    .line 468
+    :cond_99
     iget v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
     sub-int/2addr v0, v4
@@ -2941,19 +2957,19 @@
 
     add-int/lit8 v0, v0, 0x3
 
-    .line 490
+    .line 469
     nop
 
-    :goto_b1
+    :goto_a1
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridCards:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v1
 
-    if-ge v3, v1, :cond_db
+    if-ge v3, v1, :cond_cb
 
-    .line 491
+    .line 470
     add-int v1, v0, v3
 
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
@@ -2962,7 +2978,7 @@
 
     move-result v4
 
-    if-ge v1, v4, :cond_cc
+    if-ge v1, v4, :cond_bc
 
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
@@ -2972,13 +2988,13 @@
 
     check-cast v1, Lde/telekom/epub/ui/news/NewsItem;
 
-    goto :goto_cd
+    goto :goto_bd
 
-    :cond_cc
+    :cond_bc
     move-object v1, v2
 
-    .line 492
-    :goto_cd
+    .line 471
+    :goto_bd
     iget-object v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridCards:Ljava/util/ArrayList;
 
     invoke-virtual {v4, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -2989,36 +3005,36 @@
 
     invoke-direct {p0, v4, v1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->bindGrid(Lde/telekom/epub/ui/news/NewsFeedActivity$GridCard;Lde/telekom/epub/ui/news/NewsItem;)V
 
-    .line 490
+    .line 469
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_b1
+    goto :goto_a1
 
-    .line 495
-    :cond_db
-    :goto_db
+    .line 474
+    :cond_cb
+    :goto_cb
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->rootView:Landroid/view/View;
 
-    if-eqz v0, :cond_e2
+    if-eqz v0, :cond_d2
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
-    .line 496
-    :cond_e2
+    .line 475
+    :cond_d2
     return-void
 .end method
 
 .method private renderTimeline()V
     .registers 8
 
-    .line 642
+    .line 637
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 643
+    .line 638
     :cond_5
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
@@ -3026,12 +3042,12 @@
 
     move-result v0
 
-    .line 644
+    .line 639
     if-nez v0, :cond_e
 
     return-void
 
-    .line 645
+    .line 640
     :cond_e
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
@@ -3039,36 +3055,36 @@
 
     move-result v1
 
-    .line 646
+    .line 641
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->getHeight()I
 
     move-result v2
 
-    .line 647
+    .line 642
     const/4 v3, 0x1
 
-    if-lez v1, :cond_88
+    if-lez v1, :cond_80
 
     if-gtz v2, :cond_20
 
-    goto :goto_88
+    goto :goto_80
 
-    .line 663
+    .line 658
     :cond_20
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineStarts()[I
 
     move-result-object v1
 
-    .line 664
+    .line 659
     array-length v2, v1
 
     if-nez v2, :cond_28
 
     return-void
 
-    .line 665
+    .line 660
     :cond_28
     iget v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
@@ -3082,7 +3098,7 @@
 
     iput v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
-    .line 666
+    .line 661
     :cond_31
     iget v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
@@ -3092,18 +3108,18 @@
 
     iput v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
-    .line 667
+    .line 662
     :cond_38
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 668
+    .line 663
     iget v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
     aget v4, v1, v2
 
-    .line 669
+    .line 664
     add-int/lit8 v5, v2, 0x1
 
     array-length v6, v1
@@ -3114,42 +3130,34 @@
 
     aget v0, v1, v2
 
-    .line 670
+    .line 665
     :cond_49
     :goto_49
-    if-ge v4, v0, :cond_82
+    if-ge v4, v0, :cond_7a
 
-    .line 671
+    .line 666
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
-    iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
-
-    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lde/telekom/epub/ui/news/NewsItem;
-
-    invoke-direct {p0, v2}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRow(Lde/telekom/epub/ui/news/NewsItem;)Landroid/view/View;
+    invoke-direct {p0, v4}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRow(I)Landroid/view/View;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 672
+    .line 667
     add-int/lit8 v4, v4, 0x1
 
     if-ge v4, v0, :cond_49
 
-    .line 673
+    .line 668
     new-instance v1, Lde/telekom/epub/ui/news/TimelineDivider;
 
     invoke-direct {v1, p0}, Lde/telekom/epub/ui/news/TimelineDivider;-><init>(Landroid/content/Context;)V
 
-    .line 674
+    .line 669
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 675
+    .line 670
     const/high16 v3, 0x40000000    # 2.0f
 
     invoke-static {p0, v3}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
@@ -3160,7 +3168,7 @@
 
     invoke-direct {v2, v5, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 676
+    .line 671
     const/high16 v3, 0x41200000    # 10.0f
 
     invoke-static {p0, v3}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
@@ -3169,52 +3177,75 @@
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 677
+    .line 672
     invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 678
+    .line 673
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     goto :goto_49
 
-    .line 681
-    :cond_82
+    .line 676
+    :cond_7a
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->requestLayout()V
 
-    .line 682
+    .line 677
     return-void
 
-    .line 648
-    :cond_88
-    :goto_88
+    .line 643
+    :cond_80
+    :goto_80
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 649
+    .line 644
     iput-boolean v3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePendingLayout:Z
 
-    .line 650
+    .line 645
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
-    new-instance v1, Lde/telekom/epub/ui/news/NewsFeedActivity$15;
+    new-instance v1, Lde/telekom/epub/ui/news/NewsFeedActivity$14;
 
-    invoke-direct {v1, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$15;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
+    invoke-direct {v1, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$14;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
-    .line 661
+    .line 656
+    return-void
+.end method
+
+.method private resetTimelineCaches()V
+    .registers 2
+
+    .line 593
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineStartsCache:[I
+
+    .line 594
+    iput-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineTextCache:[Ljava/lang/CharSequence;
+
+    .line 595
+    iput-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightCache:[I
+
+    .line 596
+    const/4 v0, 0x0
+
+    iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineHeightW:I
+
+    .line 597
     return-void
 .end method
 
 .method private scrollPillIntoView(Landroid/view/View;)V
     .registers 4
 
-    .line 359
+    .line 340
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsScroll:Landroid/widget/HorizontalScrollView;
 
     if-eqz v0, :cond_1d
@@ -3223,7 +3254,7 @@
 
     goto :goto_1d
 
-    .line 360
+    .line 341
     :cond_7
     invoke-virtual {p1}, Landroid/view/View;->getLeft()I
 
@@ -3243,15 +3274,15 @@
 
     move-result p1
 
-    .line 361
+    .line 342
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsScroll:Landroid/widget/HorizontalScrollView;
 
     invoke-virtual {v1, p1, v0}, Landroid/widget/HorizontalScrollView;->scrollTo(II)V
 
-    .line 362
+    .line 343
     return-void
 
-    .line 359
+    .line 340
     :cond_1d
     :goto_1d
     return-void
@@ -3260,19 +3291,19 @@
 .method private setIcon(Landroid/widget/ImageView;Ljava/lang/String;)V
     .registers 4
 
-    .line 1052
+    .line 1059
     const-string v0, "drawable"
 
     invoke-static {p0, p2, v0}, Lde/telekom/epub/ui/news/NewsUi;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p2
 
-    .line 1053
+    .line 1060
     if-eqz p2, :cond_b
 
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 1054
+    .line 1061
     :cond_b
     return-void
 .end method
@@ -3280,32 +3311,32 @@
 .method private showStatus(Ljava/lang/String;)V
     .registers 3
 
-    .line 417
+    .line 398
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusView:Landroid/widget/TextView;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 418
+    .line 399
     :cond_5
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 419
+    .line 400
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusView:Landroid/widget/TextView;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 420
+    .line 401
     return-void
 .end method
 
 .method private startLoad()V
     .registers 4
 
-    .line 378
+    .line 359
     iget v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->loadGen:I
 
     const/4 v1, 0x1
@@ -3314,30 +3345,28 @@
 
     iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->loadGen:I
 
-    .line 379
+    .line 360
     iput-boolean v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->loading:Z
 
-    .line 380
+    .line 361
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
-    .line 381
-    const/4 v1, 0x0
+    .line 362
+    invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->resetTimelineCaches()V
 
-    iput-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineStartsCache:[I
-
-    .line 382
+    .line 363
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePendingLayout:Z
 
-    .line 383
+    .line 364
     iput v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
-    .line 384
+    .line 365
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageView:Landroid/view/View;
 
     const/16 v2, 0x8
@@ -3346,7 +3375,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 385
+    .line 366
     :cond_20
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridPage:Landroid/widget/LinearLayout;
 
@@ -3354,7 +3383,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 386
+    .line 367
     :cond_27
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePage:Landroid/view/View;
 
@@ -3362,16 +3391,16 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 387
+    .line 368
     :cond_2e
     const-string v1, "Loading news..."
 
     invoke-direct {p0, v1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->showStatus(Ljava/lang/String;)V
 
-    .line 388
+    .line 369
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->updatePager()V
 
-    .line 389
+    .line 370
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3406,30 +3435,30 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 390
+    .line 371
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->category:Ljava/lang/String;
 
-    new-instance v2, Lde/telekom/epub/ui/news/NewsFeedActivity$13;
+    new-instance v2, Lde/telekom/epub/ui/news/NewsFeedActivity$12;
 
-    invoke-direct {v2, p0, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity$13;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;I)V
+    invoke-direct {v2, p0, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity$12;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;I)V
 
     invoke-static {p0, v1, v2}, Lde/telekom/epub/ui/news/FeedRepository;->load(Landroid/content/Context;Ljava/lang/String;Lde/telekom/epub/ui/news/FeedRepository$LoadCallback;)V
 
-    .line 414
+    .line 395
     return-void
 .end method
 
 .method private static summaryText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/String;
     .registers 5
 
-    .line 842
+    .line 850
     const-string v0, ""
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 843
+    .line 851
     :cond_5
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->takeaways:Ljava/util/ArrayList;
 
@@ -3445,7 +3474,7 @@
 
     if-lez v1, :cond_3e
 
-    .line 844
+    .line 852
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->takeaways:Ljava/util/ArrayList;
 
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -3454,7 +3483,7 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 845
+    .line 853
     if-eqz v1, :cond_3e
 
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -3491,7 +3520,7 @@
 
     return-object p0
 
-    .line 847
+    .line 855
     :cond_3e
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsItem;->body:Ljava/lang/String;
 
@@ -3508,7 +3537,7 @@
 
     move-result-object p0
 
-    .line 848
+    .line 856
     :goto_4a
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -3518,7 +3547,7 @@
 
     return-object v0
 
-    .line 849
+    .line 857
     :cond_51
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -3528,14 +3557,14 @@
 
     if-le v0, v1, :cond_80
 
-    .line 850
+    .line 858
     const/16 v0, 0x20
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->lastIndexOf(II)I
 
     move-result v0
 
-    .line 851
+    .line 859
     const/16 v3, 0x50
 
     if-ge v0, v3, :cond_64
@@ -3545,7 +3574,7 @@
     :cond_64
     move v1, v0
 
-    .line 852
+    .line 860
     :goto_65
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -3573,183 +3602,192 @@
 
     move-result-object p0
 
-    .line 854
+    .line 862
     :cond_80
     return-object p0
 .end method
 
-.method private timelineRow(Lde/telekom/epub/ui/news/NewsItem;)Landroid/view/View;
+.method private timelineRow(I)Landroid/view/View;
     .registers 12
 
-    .line 685
-    new-instance v0, Landroid/widget/LinearLayout;
+    .line 680
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
-    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    .line 686
-    const/4 v1, 0x0
+    move-result-object v0
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    check-cast v0, Lde/telekom/epub/ui/news/NewsItem;
 
-    .line 687
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBaselineAligned(Z)V
+    .line 681
+    new-instance v1, Landroid/widget/LinearLayout;
 
-    .line 688
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    const/4 v3, -0x1
+    .line 682
+    const/4 v2, 0x0
 
-    const/4 v4, -0x2
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    .line 683
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBaselineAligned(Z)V
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 691
-    new-instance v2, Lde/telekom/epub/ui/news/TimelineRail;
-
-    invoke-direct {v2, p0}, Lde/telekom/epub/ui/news/TimelineRail;-><init>(Landroid/content/Context;)V
-
-    .line 692
+    .line 684
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v5, 0x42180000    # 38.0f
+    const/4 v4, -0x1
 
-    invoke-static {p0, v5}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
+    const/4 v5, -0x2
 
-    move-result v5
+    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-direct {v3, v5, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 687
+    new-instance v3, Lde/telekom/epub/ui/news/TimelineRail;
 
-    .line 694
-    iget-object v3, p1, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
+    invoke-direct {v3, p0}, Lde/telekom/epub/ui/news/TimelineRail;-><init>(Landroid/content/Context;)V
 
-    invoke-static {v3}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineYear(Ljava/lang/String;)Ljava/lang/String;
+    .line 688
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v3
+    const/high16 v6, 0x42180000    # 38.0f
 
-    .line 695
-    new-instance v5, Landroid/widget/TextView;
+    invoke-static {p0, v6}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
 
-    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    move-result v6
 
-    .line 696
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {v4, v6, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 697
-    const/high16 v3, 0x41b80000    # 23.0f
+    invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 690
+    iget-object v0, v0, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
+
+    invoke-static {v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineYear(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 691
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 692
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 693
+    const/high16 v0, 0x41b80000    # 23.0f
 
     const/4 v6, 0x2
 
-    invoke-virtual {v5, v6, v3}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v4, v6, v0}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 698
-    sget-object v3, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+    .line 694
+    sget-object v0, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 699
-    const/high16 v3, -0x1000000
+    .line 695
+    const/high16 v0, -0x1000000
 
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 700
+    .line 696
     const/high16 v7, 0x40c00000    # 6.0f
 
     invoke-static {p0, v7}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
 
     move-result v8
 
-    invoke-virtual {v5, v1, v1, v1, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v4, v2, v2, v2, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 701
+    .line 697
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 702
+    .line 698
     const/high16 v9, 0x428c0000    # 70.0f
 
     invoke-static {p0, v9}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
 
     move-result v9
 
-    invoke-direct {v8, v9, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v8, v9, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 697
+    invoke-virtual {v1, v4, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 700
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 701
-    invoke-virtual {v0, v5, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 704
-    new-instance v5, Landroid/widget/TextView;
-
-    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 705
-    invoke-direct {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/CharSequence;
+    invoke-direct {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineTextAt(I)Ljava/lang/CharSequence;
 
     move-result-object p1
 
-    invoke-virtual {v5, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v4, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 706
+    .line 702
     const/high16 p1, 0x41880000    # 17.0f
 
-    invoke-virtual {v5, v6, p1}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v4, v6, p1}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 707
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 703
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 708
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setLinkTextColor(I)V
+    .line 704
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setLinkTextColor(I)V
 
-    .line 709
+    .line 705
     const/4 p1, 0x0
 
-    const/high16 v3, 0x3fa00000    # 1.25f
+    const/high16 v0, 0x3fa00000    # 1.25f
 
-    invoke-virtual {v5, p1, v3}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v4, p1, v0}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 710
+    .line 706
     invoke-static {p0, v7}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
 
     move-result p1
 
-    invoke-virtual {v5, v1, v1, v1, p1}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v4, v2, v2, v2, p1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 711
+    .line 707
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    const/high16 v0, 0x3f800000    # 1.0f
 
-    invoke-direct {p1, v1, v4, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {p1, v2, v5, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v5, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v4, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 714
+    .line 710
     nop
 
-    .line 715
-    new-instance p1, Lde/telekom/epub/ui/news/NewsFeedActivity$16;
+    .line 711
+    new-instance p1, Lde/telekom/epub/ui/news/NewsFeedActivity$15;
 
-    invoke-direct {p1, p0, v0, v2}, Lde/telekom/epub/ui/news/NewsFeedActivity$16;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;Landroid/view/View;Lde/telekom/epub/ui/news/TimelineRail;)V
+    invoke-direct {p1, p0, v1, v3}, Lde/telekom/epub/ui/news/NewsFeedActivity$15;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;Landroid/view/View;Lde/telekom/epub/ui/news/TimelineRail;)V
 
-    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {v1, p1}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
-    .line 726
-    return-object v0
+    .line 722
+    return-object v1
 .end method
 
 .method private timelineStarts()[I
     .registers 6
 
-    .line 596
+    .line 575
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    .line 597
+    .line 576
     const/4 v1, 0x0
 
     if-lez v0, :cond_3e
@@ -3760,27 +3798,27 @@
 
     goto :goto_3e
 
-    .line 598
+    .line 577
     :cond_e
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->getWidth()I
 
     move-result v2
 
-    .line 599
+    .line 578
     iget-object v3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3}, Landroid/widget/LinearLayout;->getHeight()I
 
     move-result v3
 
-    .line 600
+    .line 579
     if-lez v2, :cond_3b
 
     if-gtz v3, :cond_1d
 
     goto :goto_3b
 
-    .line 601
+    .line 580
     :cond_1d
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineStartsCache:[I
 
@@ -3798,10 +3836,10 @@
 
     if-ne v4, v0, :cond_2e
 
-    .line 603
+    .line 582
     return-object v1
 
-    .line 605
+    .line 584
     :cond_2e
     invoke-direct {p0, v2, v3}, Lde/telekom/epub/ui/news/NewsFeedActivity;->computeTimelinePageStarts(II)[I
 
@@ -3809,26 +3847,26 @@
 
     iput-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineStartsCache:[I
 
-    .line 606
+    .line 585
     iput v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineCacheW:I
 
-    .line 607
+    .line 586
     iput v3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineCacheH:I
 
-    .line 608
+    .line 587
     iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineCacheCount:I
 
-    .line 609
+    .line 588
     return-object v1
 
-    .line 600
+    .line 579
     :cond_3b
     :goto_3b
     new-array v0, v1, [I
 
     return-object v0
 
-    .line 597
+    .line 576
     :cond_3e
     :goto_3e
     new-array v0, v1, [I
@@ -3839,7 +3877,7 @@
 .method private timelineText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/CharSequence;
     .registers 12
 
-    .line 737
+    .line 745
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->html:Ljava/lang/String;
 
     const-string v1, ""
@@ -3853,7 +3891,7 @@
     :cond_8
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->html:Ljava/lang/String;
 
-    .line 739
+    .line 747
     :goto_a
     :try_start_a
     const-string v2, "(?is)<img[^>]*>"
@@ -3866,14 +3904,14 @@
 
     goto :goto_12
 
-    .line 740
+    .line 748
     :catchall_11
     move-exception v2
 
     :goto_12
     nop
 
-    .line 742
+    .line 750
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v2
@@ -3886,7 +3924,7 @@
 
     if-lez v2, :cond_27
 
-    .line 744
+    .line 752
     :try_start_1e
     invoke-static {v0}, Landroid/text/Html;->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;
 
@@ -3894,20 +3932,20 @@
     :try_end_22
     .catchall {:try_start_1e .. :try_end_22} :catchall_23
 
-    .line 747
+    .line 755
     :goto_22
     goto :goto_51
 
-    .line 745
+    .line 753
     :catchall_23
     move-exception v0
 
-    .line 746
+    .line 754
     iget-object p1, p1, Lde/telekom/epub/ui/news/NewsItem;->body:Ljava/lang/String;
 
     goto :goto_22
 
-    .line 748
+    .line 756
     :cond_27
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->body:Ljava/lang/String;
 
@@ -3921,12 +3959,12 @@
 
     if-lez v0, :cond_36
 
-    .line 749
+    .line 757
     iget-object p1, p1, Lde/telekom/epub/ui/news/NewsItem;->body:Ljava/lang/String;
 
     goto :goto_51
 
-    .line 751
+    .line 759
     :cond_36
     iget-object v0, p1, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
 
@@ -3945,7 +3983,7 @@
 
     move-result v0
 
-    .line 752
+    .line 760
     :goto_44
     iget-object p1, p1, Lde/telekom/epub/ui/news/NewsItem;->title:Ljava/lang/String;
 
@@ -3961,19 +3999,19 @@
 
     move-result-object p1
 
-    .line 754
+    .line 762
     :cond_51
     :goto_51
     instance-of v0, p1, Landroid/text/Spannable;
 
     if-eqz v0, :cond_88
 
-    .line 755
+    .line 763
     move-object v0, p1
 
     check-cast v0, Landroid/text/Spannable;
 
-    .line 756
+    .line 764
     invoke-interface {v0}, Landroid/text/Spannable;->length()I
 
     move-result v2
@@ -3988,10 +4026,10 @@
 
     check-cast v2, [Landroid/text/style/URLSpan;
 
-    .line 757
+    .line 765
     if-eqz v2, :cond_88
 
-    .line 758
+    .line 766
     array-length v4, v2
 
     :goto_68
@@ -3999,25 +4037,25 @@
 
     aget-object v6, v2, v5
 
-    .line 759
+    .line 767
     invoke-interface {v0, v6}, Landroid/text/Spannable;->getSpanStart(Ljava/lang/Object;)I
 
     move-result v7
 
-    .line 760
+    .line 768
     invoke-interface {v0, v6}, Landroid/text/Spannable;->getSpanEnd(Ljava/lang/Object;)I
 
     move-result v8
 
-    .line 761
+    .line 769
     invoke-interface {v0, v6}, Landroid/text/Spannable;->removeSpan(Ljava/lang/Object;)V
 
-    .line 762
+    .line 770
     if-ltz v7, :cond_85
 
     if-le v8, v7, :cond_85
 
-    .line 763
+    .line 771
     new-instance v6, Landroid/text/style/StyleSpan;
 
     invoke-direct {v6, v3}, Landroid/text/style/StyleSpan;-><init>(I)V
@@ -4026,13 +4064,13 @@
 
     invoke-interface {v0, v6, v7, v8, v9}, Landroid/text/Spannable;->setSpan(Ljava/lang/Object;III)V
 
-    .line 758
+    .line 766
     :cond_85
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_68
 
-    .line 769
+    .line 777
     :cond_88
     if-nez p1, :cond_8b
 
@@ -4045,17 +4083,79 @@
     return-object v1
 .end method
 
+.method private timelineTextAt(I)Ljava/lang/CharSequence;
+    .registers 4
+
+    .line 726
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineTextCache:[Ljava/lang/CharSequence;
+
+    if-eqz v0, :cond_d
+
+    array-length v0, v0
+
+    iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    if-eq v0, v1, :cond_17
+
+    .line 727
+    :cond_d
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    new-array v0, v0, [Ljava/lang/CharSequence;
+
+    iput-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineTextCache:[Ljava/lang/CharSequence;
+
+    .line 729
+    :cond_17
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineTextCache:[Ljava/lang/CharSequence;
+
+    aget-object v0, v0, p1
+
+    .line 730
+    if-nez v0, :cond_2d
+
+    .line 731
+    iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->items:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lde/telekom/epub/ui/news/NewsItem;
+
+    invoke-direct {p0, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineText(Lde/telekom/epub/ui/news/NewsItem;)Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    .line 732
+    iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineTextCache:[Ljava/lang/CharSequence;
+
+    aput-object v0, v1, p1
+
+    .line 734
+    :cond_2d
+    return-object v0
+.end method
+
 .method private static timelineYear(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 730
+    .line 738
     const-string v0, ""
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 731
+    .line 739
     :cond_5
     const/16 v1, 0x3a
 
@@ -4063,7 +4163,7 @@
 
     move-result v1
 
-    .line 732
+    .line 740
     if-lez v1, :cond_17
 
     const/4 v0, 0x0
@@ -4078,7 +4178,7 @@
 
     return-object p0
 
-    .line 733
+    .line 741
     :cond_17
     return-object v0
 .end method
@@ -4086,72 +4186,72 @@
 .method private turnPage(I)V
     .registers 5
 
-    .line 449
+    .line 430
     iget-boolean v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->loading:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 450
+    .line 431
     :cond_5
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageCount()I
 
     move-result v0
 
-    .line 451
+    .line 432
     const/4 v1, 0x1
 
     if-gt v0, v1, :cond_d
 
     return-void
 
-    .line 452
+    .line 433
     :cond_d
     iget v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
     add-int/2addr v2, p1
 
-    .line 453
+    .line 434
     if-ltz v2, :cond_53
 
     if-lt v2, v0, :cond_15
 
     goto :goto_53
 
-    .line 454
+    .line 435
     :cond_15
     iput v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->page:I
 
-    .line 455
+    .line 436
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->renderPage()V
 
-    .line 456
+    .line 437
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->updatePager()V
 
-    .line 457
+    .line 438
     iget p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->turns:I
 
     add-int/2addr p1, v1
 
     iput p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->turns:I
 
-    .line 458
+    .line 439
     const/4 v2, 0x4
 
     if-lt p1, v2, :cond_2d
 
-    .line 459
+    .line 440
     const/4 p1, 0x0
 
     iput p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->turns:I
 
-    .line 460
+    .line 441
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->rootView:Landroid/view/View;
 
     invoke-static {v2, p1}, Lde/telekom/epub/ui/news/EinkRefresh;->fullRefresh(Landroid/view/View;Z)V
 
-    .line 462
+    .line 443
     :cond_2d
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -4189,10 +4289,10 @@
 
     invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 463
+    .line 444
     return-void
 
-    .line 453
+    .line 434
     :cond_53
     :goto_53
     return-void
@@ -4201,18 +4301,18 @@
 .method private updateBatteryIcon()V
     .registers 7
 
-    .line 1031
+    .line 1038
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->batteryIcon:Landroid/widget/ImageView;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1032
+    .line 1039
     :cond_5
     const-string v0, "head_battery_full"
 
-    .line 1034
+    .line 1041
     :try_start_7
     new-instance v1, Landroid/content/IntentFilter;
 
@@ -4226,10 +4326,10 @@
 
     move-result-object v1
 
-    .line 1035
+    .line 1042
     if-eqz v1, :cond_53
 
-    .line 1036
+    .line 1043
     const-string v2, "status"
 
     const/4 v3, 0x0
@@ -4238,14 +4338,14 @@
 
     move-result v2
 
-    .line 1037
+    .line 1044
     const-string v4, "level"
 
     invoke-virtual {v1, v4, v3}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     move-result v3
 
-    .line 1038
+    .line 1045
     const-string v4, "scale"
 
     const/16 v5, 0x64
@@ -4254,18 +4354,18 @@
 
     move-result v1
 
-    .line 1039
+    .line 1046
     if-gtz v1, :cond_2e
 
     const/16 v1, 0x64
 
-    .line 1040
+    .line 1047
     :cond_2e
     mul-int/lit8 v3, v3, 0x64
 
     div-int/2addr v3, v1
 
-    .line 1041
+    .line 1048
     const/4 v1, 0x2
 
     if-ne v2, v1, :cond_37
@@ -4274,7 +4374,7 @@
 
     goto :goto_53
 
-    .line 1042
+    .line 1049
     :cond_37
     const/4 v1, 0x5
 
@@ -4284,7 +4384,7 @@
 
     goto :goto_53
 
-    .line 1043
+    .line 1050
     :cond_3d
     const/16 v1, 0x14
 
@@ -4294,7 +4394,7 @@
 
     goto :goto_53
 
-    .line 1044
+    .line 1051
     :cond_44
     const/16 v1, 0x32
 
@@ -4304,7 +4404,7 @@
 
     goto :goto_53
 
-    .line 1045
+    .line 1052
     :cond_4b
     const/16 v1, 0x5a
 
@@ -4316,7 +4416,7 @@
 
     goto :goto_53
 
-    .line 1047
+    .line 1054
     :catchall_52
     move-exception v1
 
@@ -4324,31 +4424,31 @@
     :goto_53
     nop
 
-    .line 1048
+    .line 1055
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->batteryIcon:Landroid/widget/ImageView;
 
     invoke-direct {p0, v1, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->setIcon(Landroid/widget/ImageView;Ljava/lang/String;)V
 
-    .line 1049
+    .line 1056
     return-void
 .end method
 
 .method private updatePager()V
     .registers 6
 
-    .line 439
+    .line 420
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageCount()I
 
     move-result v0
 
-    .line 440
+    .line 421
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageLabel:Landroid/widget/TextView;
 
     const/4 v2, 0x1
 
     if-eqz v1, :cond_2e
 
-    .line 441
+    .line 422
     if-gtz v0, :cond_11
 
     const-string v3, "0 of 0"
@@ -4357,7 +4457,7 @@
 
     goto :goto_2e
 
-    .line 442
+    .line 423
     :cond_11
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -4387,7 +4487,7 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 444
+    .line 425
     :cond_2e
     :goto_2e
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->prevButton:Landroid/view/View;
@@ -4414,7 +4514,7 @@
     :goto_3e
     invoke-virtual {v1, v4}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 445
+    .line 426
     :cond_41
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->nextButton:Landroid/view/View;
 
@@ -4440,7 +4540,7 @@
     :goto_52
     invoke-virtual {v1, v2}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 446
+    .line 427
     :cond_55
     return-void
 .end method
@@ -4448,14 +4548,14 @@
 .method private updatePillSelection()V
     .registers 6
 
-    .line 349
+    .line 330
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsBox:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 350
+    .line 331
     :cond_5
     const/4 v0, 0x0
 
@@ -4470,19 +4570,19 @@
 
     if-ge v1, v2, :cond_30
 
-    .line 351
+    .line 332
     iget-object v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsBox:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 352
+    .line 333
     invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v3
 
-    .line 353
+    .line 334
     instance-of v4, v3, Ljava/lang/String;
 
     if-eqz v4, :cond_29
@@ -4504,16 +4604,16 @@
     :cond_29
     const/4 v3, 0x0
 
-    .line 354
+    .line 335
     :goto_2a
     invoke-virtual {v2, v3}, Landroid/view/View;->setSelected(Z)V
 
-    .line 350
+    .line 331
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_7
 
-    .line 356
+    .line 337
     :cond_30
     return-void
 .end method
@@ -4521,31 +4621,31 @@
 .method private updateStatusIcons()V
     .registers 1
 
-    .line 1007
+    .line 1014
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->updateWifiIcon()V
 
-    .line 1008
+    .line 1015
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->updateBatteryIcon()V
 
-    .line 1009
+    .line 1016
     return-void
 .end method
 
 .method private updateWifiIcon()V
     .registers 5
 
-    .line 1012
+    .line 1019
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->wifiIcon:Landroid/widget/ImageView;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1013
+    .line 1020
     :cond_5
     const-string v0, "head_wifi_disconnected"
 
-    .line 1015
+    .line 1022
     :try_start_7
     const-string v1, "wifi"
 
@@ -4555,7 +4655,7 @@
 
     check-cast v1, Landroid/net/wifi/WifiManager;
 
-    .line 1016
+    .line 1023
     if-eqz v1, :cond_41
 
     invoke-virtual {v1}, Landroid/net/wifi/WifiManager;->isWifiEnabled()Z
@@ -4564,12 +4664,12 @@
 
     if-eqz v2, :cond_41
 
-    .line 1017
+    .line 1024
     invoke-virtual {v1}, Landroid/net/wifi/WifiManager;->getConnectionInfo()Landroid/net/wifi/WifiInfo;
 
     move-result-object v1
 
-    .line 1018
+    .line 1025
     if-eqz v1, :cond_41
 
     invoke-virtual {v1}, Landroid/net/wifi/WifiInfo;->getNetworkId()I
@@ -4580,12 +4680,12 @@
 
     if-eq v2, v3, :cond_41
 
-    .line 1019
+    .line 1026
     invoke-virtual {v1}, Landroid/net/wifi/WifiInfo;->getRssi()I
 
     move-result v1
 
-    .line 1020
+    .line 1027
     const/16 v2, -0x3c
 
     if-lt v1, v2, :cond_2f
@@ -4594,7 +4694,7 @@
 
     goto :goto_41
 
-    .line 1021
+    .line 1028
     :cond_2f
     const/16 v2, -0x46
 
@@ -4604,7 +4704,7 @@
 
     goto :goto_41
 
-    .line 1022
+    .line 1029
     :cond_36
     const/16 v2, -0x50
 
@@ -4614,7 +4714,7 @@
 
     goto :goto_41
 
-    .line 1023
+    .line 1030
     :cond_3d
     const-string v0, "head_wifi_zero"
     :try_end_3f
@@ -4622,7 +4722,7 @@
 
     goto :goto_41
 
-    .line 1026
+    .line 1033
     :catchall_40
     move-exception v1
 
@@ -4630,12 +4730,12 @@
     :goto_41
     nop
 
-    .line 1027
+    .line 1034
     iget-object v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->wifiIcon:Landroid/widget/ImageView;
 
     invoke-direct {p0, v1, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->setIcon(Landroid/widget/ImageView;Ljava/lang/String;)V
 
-    .line 1028
+    .line 1035
     return-void
 .end method
 
@@ -4644,31 +4744,31 @@
 .method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 16
 
-    .line 913
+    .line 921
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 914
+    .line 922
     const/4 v1, 0x0
 
     if-nez v0, :cond_25
 
-    .line 915
+    .line 923
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
     iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeDownX:F
 
-    .line 916
+    .line 924
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result v0
 
     iput v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeDownY:F
 
-    .line 917
+    .line 925
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v0
@@ -4683,18 +4783,18 @@
 
     iput-boolean v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeInContent:Z
 
-    .line 918
+    .line 926
     iput-boolean v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeActive:Z
 
     goto/16 :goto_ad
 
-    .line 919
+    .line 927
     :cond_25
     iget-boolean v2, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeInContent:Z
 
     if-eqz v2, :cond_ad
 
-    .line 920
+    .line 928
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v2
@@ -4703,7 +4803,7 @@
 
     sub-float/2addr v2, v3
 
-    .line 921
+    .line 929
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result v3
@@ -4712,7 +4812,7 @@
 
     sub-float/2addr v3, v4
 
-    .line 922
+    .line 930
     iget-boolean v4, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeActive:Z
 
     const/4 v5, 0x1
@@ -4723,14 +4823,14 @@
 
     if-ne v0, v4, :cond_80
 
-    .line 923
+    .line 931
     const/high16 v4, 0x41400000    # 12.0f
 
     invoke-static {p0, v4}, Lde/telekom/epub/ui/news/NewsUi;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
-    .line 924
+    .line 932
     invoke-static {v2}, Ljava/lang/Math;->abs(F)F
 
     move-result v6
@@ -4757,10 +4857,10 @@
 
     if-lez v3, :cond_80
 
-    .line 925
+    .line 933
     iput-boolean v5, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeActive:Z
 
-    .line 926
+    .line 934
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getDownTime()J
 
     move-result-wide v6
@@ -4771,7 +4871,7 @@
 
     const/4 v10, 0x3
 
-    .line 927
+    .line 935
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v11
@@ -4784,30 +4884,30 @@
 
     move-result v13
 
-    .line 926
+    .line 934
     invoke-static/range {v6 .. v13}, Landroid/view/MotionEvent;->obtain(JJIFFI)Landroid/view/MotionEvent;
 
     move-result-object p1
 
-    .line 928
+    .line 936
     invoke-super {p0, p1}, Landroid/app/Activity;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 
-    .line 929
+    .line 937
     invoke-virtual {p1}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 930
+    .line 938
     return v5
 
-    .line 933
+    .line 941
     :cond_80
     iget-boolean v3, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeActive:Z
 
     if-eqz v3, :cond_ad
 
-    .line 934
+    .line 942
     if-ne v0, v5, :cond_a5
 
-    .line 935
+    .line 943
     invoke-static {v2}, Ljava/lang/Math;->abs(F)F
 
     move-result p1
@@ -4824,7 +4924,7 @@
 
     if-lez p1, :cond_a0
 
-    .line 936
+    .line 944
     const/4 p1, 0x0
 
     cmpg-float p1, v2, p1
@@ -4841,33 +4941,33 @@
     :goto_9d
     invoke-direct {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->turnPage(I)V
 
-    .line 938
+    .line 946
     :cond_a0
     iput-boolean v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeActive:Z
 
-    .line 939
+    .line 947
     iput-boolean v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeInContent:Z
 
     goto :goto_ac
 
-    .line 940
+    .line 948
     :cond_a5
     const/4 p1, 0x3
 
     if-ne v0, p1, :cond_ac
 
-    .line 941
+    .line 949
     iput-boolean v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeActive:Z
 
-    .line 942
+    .line 950
     iput-boolean v1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->swipeInContent:Z
 
-    .line 944
+    .line 952
     :cond_ac
     :goto_ac
     return v5
 
-    .line 947
+    .line 955
     :cond_ad
     :goto_ad
     invoke-super {p0, p1}, Landroid/app/Activity;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
@@ -4880,10 +4980,10 @@
 .method protected onCreate(Landroid/os/Bundle;)V
     .registers 3
 
-    .line 124
+    .line 121
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 125
+    .line 122
     const-string p1, "activity_news_feed"
 
     const-string v0, "layout"
@@ -4892,27 +4992,27 @@
 
     move-result p1
 
-    .line 126
+    .line 123
     if-nez p1, :cond_18
 
-    .line 127
+    .line 124
     const-string p1, "TOLINO_NEWS"
 
     const-string v0, "activity_news_feed layout missing"
 
     invoke-static {p1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 128
+    .line 125
     invoke-virtual {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->finish()V
 
-    .line 129
+    .line 126
     return-void
 
-    .line 131
+    .line 128
     :cond_18
     invoke-virtual {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->setContentView(I)V
 
-    .line 133
+    .line 130
     const-string p1, "news_feed_root"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -4925,7 +5025,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->rootView:Landroid/view/View;
 
-    .line 134
+    .line 131
     const-string p1, "news_content"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -4938,7 +5038,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->contentArea:Landroid/view/View;
 
-    .line 135
+    .line 132
     const-string p1, "news_page"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -4951,7 +5051,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageView:Landroid/view/View;
 
-    .line 136
+    .line 133
     const-string p1, "news_grid_page"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -4966,7 +5066,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->gridPage:Landroid/widget/LinearLayout;
 
-    .line 137
+    .line 134
     const-string p1, "news_timeline_page"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -4979,7 +5079,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelinePage:Landroid/view/View;
 
-    .line 138
+    .line 135
     const-string p1, "news_timeline_rows"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -4994,17 +5094,17 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->timelineRows:Landroid/widget/LinearLayout;
 
-    .line 139
+    .line 136
     if-eqz p1, :cond_71
 
-    .line 140
+    .line 137
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$1;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$1;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    .line 160
+    .line 157
     :cond_71
     const-string p1, "news_status"
 
@@ -5020,7 +5120,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusView:Landroid/widget/TextView;
 
-    .line 161
+    .line 158
     const-string p1, "news_prev"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5033,7 +5133,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->prevButton:Landroid/view/View;
 
-    .line 162
+    .line 159
     const-string p1, "news_next"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5046,7 +5146,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->nextButton:Landroid/view/View;
 
-    .line 163
+    .line 160
     const-string p1, "news_page_label"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5061,7 +5161,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pageLabel:Landroid/widget/TextView;
 
-    .line 164
+    .line 161
     const-string p1, "news_pills_scroll"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5076,7 +5176,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsScroll:Landroid/widget/HorizontalScrollView;
 
-    .line 165
+    .line 162
     const-string p1, "news_pills"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5091,7 +5191,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->pillsBox:Landroid/widget/LinearLayout;
 
-    .line 167
+    .line 164
     const-string p1, "news_hero_card"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5104,7 +5204,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroCard:Landroid/view/View;
 
-    .line 168
+    .line 165
     const-string p1, "news_hero_image"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5119,7 +5219,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroImage:Landroid/widget/ImageView;
 
-    .line 169
+    .line 166
     const-string p1, "news_hero_placeholder"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5134,7 +5234,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroPlaceholder:Landroid/widget/TextView;
 
-    .line 170
+    .line 167
     const-string p1, "news_hero_source"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5149,7 +5249,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroSource:Landroid/widget/TextView;
 
-    .line 171
+    .line 168
     const-string p1, "news_hero_time"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5164,7 +5264,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTime:Landroid/widget/TextView;
 
-    .line 172
+    .line 169
     const-string p1, "news_hero_pill"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5179,7 +5279,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroPill:Landroid/widget/TextView;
 
-    .line 173
+    .line 170
     const-string p1, "news_hero_headline"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5194,7 +5294,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroHeadline:Landroid/widget/TextView;
 
-    .line 174
+    .line 171
     const-string p1, "news_hero_take1"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5209,7 +5309,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTake1:Landroid/widget/TextView;
 
-    .line 175
+    .line 172
     const-string p1, "news_hero_take2"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5224,7 +5324,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroTake2:Landroid/widget/TextView;
 
-    .line 177
+    .line 174
     const-string p1, "news_compact1_card"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5237,7 +5337,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Card:Landroid/view/View;
 
-    .line 178
+    .line 175
     const-string p1, "news_compact1_image"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5252,7 +5352,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Image:Landroid/widget/ImageView;
 
-    .line 179
+    .line 176
     const-string p1, "news_compact1_placeholder"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5267,7 +5367,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Placeholder:Landroid/widget/TextView;
 
-    .line 180
+    .line 177
     const-string p1, "news_compact1_meta"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5282,7 +5382,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Meta:Landroid/widget/TextView;
 
-    .line 181
+    .line 178
     const-string p1, "news_compact1_headline"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5297,7 +5397,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Headline:Landroid/widget/TextView;
 
-    .line 182
+    .line 179
     const-string p1, "news_compact1_summary"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5312,7 +5412,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Summary:Landroid/widget/TextView;
 
-    .line 184
+    .line 181
     const-string p1, "news_compact2_card"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5325,7 +5425,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Card:Landroid/view/View;
 
-    .line 185
+    .line 182
     const-string p1, "news_compact2_image"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5340,7 +5440,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Image:Landroid/widget/ImageView;
 
-    .line 186
+    .line 183
     const-string p1, "news_compact2_placeholder"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5355,7 +5455,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Placeholder:Landroid/widget/TextView;
 
-    .line 187
+    .line 184
     const-string p1, "news_compact2_meta"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5370,7 +5470,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Meta:Landroid/widget/TextView;
 
-    .line 188
+    .line 185
     const-string p1, "news_compact2_headline"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5385,7 +5485,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Headline:Landroid/widget/TextView;
 
-    .line 189
+    .line 186
     const-string p1, "news_compact2_summary"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5400,98 +5500,10 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Summary:Landroid/widget/TextView;
 
-    .line 191
-    const-string p1, "news_compact3_card"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result p1
-
-    invoke-virtual {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Card:Landroid/view/View;
-
-    .line 192
-    const-string p1, "news_compact3_image"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result p1
-
-    invoke-virtual {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/widget/ImageView;
-
-    iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Image:Landroid/widget/ImageView;
-
-    .line 193
-    const-string p1, "news_compact3_placeholder"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result p1
-
-    invoke-virtual {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/widget/TextView;
-
-    iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Placeholder:Landroid/widget/TextView;
-
-    .line 194
-    const-string p1, "news_compact3_meta"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result p1
-
-    invoke-virtual {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/widget/TextView;
-
-    iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Meta:Landroid/widget/TextView;
-
-    .line 195
-    const-string p1, "news_compact3_headline"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result p1
-
-    invoke-virtual {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/widget/TextView;
-
-    iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Headline:Landroid/widget/TextView;
-
-    .line 196
-    const-string p1, "news_compact3_summary"
-
-    invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result p1
-
-    invoke-virtual {p0, p1}, Lde/telekom/epub/ui/news/NewsFeedActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/widget/TextView;
-
-    iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Summary:Landroid/widget/TextView;
-
-    .line 198
+    .line 188
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->buildGrid()V
 
-    .line 200
+    .line 190
     const-string p1, "news_wifi"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5506,7 +5518,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->wifiIcon:Landroid/widget/ImageView;
 
-    .line 201
+    .line 191
     const-string p1, "news_battery"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5521,7 +5533,7 @@
 
     iput-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->batteryIcon:Landroid/widget/ImageView;
 
-    .line 203
+    .line 193
     const-string p1, "news_back"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5532,18 +5544,18 @@
 
     move-result-object p1
 
-    .line 204
-    if-eqz p1, :cond_266
+    .line 194
+    if-eqz p1, :cond_214
 
-    .line 205
+    .line 195
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$2;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$2;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 212
-    :cond_266
+    .line 202
+    :cond_214
     const-string p1, "news_refresh"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5554,18 +5566,18 @@
 
     move-result-object p1
 
-    .line 213
-    if-eqz p1, :cond_27a
+    .line 203
+    if-eqz p1, :cond_228
 
-    .line 214
+    .line 204
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$3;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$3;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 222
-    :cond_27a
+    .line 212
+    :cond_228
     const-string p1, "news_settings"
 
     invoke-static {p0, p1}, Lde/telekom/epub/ui/news/NewsUi;->id(Landroid/content/Context;Ljava/lang/String;)I
@@ -5576,101 +5588,88 @@
 
     move-result-object p1
 
-    .line 223
-    if-eqz p1, :cond_28e
+    .line 213
+    if-eqz p1, :cond_23c
 
-    .line 224
+    .line 214
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$4;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$4;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 231
-    :cond_28e
+    .line 221
+    :cond_23c
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->prevButton:Landroid/view/View;
 
-    if-eqz p1, :cond_29a
+    if-eqz p1, :cond_248
 
-    .line 232
+    .line 222
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$5;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$5;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 239
-    :cond_29a
+    .line 229
+    :cond_248
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->nextButton:Landroid/view/View;
 
-    if-eqz p1, :cond_2a6
+    if-eqz p1, :cond_254
 
-    .line 240
+    .line 230
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$6;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$6;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 247
-    :cond_2a6
+    .line 237
+    :cond_254
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->heroCard:Landroid/view/View;
 
-    if-eqz p1, :cond_2b2
+    if-eqz p1, :cond_260
 
-    .line 248
+    .line 238
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$7;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$7;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 255
-    :cond_2b2
+    .line 245
+    :cond_260
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact1Card:Landroid/view/View;
 
-    if-eqz p1, :cond_2be
+    if-eqz p1, :cond_26c
 
-    .line 256
+    .line 246
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$8;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$8;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 263
-    :cond_2be
+    .line 253
+    :cond_26c
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact2Card:Landroid/view/View;
 
-    if-eqz p1, :cond_2ca
+    if-eqz p1, :cond_278
 
-    .line 264
+    .line 254
     new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$9;
 
     invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$9;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 271
-    :cond_2ca
-    iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->compact3Card:Landroid/view/View;
-
-    if-eqz p1, :cond_2d6
-
-    .line 272
-    new-instance v0, Lde/telekom/epub/ui/news/NewsFeedActivity$10;
-
-    invoke-direct {v0, p0}, Lde/telekom/epub/ui/news/NewsFeedActivity$10;-><init>(Lde/telekom/epub/ui/news/NewsFeedActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 280
-    :cond_2d6
+    .line 261
+    :cond_278
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->categories:Ljava/util/ArrayList;
 
     invoke-virtual {p1}, Ljava/util/ArrayList;->clear()V
 
-    .line 281
+    .line 262
     iget-object p1, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->categories:Ljava/util/ArrayList;
 
     invoke-static {p0}, Lde/telekom/epub/ui/news/FeedRepository;->categories(Landroid/content/Context;)Ljava/util/ArrayList;
@@ -5679,38 +5678,28 @@
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
-    .line 282
+    .line 263
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->rebuildPills()V
 
-    .line 283
+    .line 264
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->startLoad()V
 
-    .line 284
-    return-void
-.end method
-
-.method protected onDestroy()V
-    .registers 1
-
-    .line 1058
-    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
-
-    .line 1059
+    .line 265
     return-void
 .end method
 
 .method protected onPause()V
     .registers 2
 
-    .line 968
+    .line 975
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
-    .line 969
+    .line 976
     iget-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusReceiver:Landroid/content/BroadcastReceiver;
 
     if-eqz v0, :cond_10
 
-    .line 971
+    .line 978
     :try_start_7
     invoke-virtual {p0, v0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
     :try_end_a
@@ -5718,19 +5707,19 @@
 
     goto :goto_c
 
-    .line 972
+    .line 979
     :catchall_b
     move-exception v0
 
     :goto_c
     nop
 
-    .line 973
+    .line 980
     const/4 v0, 0x0
 
     iput-object v0, p0, Lde/telekom/epub/ui/news/NewsFeedActivity;->statusReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 975
+    .line 982
     :cond_10
     return-void
 .end method
@@ -5738,18 +5727,18 @@
 .method protected onResume()V
     .registers 1
 
-    .line 960
+    .line 967
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
-    .line 961
+    .line 968
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->applyLightButton()V
 
-    .line 962
+    .line 969
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->registerStatus()V
 
-    .line 963
+    .line 970
     invoke-direct {p0}, Lde/telekom/epub/ui/news/NewsFeedActivity;->updateStatusIcons()V
 
-    .line 964
+    .line 971
     return-void
 .end method
