@@ -19,7 +19,7 @@ Tolino Launchpad is a modified build of the stock Tolino app (`de.telekom.epub`)
 
 <table>
   <tr>
-    <td align="center"><a href="docs/assets/screenshots/home.png"><img src="docs/assets/screenshots/home.png" width="220" alt="Home screen"></a><br><sub><b>Home</b> — resume card and bookshelf</sub></td>
+    <td align="center"><a href="docs/assets/screenshots/home.png"><img src="docs/assets/screenshots/home.png" width="220" alt="Home screen"></a><br><sub><b>Home</b> — classic layout with resume card and bookshelf</sub></td>
     <td align="center"><a href="docs/assets/screenshots/library.png"><img src="docs/assets/screenshots/library.png" width="220" alt="Library screen"></a><br><sub><b>Library</b> — covers with reading progress</sub></td>
     <td align="center"><a href="docs/assets/screenshots/reader.png"><img src="docs/assets/screenshots/reader.png" width="220" alt="Reader screen"></a><br><sub><b>Reader</b> — native EPUB reader</sub></td>
   </tr>
@@ -31,12 +31,7 @@ Tolino Launchpad is a modified build of the stock Tolino app (`de.telekom.epub`)
   <tr>
     <td align="center"><a href="docs/assets/screenshots/zlibrary.png"><img src="docs/assets/screenshots/zlibrary.png" width="220" alt="Z-Library screen"></a><br><sub><b>Z-Library</b> — search and download books</sub></td>
     <td align="center"><a href="docs/assets/screenshots/hardcover.png"><img src="docs/assets/screenshots/hardcover.png" width="220" alt="Hardcover sync settings"></a><br><sub><b>Hardcover</b> — reading progress sync settings</sub></td>
-    <td align="center"><a href="docs/assets/screenshots/manga_settings.png"><img src="docs/assets/screenshots/manga_settings.png" width="220" alt="Manga settings screen"></a><br><sub><b>Manga settings</b> — AniList, downloads, sleep cover, helper</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="docs/assets/screenshots/menu.png"><img src="docs/assets/screenshots/menu.png" width="220" alt="Menu screen"></a><br><sub><b>Menu</b> — device and system controls</sub></td>
     <td align="center"><a href="docs/assets/screenshots/files.png"><img src="docs/assets/screenshots/files.png" width="220" alt="Files screen"></a><br><sub><b>Files</b> — file manager</sub></td>
-    <td></td>
   </tr>
 </table>
 
